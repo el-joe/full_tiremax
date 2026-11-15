@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/protected_action.dart';
 import '../../features/cart/providers/cart_provider.dart';
 import '../../l10n/l10n.dart';
@@ -41,8 +42,8 @@ class BottomNavBar extends ConsumerWidget {
         auth: false,
       ),
       (
-        icon: Icons.build_outlined,
-        activeIcon: Icons.build,
+        icon: Icons.tire_repair_outlined,
+        activeIcon: Icons.tire_repair,
         label: l10n.navServices,
         path: '/services',
         auth: false,
@@ -93,6 +94,7 @@ class BottomNavBar extends ConsumerWidget {
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.chrome,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
           BoxShadow(
             color: Colors.black38,
@@ -104,7 +106,7 @@ class BottomNavBar extends ConsumerWidget {
       child: SafeArea(
         top: false,
         child: SizedBox(
-          height: 64,
+          height: 68,
           child: Row(
             children: [
               for (var i = 0; i < tabs.length; i++)
@@ -150,7 +152,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? AppColors.primary : const Color(0xFFA1A1AA);
+    final color = active ? AppColors.primary : AppColors.gray2;
     return Semantics(
       button: true,
       selected: active,
@@ -202,10 +204,9 @@ class _NavItem extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textScaler: TextScaler.noScaling,
-              style: TextStyle(
+              style: AppTextStyles.caption.copyWith(
                 color: color,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
+                fontWeight: active ? FontWeight.w700 : FontWeight.w400,
               ),
             ),
           ],

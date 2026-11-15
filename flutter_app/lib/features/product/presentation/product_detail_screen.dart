@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
 import '../../../core/utils/protected_action.dart';
@@ -162,10 +163,11 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
     return Scaffold(
       backgroundColor: AppColors.page,
       bottomNavigationBar: StickyBottomBar(
-        label: l10n.total,
+        label: l10n.price,
         value: PriceText(
           price: product.effective_price,
           oldPrice: product.has_discount ? product.price : null,
+          fontSize: 18,
         ),
         action: PrimaryButton(
           label: l10n.addToCart,
@@ -180,7 +182,7 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
           SliverAppBar(
             pinned: true,
             expandedHeight: _expandedHeight,
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.gray4,
             surfaceTintColor: Colors.transparent,
             scrolledUnderElevation: 1,
             automaticallyImplyLeading: false,
@@ -197,11 +199,7 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
                 product.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.foregroundLight,
-                ),
+                style: AppTextStyles.section,
               ),
             ),
             actions: [
@@ -288,16 +286,14 @@ class _RoundAction extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
         child: Material(
-          color: Colors.white,
+          color: AppColors.page,
           shape: const CircleBorder(),
-          elevation: 2,
-          shadowColor: Colors.black38,
           child: InkResponse(
             onTap: onPressed,
             radius: 22,
             child: SizedBox(
-              width: AppSpacing.minTap - 4,
-              height: AppSpacing.minTap - 4,
+              width: AppSpacing.minTap,
+              height: AppSpacing.minTap,
               child: Tooltip(
                 message: tooltip,
                 child: Icon(
@@ -336,7 +332,7 @@ class _GalleryState extends State<_Gallery> {
   Widget build(BuildContext context) {
     final images = widget.images.isEmpty ? <String?>[null] : widget.images;
     return ColoredBox(
-      color: Colors.white,
+      color: AppColors.gray4,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -345,7 +341,15 @@ class _GalleryState extends State<_Gallery> {
             onPageChanged: (i) => setState(() => _page = i),
             itemBuilder: (_, i) {
               Widget img = SizedBox.expand(
-                child: AppNetworkImage(url: images[i], fit: BoxFit.cover),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppSpacing.xl,
+                    MediaQuery.paddingOf(context).top + 56,
+                    AppSpacing.xl,
+                    AppSpacing.xl,
+                  ),
+                  child: AppNetworkImage(url: images[i], fit: BoxFit.contain),
+                ),
               );
               if (i == 0)
                 img = Hero(tag: productHeroTag(widget.productId), child: img);
@@ -370,7 +374,7 @@ class _GalleryState extends State<_Gallery> {
                     AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       margin: const EdgeInsets.symmetric(horizontal: 3),
-                      width: i == _page ? 18 : 6,
+                      width: i == _page ? 20 : 6,
                       height: 6,
                       decoration: BoxDecoration(
                         color: i == _page ? AppColors.primary : AppColors.gray,
@@ -394,62 +398,78 @@ class _PriceBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            product.brand.name.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
-              color: AppColors.gray2,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            product.name,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              height: 1.25,
-              color: AppColors.foregroundLight,
-            ),
-          ),
-          if ((product.expert_rating ?? 0) > 0) ...[
-            const SizedBox(height: AppSpacing.sm),
-            StarRating(rating: product.expert_rating!.toDouble(), size: 20),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          Wrap(
-            spacing: AppSpacing.md,
-            runSpacing: AppSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
+    final discount = product.has_discount && product.price > 0
+        ? ((product.price - product.effective_price) / product.price * 100)
+              .round()
+        : 0;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          product.brand.name.toUpperCase(),
+          style: AppTextStyles.caption.copyWith(letterSpacing: 0.7),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(product.name, style: AppTextStyles.title),
+        if ((product.expert_rating ?? 0) > 0) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Row(
             children: [
-              PriceText(
-                price: product.effective_price,
-                oldPrice: product.has_discount ? product.price : null,
-                fontSize: 22,
+              const Icon(
+                Icons.star_rounded,
+                size: 16,
+                color: AppColors.primary,
               ),
-              StatusPill(
-                label: product.in_stock ? l10n.availableNow : l10n.notAvailable,
-                color: product.in_stock ? AppColors.green : AppColors.red,
+              const SizedBox(width: AppSpacing.xs),
+              Text(
+                product.expert_rating!.toStringAsFixed(1),
+                style: AppTextStyles.caption,
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
-          _InfoRow(
-            icon: Icons.check_circle_outline,
-            text: l10n.priceIncludesInstallationAndBalancing,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          _InfoRow(
-            icon: Icons.local_shipping_outlined,
-            text: l10n.shippingAvailableAllGovernorates,
-          ),
         ],
-      ),
+        const SizedBox(height: AppSpacing.md),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              formatIqd(product.effective_price),
+              style: AppTextStyles.display,
+            ),
+            if (product.has_discount)
+              Text(
+                formatIqd(product.price),
+                style: AppTextStyles.body.copyWith(
+                  color: AppColors.gray2,
+                  decoration: TextDecoration.lineThrough,
+                ),
+              ),
+            if (discount > 0)
+              StatusPill(
+                label: '-$discount%',
+                color: AppColors.foregroundDark,
+                background: AppColors.error,
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        StatusPill(
+          label: product.in_stock ? l10n.availableNow : l10n.notAvailable,
+          color: product.in_stock ? AppColors.green : AppColors.red,
+        ),
+        const SizedBox(height: AppSpacing.md),
+        _InfoRow(
+          icon: Icons.check_circle_outline,
+          text: l10n.priceIncludesInstallationAndBalancing,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        _InfoRow(
+          icon: Icons.local_shipping_outlined,
+          text: l10n.shippingAvailableAllGovernorates,
+        ),
+      ],
     );
   }
 }
@@ -515,14 +535,7 @@ class _Section extends StatelessWidget {
           collapsedShape: const Border(),
           iconColor: AppColors.foregroundLight,
           collapsedIconColor: AppColors.gray2,
-          title: Text(
-            title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: AppColors.foregroundLight,
-            ),
-          ),
+          title: Text(title, style: AppTextStyles.section),
           trailing: trailing,
           children: [child],
         ),
@@ -540,11 +553,7 @@ class _Description extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
-        fontSize: 14,
-        height: 1.5,
-        color: AppColors.foregroundLight,
-      ),
+      style: AppTextStyles.body.copyWith(color: AppColors.gray2),
     );
   }
 }
@@ -607,13 +616,7 @@ class _SpecGrid extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.gray2,
-                        ),
-                      ),
+                      Text(title, style: AppTextStyles.caption),
                       const SizedBox(height: AppSpacing.xs),
                       Directionality(
                         textDirection: ltr
@@ -621,11 +624,7 @@ class _SpecGrid extends StatelessWidget {
                             : Directionality.of(context),
                         child: Text(
                           body.isEmpty ? '-' : body,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.foregroundLight,
-                          ),
+                          style: AppTextStyles.bodyStrong,
                         ),
                       ),
                     ],

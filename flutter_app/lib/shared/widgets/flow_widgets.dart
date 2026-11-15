@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/format.dart';
 import '../../l10n/l10n.dart';
 import 'app_layout.dart';
@@ -24,11 +25,8 @@ class SummaryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = TextStyle(
-      fontSize: bold ? 16 : 14,
-      fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-      color: color ?? AppColors.foregroundLight,
-    );
+    final style = (bold ? AppTextStyles.price : AppTextStyles.bodyStrong)
+        .copyWith(color: color ?? AppColors.foregroundLight);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -37,9 +35,9 @@ class SummaryRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: style.copyWith(
-                color: bold ? style.color : AppColors.gray2,
-              ),
+              style: bold
+                  ? AppTextStyles.bodyStrong
+                  : AppTextStyles.body.copyWith(color: AppColors.gray2),
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -237,42 +235,95 @@ class InfoLine extends StatelessWidget {
   }
 }
 
-/// Selectable card with a radio indicator (address / payment / branch / service options).
+/// Figma radio card (address / payment / branch / service options): optional
+/// 40px brand-tint icon well at the start, content, and a radio at the end.
+/// Selected = 2px brand border; otherwise a 1px gray border.
 class SelectableCard extends StatelessWidget {
   const SelectableCard({
     super.key,
     required this.selected,
     required this.onTap,
     required this.child,
+    this.leadingIcon,
   });
 
   final bool selected;
   final VoidCallback? onTap;
   final Widget child;
+  final IconData? leadingIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(16);
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: radius,
+          border: Border.all(
+            color: selected ? AppColors.primary : AppColors.gray,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: radius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: EdgeInsets.all(selected ? 15 : AppSpacing.lg),
+              child: Row(
+                children: [
+                  if (leadingIcon != null) ...[
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: const BoxDecoration(
+                        color: AppColors.primarySubtle,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        leadingIcon,
+                        size: 20,
+                        color: AppColors.onPrimary,
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                  ],
+                  Expanded(child: child),
+                  const SizedBox(width: AppSpacing.md),
+                  _Radio(selected: selected),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Radio extends StatelessWidget {
+  const _Radio({required this.selected});
+
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
+      width: 22,
+      height: 22,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        shape: BoxShape.circle,
+        color: AppColors.card,
         border: Border.all(
-          color: selected ? AppColors.primary : Colors.transparent,
-          width: 2,
-        ),
-      ),
-      child: AppCard(
-        onTap: onTap,
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Row(
-          children: [
-            Icon(
-              selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? AppColors.primary : AppColors.gray2,
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(child: child),
-          ],
+          color: selected ? AppColors.primary : AppColors.gray,
+          width: selected ? 6 : 2,
         ),
       ),
     );

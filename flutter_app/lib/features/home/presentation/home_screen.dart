@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../notifications/providers/notifications_provider.dart';
@@ -28,72 +31,37 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppColors.page,
-      body: RefreshIndicator(
-        onRefresh: () => ref.refresh(homeProvider.future),
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverAppBar(
-              pinned: true,
-              backgroundColor: AppColors.chrome,
-              foregroundColor: Colors.white,
-              scrolledUnderElevation: 0,
-              automaticallyImplyLeading: false,
-              title: Text(
-                l10n.appTitle,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: RefreshIndicator(
+          onRefresh: () => ref.refresh(homeProvider.future),
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: _HomeHeader(
+                  title: l10n.homeGreeting,
+                  caption: l10n.appTitle,
+                  unread: unread,
+                  searchHint: l10n.searchPlaceholder,
+                  notificationsLabel: l10n.notifications,
                 ),
               ),
-              actions: [
-                IconButton(
-                  tooltip: l10n.favorites,
-                  icon: const Icon(Icons.favorite_border),
-                  onPressed: () => context.push('/favorites'),
-                ),
-                IconButton(
-                  tooltip: l10n.notifications,
-                  icon: Badge(
-                    isLabelVisible: unread > 0,
-                    label: Text(unread > 99 ? '99+' : '$unread'),
-                    child: const Icon(Icons.notifications_none),
+              ...homeAsync.when(
+                data: (home) => _content(context, home),
+                loading: () => const [_HomeSkeleton()],
+                error: (error, _) => [
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: ErrorState(
+                      message: error.toString(),
+                      onRetry: () => ref.invalidate(homeProvider),
+                    ),
                   ),
-                  onPressed: () => context.push('/notifications'),
-                ),
-                const SizedBox(width: AppSpacing.xs),
-              ],
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(64),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.gutter,
-                    0,
-                    AppSpacing.gutter,
-                    AppSpacing.md,
-                  ),
-                  child: _SearchBar(
-                    hint: l10n.searchPlaceholder,
-                    onTap: () => context.go('/store'),
-                  ),
-                ),
+                ],
               ),
-            ),
-            ...homeAsync.when(
-              data: (home) => _content(context, home),
-              loading: () => const [_HomeSkeleton()],
-              error: (error, _) => [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: ErrorState(
-                    message: error.toString(),
-                    onRetry: () => ref.invalidate(homeProvider),
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -108,29 +76,11 @@ class HomeScreen extends ConsumerWidget {
         .toList();
 
     return [
-      SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.gutter,
-            AppSpacing.lg,
-            AppSpacing.gutter,
-            0,
-          ),
-          child: Text(
-            l10n.homeGreeting,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: AppColors.foregroundLight,
-            ),
-          ),
-        ),
-      ),
       const SliverToBoxAdapter(
         child: Padding(
           padding: EdgeInsets.fromLTRB(
             AppSpacing.gutter,
-            AppSpacing.lg,
+            AppSpacing.xl,
             AppSpacing.gutter,
             0,
           ),
@@ -194,6 +144,92 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
+/// Figma Home header: dark chrome block with rounded bottom corners holding
+/// the greeting, a notifications button (unread badge) and a search field
+/// that opens Store.
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader({
+    required this.title,
+    required this.caption,
+    required this.unread,
+    required this.searchHint,
+    required this.notificationsLabel,
+  });
+
+  final String title;
+  final String caption;
+  final int unread;
+  final String searchHint;
+  final String notificationsLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.gutter,
+        top + AppSpacing.md,
+        AppSpacing.gutter,
+        AppSpacing.xl,
+      ),
+      decoration: const BoxDecoration(
+        color: AppColors.chrome,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(caption, style: AppTextStyles.caption),
+                    const SizedBox(height: 2),
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.title.copyWith(
+                        color: AppColors.foregroundDark,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Material(
+                color: Colors.white.withValues(alpha: 0.1),
+                shape: const CircleBorder(),
+                child: IconButton(
+                  tooltip: notificationsLabel,
+                  constraints: const BoxConstraints.tightFor(
+                    width: 44,
+                    height: 44,
+                  ),
+                  icon: Badge(
+                    isLabelVisible: unread > 0,
+                    backgroundColor: AppColors.error,
+                    label: Text(unread > 99 ? '99+' : '$unread'),
+                    child: const Icon(
+                      Icons.notifications_none_rounded,
+                      color: AppColors.foregroundDark,
+                      size: 22,
+                    ),
+                  ),
+                  onPressed: () => context.push('/notifications'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          _SearchBar(hint: searchHint, onTap: () => context.go('/store')),
+        ],
+      ),
+    );
+  }
+}
+
 class _SearchBar extends StatelessWidget {
   const _SearchBar({required this.hint, required this.onTap});
 
@@ -206,27 +242,28 @@ class _SearchBar extends StatelessWidget {
       button: true,
       label: hint,
       child: Material(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppRadii.xl),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadii.xl),
           onTap: onTap,
           child: SizedBox(
             height: 48,
             child: Row(
               children: [
-                const SizedBox(width: AppSpacing.md),
-                const Icon(Icons.search, color: AppColors.gray2),
+                const SizedBox(width: AppSpacing.lg),
+                const Icon(
+                  Icons.search_rounded,
+                  color: AppColors.gray2,
+                  size: 20,
+                ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
                     hint,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.gray2,
-                    ),
+                    style: AppTextStyles.body.copyWith(color: AppColors.gray2),
                   ),
                 ),
               ],
@@ -254,14 +291,7 @@ class _FinderCardState extends State<_FinderCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            context.l10n.findYourTireNow,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: AppColors.foregroundLight,
-            ),
-          ),
+          Text(context.l10n.findYourTireNow, style: AppTextStyles.section),
           const SizedBox(height: AppSpacing.md),
           TabsFilterBy(
             filters: _filters,
@@ -397,24 +427,28 @@ class _QuickActions extends StatelessWidget {
       child: AppCard(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.sm,
-          vertical: AppSpacing.md,
+          vertical: 14,
         ),
         onTap: () => context.push(route),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: AppColors.primary),
-            const SizedBox(height: AppSpacing.xs),
+            Container(
+              width: 40,
+              height: 40,
+              decoration: const BoxDecoration(
+                color: AppColors.primarySubtle,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 20, color: AppColors.onPrimary),
+            ),
+            const SizedBox(height: AppSpacing.sm),
             Text(
               label,
               maxLines: 2,
               textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: AppColors.foregroundLight,
-              ),
+              style: AppTextStyles.label,
             ),
           ],
         ),

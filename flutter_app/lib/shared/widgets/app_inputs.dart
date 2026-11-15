@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
 
-/// 52px yellow call-to-action button (14px radius) with a loading state.
-/// Disabled while [loading] or when [onPressed] is null.
+/// Figma `Button` (Style=Primary): 52px, radius 14, brand fill, on-brand label.
+/// Shows a spinner while [loading]; disabled when [onPressed] is null.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -28,23 +30,30 @@ class PrimaryButton extends StatelessWidget {
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.chrome,
-          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.5),
-          disabledForegroundColor: AppColors.chrome.withValues(alpha: 0.6),
+          foregroundColor: AppColors.onPrimary,
+          disabledBackgroundColor: AppColors.primary.withValues(
+            alpha: loading ? 1 : 0.5,
+          ),
+          disabledForegroundColor: AppColors.onPrimary.withValues(alpha: 0.7),
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadii.button),
           ),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: AppTextStyles.bodyStrong,
         ),
-        child: _ButtonContent(label: label, loading: loading, icon: icon),
+        child: _ButtonContent(
+          label: label,
+          loading: loading,
+          icon: icon,
+          color: AppColors.onPrimary,
+        ),
       ),
     );
   }
 }
 
-/// 52px outlined button (14px radius) with a loading state.
+/// Figma `Button` (Style=Secondary): 52px, radius 14, white fill, 1px border.
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
     super.key,
@@ -67,34 +76,46 @@ class SecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: loading ? null : onPressed,
         style: OutlinedButton.styleFrom(
+          backgroundColor: AppColors.card,
           foregroundColor: AppColors.foregroundLight,
-          side: const BorderSide(color: AppColors.gray, width: 1.5),
+          side: const BorderSide(color: AppColors.gray),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadii.button),
           ),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: AppTextStyles.bodyStrong,
         ),
-        child: _ButtonContent(label: label, loading: loading, icon: icon),
+        child: _ButtonContent(
+          label: label,
+          loading: loading,
+          icon: icon,
+          color: AppColors.foregroundLight,
+        ),
       ),
     );
   }
 }
 
 class _ButtonContent extends StatelessWidget {
-  const _ButtonContent({required this.label, required this.loading, this.icon});
+  const _ButtonContent({
+    required this.label,
+    required this.loading,
+    required this.color,
+    this.icon,
+  });
 
   final String label;
   final bool loading;
+  final Color color;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     if (loading) {
-      return const SizedBox(
-        width: 22,
-        height: 22,
-        child: CircularProgressIndicator(strokeWidth: 2.5),
+      return SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(strokeWidth: 2.5, color: color),
       );
     }
     final text = Text(label, maxLines: 1, overflow: TextOverflow.ellipsis);
@@ -110,12 +131,14 @@ class _ButtonContent extends StatelessWidget {
   }
 }
 
-/// Filled text field with a floating label and inline error text, styled for
-/// light surfaces. Wraps [TextFormField] so it works in a `Form`.
+/// Figma `TextField`: label above a filled 52px field (radius 12, gray4 fill)
+/// with a red 1.5px outline and caption-sized helper text on error.
+/// Wraps [TextFormField] so it works in a `Form`.
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     required this.label,
+    this.hint,
     this.controller,
     this.errorText,
     this.keyboardType,
@@ -132,6 +155,7 @@ class AppTextField extends StatelessWidget {
   });
 
   final String label;
+  final String? hint;
   final TextEditingController? controller;
   final String? errorText;
   final TextInputType? keyboardType;
@@ -148,45 +172,56 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide(color: c, width: w),
+    OutlineInputBorder border([Color? c, double w = 1.5]) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppRadii.xl),
+      borderSide: c == null ? BorderSide.none : BorderSide(color: c, width: w),
     );
-    return TextFormField(
-      controller: controller,
-      initialValue: controller == null ? initialValue : null,
-      enabled: enabled,
-      keyboardType: keyboardType,
-      textInputAction: textInputAction,
-      obscureText: obscureText,
-      maxLines: obscureText ? 1 : maxLines,
-      validator: validator,
-      onChanged: onChanged,
-      onFieldSubmitted: onFieldSubmitted,
-      style: const TextStyle(fontSize: 14, color: AppColors.foregroundLight),
-      decoration: InputDecoration(
-        labelText: label,
-        errorText: errorText,
-        prefixIcon: prefixIcon,
-        suffixIcon: suffixIcon,
-        filled: true,
-        fillColor: Colors.white,
-        labelStyle: const TextStyle(color: AppColors.gray2),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
-          vertical: AppSpacing.lg,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, style: AppTextStyles.label),
+        const SizedBox(height: AppSpacing.xs),
+        TextFormField(
+          controller: controller,
+          initialValue: controller == null ? initialValue : null,
+          enabled: enabled,
+          keyboardType: keyboardType,
+          textInputAction: textInputAction,
+          obscureText: obscureText,
+          maxLines: obscureText ? 1 : maxLines,
+          validator: validator,
+          onChanged: onChanged,
+          onFieldSubmitted: onFieldSubmitted,
+          style: AppTextStyles.body,
+          decoration: InputDecoration(
+            hintText: hint,
+            errorText: errorText,
+            prefixIcon: prefixIcon,
+            suffixIcon: suffixIcon,
+            filled: true,
+            fillColor: AppColors.gray4,
+            hintStyle: AppTextStyles.body.copyWith(color: AppColors.gray2),
+            errorStyle: AppTextStyles.caption.copyWith(color: AppColors.error),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: 15,
+            ),
+            border: border(),
+            enabledBorder: border(),
+            disabledBorder: border(),
+            focusedBorder: border(AppColors.primary),
+            errorBorder: border(AppColors.error),
+            focusedErrorBorder: border(AppColors.error),
+          ),
         ),
-        border: border(AppColors.gray),
-        enabledBorder: border(AppColors.gray),
-        focusedBorder: border(AppColors.primary, 2),
-        errorBorder: border(AppColors.error),
-        focusedErrorBorder: border(AppColors.error, 2),
-      ),
+      ],
     );
   }
 }
 
-/// Rounded selectable chip (min 44px tall tap target). Selected = yellow fill.
+/// Figma `Chip`: pill, Label style. Selected = dark chrome fill with white
+/// text; unselected = white with a 1px border. Min 44px tap target.
 class AppChip extends StatelessWidget {
   const AppChip({
     super.key,
@@ -207,22 +242,25 @@ class AppChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? AppColors.chrome : AppColors.foregroundLight;
+    final fg = selected ? AppColors.foregroundDark : AppColors.foregroundLight;
     return Semantics(
       button: true,
       selected: selected,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadii.full),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           constraints: const BoxConstraints(minHeight: AppSpacing.minTap - 8),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.sm,
+          ),
           decoration: BoxDecoration(
-            color: selected ? AppColors.primary : Colors.white,
-            borderRadius: BorderRadius.circular(22),
+            color: selected ? AppColors.chrome : AppColors.card,
+            borderRadius: BorderRadius.circular(AppRadii.full),
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.gray,
+              color: selected ? AppColors.chrome : AppColors.gray,
             ),
           ),
           child: Row(
@@ -237,23 +275,19 @@ class AppChip extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: fg,
-                  ),
+                  style: AppTextStyles.label.copyWith(color: fg),
                 ),
               ),
               if (badgeCount > 0) ...[
                 const SizedBox(width: 6),
                 CircleAvatar(
                   radius: 9,
-                  backgroundColor: AppColors.chrome,
+                  backgroundColor: AppColors.primary,
                   child: Text(
                     '$badgeCount',
                     style: const TextStyle(
                       fontSize: 11,
-                      color: Colors.white,
+                      color: AppColors.onPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

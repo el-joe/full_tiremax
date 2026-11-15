@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
+import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
 import '../../../l10n/l10n.dart';
@@ -99,11 +101,6 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                 formatIqd(total),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.foregroundLight,
-                ),
               ),
               action: PrimaryButton(
                 label: context.l10n.proceedToCheckout,
@@ -149,10 +146,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                   child: Text(
                     context.l10n.itemsCount(cart.items.length),
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.gray2,
-                    ),
+                    style: AppTextStyles.caption,
                   ),
                 ),
                 for (final item in cart.items) ...[
@@ -169,11 +163,21 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                 ),
                 const SizedBox(height: AppSpacing.md),
                 AppCard(
-                  child: PriceSummary(
-                    subtotal: cart.subtotal,
-                    discount: offer?.discount ?? 0,
-                    discountPercent: offer?.discount_percent,
-                    total: total,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        context.l10n.orderSummary,
+                        style: AppTextStyles.section,
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      PriceSummary(
+                        subtotal: cart.subtotal,
+                        discount: offer?.discount ?? 0,
+                        discountPercent: offer?.discount_percent,
+                        total: total,
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -205,70 +209,62 @@ class _OfferSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      padding: EdgeInsets.zero,
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          initiallyExpanded: offerTitle != null || error != null,
-          tilePadding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          childrenPadding: const EdgeInsets.fromLTRB(
-            AppSpacing.lg,
-            0,
-            AppSpacing.lg,
-            AppSpacing.lg,
-          ),
-          leading: const Icon(
-            Icons.local_offer_outlined,
-            color: AppColors.primary,
-          ),
-          title: Text(
-            offerTitle != null
-                ? '${context.l10n.offerApplied}: $offerTitle'
-                : context.l10n.haveOfferCode,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: AppColors.foregroundLight,
-            ),
-          ),
-          subtitle: discount != null && discount! > 0
-              ? Text(
-                  '-${formatIqd(discount!)}',
-                  style: const TextStyle(
-                    color: AppColors.green,
-                    fontWeight: FontWeight.w700,
-                  ),
-                )
-              : null,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: AppTextField(
-                    label: context.l10n.enterOfferCode,
-                    controller: controller,
-                    errorText: error,
-                    textInputAction: TextInputAction.done,
-                    onFieldSubmitted: (_) => onApply(),
-                  ),
+            Expanded(
+              child: AppTextField(
+                label: context.l10n.haveOfferCode,
+                hint: context.l10n.enterOfferCode,
+                controller: controller,
+                errorText: error,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => onApply(),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Padding(
+              // Align with the field (label 18 + gap 4).
+              padding: const EdgeInsets.only(top: 22),
+              child: SizedBox(
+                width: 96,
+                child: SecondaryButton(
+                  label: context.l10n.apply,
+                  loading: isApplying,
+                  onPressed: isApplying ? null : onApply,
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                SizedBox(
-                  width: 96,
-                  height: AppSpacing.buttonHeight,
-                  child: SecondaryButton(
-                    label: context.l10n.apply,
-                    loading: isApplying,
-                    onPressed: isApplying ? null : onApply,
-                  ),
-                ),
-              ],
+              ),
             ),
           ],
         ),
-      ),
+        if (offerTitle != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              const Icon(
+                Icons.check_circle_rounded,
+                size: 16,
+                color: AppColors.green,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Expanded(
+                child: Text(
+                  '${context.l10n.offerApplied}: $offerTitle',
+                  style: AppTextStyles.caption.copyWith(color: AppColors.green),
+                ),
+              ),
+              if (discount != null && discount! > 0)
+                Text(
+                  '-${formatIqd(discount!)}',
+                  style: AppTextStyles.label.copyWith(color: AppColors.green),
+                ),
+            ],
+          ),
+        ],
+      ],
     );
   }
 }
@@ -348,8 +344,11 @@ class _CartItemTileState extends ConsumerState<_CartItemTile> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: AppNetworkImage(url: image, width: 72, height: 72),
+                borderRadius: BorderRadius.circular(AppRadii.xl),
+                child: ColoredBox(
+                  color: AppColors.gray4,
+                  child: AppNetworkImage(url: image, width: 76, height: 76),
+                ),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -360,25 +359,26 @@ class _CartItemTileState extends ConsumerState<_CartItemTile> {
                       product.brand.name.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.gray2,
-                      ),
+                      style: AppTextStyles.caption,
                     ),
                     Text(
                       product.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.foregroundLight,
-                      ),
+                      style: AppTextStyles.label,
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Row(
                       children: [
+                        Expanded(
+                          child: Text(
+                            formatIqd(product.effective_price),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.bodyStrong,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
                         _QtyStepper(
                           quantity: item.quantity,
                           onMinus: _isUpdating
@@ -387,20 +387,6 @@ class _CartItemTileState extends ConsumerState<_CartItemTile> {
                                     ? _remove
                                     : () => _changeQuantity(-1)),
                           onPlus: _isUpdating ? null : () => _changeQuantity(1),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Text(
-                            formatIqd(product.effective_price),
-                            textAlign: TextAlign.end,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.foregroundLight,
-                            ),
-                          ),
                         ),
                       ],
                     ),
@@ -434,6 +420,8 @@ class _SwipeBackground extends StatelessWidget {
   }
 }
 
+/// Figma QtyStepper: gray pill with a white minus (trash at 1) and a brand
+/// plus, 28px visual circles inside 40px tap targets.
 class _QtyStepper extends StatelessWidget {
   const _QtyStepper({
     required this.quantity,
@@ -449,40 +437,58 @@ class _QtyStepper extends StatelessWidget {
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.page,
-        borderRadius: BorderRadius.circular(22),
+        color: AppColors.gray4,
+        borderRadius: BorderRadius.circular(AppRadii.full),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _btn(quantity <= 1 ? Icons.delete_outline : Icons.remove, onMinus),
+          _btn(
+            quantity <= 1 ? Icons.delete_outline_rounded : Icons.remove_rounded,
+            onMinus,
+            fill: AppColors.card,
+            fg: AppColors.foregroundLight,
+          ),
           ConstrainedBox(
-            constraints: const BoxConstraints(minWidth: 24),
+            constraints: const BoxConstraints(minWidth: 20),
             child: Text(
               '$quantity',
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                color: AppColors.foregroundLight,
-              ),
+              style: AppTextStyles.bodyStrong,
             ),
           ),
-          _btn(Icons.add, onPlus),
+          _btn(
+            Icons.add_rounded,
+            onPlus,
+            fill: AppColors.primary,
+            fg: AppColors.onPrimary,
+          ),
         ],
       ),
     );
   }
 
-  Widget _btn(IconData icon, VoidCallback? onTap) => InkResponse(
+  Widget _btn(
+    IconData icon,
+    VoidCallback? onTap, {
+    required Color fill,
+    required Color fg,
+  }) => InkResponse(
     onTap: onTap,
-    radius: 22,
+    radius: 20,
     child: SizedBox(
-      width: AppSpacing.minTap - 4,
-      height: AppSpacing.minTap - 4,
-      child: Icon(
-        icon,
-        size: 18,
-        color: onTap == null ? AppColors.gray2 : AppColors.foregroundLight,
+      width: 40,
+      height: 40,
+      child: Center(
+        child: Container(
+          width: 28,
+          height: 28,
+          decoration: BoxDecoration(
+            color: onTap == null ? fill.withValues(alpha: 0.5) : fill,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 16, color: fg),
+        ),
       ),
     ),
   );

@@ -9,6 +9,7 @@ import '../../../core/models/governorate.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
 import '../../../shared/widgets/widgets.dart';
@@ -16,7 +17,9 @@ import '../../../shared/widgets/web_dropdown.dart';
 import '../../auth/presentation/auth_sheet.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../cart/providers/cart_provider.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../data/checkout_repository.dart';
 import '../providers/checkout_flow_provider.dart';
 
@@ -179,11 +182,6 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           formatIqd(total),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: AppColors.foregroundLight,
-          ),
         ),
         action: PrimaryButton(
           label: l.confirmOrder,
@@ -377,14 +375,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     ),
                   ],
                   const SizedBox(height: AppSpacing.lg),
-                  Text(
-                    l.notes,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.foregroundLight,
-                    ),
-                  ),
+                  Text(l.notes, style: AppTextStyles.label),
                   const SizedBox(height: 6),
                   _field(
                     _notesController,
@@ -418,14 +409,12 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                             ),
                             child: SelectableCard(
                               selected: flow.paymentMethod == method.driver,
+                              leadingIcon: _paymentIcon(method.driver),
                               onTap: () =>
                                   notifier.setPaymentMethod(method.driver),
                               child: Text(
                                 method.display_name,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.foregroundLight,
-                                ),
+                                style: AppTextStyles.bodyStrong,
                               ),
                             ),
                           ),
@@ -450,20 +439,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                       AppSpacing.lg,
                       AppSpacing.lg,
                     ),
-                    title: Text(
-                      l.orderSummary,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.foregroundLight,
-                      ),
-                    ),
+                    title: Text(l.orderSummary, style: AppTextStyles.section),
                     subtitle: Text(
                       l.itemsCount(cart.items.length),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.gray2,
-                      ),
+                      style: AppTextStyles.caption,
                     ),
                     children: [
                       for (final item in cart.items)
@@ -489,9 +468,8 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                                   '${item.quantity} x ${item.product.name}',
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    color: AppColors.foregroundLight,
+                                  style: AppTextStyles.label.copyWith(
+                                    fontWeight: FontWeight.w400,
                                   ),
                                 ),
                               ),
@@ -500,11 +478,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                                 formatIqd(
                                   item.product.effective_price * item.quantity,
                                 ),
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.foregroundLight,
-                                ),
+                                style: AppTextStyles.label,
                               ),
                             ],
                           ),
@@ -524,7 +498,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
             Text(
               l.confirmOrderDisclaimer,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.gray2, fontSize: 12),
+              style: AppTextStyles.caption,
             ),
             const SizedBox(height: AppSpacing.lg),
           ],
@@ -562,11 +536,13 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           padding: const EdgeInsets.only(top: AppSpacing.xs),
           child: Text(
             text,
-            style: const TextStyle(color: AppColors.error, fontSize: 12),
+            style: AppTextStyles.caption.copyWith(color: AppColors.error),
           ),
         );
 }
 
+/// Figma radio-card variant for the two order types: icon well on top,
+/// 2px brand border when selected, 1px gray border otherwise.
 class _OrderTypeCard extends StatelessWidget {
   const _OrderTypeCard({
     required this.icon,
@@ -582,41 +558,73 @@ class _OrderTypeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: selected ? AppColors.primary : Colors.transparent,
-          width: 2,
+    final radius = BorderRadius.circular(16);
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: radius,
+          border: Border.all(
+            color: selected ? AppColors.primary : AppColors.gray,
+            width: selected ? 2 : 1,
+          ),
         ),
-      ),
-      child: AppCard(
-        onTap: onTap,
-        padding: const EdgeInsets.symmetric(
-          vertical: AppSpacing.md,
-          horizontal: AppSpacing.sm,
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: selected ? AppColors.primary : AppColors.gray2),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 13,
-                color: AppColors.foregroundLight,
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: radius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: AppSpacing.md,
+                horizontal: AppSpacing.sm,
+              ),
+              child: Column(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? AppColors.primarySubtle
+                          : AppColors.gray4,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      icon,
+                      size: 20,
+                      color: selected ? AppColors.onPrimary : AppColors.gray2,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.label,
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+IconData _paymentIcon(String driver) {
+  final d = driver.toLowerCase();
+  if (d.contains('cash') || d.contains('cod')) return Icons.payments_outlined;
+  if (d.contains('zain') || d.contains('wallet') || d.contains('fib')) {
+    return Icons.account_balance_wallet_outlined;
+  }
+  return Icons.credit_card_rounded;
 }
 
 class _Title extends StatelessWidget {
@@ -627,13 +635,6 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-    child: Text(
-      text,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w700,
-        color: AppColors.foregroundLight,
-      ),
-    ),
+    child: Text(text, style: AppTextStyles.section),
   );
 }

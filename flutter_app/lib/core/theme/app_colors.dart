@@ -53,4 +53,10 @@ class AppColors {
 
   /// Dark chrome (app bar / bottom bar).
   static const Color chrome = Color(0xFF0E0E0E);
+
+  /// Tinted brand surface (icon wells, pending pills). Figma: color/bg/brand-subtle.
+  static const Color primarySubtle = Color(0xFFFFF6DB);
+
+  /// Card surface in dark mode. Figma: neutral/850.
+  static const Color cardDark = Color(0xFF1C1C1E);
 }

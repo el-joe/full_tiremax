@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
+import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
@@ -86,8 +88,30 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              LargeTitleSliverAppBar(
-                title: widget.isOffers ? l10n.offers : l10n.store,
+              SliverAppBar(
+                pinned: true,
+                backgroundColor: AppColors.page,
+                surfaceTintColor: Colors.transparent,
+                scrolledUnderElevation: 0,
+                centerTitle: false,
+                toolbarHeight: 64,
+                automaticallyImplyLeading: false,
+                leadingWidth: Navigator.of(context).canPop() ? 64 : 0,
+                leading: Navigator.of(context).canPop()
+                    ? const Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          start: AppSpacing.gutter,
+                        ),
+                        child: Center(child: AppBackButton()),
+                      )
+                    : null,
+                titleSpacing: Navigator.of(context).canPop()
+                    ? 4
+                    : AppSpacing.gutter,
+                title: Text(
+                  widget.isOffers ? l10n.offers : l10n.store,
+                  style: AppTextStyles.display,
+                ),
                 bottom: PreferredSize(
                   preferredSize: const Size.fromHeight(64),
                   child: Padding(
@@ -162,10 +186,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                             ),
                             child: Text(
                               l10n.resultsCount(state.total),
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: AppColors.gray2,
-                              ),
+                              style: AppTextStyles.caption,
                             ),
                           ),
                         ),
@@ -204,25 +225,23 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             height: 48,
             child: TextField(
               controller: _search,
-              style: const TextStyle(
-                fontSize: 14,
-                color: AppColors.foregroundLight,
-              ),
+              style: AppTextStyles.body,
               textInputAction: TextInputAction.search,
               onChanged: (_) => setState(() {}),
               onSubmitted: (v) =>
                   _apply(filters.copyWith(search: v, clearSearch: v.isEmpty)),
               decoration: InputDecoration(
                 hintText: context.l10n.searchPlaceholder,
-                hintStyle: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.gray2,
-                ),
+                hintStyle: AppTextStyles.body.copyWith(color: AppColors.gray2),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: AppColors.card,
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                prefixIcon: const Icon(Icons.search, color: AppColors.gray2),
+                prefixIcon: const Icon(
+                  Icons.search_rounded,
+                  size: 20,
+                  color: AppColors.gray2,
+                ),
                 suffixIcon: _search.text.isEmpty
                     ? null
                     : IconButton(
@@ -238,15 +257,15 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                         },
                       ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
+                  borderRadius: BorderRadius.circular(AppRadii.xl),
+                  borderSide: const BorderSide(color: AppColors.gray),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
+                  borderRadius: BorderRadius.circular(AppRadii.xl),
+                  borderSide: const BorderSide(color: AppColors.gray),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppRadii.xl),
                   borderSide: const BorderSide(
                     color: AppColors.primary,
                     width: 2,
@@ -261,10 +280,10 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
           button: true,
           label: context.l10n.filters,
           child: Material(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(14),
+            color: AppColors.chrome,
+            borderRadius: BorderRadius.circular(AppRadii.xl),
             child: InkWell(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadii.xl),
               onTap: () =>
                   showAppBottomSheet<void>(context, (_) => const FilterSheet()),
               child: SizedBox(
@@ -273,8 +292,14 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                 child: Center(
                   child: Badge(
                     isLabelVisible: activeCount > 0,
+                    backgroundColor: AppColors.primary,
+                    textColor: AppColors.onPrimary,
                     label: Text('$activeCount'),
-                    child: const Icon(Icons.tune, color: AppColors.chrome),
+                    child: const Icon(
+                      Icons.tune_rounded,
+                      color: AppColors.foregroundDark,
+                      size: 22,
+                    ),
                   ),
                 ),
               ),

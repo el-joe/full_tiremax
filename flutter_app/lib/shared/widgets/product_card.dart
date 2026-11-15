@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_radii.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/protected_action.dart';
 import '../../features/cart/providers/cart_provider.dart';
 import '../../features/favorites/providers/favorites_provider.dart';
@@ -82,100 +85,69 @@ class ProductCard extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x14000000),
-            blurRadius: 12,
-            offset: Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppRadii.xxl),
+        boxShadow: AppShadows.card,
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadii.xxl),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => context.push('/product/${product.id}'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AspectRatio(
-                aspectRatio: kProductImageAspect,
-                child: Stack(
-                  children: [
-                    Positioned.fill(child: img),
-                    PositionedDirectional(
-                      top: 2,
-                      start: 2,
-                      child: Semantics(
-                        button: true,
-                        label: isFavorited
-                            ? l10n.removeFromFavoritesLabel
-                            : l10n.addToFavoritesLabel,
-                        child: InkResponse(
-                          radius: 22,
-                          onTap: () => requireAuth(
-                            context,
-                            ref,
-                            () => ref
-                                .read(favoritesProvider.notifier)
-                                .toggle(product.id),
-                          ),
-                          child: SizedBox(
-                            width: 44,
-                            height: 44,
-                            child: Center(
-                              child: Container(
-                                width: 36,
-                                height: 36,
-                                decoration: const BoxDecoration(
-                                  color: Colors.white,
-                                  shape: BoxShape.circle,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Color(0x26000000),
-                                      blurRadius: 6,
-                                      offset: Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Icon(
-                                  isFavorited
-                                      ? Icons.favorite
-                                      : Icons.favorite_border,
-                                  size: 20,
-                                  color: isFavorited
-                                      ? AppColors.error
-                                      : AppColors.foregroundLight,
-                                ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AspectRatio(
+                  aspectRatio: kProductImageAspect,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadii.xl),
+                    child: ColoredBox(
+                      color: AppColors.gray4,
+                      child: Stack(
+                        children: [
+                          Positioned.fill(child: img),
+                          PositionedDirectional(
+                            top: 0,
+                            start: 0,
+                            child: _FavoriteButton(
+                              isFavorited: isFavorited,
+                              label: isFavorited
+                                  ? l10n.removeFromFavoritesLabel
+                                  : l10n.addToFavoritesLabel,
+                              onTap: () => requireAuth(
+                                context,
+                                ref,
+                                () => ref
+                                    .read(favoritesProvider.notifier)
+                                    .toggle(product.id),
                               ),
                             ),
                           ),
-                        ),
-                      ),
-                    ),
-                    PositionedDirectional(
-                      top: 8,
-                      end: 8,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          if (discount != null)
-                            _DiscountPill(percent: discount),
-                          if (product.badges.isNotEmpty) ...[
-                            if (discount != null) const SizedBox(height: 4),
-                            ProductBadge(content: product.badges.first),
-                          ],
+                          PositionedDirectional(
+                            top: 8,
+                            end: 6,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                if (discount != null)
+                                  _DiscountPill(percent: discount),
+                                if (product.badges.isNotEmpty) ...[
+                                  if (discount != null)
+                                    const SizedBox(height: 4),
+                                  ProductBadge(content: product.badges.first),
+                                ],
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(10, 0, 10, 8),
+                const SizedBox(height: AppSpacing.sm),
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -183,11 +155,8 @@ class ProductCard extends ConsumerWidget {
                         product.brand.name.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                          color: AppColors.gray2,
+                        style: AppTextStyles.caption.copyWith(
+                          letterSpacing: 0.7,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -195,32 +164,35 @@ class ProductCard extends ConsumerWidget {
                         product.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          height: 1.25,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.foregroundLight,
-                        ),
+                        style: AppTextStyles.label,
                       ),
                       if (spec != null)
                         Text(
                           spec,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.gray2,
-                          ),
+                          style: AppTextStyles.caption,
                         ),
-                      const SizedBox(height: 2),
-                      if ((product.expert_rating ?? 0) > 0)
-                        StarRating(
-                          rating: product.expert_rating!.toDouble(),
-                          size: 14,
+                      if ((product.expert_rating ?? 0) > 0) ...[
+                        const SizedBox(height: 2),
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.star_rounded,
+                              size: 14,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              product.expert_rating!.toStringAsFixed(1),
+                              style: AppTextStyles.caption,
+                            ),
+                          ],
                         ),
+                      ],
                       const Spacer(),
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Expanded(
                             child: FittedBox(
@@ -231,6 +203,7 @@ class ProductCard extends ConsumerWidget {
                                 oldPrice: product.has_discount
                                     ? product.price
                                     : null,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -245,16 +218,16 @@ class ProductCard extends ConsumerWidget {
                                 height: 44,
                                 child: Center(
                                   child: Container(
-                                    width: 40,
-                                    height: 40,
+                                    width: 36,
+                                    height: 36,
                                     decoration: const BoxDecoration(
                                       color: AppColors.primary,
                                       shape: BoxShape.circle,
                                     ),
                                     child: const Icon(
-                                      Icons.add_shopping_cart,
+                                      Icons.add_rounded,
                                       size: 20,
-                                      color: AppColors.chrome,
+                                      color: AppColors.onPrimary,
                                     ),
                                   ),
                                 ),
@@ -266,8 +239,56 @@ class ProductCard extends ConsumerWidget {
                     ],
                   ),
                 ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 32px white circular favorite toggle inside a 44px tap target.
+class _FavoriteButton extends StatelessWidget {
+  const _FavoriteButton({
+    required this.isFavorited,
+    required this.label,
+    required this.onTap,
+  });
+
+  final bool isFavorited;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkResponse(
+        radius: 22,
+        onTap: onTap,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Center(
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: const BoxDecoration(
+                color: AppColors.card,
+                shape: BoxShape.circle,
               ),
-            ],
+              child: Icon(
+                isFavorited
+                    ? Icons.favorite_rounded
+                    : Icons.favorite_border_rounded,
+                size: 18,
+                color: isFavorited
+                    ? AppColors.error
+                    : AppColors.foregroundLight,
+              ),
+            ),
           ),
         ),
       ),
@@ -276,7 +297,7 @@ class ProductCard extends ConsumerWidget {
 }
 
 /// Image aspect ratio (width / height) of the card's image area.
-const double kProductImageAspect = 1.1;
+const double kProductImageAspect = 1.0;
 
 /// Compact star row (full / half / empty) that never clips fractional values.
 class StarRating extends StatelessWidget {
@@ -316,10 +337,10 @@ class _DiscountPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: AppColors.error,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadii.full),
       ),
       child: Directionality(
         textDirection: TextDirection.ltr,
@@ -327,8 +348,8 @@ class _DiscountPill extends StatelessWidget {
           '-$percent%',
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 11,
-            fontWeight: FontWeight.w800,
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),

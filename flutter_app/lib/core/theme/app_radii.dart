@@ -15,6 +15,9 @@ class AppRadii {
   static const double xxxxl = 32;
   static const double full = 9999;
 
+  /// Buttons (Figma radius/button).
+  static const double button = 14;
+
   static BorderRadius radiusNone = BorderRadius.circular(none);
   static BorderRadius radiusXs = BorderRadius.circular(xs);
   static BorderRadius radiusSm = BorderRadius.circular(sm);

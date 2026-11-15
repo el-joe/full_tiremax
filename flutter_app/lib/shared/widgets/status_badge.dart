@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/utils/format.dart';
 import '../../core/theme/app_colors.dart';
+import 'app_feedback.dart';
 
 /// Where a status badge is rendered; the web uses different colours per page.
 enum StatusBadgeKind {
@@ -45,8 +46,9 @@ enum StatusBadgeKind {
   }
 }
 
-/// Web `Badge` showing the raw API status string (the web does not translate
-/// or re-case it).
+/// Status label for orders/bookings, rendered as the Figma `StatusPill`
+/// (Pending = brand tint, Delivered/Complete = green, Cancelled = red,
+/// everything else = blue). [kind] is kept for API compatibility.
 class StatusBadge extends StatelessWidget {
   const StatusBadge({super.key, required this.status, required this.kind});
 
@@ -54,23 +56,6 @@ class StatusBadge extends StatelessWidget {
   final StatusBadgeKind kind;
 
   @override
-  Widget build(BuildContext context) {
-    final (fg, bg) = statusBadgeColors(kind, status);
-    final detail =
-        kind == StatusBadgeKind.orderDetail ||
-        kind == StatusBadgeKind.bookingDetail;
-    return Container(
-      padding: detail
-          ? const EdgeInsets.symmetric(horizontal: 16, vertical: 7)
-          : const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(detail ? 12 : 10),
-      ),
-      child: Text(
-        statusLabel(status),
-        style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w500),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      StatusPill.forStatus(status, statusLabel(status));
 }

@@ -4,11 +4,12 @@ import '../../core/theme/app_spacing.dart';
 import '../../features/product/models/product.dart';
 import 'product_card.dart';
 
-/// Height of a [ProductCard] for a given column [width]: the 1:1 image well
-/// plus a text block that scales with the user's text scale factor.
+/// Height of a [ProductCard] for a given column [width]: 12px card padding,
+/// the 1:1 image well, and a text block that scales with the text scale.
 double productCardExtent(BuildContext context, double width) {
   final scale = MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 2.0);
-  return width / kProductImageAspect + 142 * scale;
+  final pad = AppSpacing.md * 2;
+  return pad + (width - pad) / kProductImageAspect + 8 + 132 * scale;
 }
 
 SliverGridDelegate _delegate(
