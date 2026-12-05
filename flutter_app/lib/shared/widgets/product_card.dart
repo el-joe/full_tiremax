@@ -59,6 +59,7 @@ class ProductCard extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
+          persist: false,
           content: Text(error ?? l10n.addedToCart),
           action: error == null && router != null
               ? SnackBarAction(

@@ -39,7 +39,6 @@ const List<String> protectedRoutes = [
   '/profile',
   '/favorites',
   '/notifications',
-  '/checkout',
 ];
 
 bool isProtectedPath(String path) {

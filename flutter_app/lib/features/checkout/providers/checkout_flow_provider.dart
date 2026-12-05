@@ -58,50 +58,50 @@ class CheckoutFormState {
   final int installmentMonths;
   final String? proofPath;
 
-  /// Field -> error message, mirroring `createOrderSchemas.ts`
+  /// Field -> l10n error key (see `checkoutErrorText`), mirroring `createOrderSchemas.ts`
   /// (`isLogged` skips the account-creation password rule).
   Map<String, String> validate() {
     final e = <String, String>{};
     if (customerName.trim().isEmpty) {
-      e['name'] = 'Full name is required';
+      e['name'] = 'fullNameRequired';
     } else if (customerName.trim().length > 120) {
-      e['name'] = 'Name must be 120 characters or fewer';
+      e['name'] = 'nameMaxLength';
     }
     if (customerPhone.trim().isEmpty) {
-      e['phone'] = 'Phone number is required';
+      e['phone'] = 'phoneRequired';
     } else if (customerPhone.trim().length > 20) {
-      e['phone'] = 'Phone number must be 20 characters or fewer';
+      e['phone'] = 'phoneNumberMaxLength';
     } else if (!isValidIraqiPhone(customerPhone.trim())) {
-      e['phone'] = 'Enter a valid Iraqi phone number (e.g. 07701234567)';
+      e['phone'] = 'phoneInvalid';
     }
     final email = customerEmail.trim();
     if (email.isNotEmpty) {
       if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-        e['email'] = 'Invalid email address';
+        e['email'] = 'invalidEmail';
       } else if (email.length > 120) {
-        e['email'] = 'Email must be 120 characters or fewer';
+        e['email'] = 'emailMaxLength';
       }
     }
     if (notes.length > 500)
-      e['notes'] = 'Notes must be 500 characters or fewer';
+      e['notes'] = 'notesMax500';
     if (paymentMethod == null || paymentMethod!.isEmpty)
-      e['payment'] = 'Payment method selection is required';
+      e['payment'] = 'paymentMethodRequired';
     if (type == OrderType.basra) {
-      if (branchId == null) e['branch'] = 'Please select a branch';
+      if (branchId == null) e['branch'] = 'selectBranch';
     } else {
       if (governorateId == null)
-        e['governorate'] = 'Select governorate is required';
+        e['governorate'] = 'selectGovernorateIsRequired';
       final addr = shippingAddress.trim();
       if (addr.isEmpty) {
-        e['address'] = 'The address is required';
+        e['address'] = 'theAddressIsRequired';
       } else if (addr.length > 255) {
-        e['address'] = 'The address must be less than 255 characters';
+        e['address'] = 'addressMax255';
       } else if (addr.length <= 12) {
-        e['address'] = 'The address must be more then 12 character';
+        e['address'] = 'theAddressMustBeMoreThen12Character';
       }
     }
     if (createAccount && password.length < 6)
-      e['password'] = 'Password must be at least 6 characters';
+      e['password'] = 'passwordMinLength';
     return e;
   }
 

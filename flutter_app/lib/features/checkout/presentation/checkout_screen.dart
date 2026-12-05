@@ -190,13 +190,15 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     final paymentMethodsAsync = ref.watch(paymentMethodsProvider);
     final cart = ref.watch(cartProvider).value;
     final isLogged = ref.watch(isLoggedInProvider);
-    final errors = _showErrors ? flow.validate() : const <String, String>{};
     final offer = ref.read(cartProvider.notifier).appliedOffer;
     final busy = flow.isSubmitting || _isRedirecting;
     final total = cart == null
         ? 0
         : (cart.subtotal - (offer?.discount ?? 0)).clamp(0, double.infinity);
     final l = context.l10n;
+    final errors = _showErrors
+        ? flow.validate().map((k, v) => MapEntry(k, _errorText(l, v)))
+        : const <String, String>{};
 
     return AppScaffold(
       title: l.checkout,
@@ -702,3 +704,24 @@ class _Title extends StatelessWidget {
     child: Text(text, style: AppTextStyles.section),
   );
 }
+
+/// Translates the error keys returned by `CheckoutFormState.validate()`.
+String _errorText(AppLocalizations l, String key) => switch (key) {
+  'fullNameRequired' => l.fullNameRequired,
+  'nameMaxLength' => l.nameMaxLength,
+  'phoneRequired' => l.phoneRequired,
+  'phoneNumberMaxLength' => l.phoneNumberMaxLength,
+  'phoneInvalid' => l.phoneInvalid,
+  'invalidEmail' => l.invalidEmail,
+  'emailMaxLength' => l.emailMaxLength,
+  'notesMax500' => l.notesMax500,
+  'paymentMethodRequired' => l.paymentMethodRequired,
+  'selectBranch' => l.selectBranch,
+  'selectGovernorateIsRequired' => l.selectGovernorateIsRequired,
+  'theAddressIsRequired' => l.theAddressIsRequired,
+  'addressMax255' => l.addressMax255,
+  'theAddressMustBeMoreThen12Character' =>
+    l.theAddressMustBeMoreThen12Character,
+  'passwordMinLength' => l.passwordMinLength,
+  _ => key,
+};

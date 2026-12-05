@@ -2140,4 +2140,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get workingHours => 'ساعات العمل';
+
+  @override
+  String get paymentMethodRequired => 'اختيار طريقة الدفع مطلوب';
+
+  @override
+  String get notesMax500 => 'يجب ألا تتجاوز الملاحظات 500 حرف';
 }

@@ -65,18 +65,18 @@ void main() {
   });
 
   group('middleware parity', () {
-    test('protected paths include checkout', () {
+    test('protected paths exclude guest-capable checkout', () {
       for (final p in [
         '/profile',
         '/profile/orders/3',
         '/favorites',
         '/notifications',
-        '/checkout',
       ]) {
         expect(isProtectedPath(p), isTrue, reason: p);
       }
       expect(isProtectedPath('/store'), isFalse);
       expect(isProtectedPath('/cart'), isFalse);
+      expect(isProtectedPath('/checkout'), isFalse);
     });
     test('guest email links go to track-order', () {
       expect(

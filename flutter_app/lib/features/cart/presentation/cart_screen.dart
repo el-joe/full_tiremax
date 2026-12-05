@@ -43,6 +43,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     final offer = ref.read(cartProvider.notifier).appliedOffer;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        persist: false,
         content: Text(error ?? offer?.offer.title ?? context.l10n.offerApplied),
       ),
     );
@@ -306,6 +307,7 @@ class _CartItemTileState extends ConsumerState<_CartItemTile> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
+          persist: false,
           content: Text(l10n.itemRemoved),
           action: SnackBarAction(
             label: l10n.undo,

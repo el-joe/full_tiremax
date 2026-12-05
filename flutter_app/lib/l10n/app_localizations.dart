@@ -4147,6 +4147,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Working hours'**
   String get workingHours;
+
+  /// No description provided for @paymentMethodRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method selection is required'**
+  String get paymentMethodRequired;
+
+  /// No description provided for @notesMax500.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes must not exceed 500 characters'**
+  String get notesMax500;
 }
 
 class _AppLocalizationsDelegate

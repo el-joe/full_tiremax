@@ -764,5 +764,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "paymentMethodRequired": "Payment method selection is required",
+  "notesMax500": "Notes must not exceed 500 characters"
 }

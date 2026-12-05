@@ -2179,4 +2179,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workingHours => 'Working hours';
+
+  @override
+  String get paymentMethodRequired => 'Payment method selection is required';
+
+  @override
+  String get notesMax500 => 'Notes must not exceed 500 characters';
 }
