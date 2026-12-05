@@ -663,7 +663,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orderSummary => 'ملخص الطلب';
 
   @override
-  String get grandTotal => 'الإجمالي النهائي';
+  String get grandTotal => 'الإجمالي';
 
   @override
   String get shippingFee => 'رسوم الشحن';
@@ -1837,4 +1837,307 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get orderStepPlaced => 'تم الطلب';
+
+  @override
+  String get splashTagline => 'إطارات وبطاريات وخدمة احترافية';
+
+  @override
+  String get onbTitle1 => 'أفضل الإطارات بأفضل الأسعار';
+
+  @override
+  String get onbBody1 =>
+      'تصفح أفضل الماركات واعثر على الإطار المناسب لسيارتك حسب المقاس أو المركبة.';
+
+  @override
+  String get onbTitle2 => 'احجز الخدمة في دقائق';
+
+  @override
+  String get onbBody2 => 'احجز تركيب الإطارات والبطاريات في أقرب فرع إليك.';
+
+  @override
+  String get onbTitle3 => 'توصيل سريع أو استلام من الفرع';
+
+  @override
+  String get onbBody3 => 'ادفع أونلاين أو بالتقسيط وتابع كل طلب لحظة بلحظة.';
+
+  @override
+  String get onbSkip => 'تخطي';
+
+  @override
+  String get onbNext => 'التالي';
+
+  @override
+  String get onbGetStarted => 'ابدأ الآن';
+
+  @override
+  String get compareTitle => 'المقارنة';
+
+  @override
+  String get compareEmpty => 'أضف منتجات لمقارنتها جنباً إلى جنب.';
+
+  @override
+  String get compareBrowse => 'تصفح المنتجات';
+
+  @override
+  String get compareClear => 'مسح الكل';
+
+  @override
+  String get compareRemove => 'إزالة';
+
+  @override
+  String get compareAdd => 'أضف للمقارنة';
+
+  @override
+  String get compareRemoveLabel => 'إزالة من المقارنة';
+
+  @override
+  String get compareFull => 'يمكنك مقارنة 4 منتجات كحد أقصى.';
+
+  @override
+  String get compareBrand => 'الماركة';
+
+  @override
+  String get compareSize => 'المقاس';
+
+  @override
+  String get comparePrice => 'السعر';
+
+  @override
+  String get compareLoadIndex => 'مؤشر الحمولة';
+
+  @override
+  String get compareSpeedRating => 'تصنيف السرعة';
+
+  @override
+  String get compareUsage => 'الاستخدام';
+
+  @override
+  String get compareStock => 'التوفر';
+
+  @override
+  String get compareWarranty => 'الضمان';
+
+  @override
+  String get compareInStock => 'متوفر';
+
+  @override
+  String get compareOutOfStock => 'غير متوفر';
+
+  @override
+  String get payInInstallments => 'الدفع بالتقسيط';
+
+  @override
+  String get installmentsDescription => 'ادفع مقدماً والباقي شهرياً';
+
+  @override
+  String get installmentPlan => 'خطة التقسيط';
+
+  @override
+  String get downPayment => 'الدفعة المقدمة';
+
+  @override
+  String get numberOfMonths => 'عدد الأشهر';
+
+  @override
+  String get dueToday => 'المستحق اليوم';
+
+  @override
+  String get proofOfDownPayment => 'إثبات الدفعة المقدمة';
+
+  @override
+  String get transferDownPaymentTo =>
+      'حوّل الدفعة المقدمة إلى الحساب أدناه ثم ارفع الإيصال.';
+
+  @override
+  String get bankName => 'اسم البنك';
+
+  @override
+  String get accountName => 'اسم الحساب';
+
+  @override
+  String get accountNumber => 'رقم الحساب';
+
+  @override
+  String get uploadProof => 'ارفع الإيصال (JPG / PNG)';
+
+  @override
+  String get bankDetailsUnavailable => 'بيانات الحساب البنكي غير متاحة حالياً.';
+
+  @override
+  String get proofRequired => 'يرجى رفع إيصال التحويل';
+
+  @override
+  String get proofTooLarge => 'يجب ألا يتجاوز حجم الإيصال 5 ميجابايت';
+
+  @override
+  String monthsCount(int count) {
+    return '$count شهر';
+  }
+
+  @override
+  String monthlyTimes(int months) {
+    return '$months × شهرياً';
+  }
+
+  @override
+  String invalidDownPayment(int percent) {
+    return 'يجب أن تكون الدفعة المقدمة $percent% على الأقل وأقل من الإجمالي';
+  }
+
+  @override
+  String minDownPayment(String amount) {
+    return 'الحد الأدنى: $amount';
+  }
+
+  @override
+  String get journeyChooseService => 'اختر الخدمة';
+
+  @override
+  String get journeyChooseServiceDesc => 'تصفح خدماتنا وحدد ما تحتاجه.';
+
+  @override
+  String get journeySchedule => 'حدد الموعد';
+
+  @override
+  String get journeyScheduleDesc => 'اختر الوقت المناسب لك بدقة.';
+
+  @override
+  String get journeyVisit => 'احضر لمركزنا';
+
+  @override
+  String get journeyVisitDesc => 'سنكون بانتظارك في مركز الخدمة.';
+
+  @override
+  String get journeyPickUp => 'استلم سيارتك';
+
+  @override
+  String get journeyPickUpDesc => 'استلم سيارتك جاهزة مع ضمان الخدمة.';
+
+  @override
+  String get certifiedExperts => 'خبراء معتمدون';
+
+  @override
+  String get certifiedExpertsDescription => 'فريق عمل مدرب دولياً.';
+
+  @override
+  String get advancedEquipment => 'أجهزة حديثة';
+
+  @override
+  String get advancedEquipmentDescription => 'أحدث تكنولوجيا الفحص.';
+
+  @override
+  String get fastTurnaround => 'سرعة في التنفيذ';
+
+  @override
+  String get fastTurnaroundDescription => 'نحترم وقتك الثمين.';
+
+  @override
+  String get serviceWarranty => 'ضمان على الخدمة';
+
+  @override
+  String get serviceWarrantyDescription => 'ثقة تمتد لما بعد الصيانة.';
+
+  @override
+  String get exceptionalPrecision => 'دقة عالية';
+
+  @override
+  String get exceptionalPrecisionDescription => 'إتقان في أدق التفاصيل.';
+
+  @override
+  String get testimonial1 =>
+      'أفضل خدمة إطارات في بغداد. دقة في المواعيد وأسعار منافسة جداً. الموازنة بالليزر فرقت كتير في قيادة السيارة.';
+
+  @override
+  String get testimonial2 =>
+      'الضمان حقيقي فعلاً. كان عندي مشكلة بسيطة في أحد الإطارات وتم استبداله فوراً بدون أي تعقيدات. أنصح بالتعامل معهم';
+
+  @override
+  String get testimonial3 =>
+      'تجربة شراء سهلة جداً من الموقع الإلكتروني. حجزت الموعد ورحت الفرع ركبت في أقل من ربع ساعة. شكراً تير ماكس';
+
+  @override
+  String get testimonialName1 => 'أحمد محمد';
+
+  @override
+  String get testimonialName2 => 'أحمد محمد';
+
+  @override
+  String get testimonialName3 => 'أحمد محمد';
+
+  @override
+  String get testimonialCity1 => 'بغداد';
+
+  @override
+  String get testimonialCity2 => 'بغداد';
+
+  @override
+  String get testimonialCity3 => 'بغداد';
+
+  @override
+  String get writeAReview => 'أضف تقييمك';
+
+  @override
+  String get yourRating => 'تقييمك';
+
+  @override
+  String get yourComment => 'تعليقك';
+
+  @override
+  String get commentPlaceholder => 'شاركنا رأيك حول هذا المنتج...';
+
+  @override
+  String get submitReview => 'إرسال التقييم';
+
+  @override
+  String get reviewSubmittedPendingApproval =>
+      'تم إرسال التقييم وهو بانتظار الموافقة';
+
+  @override
+  String get footerCompanyDescription =>
+      'نحن ملتزمون بتقديم أعلى مستويات الجودة في خدمات الإطارات وصيانة السيارات لعملائنا في العراق، مع ماركات عالمية وأداء مضمون.';
+
+  @override
+  String get quickLinks => 'روابط سريعة';
+
+  @override
+  String get aboutUs => 'من نحن';
+
+  @override
+  String get serviceCenter => 'مركز الصيانة';
+
+  @override
+  String get footerAddress => 'بغداد، الكرادة، شارع السعدون';
+
+  @override
+  String get allRightsReserved =>
+      '© ٢٠٢٤ تایير ماكس العراق. جميع الحقوق محفوظة';
+
+  @override
+  String get aboutTireMax => 'عن تايرماكس';
+
+  @override
+  String get followUs => 'تابعنا';
+
+  @override
+  String get explore => 'استكشف';
+
+  @override
+  String get bookAtTheCenter => 'احجز في المركز';
+
+  @override
+  String get compareProfileEntry => 'مقارنة المنتجات';
+
+  @override
+  String installmentPlanMonths(int months) {
+    return 'خطة التقسيط · $months شهر';
+  }
+
+  @override
+  String get monthlyInstallment => 'القسط الشهري';
+
+  @override
+  String get viewPaymentProof => 'عرض إثبات الدفع';
+
+  @override
+  String get workingHours => 'ساعات العمل';
 }

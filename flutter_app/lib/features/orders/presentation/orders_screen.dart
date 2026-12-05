@@ -84,6 +84,7 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
                         SizedBox(
                           height: 360,
                           child: EmptyState(
+                            imageAsset: 'assets/images/empty_orders.webp',
                             icon: Icons.receipt_long_outlined,
                             title: l.noOrdersYet,
                             actionLabel: l.goToShopping,

@@ -130,6 +130,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   SizedBox(
                     height: 400,
                     child: EmptyState(
+                      imageAsset: 'assets/images/empty_cart.webp',
                       icon: Icons.shopping_cart_outlined,
                       title: context.l10n.emptyCart,
                       actionLabel: context.l10n.goToShopping,

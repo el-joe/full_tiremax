@@ -59,6 +59,9 @@ class Order extends Model
         'daftra_meta',
         'notes',
         'cancellation_reason',
+        'down_payment',
+        'installment_months',
+        'payment_proof',
         'placed_at',
     ];
 
@@ -70,6 +73,7 @@ class Order extends Model
         'shipping_fee' => 'decimal:2',
         'installation_fee' => 'decimal:2',
         'total' => 'decimal:2',
+        'down_payment' => 'decimal:2',
         'daftra_meta' => 'array',
         'is_guest' => 'boolean',
         'placed_at' => 'datetime',
@@ -88,6 +92,11 @@ class Order extends Model
     public function branch(): BelongsTo
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    public function installments(): HasMany
+    {
+        return $this->hasMany(OrderInstallment::class)->orderBy('sequence');
     }
 
     public function items(): HasMany

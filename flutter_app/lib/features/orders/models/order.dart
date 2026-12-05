@@ -31,6 +31,10 @@ abstract class Order with _$Order {
     Governorate? governorate,
     Branch? branch,
     @Default(<OrderItem>[]) List<OrderItem> items,
+    num? down_payment,
+    int? installment_months,
+    num? installment_amount,
+    String? payment_proof_url,
   }) = _Order;
 
   factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);

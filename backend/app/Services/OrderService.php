@@ -120,6 +120,20 @@ class OrderService
             }
             $total = max(0, $subtotal - $discount + $shippingFee + $installationFee);
 
+            $installment = ($data['payment_method'] ?? null) === 'installment';
+            $proofPath = null;
+            if ($installment) {
+                $cfg = InstallmentSettings::all();
+                if (!$cfg['enabled'] || !in_array((int) ($data['installment_months'] ?? 0), $cfg['months'], true)) {
+                    throw ApiException::badRequest(__('messages.installments_unavailable'));
+                }
+                $down = (float) ($data['down_payment'] ?? 0);
+                if ($down < $total * $cfg['min_down_percent'] / 100 || $down >= $total) {
+                    throw ApiException::badRequest(__('messages.invalid_down_payment', ['percent' => $cfg['min_down_percent']]));
+                }
+                $proofPath = $data['payment_proof']->store('payment-proofs', 'public');
+            }
+
             $order = Order::create([
                 'reference' => $this->generateReference(),
                 'customer_id' => $customer?->id,
@@ -131,6 +145,9 @@ class OrderService
                 'type' => $type,
                 'status' => Order::STATUS_PENDING,
                 'payment_method' => $data['payment_method'] ?? 'cod',
+                'down_payment' => $installment ? $down : null,
+                'installment_months' => $installment ? (int) $data['installment_months'] : null,
+                'payment_proof' => $proofPath,
                 'payment_status' => 'pending',
                 'subtotal' => $subtotal,
                 'discount' => $discount,
@@ -148,6 +165,21 @@ class OrderService
 
             $order->items()->createMany($itemsData);
 
+            if ($installment) {
+                $months = (int) $data['installment_months'];
+                $each = round(($total - $down) / $months, 2);
+                $rows = [['sequence' => 0, 'amount' => $down, 'due_date' => now()->toDateString()]];
+                for ($i = 1; $i <= $months; $i++) {
+                    $rows[] = [
+                        'sequence' => $i,
+                        // last installment absorbs rounding
+                        'amount' => $i === $months ? round($total - $down - $each * ($months - 1), 2) : $each,
+                        'due_date' => now()->addMonthsNoOverflow($i)->toDateString(),
+                    ];
+                }
+                $order->installments()->createMany($rows);
+            }
+
             OrderStatusLog::create([
                 'order_id' => $order->id,
                 'from_status' => null,
@@ -159,7 +191,7 @@ class OrderService
 
             $this->cartService->clear($actor);
 
-            $driver = $data['payment_method'] ?? 'cod';
+            $driver = $installment ? 'bank_transfer' : ($data['payment_method'] ?? 'cod');
             $this->paymentService->initiate($order, $driver);
 
             OrderPlaced::dispatch($order);

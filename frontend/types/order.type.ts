@@ -15,6 +15,10 @@ export interface IOrder {
     shipping_fee: number;
     installation_fee: number;
     total: number;
+    down_payment?: number | null;
+    installment_months?: number | null;
+    installment_amount?: number | null;
+    payment_proof_url?: string | null;
     customer_name: string;
     customer_phone: string;
     customer_email: string;

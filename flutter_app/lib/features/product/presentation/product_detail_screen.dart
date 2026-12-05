@@ -12,7 +12,9 @@ import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../cart/providers/cart_provider.dart';
 import '../../favorites/providers/favorites_provider.dart';
+import '../../compare/providers/compare_provider.dart';
 import '../data/product_repository.dart';
+import 'write_review_sheet.dart';
 import '../models/product.dart';
 
 /// Product detail: swipeable full-bleed gallery (Hero from the card, page
@@ -214,6 +216,20 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
                   ref,
                   () => ref.read(favoritesProvider.notifier).toggle(product.id),
                 ),
+              ),
+              _RoundAction(
+                icon: Icons.compare_arrows_rounded,
+                color: ref.watch(compareProvider).contains(product.id)
+                    ? AppColors.primary
+                    : null,
+                tooltip: l10n.compareAdd,
+                onPressed: () {
+                  if (!ref.read(compareProvider.notifier).toggle(product.id)) {
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(SnackBar(content: Text(l10n.compareFull)));
+                  }
+                },
               ),
               _RoundAction(
                 icon: Icons.ios_share,
@@ -762,66 +778,87 @@ class _ReviewsSection extends ConsumerWidget {
             const Icon(Icons.expand_more, color: AppColors.gray2),
           ],
         ),
-        child: state.reviews.isEmpty
-            ? Text(
-                l10n.noReviews,
-                style: const TextStyle(fontSize: 14, color: AppColors.gray2),
-              )
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final review in state.reviews)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                      child: Container(
-                        padding: const EdgeInsets.all(AppSpacing.md),
-                        decoration: BoxDecoration(
-                          color: AppColors.gray4,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                icon: const Icon(Icons.rate_review_outlined, size: 18),
+                label: Text(l10n.writeAReview),
+                onPressed: () => requireAuth(
+                  context,
+                  ref,
+                  () => showWriteReviewSheet(context, productId),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            state.reviews.isEmpty
+                ? Text(
+                    l10n.noReviews,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: AppColors.gray2,
+                    ),
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final review in state.reviews)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                          child: Container(
+                            padding: const EdgeInsets.all(AppSpacing.md),
+                            decoration: BoxDecoration(
+                              color: AppColors.gray4,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Expanded(
-                                  child: Text(
-                                    review.customer.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.foregroundLight,
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        review.customer.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.foregroundLight,
+                                        ),
+                                      ),
                                     ),
-                                  ),
+                                    Text(
+                                      formatDateLocalized(
+                                        'd/M/y',
+                                        review.created_at.toLocal(),
+                                      ),
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: AppColors.gray2,
+                                      ),
+                                    ),
+                                  ],
                                 ),
+                                const SizedBox(height: AppSpacing.xs),
                                 Text(
-                                  formatDateLocalized(
-                                    'd/M/y',
-                                    review.created_at.toLocal(),
-                                  ),
+                                  review.comment,
                                   style: const TextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.gray2,
+                                    fontSize: 14,
+                                    color: AppColors.foregroundLight,
                                   ),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: AppSpacing.xs),
-                            Text(
-                              review.comment,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: AppColors.foregroundLight,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                ],
-              ),
+                    ],
+                  ),
+          ],
+        ),
       ),
     );
   }

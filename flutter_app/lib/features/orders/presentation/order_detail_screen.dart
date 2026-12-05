@@ -10,6 +10,7 @@ import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../data/orders_repository.dart';
 import '../models/order.dart';
+import 'installment_info_card.dart';
 import '../providers/orders_provider.dart';
 
 /// GET /orders/{id}. Mirrors `frontend/app/[locale]/profile/orders/[orderId]/page.tsx`;
@@ -127,6 +128,7 @@ class OrderDetailScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+                InstallmentInfoCard(order: order),
                 const SizedBox(height: AppSpacing.md),
                 AppCard(
                   child: Column(

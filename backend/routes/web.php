@@ -12,6 +12,7 @@ use App\Livewire\Admin\FlashSales\FlashSaleManager;
 use App\Livewire\Admin\Governorates\GovernorateManager;
 use App\Livewire\Admin\Offers\OfferManager;
 use App\Livewire\Admin\Orders\OrderManager;
+use App\Livewire\Admin\Installments\InstallmentManager;
 use App\Livewire\Admin\PaymentGateways\PaymentGatewayManager;
 use App\Livewire\Admin\Products\ProductForm;
 use App\Livewire\Admin\Products\ProductManager;
@@ -59,6 +60,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('fitments', FitmentManager::class)->name('fitments.index')->middleware('can:fitments.view');
 
         Route::get('orders', OrderManager::class)->name('orders.index')->middleware('can:orders.view');
+        Route::get('installments', InstallmentManager::class)->name('installments.index')->middleware('can:orders.view');
         Route::get('bookings', BookingManager::class)->name('bookings.index')->middleware('can:bookings.view');
         Route::get('customers', CustomerManager::class)->name('customers.index')->middleware('can:customers.view');
         Route::get('offers', OfferManager::class)->name('offers.index')->middleware('can:offers.view');

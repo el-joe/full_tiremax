@@ -118,6 +118,7 @@ class FavoritesScreen extends ConsumerWidget {
                   SizedBox(
                     height: 360,
                     child: EmptyState(
+                      imageAsset: 'assets/images/empty_fav.webp',
                       icon: Icons.favorite_border,
                       title: l.noFavoriteProducts,
                       message: l.savedProductsDescription,

@@ -36,6 +36,10 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
           ?.map((e) => OrderItem.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <OrderItem>[],
+  down_payment: json['down_payment'] as num?,
+  installment_months: (json['installment_months'] as num?)?.toInt(),
+  installment_amount: json['installment_amount'] as num?,
+  payment_proof_url: json['payment_proof_url'] as String?,
 );
 
 Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
@@ -60,6 +64,10 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'governorate': instance.governorate,
   'branch': instance.branch,
   'items': instance.items,
+  'down_payment': instance.down_payment,
+  'installment_months': instance.installment_months,
+  'installment_amount': instance.installment_amount,
+  'payment_proof_url': instance.payment_proof_url,
 };
 
 _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(

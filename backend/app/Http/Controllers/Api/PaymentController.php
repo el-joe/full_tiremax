@@ -14,9 +14,16 @@ class PaymentController extends Controller
 
     public function gateways(): JsonResponse
     {
-        return response()->json([
-            'data' => $this->paymentService->activeGateways(),
-        ]);
+        // bank account details are meant for customers (transfer / down payment instructions)
+        $data = $this->paymentService->activeGateways()->map(function ($g) {
+            $row = $g->toArray();
+            if ($g->driver === 'bank_transfer') {
+                $row['bank_details'] = collect(\App\Models\PaymentGateway::find($g->id)?->credentials ?? [])->only(['bank_name', 'account_name', 'account_number', 'iban', 'swift'])->all();
+            }
+            return $row;
+        });
+
+        return response()->json(['data' => $data, 'installments' => \App\Services\InstallmentSettings::all()]);
     }
 
     public function show(Request $request, Order $order): JsonResponse

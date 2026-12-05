@@ -634,5 +634,135 @@
   "filterUpcoming": "Upcoming",
   "orderProgress": "Order progress",
   "bookingProgress": "Booking progress",
-  "orderStepPlaced": "Placed"
+  "orderStepPlaced": "Placed",
+  "splashTagline": "Tires, batteries & expert service",
+  "onbTitle1": "Premium tires, best prices",
+  "onbBody1": "Browse top brands and find the exact tire for your car by size or vehicle.",
+  "onbTitle2": "Book service in minutes",
+  "onbBody2": "Reserve tire fitting and battery installation at the branch nearest to you.",
+  "onbTitle3": "Fast delivery or pick-up",
+  "onbBody3": "Pay online or in installments and track every order in real time.",
+  "onbSkip": "Skip",
+  "onbNext": "Next",
+  "onbGetStarted": "Get started",
+  "compareTitle": "Compare",
+  "compareEmpty": "Add products to compare them side by side.",
+  "compareBrowse": "Browse products",
+  "compareClear": "Clear all",
+  "compareRemove": "Remove",
+  "compareAdd": "Add to compare",
+  "compareRemoveLabel": "Remove from compare",
+  "compareFull": "You can compare up to 4 products.",
+  "compareBrand": "Brand",
+  "compareSize": "Size",
+  "comparePrice": "Price",
+  "compareLoadIndex": "Load index",
+  "compareSpeedRating": "Speed rating",
+  "compareUsage": "Usage",
+  "compareStock": "Availability",
+  "compareWarranty": "Warranty",
+  "compareInStock": "In stock",
+  "compareOutOfStock": "Out of stock",
+  "payInInstallments": "Pay in installments",
+  "installmentsDescription": "Pay a down payment now, the rest monthly",
+  "installmentPlan": "Installment plan",
+  "downPayment": "Down payment",
+  "numberOfMonths": "Number of months",
+  "dueToday": "Due today",
+  "proofOfDownPayment": "Proof of down payment",
+  "transferDownPaymentTo": "Transfer the down payment to the account below, then upload the receipt.",
+  "bankName": "Bank name",
+  "accountName": "Account name",
+  "accountNumber": "Account number",
+  "uploadProof": "Upload receipt (JPG / PNG)",
+  "bankDetailsUnavailable": "Bank details are not available right now.",
+  "proofRequired": "Please upload the transfer receipt",
+  "proofTooLarge": "The receipt must be 5MB or smaller",
+  "monthsCount": "{count} months",
+  "@monthsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyTimes": "{months} × monthly",
+  "@monthlyTimes": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "invalidDownPayment": "Down payment must be at least {percent}% and less than the total",
+  "@invalidDownPayment": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "minDownPayment": "Minimum: {amount}",
+  "@minDownPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyChooseService": "Choose a Service",
+  "journeyChooseServiceDesc": "Browse our services and select the one you need.",
+  "journeySchedule": "Schedule Your Appointment",
+  "journeyScheduleDesc": "Pick the date and time that work best for you.",
+  "journeyVisit": "Visit Our Service Center",
+  "journeyVisitDesc": "Our team will be ready to welcome you.",
+  "journeyPickUp": "Pick Up Your Vehicle",
+  "journeyPickUpDesc": "Collect your vehicle, fully serviced and backed by our service warranty.",
+  "certifiedExperts": "Certified Experts",
+  "certifiedExpertsDescription": "Our internationally trained technicians deliver trusted expertise.",
+  "advancedEquipment": "Advanced Equipment",
+  "advancedEquipmentDescription": "Powered by the latest inspection technology.",
+  "fastTurnaround": "Fast Turnaround",
+  "fastTurnaroundDescription": "We value your time and complete services efficiently.",
+  "serviceWarranty": "Service Warranty",
+  "serviceWarrantyDescription": "Confidence that extends beyond the repair.",
+  "exceptionalPrecision": "Exceptional Precision",
+  "exceptionalPrecisionDescription": "Attention to every detail for outstanding results.",
+  "testimonial1": "The best tire service in Baghdad. Punctual appointments, highly competitive prices, and the laser wheel balancing made a noticeable difference in my driving experience.",
+  "testimonial2": "The warranty is truly genuine. I had a minor issue with one of the tires, and it was replaced immediately with no hassle at all. I highly recommend them.",
+  "testimonial3": "A very smooth purchase experience on the website. I booked an appointment and went to the branch, and my tires were installed in less than 15 minutes. Thank you, TireMax.",
+  "testimonialName1": "Ahmad Mohamed",
+  "testimonialName2": "Ahmad Mohamed",
+  "testimonialName3": "Ahmad Mohamed",
+  "testimonialCity1": "Baghdad",
+  "testimonialCity2": "Baghdad",
+  "testimonialCity3": "Baghdad",
+  "writeAReview": "Write a Review",
+  "yourRating": "Your rating",
+  "yourComment": "Your comment",
+  "commentPlaceholder": "Share your thoughts about this product...",
+  "submitReview": "Submit review",
+  "reviewSubmittedPendingApproval": "Review submitted and pending approval",
+  "footerCompanyDescription": "We are committed to delivering the highest standards of quality in tire and vehicle maintenance services to our customers across Iraq, offering world-class brands and guaranteed performance.",
+  "quickLinks": "Quick links",
+  "aboutUs": "About us",
+  "serviceCenter": "Service center",
+  "footerAddress": "Baghdad, Karrada, Al-Saadoun Street",
+  "allRightsReserved": "© 2024 TiraMax Iraq. All rights reserved",
+  "aboutTireMax": "About TireMax",
+  "followUs": "Follow us",
+  "explore": "Explore",
+  "bookAtTheCenter": "Book at the center",
+  "compareProfileEntry": "Compare products",
+  "installmentPlanMonths": "Installment plan · {months} months",
+  "monthlyInstallment": "Monthly installment",
+  "viewPaymentProof": "View payment proof",
+  "workingHours": "Working hours",
+  "@installmentPlanMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  }
 }

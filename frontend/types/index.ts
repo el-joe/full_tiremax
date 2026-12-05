@@ -21,3 +21,4 @@ export type { ITyreSize } from "./tyreSize.type.js";
 export type { INotification } from "./notification.type.js";
 export type { IPaymentMethod } from "./paymentMethod.type.js";
 export type { IPayment } from "./payment.type.ts";
+export type { IBankDetails } from "./paymentMethod.type.js";

@@ -18,6 +18,28 @@ import '../models/payment_method.dart';
 /// plus `governorate_id` directly (or `branch_id` for branch pickup), with
 /// no `address_id` field anywhere. So this repository intentionally has no
 /// address methods; checkout collects the address inline.
+/// Global installment settings + bank account for down-payment transfers
+/// (from `GET payment-gateways`, mirrors web `InstallmentSection`).
+class InstallmentInfo {
+  const InstallmentInfo({
+    required this.enabled,
+    required this.minDownPercent,
+    required this.months,
+    this.bank = const {},
+  });
+
+  final bool enabled;
+  final int minDownPercent;
+  final List<int> months;
+  final Map<String, String> bank;
+
+  static const disabled = InstallmentInfo(
+    enabled: false,
+    minDownPercent: 30,
+    months: [],
+  );
+}
+
 class CheckoutRepository {
   CheckoutRepository(this._dio);
 
@@ -48,6 +70,28 @@ class CheckoutRepository {
         .toList();
   }
 
+  Future<InstallmentInfo> fetchInstallmentInfo() async {
+    final res =
+        (await _dio.get('payment-gateways')).data as Map<String, dynamic>;
+    final inst = res['installments'];
+    final gateways = (res['data'] as List).cast<Map<String, dynamic>>();
+    final bankGw = gateways.where((g) => g['driver'] == 'bank_transfer');
+    if (inst is! Map || bankGw.isEmpty) return InstallmentInfo.disabled;
+    final bank = <String, String>{
+      for (final e in ((bankGw.first['bank_details'] as Map?) ?? {}).entries)
+        if (e.value != null && '${e.value}'.isNotEmpty)
+          '${e.key}': '${e.value}',
+    };
+    return InstallmentInfo(
+      enabled: inst['enabled'] == true,
+      minDownPercent: (inst['min_down_percent'] as num?)?.toInt() ?? 30,
+      months: [
+        for (final m in (inst['months'] as List? ?? [])) (m as num).toInt(),
+      ],
+      bank: bank,
+    );
+  }
+
   Future<Order> createOrder({
     required String type,
     required String paymentMethod,
@@ -60,6 +104,9 @@ class CheckoutRepository {
     int? governorateId,
     String? shippingAddress,
     int? branchId,
+    num? downPayment,
+    int? installmentMonths,
+    String? proofPath,
   }) async {
     final body = <String, dynamic>{
       'type': type,
@@ -79,7 +126,19 @@ class CheckoutRepository {
       if (type != 'basra' && shippingAddress != null)
         'shipping_address': shippingAddress,
     };
-    final response = await _dio.post('orders', data: body);
+    if (paymentMethod == 'installment') {
+      body['down_payment'] = downPayment;
+      body['installment_months'] = installmentMonths;
+    }
+    final response = await _dio.post(
+      'orders',
+      data: paymentMethod == 'installment' && proofPath != null
+          ? FormData.fromMap({
+              ...body,
+              'payment_proof': await MultipartFile.fromFile(proofPath),
+            })
+          : body,
+    );
     final res = response.data as Map<String, dynamic>;
     return Order.fromJson(res['data'] as Map<String, dynamic>);
   }
@@ -116,4 +175,8 @@ final checkoutBranchesProvider = FutureProvider<List<Branch>>((ref) {
 
 final paymentMethodsProvider = FutureProvider<List<PaymentMethod>>((ref) {
   return ref.watch(checkoutRepositoryProvider).fetchPaymentMethods();
+});
+
+final installmentInfoProvider = FutureProvider<InstallmentInfo>((ref) {
+  return ref.watch(checkoutRepositoryProvider).fetchInstallmentInfo();
 });

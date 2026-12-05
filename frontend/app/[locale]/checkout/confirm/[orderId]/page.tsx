@@ -171,8 +171,16 @@ export default async function page({ params }: props) {
                   {t("paymentMethod")}
                 </Text>
                 <Text fontSize={"14px"} color={"gray-2"}>
-                  {data.payment_method}
+                  {data.payment_method === "installment"
+                    ? t("payInInstallments")
+                    : data.payment_method}
                 </Text>
+                {data.payment_method === "installment" && (
+                  <Text fontSize={"14px"} color={"gray-2"}>
+                    {t("dueToday")}: {data.down_payment?.toLocaleString()} ·{" "}
+                    {data.installment_months} × {data.installment_amount?.toLocaleString()} / {t("monthly")}
+                  </Text>
+                )}
               </Box>
             </HStack>
             {/*  */}

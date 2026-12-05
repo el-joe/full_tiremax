@@ -10,11 +10,10 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../auth/providers/auth_provider.dart';
+import 'profile_dashboard.dart';
 
-/// Account hub: header card (name/phone) + grouped list tiles. Language
-/// toggle and logout (confirm dialog) live here; the web dashboard widgets
-/// (recent orders, favourites grid, upcoming booking) are intentionally
-/// dropped — each has its own screen.
+/// Account hub: header card, the website dashboard cards (personal info,
+/// recent orders, upcoming booking, favourites) and grouped list tiles.
 class ProfileHomeScreen extends ConsumerWidget {
   const ProfileHomeScreen({super.key});
 
@@ -69,6 +68,7 @@ class ProfileHomeScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const ProfileDashboard(),
                   section(l.profileSectionActivity, [
                     GroupTile(
                       icon: Icons.receipt_long_outlined,
@@ -94,6 +94,11 @@ class ProfileHomeScreen extends ConsumerWidget {
                       icon: Icons.local_shipping_outlined,
                       label: l.trackOrder,
                       onTap: () => context.push('/track-order'),
+                    ),
+                    GroupTile(
+                      icon: Icons.compare_arrows_rounded,
+                      label: l.compareProfileEntry,
+                      onTap: () => context.push('/compare'),
                     ),
                   ]),
                   section(l.profileSectionAccount, [
@@ -126,6 +131,11 @@ class ProfileHomeScreen extends ConsumerWidget {
                       icon: Icons.support_agent_outlined,
                       label: l.contactUs,
                       onTap: () => context.push('/contact'),
+                    ),
+                    GroupTile(
+                      icon: Icons.info_outline,
+                      label: l.aboutTireMax,
+                      onTap: () => context.push('/about'),
                     ),
                     GroupTile(
                       icon: Icons.privacy_tip_outlined,

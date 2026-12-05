@@ -41,32 +41,50 @@ class ServicesScreen extends ConsumerWidget {
                 )
               : ListView.separated(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(AppSpacing.gutter),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: AppSpacing.gutter,
+                  ),
                   itemCount: services.length + 2,
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: AppSpacing.md),
                   itemBuilder: (context, i) {
                     if (i == 0) {
-                      return Text(
-                        l10n.completeVehicleServices,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.foregroundLight,
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.gutter,
+                        ),
+                        child: Text(
+                          l10n.completeVehicleServices,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.foregroundLight,
+                          ),
                         ),
                       );
                     }
                     if (i == services.length + 1) {
-                      return Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.sm),
-                        child: PrimaryButton(
-                          label: l10n.bookYourAppointmentNow,
-                          icon: Icons.calendar_month_outlined,
-                          onPressed: () => context.push('/reservation'),
-                        ),
+                      // Website services page sections, below the list.
+                      return const Column(
+                        children: [
+                          SizedBox(height: AppSpacing.sm),
+                          ModernTechBanner(),
+                          SizedBox(height: AppSpacing.xl),
+                          ServiceJourneySection(),
+                          SizedBox(height: AppSpacing.lg),
+                          WhyChooseGridSection(),
+                          SizedBox(height: AppSpacing.xl),
+                          ServicesFeaturesSection(),
+                          SizedBox(height: AppSpacing.lg),
+                        ],
                       );
                     }
-                    return _ServiceCard(service: services[i - 1]);
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.gutter,
+                      ),
+                      child: _ServiceCard(service: services[i - 1]),
+                    );
                   },
                 ),
         ),

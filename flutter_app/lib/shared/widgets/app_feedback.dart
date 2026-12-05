@@ -117,9 +117,13 @@ class EmptyState extends StatelessWidget {
     this.message,
     this.actionLabel,
     this.onAction,
+    this.imageAsset,
   });
 
   final IconData icon;
+
+  /// Optional illustration shown instead of [icon].
+  final String? imageAsset;
 
   /// Defaults to the localized "Nothing here yet".
   final String? title;
@@ -135,6 +139,7 @@ class EmptyState extends StatelessWidget {
       message: message,
       actionLabel: actionLabel,
       onAction: onAction,
+      imageAsset: imageAsset,
     );
   }
 }
@@ -164,9 +169,11 @@ class _CenteredState extends StatelessWidget {
     this.message,
     this.actionLabel,
     this.onAction,
+    this.imageAsset,
   });
 
   final IconData icon;
+  final String? imageAsset;
   final String title;
   final String? message;
   final String? actionLabel;
@@ -180,7 +187,18 @@ class _CenteredState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 56, color: AppColors.gray2),
+            if (imageAsset != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: Image.asset(
+                  imageAsset!,
+                  width: 160,
+                  height: 160,
+                  fit: BoxFit.cover,
+                ),
+              )
+            else
+              Icon(icon, size: 56, color: AppColors.gray2),
             const SizedBox(height: AppSpacing.lg),
             Text(
               title,

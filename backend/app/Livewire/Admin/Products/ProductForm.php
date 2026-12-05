@@ -9,10 +9,17 @@ use App\Models\ProductBadge;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Livewire\WithFileUploads;
+use App\Models\ProductImage;
+use Illuminate\Support\Facades\Storage;
 
 class ProductForm extends Component
 {
     use \App\Livewire\Concerns\AuthorizesAdmin;
+    use WithFileUploads;
+
+    /** @var array<int, \Livewire\Features\SupportFileUploads\TemporaryUploadedFile> */
+    public array $newImages = [];
 
     public ?int $productId = null;
 
@@ -98,6 +105,7 @@ class ProductForm extends Component
             'form.category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'form.price' => ['required', 'numeric', 'min:0'],
             'form.stock' => ['integer', 'min:0'],
+            'newImages.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'form.translations.ar.name' => ['required', 'string'],
             'form.translations.en.name' => ['required', 'string'],
         ];
@@ -142,6 +150,16 @@ class ProductForm extends Component
                 $p->tireSpec()->delete();
             }
 
+            foreach ($this->newImages as $file) {
+                $hasPrimary = $p->images()->where('is_primary', true)->exists();
+                $p->images()->create([
+                    'path' => $file->store('products', 'public'),
+                    'is_primary' => !$hasPrimary,
+                    'sort_order' => (int) $p->images()->max('sort_order') + 1,
+                ]);
+            }
+            $this->newImages = [];
+
             $p->badges()->delete();
             foreach ($this->badges as $badge) {
                 ProductBadge::create(['product_id' => $p->id, 'badge' => $badge]);
@@ -151,6 +169,25 @@ class ProductForm extends Component
             $this->dispatch('toast', icon: 'success', title: __('messages.success'));
             return redirect()->route('admin.products.edit', $p->id);
         });
+    }
+
+    public function removeImage(int $imageId): void
+    {
+        $this->authorizePermission('products.update');
+        $img = ProductImage::where('product_id', $this->productId)->findOrFail($imageId);
+        Storage::disk('public')->delete($img->path);
+        $wasPrimary = $img->is_primary;
+        $img->delete();
+        if ($wasPrimary) {
+            ProductImage::where('product_id', $this->productId)->orderBy('sort_order')->first()?->update(['is_primary' => true]);
+        }
+    }
+
+    public function makePrimary(int $imageId): void
+    {
+        $this->authorizePermission('products.update');
+        ProductImage::where('product_id', $this->productId)->update(['is_primary' => false]);
+        ProductImage::where('product_id', $this->productId)->whereKey($imageId)->update(['is_primary' => true]);
     }
 
     #[Layout('components.admin.layout', ['title' => 'Product'])]
@@ -164,6 +201,7 @@ class ProductForm extends Component
             Product::BADGE_SPECIAL_OFFER,
             Product::BADGE_NEW,
         ];
-        return view('livewire.admin.products.product-form', compact('brands', 'categories', 'allBadges'));
+        $images = $this->productId ? ProductImage::where('product_id', $this->productId)->orderBy('sort_order')->get() : collect();
+        return view('livewire.admin.products.product-form', compact('brands', 'categories', 'allBadges', 'images'));
     }
 }

@@ -7,3 +7,4 @@ export 'shimmer_box.dart';
 export 'product_grid.dart';
 export 'flow_widgets.dart';
 export 'account_widgets.dart';
+export 'brand_sections.dart';

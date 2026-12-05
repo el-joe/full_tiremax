@@ -63,6 +63,7 @@ class NotificationsScreen extends ConsumerWidget {
                   SizedBox(
                     height: 360,
                     child: EmptyState(
+                      imageAsset: 'assets/images/empty_notif.webp',
                       icon: Icons.notifications_none,
                       title: l.youDontHaveNotifications,
                       message: l.notificationsHeadingDescription,

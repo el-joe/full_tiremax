@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../compare/providers/compare_provider.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -112,6 +116,22 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                   widget.isOffers ? l10n.offers : l10n.store,
                   style: AppTextStyles.display,
                 ),
+                actions: [
+                  Badge(
+                    isLabelVisible: ref.watch(compareProvider).isNotEmpty,
+                    label: Text('${ref.watch(compareProvider).length}'),
+                    child: IconButton.filled(
+                      tooltip: l10n.compareTitle,
+                      onPressed: () => context.push('/compare'),
+                      style: IconButton.styleFrom(
+                        backgroundColor: AppColors.chrome,
+                        foregroundColor: AppColors.foregroundDark,
+                      ),
+                      icon: const Icon(Icons.compare_arrows_rounded),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                ],
                 bottom: PreferredSize(
                   preferredSize: const Size.fromHeight(64),
                   child: Padding(

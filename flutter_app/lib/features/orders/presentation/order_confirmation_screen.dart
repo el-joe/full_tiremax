@@ -11,6 +11,7 @@ import '../../../shared/widgets/widgets.dart';
 import '../../auth/presentation/auth_sheet.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../models/order.dart';
+import 'installment_info_card.dart';
 import '../providers/orders_provider.dart';
 
 /// Shown after a successful checkout. Mirrors
@@ -194,6 +195,7 @@ class _OrderConfirmationBody extends StatelessWidget {
             ],
           ),
         ),
+        InstallmentInfoCard(order: order),
         const SizedBox(height: AppSpacing.md),
         AppCard(
           child: Column(

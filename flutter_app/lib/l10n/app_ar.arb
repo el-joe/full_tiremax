@@ -213,7 +213,7 @@
   "reschedule": "إعادة الجدولة",
   "cancelBooking": "إلغاء الحجز",
   "orderSummary": "ملخص الطلب",
-  "grandTotal": "الإجمالي النهائي",
+  "grandTotal": "الإجمالي",
   "shippingFee": "رسوم الشحن",
   "subtotal": "الإجمالي الفرعي",
   "discount": "الخصم",
@@ -596,5 +596,135 @@
   "filterUpcoming": "القادمة",
   "orderProgress": "تقدّم الطلب",
   "bookingProgress": "تقدّم الحجز",
-  "orderStepPlaced": "تم الطلب"
+  "orderStepPlaced": "تم الطلب",
+  "splashTagline": "إطارات وبطاريات وخدمة احترافية",
+  "onbTitle1": "أفضل الإطارات بأفضل الأسعار",
+  "onbBody1": "تصفح أفضل الماركات واعثر على الإطار المناسب لسيارتك حسب المقاس أو المركبة.",
+  "onbTitle2": "احجز الخدمة في دقائق",
+  "onbBody2": "احجز تركيب الإطارات والبطاريات في أقرب فرع إليك.",
+  "onbTitle3": "توصيل سريع أو استلام من الفرع",
+  "onbBody3": "ادفع أونلاين أو بالتقسيط وتابع كل طلب لحظة بلحظة.",
+  "onbSkip": "تخطي",
+  "onbNext": "التالي",
+  "onbGetStarted": "ابدأ الآن",
+  "compareTitle": "المقارنة",
+  "compareEmpty": "أضف منتجات لمقارنتها جنباً إلى جنب.",
+  "compareBrowse": "تصفح المنتجات",
+  "compareClear": "مسح الكل",
+  "compareRemove": "إزالة",
+  "compareAdd": "أضف للمقارنة",
+  "compareRemoveLabel": "إزالة من المقارنة",
+  "compareFull": "يمكنك مقارنة 4 منتجات كحد أقصى.",
+  "compareBrand": "الماركة",
+  "compareSize": "المقاس",
+  "comparePrice": "السعر",
+  "compareLoadIndex": "مؤشر الحمولة",
+  "compareSpeedRating": "تصنيف السرعة",
+  "compareUsage": "الاستخدام",
+  "compareStock": "التوفر",
+  "compareWarranty": "الضمان",
+  "compareInStock": "متوفر",
+  "compareOutOfStock": "غير متوفر",
+  "payInInstallments": "الدفع بالتقسيط",
+  "installmentsDescription": "ادفع مقدماً والباقي شهرياً",
+  "installmentPlan": "خطة التقسيط",
+  "downPayment": "الدفعة المقدمة",
+  "numberOfMonths": "عدد الأشهر",
+  "dueToday": "المستحق اليوم",
+  "proofOfDownPayment": "إثبات الدفعة المقدمة",
+  "transferDownPaymentTo": "حوّل الدفعة المقدمة إلى الحساب أدناه ثم ارفع الإيصال.",
+  "bankName": "اسم البنك",
+  "accountName": "اسم الحساب",
+  "accountNumber": "رقم الحساب",
+  "uploadProof": "ارفع الإيصال (JPG / PNG)",
+  "bankDetailsUnavailable": "بيانات الحساب البنكي غير متاحة حالياً.",
+  "proofRequired": "يرجى رفع إيصال التحويل",
+  "proofTooLarge": "يجب ألا يتجاوز حجم الإيصال 5 ميجابايت",
+  "monthsCount": "{count} شهر",
+  "@monthsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyTimes": "{months} × شهرياً",
+  "@monthlyTimes": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "invalidDownPayment": "يجب أن تكون الدفعة المقدمة {percent}% على الأقل وأقل من الإجمالي",
+  "@invalidDownPayment": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "minDownPayment": "الحد الأدنى: {amount}",
+  "@minDownPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyChooseService": "اختر الخدمة",
+  "journeyChooseServiceDesc": "تصفح خدماتنا وحدد ما تحتاجه.",
+  "journeySchedule": "حدد الموعد",
+  "journeyScheduleDesc": "اختر الوقت المناسب لك بدقة.",
+  "journeyVisit": "احضر لمركزنا",
+  "journeyVisitDesc": "سنكون بانتظارك في مركز الخدمة.",
+  "journeyPickUp": "استلم سيارتك",
+  "journeyPickUpDesc": "استلم سيارتك جاهزة مع ضمان الخدمة.",
+  "certifiedExperts": "خبراء معتمدون",
+  "certifiedExpertsDescription": "فريق عمل مدرب دولياً.",
+  "advancedEquipment": "أجهزة حديثة",
+  "advancedEquipmentDescription": "أحدث تكنولوجيا الفحص.",
+  "fastTurnaround": "سرعة في التنفيذ",
+  "fastTurnaroundDescription": "نحترم وقتك الثمين.",
+  "serviceWarranty": "ضمان على الخدمة",
+  "serviceWarrantyDescription": "ثقة تمتد لما بعد الصيانة.",
+  "exceptionalPrecision": "دقة عالية",
+  "exceptionalPrecisionDescription": "إتقان في أدق التفاصيل.",
+  "testimonial1": "أفضل خدمة إطارات في بغداد. دقة في المواعيد وأسعار منافسة جداً. الموازنة بالليزر فرقت كتير في قيادة السيارة.",
+  "testimonial2": "الضمان حقيقي فعلاً. كان عندي مشكلة بسيطة في أحد الإطارات وتم استبداله فوراً بدون أي تعقيدات. أنصح بالتعامل معهم",
+  "testimonial3": "تجربة شراء سهلة جداً من الموقع الإلكتروني. حجزت الموعد ورحت الفرع ركبت في أقل من ربع ساعة. شكراً تير ماكس",
+  "testimonialName1": "أحمد محمد",
+  "testimonialName2": "أحمد محمد",
+  "testimonialName3": "أحمد محمد",
+  "testimonialCity1": "بغداد",
+  "testimonialCity2": "بغداد",
+  "testimonialCity3": "بغداد",
+  "writeAReview": "أضف تقييمك",
+  "yourRating": "تقييمك",
+  "yourComment": "تعليقك",
+  "commentPlaceholder": "شاركنا رأيك حول هذا المنتج...",
+  "submitReview": "إرسال التقييم",
+  "reviewSubmittedPendingApproval": "تم إرسال التقييم وهو بانتظار الموافقة",
+  "footerCompanyDescription": "نحن ملتزمون بتقديم أعلى مستويات الجودة في خدمات الإطارات وصيانة السيارات لعملائنا في العراق، مع ماركات عالمية وأداء مضمون.",
+  "quickLinks": "روابط سريعة",
+  "aboutUs": "من نحن",
+  "serviceCenter": "مركز الصيانة",
+  "footerAddress": "بغداد، الكرادة، شارع السعدون",
+  "allRightsReserved": "© ٢٠٢٤ تایير ماكس العراق. جميع الحقوق محفوظة",
+  "aboutTireMax": "عن تايرماكس",
+  "followUs": "تابعنا",
+  "explore": "استكشف",
+  "bookAtTheCenter": "احجز في المركز",
+  "compareProfileEntry": "مقارنة المنتجات",
+  "installmentPlanMonths": "خطة التقسيط · {months} شهر",
+  "monthlyInstallment": "القسط الشهري",
+  "viewPaymentProof": "عرض إثبات الدفع",
+  "workingHours": "ساعات العمل",
+  "@installmentPlanMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  }
 }

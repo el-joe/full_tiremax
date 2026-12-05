@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,6 +35,9 @@ class CheckoutFormState {
     this.isSubmitting = false,
     this.submitError,
     this.order,
+    this.downPayment = 0,
+    this.installmentMonths = 0,
+    this.proofPath,
   });
 
   final OrderType type;
@@ -49,6 +54,9 @@ class CheckoutFormState {
   final bool isSubmitting;
   final String? submitError;
   final Order? order;
+  final num downPayment;
+  final int installmentMonths;
+  final String? proofPath;
 
   /// Field -> error message, mirroring `createOrderSchemas.ts`
   /// (`isLogged` skips the account-creation password rule).
@@ -117,6 +125,9 @@ class CheckoutFormState {
     String? submitError,
     bool clearSubmitError = false,
     Order? order,
+    num? downPayment,
+    int? installmentMonths,
+    String? proofPath,
   }) {
     return CheckoutFormState(
       type: type ?? this.type,
@@ -135,6 +146,9 @@ class CheckoutFormState {
       isSubmitting: isSubmitting ?? this.isSubmitting,
       submitError: clearSubmitError ? null : (submitError ?? this.submitError),
       order: order ?? this.order,
+      downPayment: downPayment ?? this.downPayment,
+      installmentMonths: installmentMonths ?? this.installmentMonths,
+      proofPath: proofPath ?? this.proofPath,
     );
   }
 }
@@ -158,6 +172,10 @@ class CheckoutFlowNotifier extends Notifier<CheckoutFormState> {
       state = state.copyWith(customerPhone: value);
   void setCustomerEmail(String value) =>
       state = state.copyWith(customerEmail: value);
+  void setDownPayment(num v) => state = state.copyWith(downPayment: v);
+  void setInstallmentMonths(int v) =>
+      state = state.copyWith(installmentMonths: v);
+  void setProofPath(String v) => state = state.copyWith(proofPath: v);
   void setNotes(String value) => state = state.copyWith(notes: value);
   void setCreateAccount(bool value) =>
       state = state.copyWith(createAccount: value);
@@ -165,7 +183,22 @@ class CheckoutFlowNotifier extends Notifier<CheckoutFormState> {
 
   /// Submits the order. Returns the created [Order] id on success, or null
   /// on failure (with [CheckoutFormState.submitError] set).
-  Future<int?> submit() async {
+  Future<int?> submit({num? installmentTotal, int minDownPercent = 30}) async {
+    if (state.paymentMethod == 'installment' && installmentTotal != null) {
+      final min = (installmentTotal * minDownPercent / 100).ceil();
+      String? err;
+      if (state.downPayment < min || state.downPayment >= installmentTotal) {
+        err = currentL10n.invalidDownPayment(minDownPercent);
+      } else if (state.proofPath == null) {
+        err = currentL10n.proofRequired;
+      } else if (await File(state.proofPath!).length() > 5 * 1024 * 1024) {
+        err = currentL10n.proofTooLarge;
+      }
+      if (err != null) {
+        state = state.copyWith(submitError: err);
+        return null;
+      }
+    }
     if (!state.isValid) {
       state = state.copyWith(submitError: currentL10n.pleaseFillRequiredFields);
       return null;
@@ -185,6 +218,9 @@ class CheckoutFlowNotifier extends Notifier<CheckoutFormState> {
         governorateId: state.governorateId,
         shippingAddress: state.shippingAddress,
         branchId: state.branchId,
+        downPayment: state.downPayment,
+        installmentMonths: state.installmentMonths,
+        proofPath: state.proofPath,
       );
       state = state.copyWith(isSubmitting: false, order: order);
       return order.id;

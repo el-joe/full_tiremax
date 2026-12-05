@@ -25,7 +25,10 @@ class StoreOrderRequest extends FormRequest
             'type' => ['required', 'in:basra,delivery'],
             'branch_id' => ['required_if:type,basra', 'nullable', 'exists:branches,id'],
             'governorate_id' => ['required_if:type,delivery', 'nullable', 'exists:governorates,id'],
-            'payment_method' => ['nullable', 'in:cod,bank_transfer,paymob'],
+            'payment_method' => ['nullable', 'in:cod,bank_transfer,paymob,installment']
+            ,'down_payment' => ['required_if:payment_method,installment', 'nullable', 'numeric', 'min:1']
+            ,'installment_months' => ['required_if:payment_method,installment', 'nullable', 'integer', 'between:2,12']
+            ,'payment_proof' => ['required_if:payment_method,installment', 'nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
             'customer_name' => [$guest ? 'required' : 'nullable', 'string', 'max:120'],
             'customer_phone' => [$guest ? 'required' : 'nullable', 'string', 'max:20', $phoneRule],
             'customer_email' => ['nullable', 'email', 'max:120'],

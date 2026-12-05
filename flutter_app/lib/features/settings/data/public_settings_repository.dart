@@ -11,6 +11,7 @@ class PublicSettings {
     this.sitePhone = '',
     this.siteEmail = '',
     this.address = '',
+    this.social = const {},
   });
 
   final String whatsappUrl;
@@ -18,6 +19,9 @@ class PublicSettings {
   final String sitePhone;
   final String siteEmail;
   final String address;
+
+  /// Social links keyed by network (`facebook`, `instagram`, …); empty ones dropped.
+  final Map<String, String> social;
 
   bool get showWhatsapp => whatsappButtonEnabled && whatsappUrl.isNotEmpty;
 
@@ -33,6 +37,12 @@ class PublicSettings {
       sitePhone: (json['site_phone'] as String?)?.trim() ?? '',
       siteEmail: (json['site_email'] as String?)?.trim() ?? '',
       address: (json['address'] as String?)?.trim() ?? '',
+      social: {
+        if (json['social'] is Map)
+          for (final e in (json['social'] as Map).entries)
+            if (e.value is String && (e.value as String).trim().isNotEmpty)
+              '${e.key}': (e.value as String).trim(),
+      },
     );
   }
 }

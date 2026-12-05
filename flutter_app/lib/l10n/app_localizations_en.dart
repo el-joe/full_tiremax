@@ -1865,4 +1865,318 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderStepPlaced => 'Placed';
+
+  @override
+  String get splashTagline => 'Tires, batteries & expert service';
+
+  @override
+  String get onbTitle1 => 'Premium tires, best prices';
+
+  @override
+  String get onbBody1 =>
+      'Browse top brands and find the exact tire for your car by size or vehicle.';
+
+  @override
+  String get onbTitle2 => 'Book service in minutes';
+
+  @override
+  String get onbBody2 =>
+      'Reserve tire fitting and battery installation at the branch nearest to you.';
+
+  @override
+  String get onbTitle3 => 'Fast delivery or pick-up';
+
+  @override
+  String get onbBody3 =>
+      'Pay online or in installments and track every order in real time.';
+
+  @override
+  String get onbSkip => 'Skip';
+
+  @override
+  String get onbNext => 'Next';
+
+  @override
+  String get onbGetStarted => 'Get started';
+
+  @override
+  String get compareTitle => 'Compare';
+
+  @override
+  String get compareEmpty => 'Add products to compare them side by side.';
+
+  @override
+  String get compareBrowse => 'Browse products';
+
+  @override
+  String get compareClear => 'Clear all';
+
+  @override
+  String get compareRemove => 'Remove';
+
+  @override
+  String get compareAdd => 'Add to compare';
+
+  @override
+  String get compareRemoveLabel => 'Remove from compare';
+
+  @override
+  String get compareFull => 'You can compare up to 4 products.';
+
+  @override
+  String get compareBrand => 'Brand';
+
+  @override
+  String get compareSize => 'Size';
+
+  @override
+  String get comparePrice => 'Price';
+
+  @override
+  String get compareLoadIndex => 'Load index';
+
+  @override
+  String get compareSpeedRating => 'Speed rating';
+
+  @override
+  String get compareUsage => 'Usage';
+
+  @override
+  String get compareStock => 'Availability';
+
+  @override
+  String get compareWarranty => 'Warranty';
+
+  @override
+  String get compareInStock => 'In stock';
+
+  @override
+  String get compareOutOfStock => 'Out of stock';
+
+  @override
+  String get payInInstallments => 'Pay in installments';
+
+  @override
+  String get installmentsDescription =>
+      'Pay a down payment now, the rest monthly';
+
+  @override
+  String get installmentPlan => 'Installment plan';
+
+  @override
+  String get downPayment => 'Down payment';
+
+  @override
+  String get numberOfMonths => 'Number of months';
+
+  @override
+  String get dueToday => 'Due today';
+
+  @override
+  String get proofOfDownPayment => 'Proof of down payment';
+
+  @override
+  String get transferDownPaymentTo =>
+      'Transfer the down payment to the account below, then upload the receipt.';
+
+  @override
+  String get bankName => 'Bank name';
+
+  @override
+  String get accountName => 'Account name';
+
+  @override
+  String get accountNumber => 'Account number';
+
+  @override
+  String get uploadProof => 'Upload receipt (JPG / PNG)';
+
+  @override
+  String get bankDetailsUnavailable =>
+      'Bank details are not available right now.';
+
+  @override
+  String get proofRequired => 'Please upload the transfer receipt';
+
+  @override
+  String get proofTooLarge => 'The receipt must be 5MB or smaller';
+
+  @override
+  String monthsCount(int count) {
+    return '$count months';
+  }
+
+  @override
+  String monthlyTimes(int months) {
+    return '$months × monthly';
+  }
+
+  @override
+  String invalidDownPayment(int percent) {
+    return 'Down payment must be at least $percent% and less than the total';
+  }
+
+  @override
+  String minDownPayment(String amount) {
+    return 'Minimum: $amount';
+  }
+
+  @override
+  String get journeyChooseService => 'Choose a Service';
+
+  @override
+  String get journeyChooseServiceDesc =>
+      'Browse our services and select the one you need.';
+
+  @override
+  String get journeySchedule => 'Schedule Your Appointment';
+
+  @override
+  String get journeyScheduleDesc =>
+      'Pick the date and time that work best for you.';
+
+  @override
+  String get journeyVisit => 'Visit Our Service Center';
+
+  @override
+  String get journeyVisitDesc => 'Our team will be ready to welcome you.';
+
+  @override
+  String get journeyPickUp => 'Pick Up Your Vehicle';
+
+  @override
+  String get journeyPickUpDesc =>
+      'Collect your vehicle, fully serviced and backed by our service warranty.';
+
+  @override
+  String get certifiedExperts => 'Certified Experts';
+
+  @override
+  String get certifiedExpertsDescription =>
+      'Our internationally trained technicians deliver trusted expertise.';
+
+  @override
+  String get advancedEquipment => 'Advanced Equipment';
+
+  @override
+  String get advancedEquipmentDescription =>
+      'Powered by the latest inspection technology.';
+
+  @override
+  String get fastTurnaround => 'Fast Turnaround';
+
+  @override
+  String get fastTurnaroundDescription =>
+      'We value your time and complete services efficiently.';
+
+  @override
+  String get serviceWarranty => 'Service Warranty';
+
+  @override
+  String get serviceWarrantyDescription =>
+      'Confidence that extends beyond the repair.';
+
+  @override
+  String get exceptionalPrecision => 'Exceptional Precision';
+
+  @override
+  String get exceptionalPrecisionDescription =>
+      'Attention to every detail for outstanding results.';
+
+  @override
+  String get testimonial1 =>
+      'The best tire service in Baghdad. Punctual appointments, highly competitive prices, and the laser wheel balancing made a noticeable difference in my driving experience.';
+
+  @override
+  String get testimonial2 =>
+      'The warranty is truly genuine. I had a minor issue with one of the tires, and it was replaced immediately with no hassle at all. I highly recommend them.';
+
+  @override
+  String get testimonial3 =>
+      'A very smooth purchase experience on the website. I booked an appointment and went to the branch, and my tires were installed in less than 15 minutes. Thank you, TireMax.';
+
+  @override
+  String get testimonialName1 => 'Ahmad Mohamed';
+
+  @override
+  String get testimonialName2 => 'Ahmad Mohamed';
+
+  @override
+  String get testimonialName3 => 'Ahmad Mohamed';
+
+  @override
+  String get testimonialCity1 => 'Baghdad';
+
+  @override
+  String get testimonialCity2 => 'Baghdad';
+
+  @override
+  String get testimonialCity3 => 'Baghdad';
+
+  @override
+  String get writeAReview => 'Write a Review';
+
+  @override
+  String get yourRating => 'Your rating';
+
+  @override
+  String get yourComment => 'Your comment';
+
+  @override
+  String get commentPlaceholder => 'Share your thoughts about this product...';
+
+  @override
+  String get submitReview => 'Submit review';
+
+  @override
+  String get reviewSubmittedPendingApproval =>
+      'Review submitted and pending approval';
+
+  @override
+  String get footerCompanyDescription =>
+      'We are committed to delivering the highest standards of quality in tire and vehicle maintenance services to our customers across Iraq, offering world-class brands and guaranteed performance.';
+
+  @override
+  String get quickLinks => 'Quick links';
+
+  @override
+  String get aboutUs => 'About us';
+
+  @override
+  String get serviceCenter => 'Service center';
+
+  @override
+  String get footerAddress => 'Baghdad, Karrada, Al-Saadoun Street';
+
+  @override
+  String get allRightsReserved => '© 2024 TiraMax Iraq. All rights reserved';
+
+  @override
+  String get aboutTireMax => 'About TireMax';
+
+  @override
+  String get followUs => 'Follow us';
+
+  @override
+  String get explore => 'Explore';
+
+  @override
+  String get bookAtTheCenter => 'Book at the center';
+
+  @override
+  String get compareProfileEntry => 'Compare products';
+
+  @override
+  String installmentPlanMonths(int months) {
+    return 'Installment plan · $months months';
+  }
+
+  @override
+  String get monthlyInstallment => 'Monthly installment';
+
+  @override
+  String get viewPaymentProof => 'View payment proof';
+
+  @override
+  String get workingHours => 'Working hours';
 }

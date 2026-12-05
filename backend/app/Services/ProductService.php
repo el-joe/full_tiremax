@@ -27,6 +27,10 @@ class ProductService
             $q->ofType($filters['type']);
         }
 
+        if (!empty($filters['ids'])) {
+            $q->whereIn('id', array_slice(array_filter(array_map('intval', (array) $filters['ids'])), 0, 4));
+        }
+
         if (!empty($filters['brand_id'])) {
             $q->whereIn('brand_id', (array) $filters['brand_id']);
         }

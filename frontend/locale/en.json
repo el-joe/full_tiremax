@@ -14,7 +14,8 @@
         "cart": "Cart",
         "notifications": "Notifications",
         "profile": "Profile",
-        "favorites": "Favorites"
+        "favorites": "Favorites",
+        "compare": "Compare"
     },
     "footer": {
         "footerCompanyDescription": "We are committed to delivering the highest standards of quality in tire and vehicle maintenance services to our customers across Iraq, offering world-class brands and guaranteed performance.",
@@ -303,7 +304,26 @@
         "passwordMinLength": "Password must be at least 6 characters",
         "orderReference": "Order reference",
         "createAccountToTrack": "Create an account to track your orders and get faster checkout next time.",
-        "createAccountCta": "Create an account"
+        "createAccountCta": "Create an account",
+        "payInInstallments": "Pay in installments",
+        "installmentsDescription": "Down payment now, the rest monthly",
+        "installmentPlan": "Installment plan",
+        "downPayment": "Down payment",
+        "minDownPayment": "min {percent}%",
+        "numberOfMonths": "Number of months",
+        "months": "months",
+        "monthly": "monthly",
+        "dueToday": "Due today (down payment)",
+        "proofOfDownPayment": "Proof of down payment",
+        "transferDownPaymentTo": "Transfer {amount} to the account below, then upload the receipt.",
+        "bankName": "Bank",
+        "accountName": "Account name",
+        "accountNumber": "Account number",
+        "bankDetailsUnavailable": "Bank details are not available. Please contact us.",
+        "uploadProof": "Click to upload your receipt",
+        "invalidDownPayment": "Down payment must be at least {percent}% of the total and less than the total.",
+        "proofRequired": "Please upload the down payment receipt.",
+        "proofTooLarge": "Receipt must be smaller than {mb}MB."
     },
     "favorites": {
         "favorites": "Favorites",
@@ -662,5 +682,29 @@
     "orderCancelledSuccessfully": "Order cancelled successfully",
     "bookingCancelled": "Booking cancelled successfully",
     "redirectingToPayment": "Redirecting to payment...",
-    "noProductsAvailable": "No products available"
+    "noProductsAvailable": "No products available",
+    "compare": {
+        "title": "Compare products",
+        "subtitle": "Compare up to 4 products side by side",
+        "empty": "You haven't added any products to compare yet.",
+        "browse": "Browse store",
+        "brand": "Brand",
+        "size": "Size",
+        "price": "Price",
+        "loadIndex": "Load index",
+        "speedRating": "Speed rating",
+        "usage": "Usage",
+        "stock": "Stock",
+        "inStock": "In stock",
+        "outOfStock": "Out of stock",
+        "warranty": "Warranty",
+        "months": "months",
+        "addToCart": "Add to cart",
+        "inCart": "In cart",
+        "remove": "Remove",
+        "clear": "Clear all",
+        "add": "Add to compare",
+        "added": "Remove from compare",
+        "full": "You can compare up to 4 products."
+    }
 }

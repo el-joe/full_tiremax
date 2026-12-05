@@ -9,6 +9,9 @@ import '../../features/auth/providers/auth_provider.dart';
 import '../../features/cart/presentation/cart_screen.dart';
 import '../../features/contact/presentation/contact_screen.dart';
 import '../../features/orders/presentation/track_order_screen.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/onboarding/presentation/splash_screen.dart';
+import '../../features/compare/presentation/compare_screen.dart';
 import '../../features/checkout/presentation/checkout_screen.dart';
 import '../../features/favorites/presentation/favorites_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -17,6 +20,7 @@ import '../../features/store/data/store_repository.dart';
 import '../../features/orders/presentation/order_detail_screen.dart';
 import '../../features/orders/presentation/orders_screen.dart';
 import '../../features/product/presentation/product_detail_screen.dart';
+import '../../features/profile/presentation/about_screen.dart';
 import '../../features/profile/presentation/legal_screens.dart';
 import '../../features/profile/presentation/profile_home_screen.dart';
 import '../../features/profile/presentation/profile_settings_screen.dart';
@@ -77,10 +81,10 @@ class _RouterRefreshNotifier extends ChangeNotifier {
 }
 
 final goRouterProvider = Provider<GoRouter>((ref) {
-  final refresh = ref.watch(routerRefreshProvider);
+  final refresh = ref.read(routerRefreshProvider);
 
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: splashPlayed ? '/' : '/splash',
     refreshListenable: refresh,
     redirect: (context, state) {
       final path = state.matchedLocation;
@@ -105,6 +109,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(path: '/splash', builder: (context, state) => const SplashScreen()),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingScreen(),
+      ),
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),
         routes: [
@@ -144,6 +153,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => ProductDetailScreen(
               productId: int.parse(state.pathParameters['id']!),
             ),
+          ),
+          GoRoute(
+            path: '/compare',
+            name: 'compare',
+            builder: (context, state) => const CompareScreen(),
           ),
           GoRoute(
             path: '/services',
@@ -241,6 +255,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
               phone: state.uri.queryParameters['phone'],
               type: state.uri.queryParameters['type'],
             ),
+          ),
+          GoRoute(
+            path: '/about',
+            name: 'about',
+            builder: (context, state) => const AboutScreen(),
           ),
           GoRoute(
             path: '/privacy-policy',

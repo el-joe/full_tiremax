@@ -14,7 +14,8 @@
         "cart": "سلة التسوق",
         "notifications": "الإشعارات",
         "profile": "الملف الشخصي",
-        "favorites": "المفضلة"
+        "favorites": "المفضلة",
+        "compare": "مقارنة"
     },
     "footer": {
         "footerCompanyDescription": "نحن ملتزمون بتقديم أعلى مستويات الجودة في خدمات الإطارات وصيانة السيارات لعملائنا في العراق، مع ماركات عالمية وأداء مضمون.",
@@ -303,7 +304,26 @@
         "passwordMinLength": "يجب ألا تقل كلمة المرور عن 6 أحرف",
         "orderReference": "رقم الطلب",
         "createAccountToTrack": "أنشئ حساباً لتتبع طلباتك وإتمام الشراء بسرعة في المرة القادمة.",
-        "createAccountCta": "إنشاء حساب"
+        "createAccountCta": "إنشاء حساب",
+        "payInInstallments": "الدفع بالتقسيط",
+        "installmentsDescription": "دفعة مقدمة الآن والباقي شهرياً",
+        "installmentPlan": "خطة التقسيط",
+        "downPayment": "الدفعة المقدمة",
+        "minDownPayment": "الحد الأدنى {percent}%",
+        "numberOfMonths": "عدد الأشهر",
+        "months": "شهر",
+        "monthly": "شهرياً",
+        "dueToday": "المستحق اليوم (الدفعة المقدمة)",
+        "proofOfDownPayment": "إثبات الدفعة المقدمة",
+        "transferDownPaymentTo": "حوّل مبلغ {amount} إلى الحساب أدناه ثم ارفع الإيصال.",
+        "bankName": "البنك",
+        "accountName": "اسم الحساب",
+        "accountNumber": "رقم الحساب",
+        "bankDetailsUnavailable": "بيانات الحساب غير متاحة. يرجى التواصل معنا.",
+        "uploadProof": "اضغط لرفع الإيصال",
+        "invalidDownPayment": "يجب أن تكون الدفعة المقدمة {percent}% على الأقل من الإجمالي وأقل منه.",
+        "proofRequired": "يرجى رفع إيصال الدفعة المقدمة.",
+        "proofTooLarge": "يجب أن يكون الإيصال أقل من {mb} ميجابايت."
     },
     "favorites": {
         "favorites": "قائمة المفضلة",
@@ -662,5 +682,29 @@
     "orderCancelledSuccessfully": "تم إلغاء الطلب بنجاح",
     "bookingCancelled": "تم إلغاء الحجز بنجاح",
     "redirectingToPayment": "جارٍ التحويل إلى الدفع...",
-    "noProductsAvailable": "لا توجد منتجات متاحة"
+    "noProductsAvailable": "لا توجد منتجات متاحة",
+    "compare": {
+        "title": "مقارنة المنتجات",
+        "subtitle": "قارن حتى 4 منتجات جنباً إلى جنب",
+        "empty": "لم تضف أي منتجات للمقارنة بعد.",
+        "browse": "تصفح المتجر",
+        "brand": "العلامة",
+        "size": "المقاس",
+        "price": "السعر",
+        "loadIndex": "مؤشر الحمولة",
+        "speedRating": "تصنيف السرعة",
+        "usage": "الاستخدام",
+        "stock": "المخزون",
+        "inStock": "متوفر",
+        "outOfStock": "غير متوفر",
+        "warranty": "الضمان",
+        "months": "شهر",
+        "addToCart": "أضف للسلة",
+        "inCart": "في السلة",
+        "remove": "إزالة",
+        "clear": "مسح الكل",
+        "add": "أضف للمقارنة",
+        "added": "إزالة من المقارنة",
+        "full": "يمكنك مقارنة 4 منتجات كحد أقصى."
+    }
 }

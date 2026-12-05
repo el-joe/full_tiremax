@@ -69,7 +69,11 @@ class SettingManager extends Component
             unset($this->imageFiles[$id]);
         } else {
             $value = $setting->cast === 'bool' ? (($data['value'] ?? false) ? '1' : '0') : $data['value'];
-            $setting->update(['value' => $value]);
+            // `value` is a translated column: write every locale so reads don't depend on the admin's UI language
+            foreach (['ar', 'en'] as $loc) {
+                $setting->translateOrNew($loc)->value = $value;
+            }
+            $setting->save();
         }
 
         if ($setting->group === 'daftra' && \App\Integrations\Daftra::isEnabled() && ! \App\Integrations\Daftra::isActive()) {

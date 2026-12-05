@@ -221,7 +221,8 @@ void main() {
         overrides: [customerProvider.overrideWithValue(_customer)],
       );
       expect(tester.takeException(), isNull);
-      expect(find.text('Ali Hassan'), findsOneWidget);
+      // Name shows in the header and the personal-info card.
+      expect(find.text('Ali Hassan'), findsWidgets);
       await _scroll(tester);
       expect(tester.takeException(), isNull);
     });

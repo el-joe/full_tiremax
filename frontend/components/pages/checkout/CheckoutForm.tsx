@@ -46,6 +46,7 @@ import useDir from "@/hooks/useDir";
 import { useAuthContext } from "@/providers/AuthProvider";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
+import InstallmentSection, { IInstallmentConfig, MAX_PROOF_MB } from "./InstallmentSection";
 // shown when the governorate has no delivery estimate configured
 const DEFAULT_DELIVERY_DAYS = 3;
 
@@ -60,7 +61,11 @@ export default function CheckoutForm() {
     register: registerUser,
     authDialog,
   } = useAuthContext();
-  const { appliedOffer, refetchCart } = useCartContext();
+  const { appliedOffer, refetchCart, cart } = useCartContext();
+  const [downPayment, setDownPayment] = useState(0);
+  const [monthsState, setMonths] = useState(0);
+  const [proof, setProof] = useState<File | null>(null);
+  const [instError, setInstError] = useState<string>();
   const dir = useDir();
   const [isRedirectingToPayment, setIsRedirectingToPayment] = useState(false);
   const {
@@ -84,6 +89,15 @@ export default function CheckoutForm() {
       return data.data;
     },
   });
+  // global installment settings (admin-controlled)
+  const { data: installmentConfig } = useQuery({
+    queryKey: ["installment-config"],
+    queryFn: async () => {
+      const { data } = await axiosInstance<{ installments: IInstallmentConfig }>("payment-gateways");
+      return data.installments;
+    },
+  });
+  const months = monthsState || installmentConfig?.months?.[0] || 6;
   //   fetch payment methods data
   const { data: paymentMethods, isLoading: paymentMethodsIsLoading } = useQuery(
     {
@@ -107,6 +121,20 @@ export default function CheckoutForm() {
 
   const orderType = useWatch({ control, name: "type" });
   const createAccount = useWatch({ control, name: "create_account" });
+  const paymentMethod = useWatch({ control, name: "payment_method" });
+  const governorateId = useWatch({ control, name: "governorate_id" });
+  const isInstallment = paymentMethod === "installment";
+  const bankGateway = paymentMethods?.find((m) => m.driver === "bank_transfer");
+  const shippingFee =
+    orderType === "basra"
+      ? 0
+      : (governorateData?.find((g) => g.id === +(governorateId ?? 0))?.shipping_fee ?? 0);
+  const orderTotal = Math.max(0, cart.subtotal - (appliedOffer?.discount ?? 0)) + shippingFee;
+  const minDown = Math.ceil((orderTotal * (installmentConfig?.min_down_percent ?? 30)) / 100);
+  // default the down payment to the minimum until the customer edits it
+  useEffect(() => {
+    if (isInstallment && downPayment === 0 && minDown > 0) setDownPayment(minDown);
+  }, [isInstallment, minDown, downPayment]);
 
   // prefill contact details for logged-in customers
   useEffect(() => {
@@ -125,7 +153,7 @@ export default function CheckoutForm() {
   const { mutate: createOrder, isPending: isCreatingOrder } = useMutation({
     mutationKey: ["createOrder"],
     mutationFn: async (data: CreateOrderInput) => {
-      const body = {
+      const body: Record<string, unknown> = {
         type: data.type,
         payment_method: data.payment_method,
         customer_name: data.customer_name,
@@ -143,11 +171,20 @@ export default function CheckoutForm() {
               shipping_address: data.shipping_address,
             }),
       };
+      let payload: unknown = body;
+      if (data.payment_method === "installment") {
+        const fd = new FormData();
+        Object.entries({ ...body, down_payment: downPayment, installment_months: months })
+          .filter(([, v]) => v !== undefined && v !== null)
+          .forEach(([k, v]) => fd.append(k, String(v)));
+        if (proof) fd.append("payment_proof", proof);
+        payload = fd;
+      }
       const { data: res } = await axiosInstance.post<{
         success: boolean;
         message: string;
         data: IOrder;
-      }>("orders", body);
+      }>("orders", payload);
       return res;
     },
     onSuccess: async (res) => {
@@ -210,6 +247,18 @@ export default function CheckoutForm() {
   });
 
   const onSubmit: SubmitHandler<CreateOrderInput> = async (data) => {
+    if (data.payment_method === "installment") {
+      const err =
+        downPayment < minDown || downPayment >= orderTotal
+          ? t("invalidDownPayment", { percent: installmentConfig?.min_down_percent ?? 30 })
+          : !proof
+            ? t("proofRequired")
+            : proof.size > MAX_PROOF_MB * 1024 * 1024
+              ? t("proofTooLarge", { mb: MAX_PROOF_MB })
+              : undefined;
+      setInstError(err);
+      if (err) return;
+    }
     createOrder(data);
   };
 
@@ -664,11 +713,54 @@ export default function CheckoutForm() {
                     </RadioCard.ItemControl>
                   </RadioCard.Item>
                 ))}
+                {bankGateway && installmentConfig?.enabled && (
+                  <RadioCard.Item
+                    value="installment"
+                    minW={"200px"}
+                    w={"calc((100% - 40px) / 2)"}
+                    flex={"auto"}
+                    rounded={"24px"}
+                    dir={dir}
+                    data-testid="pay-installment"
+                  >
+                    <RadioCard.ItemHiddenInput />
+                    <RadioCard.ItemControl>
+                      <RadioCard.ItemContent>
+                        <HStack gap="12px">
+                          <Center minW={"48px"} h={"48px"} bg={"primary"} rounded={"12px"} color={"white"}>
+                            <Icon size={"lg"}><FaMoneyBills /></Icon>
+                          </Center>
+                          <Box>
+                            <RadioCard.ItemText fontWeight={"bold"}>{t("payInInstallments")}</RadioCard.ItemText>
+                            <RadioCard.ItemDescription fontSize={"12px"} color={"gray-2"}>
+                              {t("installmentsDescription")}
+                            </RadioCard.ItemDescription>
+                          </Box>
+                        </HStack>
+                      </RadioCard.ItemContent>
+                      <RadioCard.ItemIndicator />
+                    </RadioCard.ItemControl>
+                  </RadioCard.Item>
+                )}
               </HStack>
             </RadioCard.Root>
 
             <HStack></HStack>
           </GroupContainer>
+          {isInstallment && installmentConfig?.enabled && (
+            <InstallmentSection
+              config={installmentConfig}
+              total={orderTotal}
+              downPayment={downPayment}
+              setDownPayment={setDownPayment}
+              months={months}
+              setMonths={setMonths}
+              proof={proof}
+              setProof={setProof}
+              bank={bankGateway?.bank_details}
+              error={instError}
+            />
+          )}
         </VStack>
       </form>
     </Box>

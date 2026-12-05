@@ -22,6 +22,7 @@ import 'package:go_router/go_router.dart';
 
 import '../data/checkout_repository.dart';
 import '../providers/checkout_flow_provider.dart';
+import 'installment_section.dart';
 
 /// Checkout form: order type, personal info (+ optional account creation),
 /// branch / governorate + address, notes, payment method, order summary and
@@ -77,6 +78,25 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
     super.dispose();
   }
 
+  /// Cart total after offer + delivery fee (web `orderTotal`).
+  num _orderTotal() {
+    final cart = ref.read(cartProvider).value;
+    if (cart == null) return 0;
+    final offer = ref.read(cartProvider.notifier).appliedOffer;
+    final flow = ref.read(checkoutFlowProvider);
+    final fee = flow.type == OrderType.basra
+        ? 0
+        : (ref
+                  .read(governoratesProvider)
+                  .value
+                  ?.where((g) => g.id == flow.governorateId)
+                  .map((g) => g.shipping_fee)
+                  .firstOrNull ??
+              0);
+    return (cart.subtotal - (offer?.discount ?? 0)).clamp(0, double.infinity) +
+        fee;
+  }
+
   Future<void> _placeOrder() async {
     final notifier = ref.read(checkoutFlowProvider.notifier);
     notifier
@@ -91,7 +111,11 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
 
     final isLogged = ref.read(isLoggedInProvider);
     final form = ref.read(checkoutFlowProvider);
-    final orderId = await notifier.submit();
+    final info = ref.read(installmentInfoProvider).value;
+    final orderId = await notifier.submit(
+      installmentTotal: _orderTotal(),
+      minDownPercent: info?.minDownPercent ?? 30,
+    );
     if (!mounted) return;
     if (orderId == null) {
       final error = ref.read(checkoutFlowProvider).submitError;
@@ -418,6 +442,46 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                               ),
                             ),
                           ),
+                        if (ref.watch(installmentInfoProvider).value
+                            case final info? when info.enabled) ...[
+                          SelectableCard(
+                            selected: flow.paymentMethod == 'installment',
+                            leadingIcon: Icons.calendar_month_outlined,
+                            onTap: () {
+                              notifier.setPaymentMethod('installment');
+                              if (flow.installmentMonths == 0 &&
+                                  info.months.isNotEmpty) {
+                                notifier.setInstallmentMonths(
+                                  info.months.first,
+                                );
+                              }
+                              if (flow.downPayment == 0) {
+                                notifier.setDownPayment(
+                                  (_orderTotal() * info.minDownPercent / 100)
+                                      .ceil(),
+                                );
+                              }
+                            },
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l.payInInstallments,
+                                  style: AppTextStyles.bodyStrong,
+                                ),
+                                Text(
+                                  l.installmentsDescription,
+                                  style: AppTextStyles.caption,
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (flow.paymentMethod == 'installment')
+                            InstallmentSection(
+                              info: info,
+                              total: _orderTotal(),
+                            ),
+                        ],
                       ],
                     ),
             ),

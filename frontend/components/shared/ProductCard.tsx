@@ -25,6 +25,9 @@ import { useLocale, useTranslations } from "next-intl";
 import CurrencySymbol from "../ui/CurrencySymbol";
 import { Link } from "@/i18n/navigation";
 import { useFavContext } from "@/providers/FavProvider";
+import { useCompare } from "@/hooks/useCompare";
+import { MdCompareArrows } from "react-icons/md";
+import toast from "react-hot-toast";
 import { useCartContext } from "@/providers/CartProvider";
 import { CiHeart } from "react-icons/ci";
 import { FaHeart } from "react-icons/fa";
@@ -39,6 +42,8 @@ const ProductCard = ({ product }: Props) => {
   const { isFavorite, toggleFavorite, isToggling } = useFavContext();
   const { addItem, isAdding, targetedCartItem } = useCartContext();
   const { protectedWithAuth } = useAuthContext();
+  const compare = useCompare();
+  const inCompare = compare.has(product?.id);
   return (
     <Link
       href={`/store/${product?.id}`}
@@ -92,6 +97,29 @@ const ProductCard = ({ product }: Props) => {
           >
             <Icon size={{ base: "xs", md: "md" }} strokeWidth={"2px"}>
               {isFavorite(product?.id) ? <FaHeart /> : <CiHeart />}
+            </Icon>
+          </IconButton>
+          {/* compare button */}
+          <IconButton
+            variant="ghost"
+            aria-label={t(inCompare ? "compare.added" : "compare.add")}
+            data-testid="compare-toggle"
+            color={inCompare ? "primary" : "gray-2"}
+            position={"absolute"}
+            bottom="2"
+            left="2"
+            p={{ base: "4px" }}
+            minW={"auto"}
+            minH={"auto"}
+            h={"auto"}
+            _hover={{ color: "primary" }}
+            onClick={(e) => {
+              e.preventDefault();
+              if (!compare.toggle(product.id)) toast.error(t("compare.full"));
+            }}
+          >
+            <Icon size={{ base: "xs", md: "md" }}>
+              <MdCompareArrows />
             </Icon>
           </IconButton>
           {/* badge */}

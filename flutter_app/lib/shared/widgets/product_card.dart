@@ -9,6 +9,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/protected_action.dart';
 import '../../features/cart/providers/cart_provider.dart';
+import '../../features/compare/providers/compare_provider.dart';
 import '../../features/favorites/providers/favorites_provider.dart';
 import '../../features/product/models/product.dart';
 import '../../l10n/l10n.dart';
@@ -123,6 +124,28 @@ class ProductCard extends ConsumerWidget {
                                     .read(favoritesProvider.notifier)
                                     .toggle(product.id),
                               ),
+                            ),
+                          ),
+                          PositionedDirectional(
+                            top: 40,
+                            start: 0,
+                            child: _CompareButton(
+                              active: ref
+                                  .watch(compareProvider)
+                                  .contains(product.id),
+                              label: l10n.compareAdd,
+                              onTap: () {
+                                final ok = ref
+                                    .read(compareProvider.notifier)
+                                    .toggle(product.id);
+                                if (!ok) {
+                                  ScaffoldMessenger.of(context)
+                                    ..hideCurrentSnackBar()
+                                    ..showSnackBar(
+                                      SnackBar(content: Text(l10n.compareFull)),
+                                    );
+                                }
+                              },
                             ),
                           ),
                           PositionedDirectional(
@@ -287,6 +310,49 @@ class _FavoriteButton extends StatelessWidget {
                 color: isFavorited
                     ? AppColors.error
                     : AppColors.foregroundLight,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 32px circular compare toggle (44px tap target), under the favorite button.
+class _CompareButton extends StatelessWidget {
+  const _CompareButton({
+    required this.active,
+    required this.label,
+    required this.onTap,
+  });
+  final bool active;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkResponse(
+        radius: 22,
+        onTap: onTap,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Center(
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: active ? AppColors.primary : AppColors.card,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.compare_arrows_rounded,
+                size: 18,
+                color: AppColors.foregroundLight,
               ),
             ),
           ),

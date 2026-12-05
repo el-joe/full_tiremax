@@ -9,6 +9,7 @@
         ['can' => 'brands.view', 'route' => 'admin.brands.index', 'label' => __('messages.admin.brands'), 'icon' => 'M5 7h14l-1.5 12h-11L5 7zM9 7V5a3 3 0 016 0v2'],
         ['can' => 'categories.view', 'route' => 'admin.categories.index', 'label' => __('messages.admin.categories'), 'icon' => 'M4 6h16M4 12h16M4 18h16'],
         ['can' => 'orders.view', 'route' => 'admin.orders.index', 'label' => __('messages.admin.orders'), 'icon' => 'M9 5h6a2 2 0 012 2v12l-5-3-5 3V7a2 2 0 012-2z'],
+        ['can' => 'orders.view', 'route' => 'admin.installments.index', 'label' => __('messages.admin.installments_page.nav'), 'icon' => 'M12 8c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2m0-8V6m0 12v-2M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
         ['can' => 'bookings.view', 'route' => 'admin.bookings.index', 'label' => __('messages.admin.bookings'), 'icon' => 'M8 7V3m8 4V3M5 11h14M5 7h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2z'],
         ['can' => 'customers.view', 'route' => 'admin.customers.index', 'label' => __('messages.admin.customers'), 'icon' => 'M16 11a4 4 0 11-8 0 4 4 0 018 0zM12 14c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5z'],
         ['can' => 'branches.view', 'route' => 'admin.branches.index', 'label' => __('messages.admin.branches'), 'icon' => 'M3 21V8l9-5 9 5v13M9 21V12h6v9'],

@@ -40,8 +40,8 @@ class HomeScreen extends ConsumerWidget {
             slivers: [
               SliverToBoxAdapter(
                 child: _HomeHeader(
-                  title: l10n.homeGreeting,
-                  caption: l10n.appTitle,
+                  title: l10n.theRightTire,
+                  caption: l10n.controlStartsWith,
                   unread: unread,
                   searchHint: l10n.searchPlaceholder,
                   notificationsLabel: l10n.notifications,
@@ -139,7 +139,22 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       const SliverToBoxAdapter(child: _QuickActions()),
-      const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xl)),
+      // Website home sections (BannersGrid, Reservation, WhyUs, ContactUs).
+      const SliverToBoxAdapter(
+        child: Column(
+          children: [
+            SizedBox(height: AppSpacing.xl),
+            ServicesGridSection(),
+            SizedBox(height: AppSpacing.xl),
+            ReservationCtaSection(),
+            SizedBox(height: AppSpacing.xl),
+            WhyUsSection(),
+            SizedBox(height: AppSpacing.xl),
+            ContactInfoSection(),
+            SizedBox(height: AppSpacing.xl),
+          ],
+        ),
+      ),
     ];
   }
 }

@@ -58,6 +58,12 @@ const Header = () => {
               <DeviceMaintenanceIcon />
               {t("reservation")}
             </HeaderButton>
+            <HeaderButton
+              href={"/compare"}
+              variant={pathname === "/compare" ? "solid" : "ghost"}
+            >
+              {t("compare")}
+            </HeaderButton>
           </HStack>
           {/* search */}
           <HeaderSearch />

@@ -3577,6 +3577,576 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Placed'**
   String get orderStepPlaced;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tires, batteries & expert service'**
+  String get splashTagline;
+
+  /// No description provided for @onbTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium tires, best prices'**
+  String get onbTitle1;
+
+  /// No description provided for @onbBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse top brands and find the exact tire for your car by size or vehicle.'**
+  String get onbBody1;
+
+  /// No description provided for @onbTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Book service in minutes'**
+  String get onbTitle2;
+
+  /// No description provided for @onbBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve tire fitting and battery installation at the branch nearest to you.'**
+  String get onbBody2;
+
+  /// No description provided for @onbTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast delivery or pick-up'**
+  String get onbTitle3;
+
+  /// No description provided for @onbBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay online or in installments and track every order in real time.'**
+  String get onbBody3;
+
+  /// No description provided for @onbSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onbSkip;
+
+  /// No description provided for @onbNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onbNext;
+
+  /// No description provided for @onbGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onbGetStarted;
+
+  /// No description provided for @compareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get compareTitle;
+
+  /// No description provided for @compareEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add products to compare them side by side.'**
+  String get compareEmpty;
+
+  /// No description provided for @compareBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse products'**
+  String get compareBrowse;
+
+  /// No description provided for @compareClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get compareClear;
+
+  /// No description provided for @compareRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get compareRemove;
+
+  /// No description provided for @compareAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to compare'**
+  String get compareAdd;
+
+  /// No description provided for @compareRemoveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from compare'**
+  String get compareRemoveLabel;
+
+  /// No description provided for @compareFull.
+  ///
+  /// In en, this message translates to:
+  /// **'You can compare up to 4 products.'**
+  String get compareFull;
+
+  /// No description provided for @compareBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get compareBrand;
+
+  /// No description provided for @compareSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get compareSize;
+
+  /// No description provided for @comparePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get comparePrice;
+
+  /// No description provided for @compareLoadIndex.
+  ///
+  /// In en, this message translates to:
+  /// **'Load index'**
+  String get compareLoadIndex;
+
+  /// No description provided for @compareSpeedRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed rating'**
+  String get compareSpeedRating;
+
+  /// No description provided for @compareUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get compareUsage;
+
+  /// No description provided for @compareStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get compareStock;
+
+  /// No description provided for @compareWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get compareWarranty;
+
+  /// No description provided for @compareInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get compareInStock;
+
+  /// No description provided for @compareOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get compareOutOfStock;
+
+  /// No description provided for @payInInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in installments'**
+  String get payInInstallments;
+
+  /// No description provided for @installmentsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay a down payment now, the rest monthly'**
+  String get installmentsDescription;
+
+  /// No description provided for @installmentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment plan'**
+  String get installmentPlan;
+
+  /// No description provided for @downPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment'**
+  String get downPayment;
+
+  /// No description provided for @numberOfMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of months'**
+  String get numberOfMonths;
+
+  /// No description provided for @dueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dueToday;
+
+  /// No description provided for @proofOfDownPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof of down payment'**
+  String get proofOfDownPayment;
+
+  /// No description provided for @transferDownPaymentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer the down payment to the account below, then upload the receipt.'**
+  String get transferDownPaymentTo;
+
+  /// No description provided for @bankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank name'**
+  String get bankName;
+
+  /// No description provided for @accountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name'**
+  String get accountName;
+
+  /// No description provided for @accountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get accountNumber;
+
+  /// No description provided for @uploadProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload receipt (JPG / PNG)'**
+  String get uploadProof;
+
+  /// No description provided for @bankDetailsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank details are not available right now.'**
+  String get bankDetailsUnavailable;
+
+  /// No description provided for @proofRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload the transfer receipt'**
+  String get proofRequired;
+
+  /// No description provided for @proofTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt must be 5MB or smaller'**
+  String get proofTooLarge;
+
+  /// No description provided for @monthsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} months'**
+  String monthsCount(int count);
+
+  /// No description provided for @monthlyTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{months} × monthly'**
+  String monthlyTimes(int months);
+
+  /// No description provided for @invalidDownPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment must be at least {percent}% and less than the total'**
+  String invalidDownPayment(int percent);
+
+  /// No description provided for @minDownPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum: {amount}'**
+  String minDownPayment(String amount);
+
+  /// No description provided for @journeyChooseService.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a Service'**
+  String get journeyChooseService;
+
+  /// No description provided for @journeyChooseServiceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse our services and select the one you need.'**
+  String get journeyChooseServiceDesc;
+
+  /// No description provided for @journeySchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Your Appointment'**
+  String get journeySchedule;
+
+  /// No description provided for @journeyScheduleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the date and time that work best for you.'**
+  String get journeyScheduleDesc;
+
+  /// No description provided for @journeyVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit Our Service Center'**
+  String get journeyVisit;
+
+  /// No description provided for @journeyVisitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team will be ready to welcome you.'**
+  String get journeyVisitDesc;
+
+  /// No description provided for @journeyPickUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Up Your Vehicle'**
+  String get journeyPickUp;
+
+  /// No description provided for @journeyPickUpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect your vehicle, fully serviced and backed by our service warranty.'**
+  String get journeyPickUpDesc;
+
+  /// No description provided for @certifiedExperts.
+  ///
+  /// In en, this message translates to:
+  /// **'Certified Experts'**
+  String get certifiedExperts;
+
+  /// No description provided for @certifiedExpertsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Our internationally trained technicians deliver trusted expertise.'**
+  String get certifiedExpertsDescription;
+
+  /// No description provided for @advancedEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Equipment'**
+  String get advancedEquipment;
+
+  /// No description provided for @advancedEquipmentDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by the latest inspection technology.'**
+  String get advancedEquipmentDescription;
+
+  /// No description provided for @fastTurnaround.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast Turnaround'**
+  String get fastTurnaround;
+
+  /// No description provided for @fastTurnaroundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We value your time and complete services efficiently.'**
+  String get fastTurnaroundDescription;
+
+  /// No description provided for @serviceWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Warranty'**
+  String get serviceWarranty;
+
+  /// No description provided for @serviceWarrantyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence that extends beyond the repair.'**
+  String get serviceWarrantyDescription;
+
+  /// No description provided for @exceptionalPrecision.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptional Precision'**
+  String get exceptionalPrecision;
+
+  /// No description provided for @exceptionalPrecisionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention to every detail for outstanding results.'**
+  String get exceptionalPrecisionDescription;
+
+  /// No description provided for @testimonial1.
+  ///
+  /// In en, this message translates to:
+  /// **'The best tire service in Baghdad. Punctual appointments, highly competitive prices, and the laser wheel balancing made a noticeable difference in my driving experience.'**
+  String get testimonial1;
+
+  /// No description provided for @testimonial2.
+  ///
+  /// In en, this message translates to:
+  /// **'The warranty is truly genuine. I had a minor issue with one of the tires, and it was replaced immediately with no hassle at all. I highly recommend them.'**
+  String get testimonial2;
+
+  /// No description provided for @testimonial3.
+  ///
+  /// In en, this message translates to:
+  /// **'A very smooth purchase experience on the website. I booked an appointment and went to the branch, and my tires were installed in less than 15 minutes. Thank you, TireMax.'**
+  String get testimonial3;
+
+  /// No description provided for @testimonialName1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahmad Mohamed'**
+  String get testimonialName1;
+
+  /// No description provided for @testimonialName2.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahmad Mohamed'**
+  String get testimonialName2;
+
+  /// No description provided for @testimonialName3.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahmad Mohamed'**
+  String get testimonialName3;
+
+  /// No description provided for @testimonialCity1.
+  ///
+  /// In en, this message translates to:
+  /// **'Baghdad'**
+  String get testimonialCity1;
+
+  /// No description provided for @testimonialCity2.
+  ///
+  /// In en, this message translates to:
+  /// **'Baghdad'**
+  String get testimonialCity2;
+
+  /// No description provided for @testimonialCity3.
+  ///
+  /// In en, this message translates to:
+  /// **'Baghdad'**
+  String get testimonialCity3;
+
+  /// No description provided for @writeAReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a Review'**
+  String get writeAReview;
+
+  /// No description provided for @yourRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating'**
+  String get yourRating;
+
+  /// No description provided for @yourComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your comment'**
+  String get yourComment;
+
+  /// No description provided for @commentPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts about this product...'**
+  String get commentPlaceholder;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit review'**
+  String get submitReview;
+
+  /// No description provided for @reviewSubmittedPendingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Review submitted and pending approval'**
+  String get reviewSubmittedPendingApproval;
+
+  /// No description provided for @footerCompanyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We are committed to delivering the highest standards of quality in tire and vehicle maintenance services to our customers across Iraq, offering world-class brands and guaranteed performance.'**
+  String get footerCompanyDescription;
+
+  /// No description provided for @quickLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick links'**
+  String get quickLinks;
+
+  /// No description provided for @aboutUs.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get aboutUs;
+
+  /// No description provided for @serviceCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Service center'**
+  String get serviceCenter;
+
+  /// No description provided for @footerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Baghdad, Karrada, Al-Saadoun Street'**
+  String get footerAddress;
+
+  /// No description provided for @allRightsReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'© 2024 TiraMax Iraq. All rights reserved'**
+  String get allRightsReserved;
+
+  /// No description provided for @aboutTireMax.
+  ///
+  /// In en, this message translates to:
+  /// **'About TireMax'**
+  String get aboutTireMax;
+
+  /// No description provided for @followUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow us'**
+  String get followUs;
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get explore;
+
+  /// No description provided for @bookAtTheCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Book at the center'**
+  String get bookAtTheCenter;
+
+  /// No description provided for @compareProfileEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare products'**
+  String get compareProfileEntry;
+
+  /// No description provided for @installmentPlanMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment plan · {months} months'**
+  String installmentPlanMonths(int months);
+
+  /// No description provided for @monthlyInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly installment'**
+  String get monthlyInstallment;
+
+  /// No description provided for @viewPaymentProof.
+  ///
+  /// In en, this message translates to:
+  /// **'View payment proof'**
+  String get viewPaymentProof;
+
+  /// No description provided for @workingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Working hours'**
+  String get workingHours;
 }
 
 class _AppLocalizationsDelegate
