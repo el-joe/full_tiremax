@@ -29,7 +29,7 @@ class RolePermissionSeeder extends Seeder
 
         $role('content-manager')->syncPermissions(array_merge(
             ['dashboard.view'],
-            $mod('products', 'brands', 'categories', 'fitments', 'vehicles', 'offers', 'flash_sales'),
+            $mod('products', 'brands', 'categories', 'fitments', 'vehicles', 'offers', 'flash_sales', 'articles'),
             ['reviews.view', 'reviews.moderate'],
         ));
 

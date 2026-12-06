@@ -12,8 +12,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import React from "react";
 import TabsFilterBy from "../../shared/TabsFilterBy";
 import { Link } from "@/i18n/navigation";
+import type { PublicSettings } from "@/helpers/getPublicSettings";
 
-const HeroSection = async () => {
+const HeroSection = async ({ settings }: { settings?: PublicSettings | null }) => {
   const t = await getTranslations("home");
   const local = await getLocale();
   return (
@@ -31,6 +32,13 @@ const HeroSection = async () => {
         inset={0}
         zIndex={-1}
       >
+        {/* optional admin-controlled media (Settings → home); falls back to the default background */}
+        {settings?.hero_media_type === "video" && settings.hero_video_url && /\.(mp4|webm)(\?|$)/i.test(settings.hero_video_url) ? (
+          <video src={settings.hero_video_url} poster={settings.hero_poster ?? undefined} autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : settings?.hero_image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={settings.hero_image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : null}
         <Box
           className={`inset-0 absolute ${local === "en" ? "bg-linear-to-r" : "bg-linear-to-l"} from-black via-black/40 to-black/0`}
         />

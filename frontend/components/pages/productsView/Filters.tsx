@@ -18,6 +18,7 @@ import { useProductFilterContext } from "@/providers/ProductFilterProvider";
 import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "@/utils/axiosInstance";
 import { IBrand } from "@/types";
+import OriginYearFilters from "./OriginYearFilters";
 const maxRange = 999999;
 const Filters = ({ setDialog }: { setDialog?: (state: boolean) => void }) => {
   const t = useTranslations("store");
@@ -107,6 +108,8 @@ const Filters = ({ setDialog }: { setDialog?: (state: boolean) => void }) => {
                 { targetEndpoint: "products", filterName: "type" },
                 { targetEndpoint: "products", filterName: "search" },
                 { targetEndpoint: "products", filterName: "badge" },
+                { targetEndpoint: "products", filterName: "origin" },
+                { targetEndpoint: "products", filterName: "year" },
               ]);
               setDialog?.(false);
             }}
@@ -129,6 +132,7 @@ const Filters = ({ setDialog }: { setDialog?: (state: boolean) => void }) => {
         tabsContentProps={{ p: "0", pt: "32px" }}
         sizeTabExtra={brandSection}
       />
+      <OriginYearFilters />
       {/* price range filter */}
       <RangeSlider
         step={0.5}

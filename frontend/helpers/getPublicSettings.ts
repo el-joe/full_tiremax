@@ -12,6 +12,22 @@ export type PublicSettings = {
   whatsapp_url_fallback: string | null;
   whatsapp_button_enabled: boolean;
   social: Record<string, string | null>;
+  announcement_enabled?: boolean;
+  announcement_text?: string | null;
+  announcement_link?: string | null;
+  hero_media_type?: string | null;
+  hero_image?: string | null;
+  hero_video_url?: string | null;
+  hero_poster?: string | null;
+  about_title?: string | null;
+  about_text?: string | null;
+  about_image?: string | null;
+  google_reviews_url?: string | null;
+  expert_call_url?: string | null;
+  expert_whatsapp_url?: string | null;
+  meta_pixel_id?: string | null;
+  ga4_measurement_id?: string | null;
+  gsc_verification?: string | null;
 };
 
 export async function getPublicSettings(): Promise<PublicSettings | null> {

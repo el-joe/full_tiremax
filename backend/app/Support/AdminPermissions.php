@@ -28,6 +28,7 @@ class AdminPermissions
             'services' => $crud,
             'offers' => $crud,
             'flash_sales' => $crud,
+            'articles' => $crud,
             'reviews' => [...$crud, 'moderate'],
             'contact_messages' => ['view', 'manage', 'delete'],
             'daftra_logs' => ['view'],

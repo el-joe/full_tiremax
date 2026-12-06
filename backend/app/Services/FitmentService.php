@@ -16,7 +16,14 @@ class FitmentService
         $excluded = $vehicle->fitments()->where('is_excluded', true)->pluck('product_id');
 
         $q = Product::active()
-            ->whereHas('fitments', fn($qb) => $qb->where('vehicle_id', $vehicle->id)->where('is_excluded', false))
+            ->where(fn($w) => $w
+                ->whereHas('fitments', fn($qb) => $qb->where('vehicle_id', $vehicle->id)->where('is_excluded', false))
+                ->orWhereHas('tireSpec', fn($ts) => $ts->whereExists(fn($e) => $e->select(DB::raw(1))
+                    ->from('vehicle_tire_sizes as vts')
+                    ->where('vts.vehicle_id', $vehicle->id)
+                    ->whereColumn('vts.width', 'tire_specs.width')
+                    ->whereColumn('vts.aspect_ratio', 'tire_specs.aspect_ratio')
+                    ->whereColumn('vts.rim_diameter', 'tire_specs.rim_diameter'))))
             ->whereNotIn('id', $excluded)
             ->with(['brand', 'brand.translations', 'images', 'badges', 'tireSpec', 'batterySpec', 'translations']);
 

@@ -68,6 +68,9 @@ Route::prefix('v1')->group(function () {
         Route::get('fitments/by-size', [FitmentController::class, 'bySize']);
 
         Route::get('reviews/{product}', [ReviewController::class, 'index']);
+        Route::get('site-reviews', [\App\Http\Controllers\Api\SiteReviewController::class, 'index']);
+        Route::get('articles', [\App\Http\Controllers\Api\ArticleController::class, 'index']);
+        Route::get('articles/{slug}', [\App\Http\Controllers\Api\ArticleController::class, 'show']);
     });
 
     // Guest-capable (customer JWT OR X-Guest-Token) ---------------------

@@ -7,6 +7,8 @@ export interface IHomeResponse {
   best_sellers: IProduct[];
   new_arrivals: IProduct[];
   offers: IProduct[];
+  top_sellers?: IProduct[];
+  hot_offers?: IProduct[];
   brands: IBrand[];
   governorates: IGovernorate[];
 }

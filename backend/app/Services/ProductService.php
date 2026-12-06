@@ -61,8 +61,13 @@ class ProductService
         }
 
         if (!empty($filters['search'])) {
-            $term = $filters['search'];
-            $q->whereHas('translations', fn($qb) => $qb->where('name', 'like', "%{$term}%"));
+            $term = trim($filters['search']);
+            if ($size = \App\Support\TireSize::parse($term)) {
+                // a full size typed in the search box ("205/55R16") matches the tire spec
+                $q->whereHas('tireSpec', fn($qb) => $qb->where($size));
+            } else {
+                $q->whereHas('translations', fn($qb) => $qb->where('name', 'like', "%{$term}%"));
+            }
         }
 
         // Tire size filter
@@ -72,11 +77,26 @@ class ProductService
             }
         }
 
+        // Country of origin (brand country) and production year
+        if (!empty($filters['origin'])) {
+            $q->whereHas('brand', fn($qb) => $qb->whereIn('country', (array) $filters['origin']));
+        }
+        if (!empty($filters['year'])) {
+            $q->where('manufacture_year', (int) $filters['year']);
+        }
+
         if (!empty($filters['vehicle_id'])) {
             $vehicleId = (int) $filters['vehicle_id'];
-            $q->whereHas('fitments', fn($qb) => $qb
-                ->where('vehicle_id', $vehicleId)
-                ->where('is_excluded', false));
+            // explicit fitment rows OR any product whose tire size is registered on the vehicle
+            $q->where(fn($w) => $w
+                ->whereHas('fitments', fn($qb) => $qb->where('vehicle_id', $vehicleId)->where('is_excluded', false))
+                ->orWhereHas('tireSpec', fn($ts) => $ts->whereExists(fn($e) => $e->select(DB::raw(1))
+                    ->from('vehicle_tire_sizes as vts')
+                    ->where('vts.vehicle_id', $vehicleId)
+                    ->whereColumn('vts.width', 'tire_specs.width')
+                    ->whereColumn('vts.aspect_ratio', 'tire_specs.aspect_ratio')
+                    ->whereColumn('vts.rim_diameter', 'tire_specs.rim_diameter'))))
+                ->whereDoesntHave('fitments', fn($qb) => $qb->where('vehicle_id', $vehicleId)->where('is_excluded', true));
         }
 
         $sort = $filters['sort'] ?? 'sort_order';

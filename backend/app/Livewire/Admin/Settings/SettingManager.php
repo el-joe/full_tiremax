@@ -37,7 +37,8 @@ class SettingManager extends Component
 
         foreach ($settings as $setting) {
             $this->form[$setting->id] = [
-                'value' => $setting->value,
+                // bool settings are stored as '0'/'1' strings; '0' would otherwise render as a checked box
+                'value' => $setting->cast === 'bool' ? filter_var($setting->value, FILTER_VALIDATE_BOOLEAN) : $setting->value,
                 'ar' => optional($setting->translate('ar'))->value ?? '',
                 'en' => optional($setting->translate('en'))->value ?? '',
             ];

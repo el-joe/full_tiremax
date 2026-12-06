@@ -47,6 +47,11 @@ class Vehicle extends Model implements TranslatableContract
         );
     }
 
+    public function tireSizes(): HasMany
+    {
+        return $this->hasMany(VehicleTireSize::class);
+    }
+
     public function fitments(): HasMany
     {
         return $this->hasMany(Fitment::class);

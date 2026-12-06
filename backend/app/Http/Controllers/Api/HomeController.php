@@ -43,7 +43,18 @@ class HomeController extends Controller
             ->limit(8)
             ->get();
 
+        $w = ['brand', 'brand.translations', 'images', 'badges', 'tireSpec', 'translations', 'activeFlashSale'];
+        // New sections: best sellers (admin badge first, then real sales) and hot offers with countdowns
+        $topSellers = Product::active()->with($w)
+            ->orderByRaw('(select count(*) from product_badges pb where pb.product_id = products.id and pb.badge = ?) desc', [Product::BADGE_BEST_SELLER])
+            ->orderByDesc('real_sales_count')->orderBy('sort_order')->limit(8)->get();
+        $hotOffers = Product::active()->with($w)
+            ->where(fn($q) => $q->whereNotNull('sale_price')->orWhereHas('activeFlashSale'))
+            ->orderByDesc('id')->limit(8)->get();
+
         return ApiResponse::success([
+            'top_sellers' => ProductResource::collection($topSellers),
+            'hot_offers' => ProductResource::collection($hotOffers),
             'featured' => ProductResource::collection($featured),
             'best_sellers' => ProductResource::collection($bestSellers),
             'new_arrivals' => ProductResource::collection($newArrivals),

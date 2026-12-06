@@ -11,6 +11,10 @@ class PublicSettings
     private const LOCALES = ['ar', 'en'];
     private const PLAIN = ['site_email', 'site_phone', 'whatsapp_number'];
     private const TRANSLATED = ['site_name', 'site_tagline', 'address', 'whatsapp_default_message'];
+    private const HOME_PLAIN = ['announcement_link', 'hero_media_type', 'hero_video_url', 'expert_phone', 'google_reviews_url'];
+    private const HOME_TR = ['announcement_text', 'about_title', 'about_text'];
+    private const HOME_IMG = ['hero_image', 'hero_poster', 'about_image'];
+    private const TRACKING = ['meta_pixel_id', 'ga4_measurement_id', 'gsc_verification']; // never meta_capi_token
     private const SOCIAL = ['instagram', 'facebook', 'tiktok', 'snapchat', 'youtube'];
 
     public static function get(string $locale): array
@@ -30,8 +34,8 @@ class PublicSettings
     private static function build(string $locale): array
     {
         $rows = Setting::with('translations')
-            ->whereIn('key', array_merge(self::PLAIN, self::TRANSLATED, self::SOCIAL, ['whatsapp_button_enabled']))
-            ->whereIn('group', ['general', 'social'])
+            ->whereIn('key', array_merge(self::PLAIN, self::TRANSLATED, self::SOCIAL, self::HOME_PLAIN, self::HOME_TR, self::HOME_IMG, self::TRACKING, ['whatsapp_button_enabled', 'announcement_enabled']))
+            ->whereIn('group', ['general', 'social', 'home', 'tracking'])
             ->get()->keyBy('key');
 
         $val = fn (string $k) => $rows->get($k)?->getTypedValue($locale);
@@ -50,6 +54,18 @@ class PublicSettings
         $out['whatsapp_url'] = $digits ? 'https://wa.me/' . $digits . ($msg !== '' ? '?text=' . rawurlencode($msg) : '') : null;
         $out['whatsapp_url_fallback'] = $digits ? 'https://api.whatsapp.com/send?phone=' . $digits . ($msg !== '' ? '&text=' . rawurlencode($msg) : '') : null;
         $out['whatsapp_button_enabled'] = (bool) ($val('whatsapp_button_enabled') ?? true);
+
+        foreach (array_merge(self::HOME_PLAIN, self::HOME_TR, self::TRACKING) as $k) {
+            $out[$k] = $val($k) ?: null;
+        }
+        foreach (self::HOME_IMG as $k) {
+            $v = $val($k);
+            $out[$k] = $v ? asset('storage/' . $v) : null;
+        }
+        $out['announcement_enabled'] = (bool) $val('announcement_enabled');
+        $expert = Phone::normalize($out['expert_phone'] ?: ($out['whatsapp_number'] ?: $out['site_phone']));
+        $out['expert_call_url'] = $expert ? 'tel:+' . $expert : null;
+        $out['expert_whatsapp_url'] = $expert ? 'https://wa.me/' . $expert : null;
 
         return $out;
     }

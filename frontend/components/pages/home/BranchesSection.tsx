@@ -1,0 +1,50 @@
+import Container from "@/components/ui/Container";
+import { IBranch } from "@/types";
+import axiosInstance from "@/utils/axiosInstance";
+import { Box, Heading, Link as CLink, Text, VStack } from "@chakra-ui/react";
+import { getTranslations } from "next-intl/server";
+
+const hhmm = (s: string | null) => (s ? s.slice(0, 5) : "");
+
+const BranchesSection = async () => {
+  const t = await getTranslations("newHome");
+  let branches: IBranch[] = [];
+  try {
+    branches = (await axiosInstance<{ data: IBranch[] }>("branches")).data.data;
+  } catch {}
+  if (!branches.length) return null;
+  return (
+    <Container roundedTop="0" data-testid="branches-section">
+      <Heading as="h2" fontWeight="700" fontSize={{ base: "18px", md: "36px" }} mb={{ base: "16px", md: "32px" }}>{t("ourBranches")}</Heading>
+      <Box display="grid" gridTemplateColumns={{ base: "1fr", md: "repeat(2,1fr)", xl: "repeat(3,1fr)" }} gap="20px">
+        {branches.map((b) => {
+          const open = b.schedules?.find((s) => !s.is_closed && s.opens_at);
+          return (
+            <VStack key={b.id} align="stretch" border="1px solid #E4E4E7" rounded="24px" overflow="hidden" gap="0">
+              {b.latitude && b.longitude && (
+                <iframe
+                  title={b.name} loading="lazy" width="100%" height="160" style={{ border: 0 }}
+                  src={`https://www.google.com/maps?q=${b.latitude},${b.longitude}&z=15&output=embed`}
+                />
+              )}
+              <VStack align="start" p="16px" gap="6px">
+                <Text fontWeight="bold" fontSize="18px">{b.name}</Text>
+                <Text fontSize="14px" color="gray.600">{b.address}</Text>
+                {b.phone && <CLink href={`tel:${b.phone}`} dir="ltr" fontSize="14px">{b.phone}</CLink>}
+                {open && <Text fontSize="13px">{t("openNow")}: {hhmm(open.opens_at)} - {hhmm(open.closes_at)}</Text>}
+                {b.description && <Text fontSize="13px" color="gray.600" lineClamp={2}>{b.description}</Text>}
+                {b.latitude && b.longitude && (
+                  <CLink href={`https://www.google.com/maps?q=${b.latitude},${b.longitude}`} target="_blank" rel="noopener noreferrer" color="primary" fontWeight="bold" fontSize="14px">
+                    {t("viewMap")}
+                  </CLink>
+                )}
+              </VStack>
+            </VStack>
+          );
+        })}
+      </Box>
+    </Container>
+  );
+};
+
+export default BranchesSection;

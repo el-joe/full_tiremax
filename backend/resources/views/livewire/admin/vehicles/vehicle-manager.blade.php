@@ -65,9 +65,11 @@
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.make') }}</label>
                         <x-admin.select wire:model.live="form.vehicle_make_id" :options="$makes->map(fn($mk) => ['value' => $mk->id, 'label' => $mk->name])->all()" placeholder="—" />
+                        @error('form.vehicle_make_id') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.model') }}</label>
                         <x-admin.select wire:model="form.vehicle_model_id" :options="$models->map(fn($md) => ['value' => $md->id, 'label' => $md->name])->all()" placeholder="—" />
+                        @error('form.vehicle_model_id') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.year_from') }}</label><input type="number"
                             wire:model="form.year_from"
@@ -80,6 +82,11 @@
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.trim_en') }}</label><input
                             wire:model="form.translations.en.trim"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
+                    <div class="sm:col-span-2"><label class="text-xs text-stone-400">{{ __('messages.admin.tire_sizes') }}</label><input
+                            wire:model="form.tire_sizes" placeholder="205/55R16, 225/45R17"
+                            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm" dir="ltr">
+                        <p class="text-[11px] text-stone-500 mt-1">{{ __('messages.admin.tire_sizes_hint') }}</p>
+                        @error('form.tire_sizes') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror</div>
                     <label class="flex items-center gap-2 mt-6"><input type="checkbox" wire:model="form.is_active"
                             class="rounded bg-stone-800 text-yellow-500"> {{ __('messages.admin.active') }}</label>
                 </div>

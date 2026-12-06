@@ -43,6 +43,7 @@ class VehicleManager extends Component
         'year_from' => null,
         'year_to' => null,
         'is_active' => true,
+        'tire_sizes' => '',
         'translations' => ['ar' => ['trim' => ''], 'en' => ['trim' => '']],
     ];
 
@@ -53,6 +54,7 @@ class VehicleManager extends Component
             'form.vehicle_model_id' => ['required', 'integer', 'exists:vehicle_models,id'],
             'form.year_from' => ['nullable', 'integer', 'min:1980', 'max:2099'],
             'form.year_to' => ['nullable', 'integer', 'min:1980', 'max:2099'],
+            'form.tire_sizes' => ['nullable', 'string', 'max:500'],
         ];
     }
 
@@ -70,14 +72,15 @@ class VehicleManager extends Component
     public function edit(int $id): void
     {
         $this->authorizePermission('vehicles.update');
-        $v = Vehicle::with('translations')->findOrFail($id);
+        $v = Vehicle::with(['translations', 'tireSizes', 'model'])->findOrFail($id);
         $this->editingId = $id;
         $this->form = [
-            'vehicle_make_id' => $v->vehicle_make_id,
+            'vehicle_make_id' => $v->model?->vehicle_make_id, // vehicles has no make column; derive it from the model
             'vehicle_model_id' => $v->vehicle_model_id,
             'year_from' => $v->year_from,
             'year_to' => $v->year_to,
             'is_active' => $v->is_active,
+            'tire_sizes' => $v->tireSizes->map(fn ($t) => "{$t->width}/{$t->aspect_ratio}R{$t->rim_diameter}")->implode(', '),
             'translations' => [
                 'ar' => ['trim' => optional($v->translate('ar'))->trim ?? ''],
                 'en' => ['trim' => optional($v->translate('en'))->trim ?? ''],
@@ -102,6 +105,9 @@ class VehicleManager extends Component
             $v->translateOrNew($locale)->fill($tr);
         }
         $v->save();
+        // tire sizes this vehicle takes ("205/55R16, 225/45R17") – drives the by-vehicle product filter
+        $v->tireSizes()->delete();
+        $v->tireSizes()->createMany(\App\Support\TireSize::parseMany($this->form['tire_sizes'] ?? ''));
         $this->showForm = false;
         $this->editingId = null;
         $this->dispatch('toast', icon: 'success', title: __('messages.success'));

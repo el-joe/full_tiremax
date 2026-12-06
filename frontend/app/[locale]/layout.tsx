@@ -38,6 +38,9 @@ const almarai = Almarai({
   variable: "--font-almarai",
   subsets: ["latin"],
 });
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import ExpertChatButton from "@/components/shared/ExpertChatButton";
+import TrackingScripts from "@/components/shared/TrackingScripts";
 
 export const metadata: Metadata = {
   title: {
@@ -80,10 +83,13 @@ export default async function RootLayout({
                           position="bottom-right"
                           toastOptions={{ duration: 6000 }}
                         />
+                        <AnnouncementBar settings={settings} />
                         <Header />
                         <main className="md:pt-26">{children}</main>
                         <Footer settings={settings} />
                         <WhatsappFloatingButton settings={settings} />
+                        <ExpertChatButton settings={settings} />
+                        <TrackingScripts settings={settings} />
                         {/* dialogs */}
                         <AuthDialog />
                       </ProductFilterProvider>

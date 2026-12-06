@@ -5,21 +5,42 @@ import RecommendedOffersSection from "@/components/pages/home/RecommendedOffersS
 import RecommendedSection from "@/components/pages/home/RecommendedSection";
 import ReservationSection from "@/components/pages/home/ReservationSection";
 import WhyUsSection from "@/components/pages/home/WhyUsSection";
+import BrandsStrip from "@/components/pages/home/BrandsStrip";
+import InstallmentBanner from "@/components/pages/home/InstallmentBanner";
+import AboutSection from "@/components/pages/home/AboutSection";
+import HotOffersSection from "@/components/pages/home/HotOffersSection";
+import BestSellersSection from "@/components/pages/home/BestSellersSection";
+import ServicesShowcase from "@/components/pages/home/ServicesShowcase";
+import BranchesSection from "@/components/pages/home/BranchesSection";
+import ReviewsSection from "@/components/pages/home/ReviewsSection";
+import ArticlesSection from "@/components/pages/home/ArticlesSection";
+import { getPublicSettings } from "@/helpers/getPublicSettings";
 import { IHomeResponse } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
 
 export default async function Home() {
   const endpoint = "home";
   const { data } = await axiosInstance<{ data: IHomeResponse }>(endpoint);
+  const settings = await getPublicSettings();
   return (
     <>
-      <HeroSection />
+      <HeroSection settings={settings} />
       {/* Recommended Tires for You section */}
       <RecommendedSection data={data.data.featured} />
       <BannersGridSection />
       <ReservationSection />
       <RecommendedOffersSection data={data.data.offers} />
       <WhyUsSection />
+      {/* new sections */}
+      <BrandsStrip brands={data.data.brands} />
+      <InstallmentBanner />
+      <AboutSection settings={settings} />
+      <HotOffersSection data={data.data.hot_offers} />
+      <BestSellersSection data={data.data.top_sellers} />
+      <ServicesShowcase />
+      <BranchesSection />
+      <ReviewsSection settings={settings} />
+      <ArticlesSection />
       <ContactUsSection />
     </>
   );
