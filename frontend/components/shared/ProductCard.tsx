@@ -26,7 +26,7 @@ import CurrencySymbol from "../ui/CurrencySymbol";
 import { Link } from "@/i18n/navigation";
 import { useFavContext } from "@/providers/FavProvider";
 import { useCompare } from "@/hooks/useCompare";
-import { MdCompareArrows } from "react-icons/md";
+import { MdCompareArrows, MdCheck } from "react-icons/md";
 import toast from "react-hot-toast";
 import { useCartContext } from "@/providers/CartProvider";
 import { CiHeart } from "react-icons/ci";
@@ -64,28 +64,33 @@ const ProductCard = ({ product }: Props) => {
         overflow="hidden"
         bg={"#F9F9F9"}
         rounded={{ base: "12px", md: "19px", xl: "26px", "2xl": "32px" }}
-        p={{ base: "9px", md: "14px", xl: "19px", "2xl": "24px" }}
+        p="0"
         border="none"
         className="shadow-[0px_8px_10px_-6px_rgba(26,28,28,0.05)]"
         h={"full"}
       >
         <Box
-          p={{ base: "6px", md: "9px", xl: "12px", "2xl": "16px" }}
+          p="0"
           bg={"#EEEEEE"}
-          rounded={{ base: "6px", md: "12px", xl: "16px" }}
-          h={{ base: "106px", md: "160px", "2xl": "249px" }}
+          overflow="hidden"
+          h={{ base: "120px", md: "170px", "2xl": "249px" }}
           position={"relative"}
         >
           {/* favorite button */}
           <IconButton
-            variant="ghost"
+            variant="plain"
             color={"primary"}
-            fontWeight={"bold"}
             position={"absolute"}
+            zIndex={2}
             top="2"
             left="2"
-            _hover={{ color: "white" }}
-            p={{ base: "4px" }}
+            bg="whiteAlpha.900"
+            backdropFilter="blur(6px)"
+            rounded="full"
+            boxShadow="0 2px 8px rgba(0,0,0,0.15)"
+            transition="all 0.2s"
+            _hover={{ bg: "primary", color: "white", transform: "scale(1.08)" }}
+            p={{ base: "5px", md: "7px" }}
             minW={"auto"}
             minH={"auto"}
             loading={isToggling}
@@ -101,25 +106,41 @@ const ProductCard = ({ product }: Props) => {
           </IconButton>
           {/* compare button */}
           <IconButton
-            variant="ghost"
+            variant="plain"
             aria-label={t(inCompare ? "compare.added" : "compare.add")}
             data-testid="compare-toggle"
-            color={inCompare ? "primary" : "gray-2"}
+            color={inCompare ? "white" : "gray.700"}
             position={"absolute"}
-            bottom="2"
+            zIndex={2}
+            top={{ base: "34px", md: "46px" }}
             left="2"
-            p={{ base: "4px" }}
+            bg={inCompare ? "primary" : "whiteAlpha.900"}
+            backdropFilter="blur(6px)"
+            rounded="full"
+            boxShadow={
+              inCompare
+                ? "0 0 0 3px rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.25)"
+                : "0 2px 8px rgba(0,0,0,0.15)"
+            }
+            transition="all 0.2s"
+            key={inCompare ? "on" : "off"}
+            animation={inCompare ? "compare-pop 0.35s ease-out" : undefined}
+            p={{ base: "5px", md: "7px" }}
             minW={"auto"}
             minH={"auto"}
             h={"auto"}
-            _hover={{ color: "primary" }}
+            _hover={{ bg: "primary", color: "white", transform: "scale(1.08)" }}
             onClick={(e) => {
               e.preventDefault();
-              if (!compare.toggle(product.id)) toast.error(t("compare.full"));
+              if (!compare.toggle(product.id)) {
+                toast.error(t("compare.full"));
+                return;
+              }
+              if (!inCompare) toast.success(t("compare.addedToast"));
             }}
           >
             <Icon size={{ base: "xs", md: "md" }}>
-              <MdCompareArrows />
+              {inCompare ? <MdCheck /> : <MdCompareArrows />}
             </Icon>
           </IconButton>
           {/* badge */}
@@ -130,14 +151,15 @@ const ProductCard = ({ product }: Props) => {
             src={product?.images[0]?.url || "/images/product-image.jpg"}
             alt={product?.name}
             w={"full"}
+            h={"full"}
             objectFit={"cover"}
           />
         </Box>
         <Card.Body
           gap="8px"
           alignItems={"start"}
-          p="0"
-          pt={{ base: "12px", md: "16px", xl: "20px", "2xl": "24px" }}
+          px={{ base: "9px", md: "14px", xl: "19px", "2xl": "24px" }}
+          pt={{ base: "10px", md: "14px", xl: "18px", "2xl": "22px" }}
         >
           <Badge
             size={{ base: "xs", md: "sm", xl: "md" }}
@@ -215,8 +237,9 @@ const ProductCard = ({ product }: Props) => {
         <Card.Footer
           gap="2"
           justifyContent={"space-between"}
-          p="0"
-          pt={{ base: "6px", md: "12px", xl: "20px" }}
+          px={{ base: "9px", md: "14px", xl: "19px", "2xl": "24px" }}
+          pb={{ base: "9px", md: "14px", xl: "19px", "2xl": "24px" }}
+          pt={{ base: "6px", md: "12px", xl: "16px" }}
         >
           <VStack alignItems="start" gap="0">
             <Text
@@ -273,8 +296,9 @@ type badgeProps = {
 const CustomBadge = ({ content }: badgeProps) => {
   const baseStyle = {
     position: "absolute",
-    top: 0,
-    right: 0,
+    top: 2,
+    right: 2,
+    zIndex: 2,
     color: "white",
     fontSize: { base: "7px", md: "10px" },
     fontWeight: "800",

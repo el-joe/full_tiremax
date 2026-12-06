@@ -708,6 +708,7 @@
         "clear": "Clear all",
         "add": "Add to compare",
         "added": "Remove from compare",
+        "addedToast": "Added to compare",
         "full": "You can compare up to 4 products."
     },
   "newHome": {

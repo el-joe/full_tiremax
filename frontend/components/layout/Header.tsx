@@ -1,6 +1,6 @@
 "use client";
 import type { ButtonProps } from "@chakra-ui/react";
-import { Box, Button, Container, HStack } from "@chakra-ui/react";
+import { Badge, Box, Button, Container, HStack } from "@chakra-ui/react";
 import React from "react";
 import { CarIcon, DeviceMaintenanceIcon, SpannerIcon } from "../Icons";
 import Logo from "../shared/Logo";
@@ -14,12 +14,14 @@ import { FaRegUserCircle } from "react-icons/fa";
 import { LuBellDot } from "react-icons/lu";
 import { FiShoppingCart } from "react-icons/fi";
 import HeaderSearch from "./HeaderSearch";
+import { useCompare } from "@/hooks/useCompare";
 
 const Header = () => {
   const t = useTranslations("header");
   const pathname = usePathname();
   const toggleLang = useToggleLang();
   const { unreadCount } = useNotifications();
+  const { ids: compareIds } = useCompare();
   return (
     <header>
       <Container pt={{ base: "16px", xl: "30px", "2xl": "40px" }}>
@@ -63,6 +65,22 @@ const Header = () => {
               variant={pathname === "/compare" ? "solid" : "ghost"}
             >
               {t("compare")}
+              {compareIds.length > 0 && (
+                <Badge
+                  bg={pathname === "/compare" ? "white" : "primary"}
+                  color={pathname === "/compare" ? "primary" : "white"}
+                  rounded="full"
+                  minW="20px"
+                  h="20px"
+                  px="6px"
+                  justifyContent="center"
+                  fontSize="11px"
+                  fontWeight="bold"
+                  data-testid="compare-count"
+                >
+                  {compareIds.length}
+                </Badge>
+              )}
             </HeaderButton>
           </HStack>
           {/* search */}
