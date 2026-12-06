@@ -5,6 +5,7 @@ import RecommendedOffersSection from "@/components/pages/home/RecommendedOffersS
 import RecommendedSection from "@/components/pages/home/RecommendedSection";
 import ReservationSection from "@/components/pages/home/ReservationSection";
 import WhyUsSection from "@/components/pages/home/WhyUsSection";
+import WhyTiremaxPoints from "@/components/pages/home/WhyTiremaxPoints";
 import BrandsStrip from "@/components/pages/home/BrandsStrip";
 import InstallmentBanner from "@/components/pages/home/InstallmentBanner";
 import AboutSection from "@/components/pages/home/AboutSection";
@@ -32,6 +33,7 @@ export default async function Home() {
       <RecommendedOffersSection data={data.data.offers} />
       <WhyUsSection />
       {/* new sections */}
+      <WhyTiremaxPoints />
       <BrandsStrip brands={data.data.brands} />
       <InstallmentBanner />
       <AboutSection settings={settings} />

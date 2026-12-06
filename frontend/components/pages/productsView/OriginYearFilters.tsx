@@ -36,7 +36,7 @@ const OriginYearFilters = () => {
   return (
     <HStack w="full" gap="12px" alignItems="start" data-testid="origin-year-filters">
       {origins.length > 0 && field(t("origin"), "origin", origins as string[])}
-      {field(t("year"), "year", years)}
+      {field(t("year"), "production_year", years)}
     </HStack>
   );
 };

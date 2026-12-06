@@ -81,8 +81,8 @@ class ProductService
         if (!empty($filters['origin'])) {
             $q->whereHas('brand', fn($qb) => $qb->whereIn('country', (array) $filters['origin']));
         }
-        if (!empty($filters['year'])) {
-            $q->where('manufacture_year', (int) $filters['year']);
+        if (!empty($filters['production_year'])) {
+            $q->where('manufacture_year', (int) $filters['production_year']);
         }
 
         if (!empty($filters['vehicle_id'])) {

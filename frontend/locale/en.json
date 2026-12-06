@@ -684,6 +684,9 @@
     "redirectingToPayment": "Redirecting to payment...",
     "noProductsAvailable": "No products available",
     "compare": {
+    "origin": "Country of origin",
+    "productionYear": "Production year",
+    "agency": "agency",
         "title": "Compare products",
         "subtitle": "Compare up to 4 products side by side",
         "empty": "You haven't added any products to compare yet.",
@@ -708,6 +711,7 @@
         "full": "You can compare up to 4 products."
     },
   "newHome": {
+    "why": {"title": "What makes Tire Max different", "quality": {"title": "Product quality", "text": "Original tires and batteries from trusted global brands."}, "prices": {"title": "Competitive prices", "text": "Fair prices, real discounts and installment options."}, "warranty": {"title": "Real warranty", "text": "Manufacturer and agency warranty on every product."}, "equipment": {"title": "American equipment", "text": "Fitting and balancing with the latest American machines."}, "install": {"title": "Free fitting & balancing", "text": "Professional installation and free wheel balancing."}, "afterSales": {"title": "After-sales service", "text": "We stay with you after the purchase for checks and support."}},
     "brandsTitle": "Our brands",
     "installTitle": "Buy now, pay in installments",
     "installDesc": "Split your purchase over {months} months. Calculate your monthly payment below.",

@@ -52,7 +52,15 @@ export default function CompareTable() {
     { label: t("speedRating"), value: (p) => p.tire_spec?.speed_rating ?? "-" },
     { label: t("usage"), value: (p) => p.tire_spec?.usage_type ?? "-" },
     { label: t("stock"), value: (p) => (p.in_stock ? t("inStock") : t("outOfStock")) },
-    { label: t("warranty"), value: (p) => p.manufacturer_warranty_months ? `${p.manufacturer_warranty_months} ${t("months")}` : "-" },
+    { label: t("origin"), value: (p) => p.brand?.country || "-" },
+    { label: t("productionYear"), value: (p) => p.manufacture_year ?? "-" },
+    {
+      label: t("warranty"),
+      // manufacturer warranty first, else the agency warranty
+      value: (p) => (p.manufacturer_warranty_months || p.agency_warranty_months)
+        ? `${p.manufacturer_warranty_months || p.agency_warranty_months} ${t("months")}${!p.manufacturer_warranty_months ? ` (${t("agency")})` : ""}`
+        : "-",
+    },
   ];
 
   return (

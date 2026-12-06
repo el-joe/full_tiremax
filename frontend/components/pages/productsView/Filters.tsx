@@ -109,7 +109,7 @@ const Filters = ({ setDialog }: { setDialog?: (state: boolean) => void }) => {
                 { targetEndpoint: "products", filterName: "search" },
                 { targetEndpoint: "products", filterName: "badge" },
                 { targetEndpoint: "products", filterName: "origin" },
-                { targetEndpoint: "products", filterName: "year" },
+                { targetEndpoint: "products", filterName: "production_year" },
               ]);
               setDialog?.(false);
             }}

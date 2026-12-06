@@ -19,7 +19,7 @@ class SendMetaPurchaseEvent
         $o = $e->order;
         $hash = fn (?string $v) => $v ? hash('sha256', mb_strtolower(trim($v))) : null;
         try {
-            Http::timeout(3)->post("https://graph.facebook.com/v19.0/{$pixel}/events?access_token={$token}", ['data' => [[
+            $res = Http::timeout(3)->post("https://graph.facebook.com/v19.0/{$pixel}/events?access_token={$token}", ['data' => [[
                 'event_name' => 'Purchase',
                 'event_time' => now()->timestamp,
                 'event_id' => 'order-' . $o->id, // lets Meta dedupe against the browser pixel
@@ -27,6 +27,9 @@ class SendMetaPurchaseEvent
                 'user_data' => array_filter(['ph' => $hash(preg_replace('/\D/', '', (string) $o->customer_phone)), 'em' => $hash($o->customer_email)]),
                 'custom_data' => ['currency' => 'IQD', 'value' => (float) $o->total],
             ]]]);
+            if ($res->failed()) {
+                \Illuminate\Support\Facades\Log::warning('Meta CAPI rejected Purchase event', ['order_id' => $o->id, 'status' => $res->status(), 'body' => mb_substr($res->body(), 0, 300)]);
+            }
         } catch (\Throwable $ex) {
             report($ex); // tracking must never break checkout
         }
