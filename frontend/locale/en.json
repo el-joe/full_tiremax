@@ -15,8 +15,20 @@
         "notifications": "Notifications",
         "profile": "Profile",
         "favorites": "Favorites",
-        "compare": "Compare"
-    },
+        "compare": "Compare",
+    "brands": "Brands",
+    "offers": "Offers",
+    "installCenters": "Fitting centers",
+    "aboutUs": "About us",
+    "contactUs": "Contact us",
+    "login": "Login / Register",
+    "allBrands": "All brands",
+    "shopByBrand": "Shop by brand",
+    "menu": "Menu",
+    "close": "Close",
+    "tiresOf": "{name} tires",
+    "deliveryAll": "Delivery to all Iraqi governorates"
+  },
     "footer": {
         "footerCompanyDescription": "We are committed to delivering the highest standards of quality in tire and vehicle maintenance services to our customers across Iraq, offering world-class brands and guaranteed performance.",
         "quickLinks": "Quick links",
@@ -751,5 +763,7 @@
     "any": "Any",
     "searchSizeHint": "Tip: type the full size, e.g. 205/55R16",
     "reviewsCount": "{count} reviews"
-  }
+  },
+  "productCard": {"year": "Year", "warranty": "Warranty", "years": "{n, plural, one {# year} other {# years}}", "months": "{n} months", "pattern": "Pattern", "perTire": "per tire", "perItem": "per item", "setPrice": "Set of {n}", "installments": "or {n} monthly payments × {amount}", "addToCart": "Add to cart", "addToCartShort": "Add to cart", "buyNow": "Buy now", "compare": "Compare", "inCompare": "✓ Comparing", "increase": "Increase quantity", "decrease": "Decrease quantity", "quantity": "Quantity", "addFav": "Add to favorites", "outOfStock": "Out of stock"},
+  "aboutPage": {"metaTitle": "About us", "home": "Home", "title": "About us", "tagline": "TireMax — your trusted partner for tires, batteries and fitting services in Iraq", "storyTitle": "Our story", "statYears": "Years of experience", "statBrands": "Brands", "statCustomers": "Happy customers", "statGovernorates": "Governorates served", "visionTitle": "Our vision", "visionText": "To be the first destination for vehicle care in Iraq.", "qualityTitle": "Quality & warranty", "qualityText": "Genuine products with agency warranty and after-sales care.", "expertsTitle": "Fitting experts", "expertsText": "Trained technicians and modern American equipment for precise fitting.", "ctaTitle": "Ready to equip your car?", "shop": "Shop tires", "book": "Book an appointment"}
 }

@@ -11,8 +11,9 @@ import {
 } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
 import React from "react";
+import type { PublicSettings } from "@/helpers/getPublicSettings";
 
-const BannersGridSection = async () => {
+const BannersGridSection = async ({ settings }: { settings?: PublicSettings | null }) => {
   const t = await getTranslations("home");
   return (
     <Container>
@@ -44,7 +45,7 @@ const BannersGridSection = async () => {
               h={"258px"}
             >
               <Image
-                src={"/images/maintenanceServicesBg.jpg"}
+                src={settings?.service_image_maintenance || "/images/maintenanceServicesBg.jpg"}
                 alt="bg"
                 objectFit={"cover"}
                 position="absolute"
@@ -70,7 +71,7 @@ const BannersGridSection = async () => {
             minH={"185px"}
           >
             <Image
-              src={"/images/bookAtTheCenterBg.jpg"}
+              src={settings?.service_image_booking || "/images/bookAtTheCenterBg.jpg"}
               alt="bg"
               objectFit={"cover"}
               position="absolute"
@@ -102,7 +103,7 @@ const BannersGridSection = async () => {
               minH={"185px"}
             >
               <Image
-                src={"/images/battaryInstallationBg.jpg"}
+                src={settings?.service_image_battery || "/images/battaryInstallationBg.jpg"}
                 alt="bg"
                 objectFit={"cover"}
                 position="absolute"
@@ -126,7 +127,7 @@ const BannersGridSection = async () => {
               minH={"185px"}
             >
               <Image
-                src={"/images/tireInstallationBg.jpg"}
+                src={settings?.service_image_tire || "/images/tireInstallationBg.jpg"}
                 alt="bg"
                 objectFit={"cover"}
                 position="absolute"

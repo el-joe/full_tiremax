@@ -9,12 +9,16 @@ use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class BrandManager extends Component
 {
     use \App\Livewire\Concerns\AuthorizesAdmin;
 
-    use WithCrudList;
+    use WithCrudList, WithFileUploads;
+
+    public $logoFile = null;
+    public $bannerFile = null;
 
     #[Url(as: 'active', keep: false)]
     public string $activeFilter = '';
@@ -29,6 +33,7 @@ class BrandManager extends Component
         'slug' => '',
         'country' => '',
         'logo' => '',
+        'card_banner' => '',
         'is_active' => true,
         'sort_order' => 0,
         'translations' => ['ar' => ['name' => '', 'description' => ''], 'en' => ['name' => '', 'description' => '']],
@@ -42,13 +47,15 @@ class BrandManager extends Component
             'form.country' => ['nullable', 'string', 'max:60'],
             'form.is_active' => ['boolean'],
             'form.sort_order' => ['integer', 'min:0'],
+            'logoFile' => ['nullable', 'image', 'max:2048'],
+            'bannerFile' => ['nullable', 'image', 'max:2048'],
         ];
     }
 
     public function openCreate(): void
     {
         $this->authorizePermission('brands.create');
-        $this->reset('form', 'editingId');
+        $this->reset('form', 'editingId', 'logoFile', 'bannerFile');
         $this->form['translations'] = ['ar' => ['name' => '', 'description' => ''], 'en' => ['name' => '', 'description' => '']];
         $this->form['is_active'] = true;
         $this->showForm = true;
@@ -63,6 +70,7 @@ class BrandManager extends Component
             'slug' => $brand->slug,
             'country' => $brand->country,
             'logo' => $brand->logo,
+            'card_banner' => $brand->card_banner,
             'is_active' => $brand->is_active,
             'sort_order' => $brand->sort_order,
             'translations' => [
@@ -70,7 +78,16 @@ class BrandManager extends Component
                 'en' => ['name' => optional($brand->translate('en'))->name ?? '', 'description' => optional($brand->translate('en'))->description ?? ''],
             ],
         ];
+        $this->reset('logoFile', 'bannerFile');
         $this->showForm = true;
+    }
+
+    public function removeImage(string $field): void
+    {
+        $this->authorizePermission('brands.update');
+        if (in_array($field, ['logo', 'card_banner'], true)) {
+            $this->form[$field] = '';
+        }
     }
 
     public function save(): void
@@ -86,7 +103,8 @@ class BrandManager extends Component
         $brand->fill([
             'slug' => $slug,
             'country' => $this->form['country'],
-            'logo' => $this->form['logo'],
+            'logo' => $this->logoFile ? $this->logoFile->store('brands', 'public') : ($this->form['logo'] ?: null),
+            'card_banner' => $this->bannerFile ? $this->bannerFile->store('brands', 'public') : ($this->form['card_banner'] ?: null),
             'is_active' => $this->form['is_active'],
             'sort_order' => (int) $this->form['sort_order'],
         ])->save();

@@ -43,6 +43,7 @@ export interface Brand {
   name: string;
   description: string | null;
   logo: string | null;
+  card_banner?: string | null;
   country: string;
   is_active: boolean;
 }

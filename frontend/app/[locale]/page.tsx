@@ -8,7 +8,6 @@ import WhyUsSection from "@/components/pages/home/WhyUsSection";
 import WhyTiremaxPoints from "@/components/pages/home/WhyTiremaxPoints";
 import BrandsStrip from "@/components/pages/home/BrandsStrip";
 import InstallmentBanner from "@/components/pages/home/InstallmentBanner";
-import AboutSection from "@/components/pages/home/AboutSection";
 import HotOffersSection from "@/components/pages/home/HotOffersSection";
 import BestSellersSection from "@/components/pages/home/BestSellersSection";
 import ServicesShowcase from "@/components/pages/home/ServicesShowcase";
@@ -28,15 +27,14 @@ export default async function Home() {
       <HeroSection settings={settings} />
       {/* Recommended Tires for You section */}
       <RecommendedSection data={data.data.featured} />
-      <BannersGridSection />
+      <BannersGridSection settings={settings} />
       <ReservationSection />
       <RecommendedOffersSection data={data.data.offers} />
-      <WhyUsSection />
+      <WhyUsSection settings={settings} />
       {/* new sections */}
       <WhyTiremaxPoints />
       <BrandsStrip brands={data.data.brands} />
       <InstallmentBanner />
-      <AboutSection settings={settings} />
       <HotOffersSection data={data.data.hot_offers} />
       <BestSellersSection data={data.data.top_sellers} />
       <ServicesShowcase />

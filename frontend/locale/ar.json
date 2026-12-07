@@ -15,8 +15,20 @@
         "notifications": "الإشعارات",
         "profile": "الملف الشخصي",
         "favorites": "المفضلة",
-        "compare": "مقارنة"
-    },
+        "compare": "مقارنة",
+    "brands": "العلامات التجارية",
+    "offers": "العروض",
+    "installCenters": "مراكز التركيب",
+    "aboutUs": "من نحن",
+    "contactUs": "تواصل معنا",
+    "login": "دخول / تسجيل",
+    "allBrands": "كل العلامات",
+    "shopByBrand": "تسوّق حسب العلامة التجارية",
+    "menu": "القائمة",
+    "close": "إغلاق",
+    "tiresOf": "إطارات {name}",
+    "deliveryAll": "توصيل لجميع محافظات العراق"
+  },
     "footer": {
         "footerCompanyDescription": "نحن ملتزمون بتقديم أعلى مستويات الجودة في خدمات الإطارات وصيانة السيارات لعملائنا في العراق، مع ماركات عالمية وأداء مضمون.",
         "quickLinks": "روابط سريعة",
@@ -751,5 +763,7 @@
     "any": "الكل",
     "searchSizeHint": "نصيحة: اكتب المقاس كاملاً مثل 205/55R16",
     "reviewsCount": "{count} تقييم"
-  }
+  },
+  "productCard": {"year": "سنة الصنع", "warranty": "الضمان", "years": "{n, plural, one {سنة} two {سنتان} few {# سنوات} other {# سنة}}", "months": "{n} شهر", "pattern": "النقشة", "perTire": "للإطار الواحد", "perItem": "للقطعة", "setPrice": "سعر {n} إطارات", "installments": "أو {n} أقساط شهرية × {amount}", "addToCart": "أضف إلى السلة", "addToCartShort": "أضف للسلة", "buyNow": "اشترِ الآن", "compare": "قارن", "inCompare": "✓ في المقارنة", "increase": "زيادة الكمية", "decrease": "إنقاص الكمية", "quantity": "الكمية", "addFav": "أضف للمفضلة", "outOfStock": "غير متوفر"},
+  "aboutPage": {"metaTitle": "من نحن", "home": "الرئيسية", "title": "من نحن", "tagline": "تاير ماكس — شريكك الموثوق للإطارات والبطاريات وخدمات التركيب في العراق", "storyTitle": "قصتنا", "statYears": "سنوات خبرة", "statBrands": "علامة تجارية", "statCustomers": "عميل سعيد", "statGovernorates": "محافظة نخدمها", "visionTitle": "رؤيتنا", "visionText": "أن نكون الوجهة الأولى للعناية بالمركبة في العراق.", "qualityTitle": "الجودة والضمان", "qualityText": "منتجات أصلية بضمان الوكيل وخدمة ما بعد البيع.", "expertsTitle": "خبراء التركيب", "expertsText": "فنيون مدربون وأجهزة أمريكية حديثة لتركيب دقيق.", "ctaTitle": "جاهز لتجهيز سيارتك؟", "shop": "تسوّق الإطارات", "book": "احجز موعد"}
 }

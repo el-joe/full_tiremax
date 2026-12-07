@@ -107,6 +107,26 @@
                         <input type="number" wire:model="form.sort_order"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
                     </div>
+                    @foreach (['logo' => 'logoFile', 'card_banner' => 'bannerFile'] as $field => $file)
+                        <div class="sm:col-span-2">
+                            <label class="text-xs text-stone-400">{{ __('messages.admin.brand_' . $field) }}</label>
+                            <div class="mt-1 flex items-start gap-4">
+                                @if ($this->{$file})
+                                    <img src="{{ $this->{$file}->temporaryUrl() }}" class="h-16 max-w-[240px] rounded-lg object-contain bg-white border border-stone-700">
+                                @elseif (!empty($form[$field]))
+                                    <div class="relative">
+                                        <img src="{{ asset('storage/' . $form[$field]) }}" class="h-16 max-w-[240px] rounded-lg object-contain bg-white border border-stone-700">
+                                        <button type="button" wire:click="removeImage('{{ $field }}')" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs leading-none">×</button>
+                                    </div>
+                                @endif
+                                <div class="flex-1">
+                                    <input type="file" wire:model="{{ $file }}" accept="image/*" class="w-full text-xs text-stone-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-stone-700 file:text-stone-200 file:text-xs hover:file:bg-stone-600 cursor-pointer">
+                                    <p class="text-xs text-stone-500 mt-1">{{ __('messages.admin.brand_' . $field . '_help') }}</p>
+                                    @error($file) <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
                     <label class="flex items-center gap-2 mt-6">
                         <input type="checkbox" wire:model="form.is_active"
                             class="rounded bg-stone-800 border-stone-700 text-yellow-500">

@@ -1,174 +1,365 @@
 "use client";
-import type { ButtonProps } from "@chakra-ui/react";
-import { Box, Button, Container, HStack } from "@chakra-ui/react";
-import React from "react";
-import { CarIcon, DeviceMaintenanceIcon, SpannerIcon } from "../Icons";
+import {
+  Box,
+  Container,
+  Drawer,
+  Flex,
+  HStack,
+  Image,
+  Portal,
+  SimpleGrid,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
+import React, { useState } from "react";
 import Logo from "../shared/Logo";
-import { Link, usePathname } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import useToggleLang from "@/hooks/useToggleLang";
 import { useNotifications } from "@/hooks/useNotifications";
-import { Tooltip } from "../ui/tooltip";
-import { CiHeart } from "react-icons/ci";
-import { FaRegUserCircle } from "react-icons/fa";
-import { LuBellDot } from "react-icons/lu";
-import { FiShoppingCart } from "react-icons/fi";
+import { useCartContext } from "@/providers/CartProvider";
+import { useAuthContext } from "@/providers/AuthProvider";
+import CurrencySymbol from "../ui/CurrencySymbol";
 import HeaderSearch from "./HeaderSearch";
+import type { PublicSettings } from "@/helpers/getPublicSettings";
+import type { IBrand } from "@/types";
+import {
+  LuBell,
+  LuChevronDown,
+  LuGlobe,
+  LuHeart,
+  LuMail,
+  LuMenu,
+  LuPhone,
+  LuSearch,
+  LuShoppingCart,
+  LuTruck,
+  LuUser,
+  LuX,
+} from "react-icons/lu";
+import { FaFacebookF, FaInstagram, FaSnapchat, FaTiktok, FaYoutube } from "react-icons/fa6";
 
-const Header = () => {
+const SOCIAL_ICONS: Record<string, React.ElementType> = {
+  instagram: FaInstagram,
+  facebook: FaFacebookF,
+  tiktok: FaTiktok,
+  snapchat: FaSnapchat,
+  youtube: FaYoutube,
+};
+
+const NAV = [
+  { href: "/offers", key: "offers" },
+  { href: "/store", key: "store" },
+  { href: "/services", key: "services" },
+  { href: "/services/reservation", key: "installCenters" },
+  { href: "/compare", key: "compare" },
+  { href: "/about-us", key: "aboutUs" },
+  { href: "/contact", key: "contactUs" },
+] as const;
+
+export const brandHref = (b: IBrand) => `/store?filter_products_brand_id=${b.id}`;
+
+type Props = { settings: PublicSettings | null; brands: IBrand[] };
+
+const Header = ({ settings, brands }: Props) => {
   const t = useTranslations("header");
   const pathname = usePathname();
   const toggleLang = useToggleLang();
   const { unreadCount } = useNotifications();
+  const { cart, totalQuantity } = useCartContext();
+  const { isLogged, protectedWithAuth } = useAuthContext();
+  const router = useRouter();
+  const locale = useLocale();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const social = Object.entries(settings?.social ?? {}).filter(([k, v]) => v && SOCIAL_ICONS[k]);
+  const openAccount = () => protectedWithAuth(() => router.push("/profile"));
+
   return (
     <header>
-      <Container pt={{ base: "16px", xl: "30px", "2xl": "40px" }}>
-        <HStack
-          justify={"center"}
-          mb={{ base: "16px", xl: "30px", "2xl": "40px" }}
-          gap={{ base: "8px", sm: "12px", xl: "20px" }}
-          flexWrap={{ base: "wrap" }}
-        >
-          <Logo />
-          <HStack gap={{ base: "2px", xl: "8px" }}>
-            <HeaderButton
-              href={"/"}
-              variant={pathname === "/" ? "solid" : "ghost"}
-            >
-              {t("home")}
-            </HeaderButton>
-            <HeaderButton
-              href={"/store"}
-              variant={pathname === "/store" ? "solid" : "ghost"}
-            >
-              <CarIcon />
-              {t("store")}
-            </HeaderButton>
-            <HeaderButton
-              href={"/services"}
-              variant={pathname === "/services" ? "solid" : "ghost"}
-            >
-              <SpannerIcon />
-              {t("services")}
-            </HeaderButton>
-            <HeaderButton
-              href={"/services/reservation"}
-              variant={pathname === "/services/reservation" ? "solid" : "ghost"}
-            >
-              <DeviceMaintenanceIcon />
-              {t("reservation")}
-            </HeaderButton>
-            <HeaderButton
-              href={"/compare"}
-              variant={pathname === "/compare" ? "solid" : "ghost"}
-            >
-              {t("compare")}
-            </HeaderButton>
-          </HStack>
-          {/* search */}
-          <HeaderSearch />
-          {/* icon buttons */}
-          <HStack
-            gap={"8px"}
-            justify={"space-evenly"}
-            w={{ base: "90%", md: "auto" }}
-            position={{ base: "fixed", md: "static" }}
-            bottom={2}
-            rounded={{ base: "full", md: "0" }}
-            shadow={"xl"}
-            zIndex={"10"}
-            py={{ base: "12px" }}
-            bg={{ base: "white", md: "none" }}
-          >
-            <Tooltip content={t("toggleLang")}>
-              <HeaderButton onClick={toggleLang}>{t("locale")}</HeaderButton>
-            </Tooltip>
-            <Tooltip content={t("cart")}>
-              <HeaderButton href={"/cart"}>
-                <FiShoppingCart />
-              </HeaderButton>
-            </Tooltip>
-            <Tooltip content={t("notifications")}>
-              <HeaderButton href={"/notifications"} position={"relative"}>
-                <LuBellDot />
-                {unreadCount > 0 && (
-                  <Box
-                    position={"absolute"}
-                    top={"0"}
-                    right={"0"}
-                    bg={"red"}
-                    color={"white"}
-                    fontSize={"10px"}
-                    lineHeight={1}
-                    minW={"16px"}
-                    h={"16px"}
-                    px={"3px"}
-                    rounded={"full"}
-                    display={"flex"}
-                    alignItems={"center"}
-                    justifyContent={"center"}
-                  >
-                    {unreadCount > 99 ? "99+" : unreadCount}
+      {/* ── top info bar (tablet+) ── */}
+      <Box bg="#161616" color="#D4D4D8" fontSize="13px" display={{ base: "none", md: "block" }} data-testid="top-bar">
+        <Container>
+          <Flex h="40px" align="center" justify="space-between" gap="24px">
+            <HStack gap="28px">
+              {settings?.site_email && (
+                <HStack as="a" gap="8px" {...{ href: `mailto:${settings.site_email}` }} _hover={{ color: "primary" }}>
+                  <Box color="primary"><LuMail /></Box>
+                  <Text>{settings.site_email}</Text>
+                </HStack>
+              )}
+              {settings?.site_phone && (
+                <HStack as="a" gap="8px" {...{ href: `tel:${settings.site_phone}` }} _hover={{ color: "primary" }}>
+                  <Box color="primary"><LuPhone /></Box>
+                  <Text dir="ltr">{settings.site_phone}</Text>
+                </HStack>
+              )}
+              <HStack gap="8px" display={{ base: "none", lg: "flex" }} color="#A1A1AA">
+                <Box color="primary"><LuTruck /></Box>
+                <Text>{t("deliveryAll")}</Text>
+              </HStack>
+            </HStack>
+            <HStack gap="16px">
+              {social.map(([k, url]) => {
+                const I = SOCIAL_ICONS[k];
+                return (
+                  <Box as="a" key={k} {...{ href: url!, target: "_blank", rel: "noopener noreferrer" }} aria-label={k} _hover={{ color: "primary" }}>
+                    <I />
                   </Box>
-                )}
-              </HeaderButton>
-            </Tooltip>
-            <Tooltip content={t("profile")}>
-              <HeaderButton href={"/profile"}>
-                <FaRegUserCircle />
-              </HeaderButton>
-            </Tooltip>
-            <Tooltip content={t("favorites")}>
-              <HeaderButton href={"/favorites"}>
-                <CiHeart strokeWidth={"2px"} />
-              </HeaderButton>
-            </Tooltip>
-            <HeaderButton href={"/services/reservation"}>
-              {t("bookNow")}
-            </HeaderButton>
-          </HStack>
-        </HStack>
-      </Container>
+                );
+              })}
+              <HStack as="button" onClick={toggleLang} gap="6px" bg="#262626" px="10px" h="24px" rounded="full" fontWeight="bold" color="white" aria-label={t("toggleLang")}>
+                <Box color="primary"><LuGlobe /></Box>
+                {t("locale")}
+              </HStack>
+            </HStack>
+          </Flex>
+        </Container>
+      </Box>
+
+      {/* ── main nav ── */}
+      <Box bg="black" color="white" position="relative" data-testid="main-nav">
+        <Container>
+          <Flex h={{ base: "64px", md: "84px" }} align="center" gap={{ base: "8px", xl: "24px" }}>
+            {/* menu button (below xl) */}
+            <NavIconButton display={{ base: "flex", xl: "none" }} label={t("menu")} onClick={() => setMenuOpen(true)}>
+              <LuMenu />
+            </NavIconButton>
+            <Logo />
+
+            {/* desktop links */}
+            <HStack as="nav" gap={{ xl: "18px", "2xl": "26px" }} display={{ base: "none", xl: "flex" }} fontWeight="bold" fontSize={{ xl: "14px", "2xl": "15px" }} flexShrink={0}>
+              {/* brands mega menu: hover or keyboard focus opens it */}
+              <Box css={{ "&:hover > .mega, &:focus-within > .mega": { display: "block" } }}>
+                <HStack as="button" gap="4px" color="primary" h="84px" aria-haspopup="true">
+                  {t("brands")} <LuChevronDown />
+                </HStack>
+                <Box className="mega" display="none" position="absolute" insetX="0" top="100%" zIndex={20} bg="white" color="black" shadow="2xl" data-testid="brands-menu">
+                  <Container py="28px">
+                    <HStack justify="space-between" mb="20px">
+                      <Text fontSize="20px" fontWeight="800">{t("shopByBrand")}</Text>
+                      <Link href="/store">
+                        <Text as="span" display="inline-block" bg="black" color="primary" rounded="full" px="16px" py="8px" fontSize="14px" fontWeight="bold">
+                          {t("allBrands")}
+                        </Text>
+                      </Link>
+                    </HStack>
+                    <SimpleGrid columns={{ xl: 6, "2xl": 8 }} gap="14px" maxH="60vh" overflowY="auto">
+                      {brands.map((b) => <BrandTile key={b.id} brand={b} />)}
+                    </SimpleGrid>
+                  </Container>
+                </Box>
+              </Box>
+              {NAV.map((n) => (
+                <Link key={n.href} href={n.href}>
+                  <Text as="span" color={pathname === n.href ? "primary" : "white"} _hover={{ color: "primary" }}>
+                    {t(n.key)}
+                  </Text>
+                </Link>
+              ))}
+            </HStack>
+
+            {/* search: inline on desktop, toggled row on small screens */}
+            <Box flex="1" display={{ base: "none", xl: "block" }} color="black">
+              <HeaderSearch />
+            </Box>
+            <Box flex="1" display={{ base: "block", xl: "none" }} />
+
+            <HStack gap="8px">
+              <NavIconButton display={{ base: "flex", xl: "none" }} label={t("search")} onClick={() => setSearchOpen((v) => !v)}>
+                <LuSearch />
+              </NavIconButton>
+              <NavIconButton display={{ base: "none", md: "flex" }} label={t("favorites")} href="/favorites">
+                <LuHeart />
+              </NavIconButton>
+              <NavIconButton display={{ base: "none", md: "flex" }} label={t("notifications")} href="/notifications" badge={unreadCount}>
+                <LuBell />
+              </NavIconButton>
+              {/* cart: count + total */}
+              <Link href="/cart" aria-label={t("cart")} data-testid="header-cart">
+                <HStack bg="#1C1C1C" h="40px" px={{ base: "10px", md: "14px" }} rounded="full" gap="8px" position="relative" _hover={{ bg: "#262626" }}>
+                  <Box position="relative" fontSize="20px">
+                    <LuShoppingCart />
+                    <Badge n={totalQuantity} />
+                  </Box>
+                  <Text display={{ base: "none", md: "block" }} fontSize="13px" fontWeight="bold" whiteSpace="nowrap">
+                    {(cart?.subtotal ?? 0).toLocaleString()} <CurrencySymbol />
+                  </Text>
+                </HStack>
+              </Link>
+              <HStack
+                as="button"
+                onClick={openAccount}
+                display={{ base: "none", md: "flex" }}
+                bg="primary"
+                color="black"
+                h="40px"
+                px="16px"
+                rounded="full"
+                fontWeight="bold"
+                fontSize="14px"
+                gap="8px"
+                whiteSpace="nowrap"
+              >
+                <LuUser />
+                {isLogged ? t("profile") : t("login")}
+              </HStack>
+            </HStack>
+          </Flex>
+          {searchOpen && (
+            <Box pb="12px" display={{ xl: "none" }} color="black">
+              <HeaderSearch />
+            </Box>
+          )}
+        </Container>
+      </Box>
+
+      {/* ── mobile / tablet drawer ── */}
+      <Drawer.Root open={menuOpen} onOpenChange={(e) => setMenuOpen(e.open)} placement={locale === "ar" ? "end" : "start"}>
+        <Portal>
+          <Drawer.Backdrop />
+          <Drawer.Positioner>
+            <Drawer.Content bg="black" color="white" maxW="360px" dir={locale === "ar" ? "rtl" : "ltr"}>
+              <Drawer.Header bg="#161616" display="flex" justifyContent="space-between" alignItems="center">
+                <Logo />
+                <Drawer.CloseTrigger asChild position="static">
+                  <NavIconButton label={t("close")}>
+                    <LuX />
+                  </NavIconButton>
+                </Drawer.CloseTrigger>
+              </Drawer.Header>
+              <Drawer.Body py="16px" onClick={(e) => (e.target as HTMLElement).closest("a") && setMenuOpen(false)}>
+                <Box as="details" mb="8px" rounded="12px" bg="#1C1C1C" css={{ "& > summary::-webkit-details-marker": { display: "none" } }}>
+                  <Box as="summary" display="flex" cursor="pointer" listStyle="none" alignItems="center" justifyContent="space-between" p="12px" fontWeight="bold" color="primary">
+                    {t("brands")} <LuChevronDown />
+                  </Box>
+                  <SimpleGrid columns={3} gap="8px" p="8px">
+                    {brands.map((b) => <BrandTile key={b.id} brand={b} dark />)}
+                  </SimpleGrid>
+                </Box>
+                <VStack align="stretch" gap="2px">
+                  {NAV.map((n) => (
+                    <DrawerLink key={n.href} href={n.href}>{t(n.key)}</DrawerLink>
+                  ))}
+                  <DrawerLink href="/favorites"><LuHeart /> {t("favorites")}</DrawerLink>
+                  <DrawerLink href="/notifications"><LuBell /> {t("notifications")}{unreadCount > 0 && ` (${unreadCount})`}</DrawerLink>
+                </VStack>
+              </Drawer.Body>
+              <Drawer.Footer flexDirection="column" gap="10px" alignItems="stretch">
+                <HStack as="button" onClick={() => { setMenuOpen(false); openAccount(); }} justify="center" bg="primary" color="black" h="48px" rounded="full" fontWeight="bold">
+                  <LuUser /> {isLogged ? t("profile") : t("login")}
+                </HStack>
+                <HStack justify="center" gap="16px" color="#D4D4D8">
+                  {social.map(([k, url]) => {
+                    const I = SOCIAL_ICONS[k];
+                    return <a key={k} href={url!} target="_blank" rel="noopener noreferrer" aria-label={k}><I /></a>;
+                  })}
+                  <Box as="button" onClick={toggleLang} fontWeight="bold">{t("locale")}</Box>
+                </HStack>
+              </Drawer.Footer>
+            </Drawer.Content>
+          </Drawer.Positioner>
+        </Portal>
+      </Drawer.Root>
     </header>
   );
 };
 
 export default Header;
 
-type THeaderButtonProps = ButtonProps & {
-  children: React.ReactNode;
-  href?: string;
-};
+const DrawerLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <Link href={href}>
+    <HStack gap="8px" p="12px" rounded="12px" fontWeight="bold" _hover={{ bg: "#1C1C1C" }}>
+      {children}
+    </HStack>
+  </Link>
+);
 
-const HeaderButton = ({ children, href, ...props }: THeaderButtonProps) => {
-  if (href) {
-    return (
-      <Link href={href}>
-        <Button
-          rounded={"4xl"}
-          gap={{ base: "1px", md: "4px" }}
-          {...props}
-          px={{ base: "4px", xl: "5px", "2xl": "14px" }}
-          py={{ base: "2px", md: "8px" }}
-          h={{ base: "auto", md: "32px" }}
-          fontSize={{ base: "12px", xl: "14px", "2xl": "16px" }}
-        >
-          {children}
-        </Button>
-      </Link>
-    );
-  }
-  return (
-    <Button
-      rounded={"4xl"}
-      gap={{ base: "1px", md: "4px" }}
-      {...props}
-      px={{ base: "4px", xl: "5px", "2xl": "14px" }}
-      py={{ base: "2px", md: "8px" }}
-      h={{ base: "auto", md: "32px" }}
-      fontSize={{ base: "12px", xl: "14px", "2xl": "16px" }}
+const Badge = ({ n }: { n: number }) =>
+  n > 0 ? (
+    <Box
+      position="absolute"
+      top="-8px"
+      insetEnd="-10px"
+      bg="primary"
+      color="black"
+      fontSize="10px"
+      fontWeight="800"
+      lineHeight={1}
+      minW="17px"
+      h="17px"
+      px="3px"
+      rounded="full"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+    >
+      {n > 99 ? "99+" : n}
+    </Box>
+  ) : null;
+
+type NavIconButtonProps = React.ComponentProps<typeof Box> & { label: string; href?: string; badge?: number };
+
+const NavIconButton = ({ label, href, badge = 0, children, ...rest }: NavIconButtonProps) => {
+  const inner = (
+    <Box
+      as={href ? "span" : "button"}
+      aria-label={href ? undefined : label}
+      w="40px"
+      h="40px"
+      rounded="full"
+      bg="#1C1C1C"
+      color="white"
+      fontSize="20px"
+      alignItems="center"
+      justifyContent="center"
+      position="relative"
+      flexShrink={0}
+      _hover={{ bg: "#262626" }}
+      display="flex"
+      {...rest}
     >
       {children}
-    </Button>
+      <Badge n={badge} />
+    </Box>
+  );
+  return href ? (
+    <Link href={href} aria-label={label} className="contents">
+      {inner}
+    </Link>
+  ) : (
+    inner
+  );
+};
+
+const BrandTile = ({ brand, dark }: { brand: IBrand; dark?: boolean }) => {
+  const t = useTranslations("header");
+  return (
+    <Link href={brandHref(brand)} aria-label={t("tiresOf", { name: brand.name })}>
+      <VStack
+        gap="6px"
+        bg={dark ? "#262626" : "#F4F4F5"}
+        rounded="14px"
+        p="10px"
+        h="full"
+        transition="transform .15s"
+        _hover={{ transform: "translateY(-2px)", bg: dark ? "#333" : "#EEEEEE" }}
+      >
+        <Box h={{ base: "32px", md: "40px" }} display="flex" alignItems="center">
+          {brand.logo ? (
+            <Image src={brand.logo} alt="" maxH="full" maxW="80px" objectFit="contain" loading="lazy" />
+          ) : (
+            <Text fontWeight="800" fontSize="13px">{brand.name}</Text>
+          )}
+        </Box>
+        {/* drawer tiles are small: the logo/name is enough */}
+        {!(dark && !brand.logo) && (
+          <Text fontSize="12px" fontWeight="bold" textAlign="center" lineClamp={1}>
+            {dark ? brand.name : t("tiresOf", { name: brand.name })}
+          </Text>
+        )}
+      </VStack>
+    </Link>
   );
 };
