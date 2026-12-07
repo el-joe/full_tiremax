@@ -59,6 +59,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('vehicles', VehicleManager::class)->name('vehicles.index')->middleware('can:vehicles.view');
 
         Route::get('products', ProductManager::class)->name('products.index')->middleware('can:products.view');
+        Route::get('products/import', \App\Livewire\Admin\Products\ProductImport::class)->name('products.import')->middleware('can:products.import');
         Route::get('products/create', ProductForm::class)->name('products.create')->middleware('can:products.create');
         Route::get('products/{productId}/edit', ProductForm::class)->name('products.edit')->middleware('can:products.update');
 

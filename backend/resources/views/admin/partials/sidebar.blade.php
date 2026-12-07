@@ -29,6 +29,7 @@
         ['can' => 'admins.view', 'route' => 'admin.admins.index', 'label' => __('messages.admin.admins'), 'icon' => 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 20c0-4 4-6 8-6s8 2 8 6'],
         ['can' => 'roles.view', 'route' => 'admin.roles.index', 'label' => __('messages.admin.roles'), 'icon' => 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z'],
         ['can' => 'audit_logs.view', 'route' => 'admin.audit-logs.index', 'label' => __('messages.admin.audit_logs'), 'icon' => 'M9 12h6M9 16h6M7 3h7l5 5v13H7z'],
+        ['can' => 'products.import', 'route' => 'admin.products.import', 'label' => __('messages.admin.import.nav'), 'icon' => 'M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4'],
         ['can' => 'tire_specs.view', 'route' => 'admin.tire-specs.index', 'params' => ['type' => 'width'], 'key' => 'tire-specs.width', 'label' => __('messages.admin.tire_specs.titles.width'), 'icon' => 'M3 12h18M7 8l-4 4 4 4m10-8l4 4-4 4'],
         ['can' => 'tire_specs.view', 'route' => 'admin.tire-specs.index', 'params' => ['type' => 'aspect_ratio'], 'key' => 'tire-specs.aspect_ratio', 'label' => __('messages.admin.tire_specs.titles.aspect_ratio'), 'icon' => 'M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4'],
         ['can' => 'tire_specs.view', 'route' => 'admin.tire-specs.index', 'params' => ['type' => 'rim_diameter'], 'key' => 'tire-specs.rim_diameter', 'label' => __('messages.admin.tire_specs.titles.rim_diameter'), 'icon' => 'M12 21a9 9 0 100-18 9 9 0 000 18zm0-6a3 3 0 100-6 3 3 0 000 6z'],
@@ -58,7 +59,7 @@
     // sidebar sections (each a dropdown); a section holding the current page starts open
     $sections = [
         ['key' => 'catalog', 'icon' => 'M20 7L12 3 4 7m16 0l-8 4m8-4v10l-8 4m0-14L4 7m8 4v10m0-10L4 7v10l8 4',
-            'routes' => ['admin.products.index', 'admin.brands.index', 'admin.categories.index', 'admin.fitments.index']],
+            'routes' => ['admin.products.index', 'admin.products.import', 'admin.brands.index', 'admin.categories.index', 'admin.fitments.index']],
         ['key' => 'vehicles', 'icon' => 'M3 13l2-7h14l2 7M5 13h14v6H5v-6zM7 17h.01M17 17h.01',
             'routes' => ['admin.vehicles.index', 'admin.vehicle-makes.index', 'admin.vehicle-models.index']],
         ['key' => 'tire_specs', 'icon' => 'M12 21a9 9 0 100-18 9 9 0 000 18zm0-6a3 3 0 100-6 3 3 0 000 6z',
