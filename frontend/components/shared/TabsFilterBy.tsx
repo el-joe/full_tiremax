@@ -54,9 +54,10 @@ const TabsFilterBy = ({
   const searchParams = useSearchParams();
   const { setFilter } = useProductFilterContext();
   const [tab, setTab] = useState<TSearchTab>(
-    searchParams.get(SEARCH_TAB_PARAM) === SEARCH_TAB_QUERY.foundBySize
-      ? "foundBySize"
-      : "foundByVehicle",
+    // "search by size" is active on load unless the link asks for vehicle
+    searchParams.get(SEARCH_TAB_PARAM) === SEARCH_TAB_QUERY.foundByVehicle
+      ? "foundByVehicle"
+      : "foundBySize",
   );
   return (
     <Tabs.Root

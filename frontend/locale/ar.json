@@ -123,8 +123,8 @@
         "messageMustBeLessThan5000Characters": "يجب ألا تزيد الرسالة عن 5000 حرف",
         "aspectRatio": "نسبة الارتفاع",
         "selectAspectRatio": "اختر نسبة الارتفاع",
-        "rimDiameter": "قطر الجنط",
-        "selectRimDiameter": "اختر قطر الجنط"
+        "rimDiameter": "قياس الويل",
+        "selectRimDiameter": "اختر قياس الويل"
     },
     "store": {
         "store": "كتالوج المنتجات",
