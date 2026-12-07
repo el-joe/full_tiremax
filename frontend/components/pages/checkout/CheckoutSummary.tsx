@@ -59,15 +59,15 @@ const CheckoutSummary = () => {
                 >
                   {item.product.name}
                 </Heading>
-                <Text
-                  mt="auto"
-                  fontSize={"16px"}
-                  fontWeight={"bold"}
-                  textAlign={"end"}
-                >
-                  {item.product.effective_price.toLocaleString()}
-                  <CurrencySymbol />
-                </Text>
+                <HStack mt="auto" justify={"space-between"}>
+                  <Text fontSize={"14px"} color={"gray-2"} data-testid="checkout-item-qty">
+                    {item.quantity} × {item.unit_price.toLocaleString()}
+                  </Text>
+                  <Text fontSize={"16px"} fontWeight={"bold"}>
+                    {item.total.toLocaleString()}
+                    <CurrencySymbol />
+                  </Text>
+                </HStack>
               </VStack>
             </HStack>
           </Link>
