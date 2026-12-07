@@ -148,14 +148,14 @@
         @endif
 
         <div class="bg-stone-900 border border-stone-800 rounded-2xl p-5">
-            <h3 class="font-bold text-stone-200 mb-3">Images</h3>
+            <h3 class="font-bold text-stone-200 mb-3">{{ __('messages.admin.images') }}</h3>
             <div class="flex flex-wrap gap-3 mb-3">
                 @foreach ($images as $img)
                     <div class="relative w-28 text-center" wire:key="img-{{ $img->id }}">
                         <img src="{{ asset('storage/' . $img->path) }}" class="w-28 h-28 object-cover rounded-lg border {{ $img->is_primary ? 'border-yellow-500' : 'border-stone-700' }}">
                         <div class="flex justify-between mt-1 text-xs">
-                            @if ($img->is_primary)<span class="text-yellow-500">Primary</span>@else<button type="button" wire:click="makePrimary({{ $img->id }})" class="text-stone-300 underline">Make primary</button>@endif
-                            <button type="button" wire:click="removeImage({{ $img->id }})" wire:confirm="Delete this image?" class="text-red-400">Delete</button>
+                            @if ($img->is_primary)<span class="text-yellow-500">{{ __('messages.admin.primary_image') }}</span>@else<button type="button" wire:click="makePrimary({{ $img->id }})" class="text-stone-300 underline">{{ __('messages.admin.make_primary') }}</button>@endif
+                            <button type="button" wire:click="removeImage({{ $img->id }})" wire:confirm="{{ __('messages.admin.delete_image_confirm') }}" class="text-red-400">{{ __('messages.admin.delete') }}</button>
                         </div>
                     </div>
                 @endforeach
@@ -164,9 +164,9 @@
                 @endforeach
             </div>
             <input type="file" wire:model="newImages" multiple accept="image/png,image/jpeg,image/webp" class="text-sm">
-            <div wire:loading wire:target="newImages" class="text-xs text-stone-400">Uploading…</div>
+            <div wire:loading wire:target="newImages" class="text-xs text-stone-400">{{ __('messages.admin.uploading') }}</div>
             @error('newImages.*')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
-            @unless ($productId)<p class="text-xs text-stone-500 mt-1">Images are saved with the product.</p>@endunless
+            @unless ($productId)<p class="text-xs text-stone-500 mt-1">{{ __('messages.admin.images_saved_with_product') }}</p>@endunless
         </div>
 
         <div class="bg-stone-900 border border-stone-800 rounded-2xl p-5">

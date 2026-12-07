@@ -98,7 +98,7 @@
                     </div>
                     <div class="bg-yellow-500/20 rounded-lg p-2">
                         <div class="text-xs text-yellow-500">{{ __('messages.admin.total_spent') }}</div>
-                        <div class="font-bold">{{ number_format($viewing->total_spent ?? 0) }} IQD</div>
+                        <div class="font-bold">{{ number_format($viewing->total_spent ?? 0) }} {{ __('messages.admin.currency') }}</div>
                     </div>
                 </div>
 
@@ -113,7 +113,7 @@
                                     <div class="text-xs text-stone-400">{{ $o->created_at->format('Y-m-d H:i') }}</div>
                                 </div>
                                 <div class="text-end">
-                                    <div class="font-bold">{{ number_format($o->total) }} IQD</div>
+                                    <div class="font-bold">{{ number_format($o->total) }} {{ __('messages.admin.currency') }}</div>
                                     <span class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ $o->status }}</span>
                                 </div>
                             </a>

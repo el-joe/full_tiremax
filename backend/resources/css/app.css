@@ -9,3 +9,18 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+[x-cloak] { display: none !important; }
+
+/* settings tab strip: arrows fade when the strip is at its start/end or fully visible */
+.tabs-nav.swiper-button-disabled { opacity: 0; pointer-events: none; }
+.tabs-nav.swiper-button-lock { display: none; }
+
+/* slim dark scrollbar (admin sidebar): thin track, rounded thumb that brightens on hover */
+.nice-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; scrollbar-gutter: stable; }
+.nice-scroll:hover, .nice-scroll:focus-within { scrollbar-color: #57534e transparent; }
+.nice-scroll::-webkit-scrollbar { width: 6px; }
+.nice-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 8px; }
+.nice-scroll::-webkit-scrollbar-thumb { background: transparent; border-radius: 9999px; }
+.nice-scroll:hover::-webkit-scrollbar-thumb { background: #57534e; }
+.nice-scroll::-webkit-scrollbar-thumb:hover { background: #eab308; }

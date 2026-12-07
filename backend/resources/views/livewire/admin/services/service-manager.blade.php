@@ -43,7 +43,7 @@
                         </td>
                         <td class="px-4 py-3 font-bold">{{ $s->name }}</td>
                         <td class="px-4 py-3">{{ $s->duration_minutes }} {{ __('messages.admin.min_unit') }}</td>
-                        <td class="px-4 py-3">{{ number_format($s->price) }} IQD</td>
+                        <td class="px-4 py-3">{{ number_format($s->price) }} {{ __('messages.admin.currency') }}</td>
                         <td class="px-4 py-3 text-end">
                             @can('services.update')
 <button wire:click="edit({{ $s->id }})"

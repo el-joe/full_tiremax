@@ -2,7 +2,7 @@
     class="h-16 bg-stone-900/80 backdrop-blur border-b border-stone-800 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
     <div class="flex items-center gap-3">
         <h1 class="text-lg font-bold text-stone-100">
-            {{ $title ?? __('messages.admin.dashboard') }}
+            {{ $title ? __($title) : __('messages.admin.dashboard') }}
         </h1>
     </div>
 

@@ -3,9 +3,9 @@
         <h2 class="text-xl font-bold">{{ __('messages.admin.fitments') }}</h2>
         <div class="flex gap-2 flex-wrap items-center">
             <x-admin.filter-bar :active="$this->hasActiveFilters()" :total="$items->total()">
-                <x-admin.select wire:model.live="makeId" :options="$makes->map(fn($x) => ['value' => $x->id, 'label' => $x->name])->all()" :searchable="true" placeholder="All makes" class="w-44" />
-                <x-admin.select wire:model.live="modelId" :options="$models->map(fn($x) => ['value' => $x->id, 'label' => $x->name])->all()" :searchable="true" placeholder="All models" class="w-44" />
-                <x-admin.select wire:model.live="productFilter" :options="$products->map(fn($x) => ['value' => $x->id, 'label' => $x->sku])->all()" :searchable="true" placeholder="All products" class="w-44" />
+                <x-admin.select wire:model.live="makeId" :options="$makes->map(fn($x) => ['value' => $x->id, 'label' => $x->name])->all()" :searchable="true" :placeholder="__('messages.admin.all_makes')" class="w-44" />
+                <x-admin.select wire:model.live="modelId" :options="$models->map(fn($x) => ['value' => $x->id, 'label' => $x->name])->all()" :searchable="true" :placeholder="__('messages.admin.all_models')" class="w-44" />
+                <x-admin.select wire:model.live="productFilter" :options="$products->map(fn($x) => ['value' => $x->id, 'label' => $x->sku])->all()" :searchable="true" :placeholder="__('messages.admin.all_products')" class="w-44" />
             </x-admin.filter-bar>
             @can('fitments.create')
 <button wire:click="openCreate"

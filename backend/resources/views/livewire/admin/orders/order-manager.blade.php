@@ -38,7 +38,7 @@
                             <div class="text-xs text-stone-400">{{ $o->customer_phone }}</div>
                         </td>
                         <td class="px-4 py-3 text-stone-400">{{ $o->type }}</td>
-                        <td class="px-4 py-3 font-bold">{{ number_format($o->total) }} IQD</td>
+                        <td class="px-4 py-3 font-bold">{{ number_format($o->total) }} {{ __('messages.admin.currency') }}</td>
                         <td class="px-4 py-3"><span
                                 class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ $o->status }}</span></td>
                         <td class="px-4 py-3 text-stone-400 text-xs">{{ $o->created_at->format('Y-m-d H:i') }}</td>
@@ -141,9 +141,9 @@
                             <div class="flex justify-between p-3 text-sm">
                                 <div>
                                     <div class="font-bold">{{ $it->product_name ?: optional($it->product)->name }}</div>
-                                    <div class="text-xs text-stone-400">{{ __('messages.admin.sku_label') }} {{ $it->product_sku }} · {{ __('messages.admin.qty_label') }} {{ $it->quantity }} × {{ number_format($it->unit_price) }} IQD</div>
+                                    <div class="text-xs text-stone-400">{{ __('messages.admin.sku_label') }} {{ $it->product_sku }} · {{ __('messages.admin.qty_label') }} {{ $it->quantity }} × {{ number_format($it->unit_price) }} {{ __('messages.admin.currency') }}</div>
                                 </div>
-                                <div class="font-bold">{{ number_format($it->total) }} IQD</div>
+                                <div class="font-bold">{{ number_format($it->total) }} {{ __('messages.admin.currency') }}</div>
                             </div>
                         @endforeach
                     </div>

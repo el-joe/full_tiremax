@@ -119,7 +119,7 @@ export default async function page() {
               fontWeight={"black"}
               w={"165px"}
             >
-              PRECISION PERFORMANCE
+              {t("slogan")}
             </Text>
           </Flex>
         </GridItem>

@@ -64,7 +64,7 @@
                     <div>
                         <label class="text-xs text-stone-400">{{ __('messages.admin.category') }}</label>
                         <select wire:model="form.category" class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
-                            <option value="tires">Tires</option><option value="batteries">Batteries</option><option value="guide">Guide</option>
+                            <option value="tires">{{ __('messages.admin.article_cat.tires') }}</option><option value="batteries">{{ __('messages.admin.article_cat.batteries') }}</option><option value="guide">{{ __('messages.admin.article_cat.guide') }}</option>
                         </select>
                     </div>
                     <div>

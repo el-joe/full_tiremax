@@ -3,11 +3,40 @@
         <h2 class="text-xl font-bold">{{ __('messages.admin.settings') }}</h2>
     </div>
 
-    @forelse ($groups as $groupKey => $groupSettings)
-        <div class="bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden">
-            <div class="px-5 py-3 bg-stone-800/60 border-b border-stone-800">
-                <h3 class="font-bold">{{ __('messages.admin.setting_groups.' . $groupKey) }}</h3>
+    @if ($groups->isEmpty())
+        <div class="bg-stone-900 border border-stone-800 rounded-2xl px-4 py-8 text-center text-stone-500">
+            {{ __('messages.admin.no_data') }}
+        </div>
+    @else
+        {{-- tabs: one per settings group, in a Swiper strip (drag, wheel, arrows; no scrollbar) --}}
+        @php $rtl = app()->getLocale() === 'ar'; @endphp
+        <div class="relative bg-stone-900 border border-stone-800 rounded-2xl p-1.5 flex items-center gap-1">
+            <button type="button" data-tabs-prev aria-label="{{ __('messages.admin.previous') }}"
+                class="tabs-nav shrink-0 w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $rtl ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6' }}" /></svg>
+            </button>
+            <div class="swiper flex-1 min-w-0" wire:ignore.self data-tab-swiper dir="{{ $rtl ? 'rtl' : 'ltr' }}">
+                <div class="swiper-wrapper" wire:ignore.self role="tablist">
+                    @foreach ($groups->keys() as $groupKey)
+                        <div class="swiper-slide !w-auto pe-1" data-active="{{ $tab === $groupKey ? '1' : '0' }}" wire:key="tab-btn-{{ $groupKey }}">
+                            <button type="button" role="tab" wire:click="$set('tab', '{{ $groupKey }}')"
+                                aria-selected="{{ $tab === $groupKey ? 'true' : 'false' }}"
+                                class="px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition select-none
+                                    {{ $tab === $groupKey ? 'bg-yellow-500 text-stone-950 shadow-sm' : 'text-stone-300 hover:bg-stone-800 hover:text-yellow-500' }}">
+                                {{ __('messages.admin.setting_groups.' . $groupKey) }}
+                            </button>
+                        </div>
+                    @endforeach
+                </div>
             </div>
+            <button type="button" data-tabs-next aria-label="{{ __('messages.admin.next') }}"
+                class="tabs-nav shrink-0 w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 flex items-center justify-center transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $rtl ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6' }}" /></svg>
+            </button>
+        </div>
+
+        @php $groupKey = $tab; $groupSettings = $groups[$tab]; @endphp
+        <div class="bg-stone-900 border border-stone-800 rounded-2xl" role="tabpanel" wire:key="tab-{{ $groupKey }}">
             <div class="divide-y divide-stone-800">
                 @foreach ($groupSettings as $setting)
                     <div class="px-5 py-4 flex flex-col lg:flex-row lg:items-start gap-3">
@@ -66,26 +95,31 @@
                                     </div>
                                 </div>
                             @else
-                                <input wire:model="form.{{ $setting->id }}.value"
+                                {{-- secrets are masked on screen --}}
+                                @php $secret = (bool) preg_match('/password|secret|token/', $setting->key); @endphp
+                                {{-- secrets are masked; new-password + ignore hints stop browser password managers from autofilling saved logins --}}
+                                <input wire:model="form.{{ $setting->id }}.value" name="setting_{{ $setting->key }}"
+                                    type="{{ $secret ? 'password' : 'text' }}" autocomplete="{{ $secret ? 'new-password' : 'off' }}"
+                                    data-lpignore="true" data-1p-ignore data-bwignore
                                     class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
                             @endif
                         </div>
 
-                        <div class="lg:pt-1">
-                            @can('settings.update')
-<button wire:click="save({{ $setting->id }})"
-                                class="bg-yellow-500 text-stone-950 font-bold px-4 py-2 rounded-lg text-xs whitespace-nowrap">
-                                {{ __('messages.admin.save') }}
-                            </button>
-@endcan
-                        </div>
                     </div>
                 @endforeach
             </div>
+
+            {{-- single Save for the whole tab, stays visible while scrolling long tabs --}}
+            @can('settings.update')
+                <div class="sticky bottom-0 px-5 py-3 border-t border-stone-800 bg-stone-900/95 backdrop-blur rounded-b-2xl flex items-center justify-end gap-3">
+                    <span class="text-xs text-stone-500">{{ __('messages.admin.setting_groups.' . $groupKey) }}</span>
+                    <button wire:click="saveGroup('{{ $groupKey }}')" wire:loading.attr="disabled" wire:target="saveGroup"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-stone-950 font-bold px-8 py-2.5 rounded-lg text-sm disabled:opacity-60">
+                        <span wire:loading.remove wire:target="saveGroup">{{ __('messages.admin.save') }}</span>
+                        <span wire:loading wire:target="saveGroup" aria-hidden="true">…</span>
+                    </button>
+                </div>
+            @endcan
         </div>
-    @empty
-        <div class="bg-stone-900 border border-stone-800 rounded-2xl px-4 py-8 text-center text-stone-500">
-            {{ __('messages.admin.no_data') }}
-        </div>
-    @endforelse
+    @endif
 </div>

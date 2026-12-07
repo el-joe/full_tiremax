@@ -5,7 +5,7 @@
         @foreach ([
             ['perm' => 'orders.view', 'label' => __('messages.admin.orders'),    'value' => $stats['orders_today'],    'sub' => 'today',     'color' => 'text-yellow-500'],
             ['perm' => 'orders.view', 'label' => __('messages.admin.pending_orders'),                'value' => $stats['orders_pending'],  'sub' => '',          'color' => 'text-orange-400'],
-            ['perm' => 'orders.view', 'label' => __('messages.admin.revenue_month'),               'value' => number_format($stats['revenue_month']) . ' IQD', 'sub' => '', 'color' => 'text-emerald-400'],
+            ['perm' => 'orders.view', 'label' => __('messages.admin.revenue_month'),               'value' => number_format($stats['revenue_month']) . ' ' . __('messages.admin.currency'), 'sub' => '', 'color' => 'text-emerald-400'],
             ['perm' => 'bookings.view', 'label' => __('messages.admin.bookings'),  'value' => $stats['bookings_today'],  'sub' => 'today',     'color' => 'text-sky-400'],
             ['perm' => 'products.view', 'label' => __('messages.admin.products'),  'value' => $stats['products_total'],  'sub' => '',          'color' => 'text-stone-200'],
             ['perm' => 'products.view', 'label' => __('messages.admin.low_stock'),                     'value' => $stats['low_stock'],       'sub' => '',          'color' => 'text-amber-400'],
@@ -34,7 +34,7 @@
                             <div class="text-stone-400 text-xs">{{ $o->customer_name }} @if ($o->is_guest) ({{ __('messages.admin.guest') }}) @endif · {{ $o->created_at->diffForHumans() }}</div>
                         </div>
                         <div class="text-end">
-                            <div class="font-bold text-stone-100">{{ number_format($o->total) }} IQD</div>
+                            <div class="font-bold text-stone-100">{{ number_format($o->total) }} {{ __('messages.admin.currency') }}</div>
                             <div class="text-xs text-stone-400">{{ $o->status }}</div>
                         </div>
                     </div>

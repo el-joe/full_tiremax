@@ -34,6 +34,40 @@
     if (! \App\Integrations\Daftra::isEnabled()) {
         $nav = array_values(array_filter($nav, fn ($i) => $i['route'] !== 'admin.daftra-logs.index'));
     }
+    // distinct outline icons for links that shared one (makes/models, WhatsApp pages…)
+    $iconFor = [
+        'admin.categories.index' => 'M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z',
+        'admin.fitments.index' => 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
+        'admin.vehicle-makes.index' => 'M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M9 17h1m4 0h1',
+        'admin.vehicle-models.index' => 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
+        'admin.services.index' => 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085',
+        'admin.whatsapp-templates.index' => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+        'admin.whatsapp-connection.index' => 'M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0',
+        'admin.whatsapp-logs.index' => 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z',
+        'admin.admins.index' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+        'admin.audit-logs.index' => 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01',
+    ];
+    $nav = array_map(fn ($i) => isset($iconFor[$i['route']]) ? ['icon' => $iconFor[$i['route']]] + $i : $i, $nav);
+    $byRoute = collect($nav)->keyBy('route');
+    // sidebar sections (each a dropdown); a section holding the current page starts open
+    $sections = [
+        ['key' => 'catalog', 'icon' => 'M20 7L12 3 4 7m16 0l-8 4m8-4v10l-8 4m0-14L4 7m8 4v10m0-10L4 7v10l8 4',
+            'routes' => ['admin.products.index', 'admin.brands.index', 'admin.categories.index', 'admin.fitments.index']],
+        ['key' => 'vehicles', 'icon' => 'M3 13l2-7h14l2 7M5 13h14v6H5v-6zM7 17h.01M17 17h.01',
+            'routes' => ['admin.vehicles.index', 'admin.vehicle-makes.index', 'admin.vehicle-models.index']],
+        ['key' => 'sales', 'icon' => 'M9 5h6a2 2 0 012 2v12l-5-3-5 3V7a2 2 0 012-2z',
+            'routes' => ['admin.orders.index', 'admin.installments.index', 'admin.offers.index', 'admin.flash-sales.index', 'admin.payment-gateways.index']],
+        ['key' => 'customers', 'icon' => 'M16 11a4 4 0 11-8 0 4 4 0 018 0zM12 14c-4 0-7 2-7 5v1h14v-1c0-3-3-5-7-5z',
+            'routes' => ['admin.customers.index', 'admin.bookings.index', 'admin.reviews.index', 'admin.contact-messages.index']],
+        ['key' => 'locations', 'icon' => 'M3 21V8l9-5 9 5v13M9 21V12h6v9',
+            'routes' => ['admin.branches.index', 'admin.governorates.index', 'admin.services.index']],
+        ['key' => 'content', 'icon' => 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h9l5 5v9a2 2 0 01-2 2zM9 12h6M9 16h6',
+            'routes' => ['admin.articles.index', 'admin.reports.index']],
+        ['key' => 'whatsapp', 'icon' => 'M20 12a8 8 0 11-15.5-3M4 4l1.5 5L11 8',
+            'routes' => ['admin.whatsapp-templates.index', 'admin.whatsapp-connection.index', 'admin.whatsapp-logs.index']],
+        ['key' => 'system', 'icon' => 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z',
+            'routes' => ['admin.admins.index', 'admin.roles.index', 'admin.audit-logs.index', 'admin.daftra-logs.index', 'admin.settings.index']],
+    ];
 @endphp
 <aside
     class="fixed inset-y-0 {{ app()->getLocale() === 'ar' ? 'right-0' : 'left-0' }} w-64 bg-stone-900 border-{{ app()->getLocale() === 'ar' ? 'l' : 'r' }} border-stone-800 hidden lg:flex flex-col z-30">
@@ -48,21 +82,55 @@
             </div>
         </div>
     </div>
-    <nav class="flex-1 overflow-y-auto py-4 px-2 space-y-1 text-sm">
-        @php $nav = array_values(array_filter($nav, fn ($i) => auth('admin')->user()?->can($i['can']))); @endphp
-        @foreach ($nav as $item)
-            @php $active = request()->routeIs($item['route']); @endphp
-            <a href="{{ route($item['route']) }}"
-                class="flex items-center gap-3 px-3 py-2 rounded-lg transition
-                              {{ $active ? 'bg-yellow-500 text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-yellow-500' }}">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" />
-                </svg>
-                <span class="flex-1">{{ $item['label'] }}</span>
-                @if (!empty($item['badge']))
-                    <span class="px-1.5 min-w-5 text-center rounded-full text-[10px] font-bold bg-red-500 text-white">{{ $item['badge'] }}</span>
-                @endif
+    <nav class="nice-scroll flex-1 overflow-y-auto py-4 px-3 space-y-1 text-sm" aria-label="{{ __('messages.admin.dashboard') }}">
+        @php
+            $can = fn ($i) => auth('admin')->user()?->can($i['can']);
+            $dash = $byRoute->get('admin.dashboard');
+        @endphp
+
+        @if ($dash && $can($dash))
+            @php $active = request()->routeIs('admin.dashboard'); @endphp
+            <a href="{{ route('admin.dashboard') }}" @if ($active) aria-current="page" @endif
+                class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition {{ $active ? 'bg-yellow-500 text-stone-950 font-bold' : 'text-stone-300 hover:bg-stone-800 hover:text-yellow-500' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $dash['icon'] }}" /></svg>
+                <span class="flex-1">{{ $dash['label'] }}</span>
             </a>
+        @endif
+
+        @foreach ($sections as $section)
+            @php
+                $items = collect($section['routes'])->map(fn ($r) => $byRoute->get($r))->filter()->filter($can)->values();
+                if ($items->isEmpty()) continue;
+                $hasActive = $items->contains(fn ($i) => request()->routeIs($i['route']));
+                $badge = $items->sum(fn ($i) => (int) ($i['badge'] ?? 0));
+            @endphp
+            {{-- open state comes only from the current page (no remembered state) --}}
+            <div x-data="{ open: {{ $hasActive ? 'true' : 'false' }} }">
+                <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-controls="nav-{{ $section['key'] }}"
+                    class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition text-start"
+                    :class="open ? 'bg-stone-800 text-yellow-400' : '{{ $hasActive ? 'text-yellow-400' : 'text-stone-200' }} hover:bg-stone-800 hover:text-yellow-400'">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $section['icon'] }}" /></svg>
+                    <span class="flex-1 font-bold">{{ __('messages.admin.nav_groups.' . $section['key']) }}</span>
+                    @if ($badge > 0)
+                        <span x-show="!open" class="px-1.5 min-w-5 text-center rounded-full text-[10px] font-bold bg-red-500 text-white">{{ $badge }}</span>
+                    @endif
+                    <svg class="w-4 h-4 shrink-0 transition-transform duration-200" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+                </button>
+                <div id="nav-{{ $section['key'] }}" x-show="open" x-collapse @if (! $hasActive) x-cloak @endif
+                    class="mt-1 mb-2 ms-5 ps-3 border-s border-stone-700 space-y-0.5">
+                    @foreach ($items as $item)
+                        @php $active = request()->routeIs($item['route']); @endphp
+                        <a href="{{ route($item['route']) }}" @if ($active) aria-current="page" @endif
+                            class="group flex items-center gap-2.5 px-3 py-2 rounded-lg transition {{ $active ? 'bg-yellow-500 text-stone-950 font-bold' : 'text-stone-400 hover:bg-stone-800 hover:text-yellow-500' }}">
+                            <svg class="w-4 h-4 shrink-0 {{ $active ? '' : 'text-stone-500 group-hover:text-yellow-500' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" /></svg>
+                            <span class="flex-1">{{ $item['label'] }}</span>
+                            @if (!empty($item['badge']))
+                                <span class="px-1.5 min-w-5 text-center rounded-full text-[10px] font-bold bg-red-500 text-white">{{ $item['badge'] }}</span>
+                            @endif
+                        </a>
+                    @endforeach
+                </div>
+            </div>
         @endforeach
     </nav>
     <div class="p-3 border-t border-stone-800 text-xs text-stone-500">
