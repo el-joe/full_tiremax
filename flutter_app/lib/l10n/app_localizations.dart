@@ -4159,6 +4159,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes must not exceed 500 characters'**
   String get notesMax500;
+
+  /// No description provided for @whyPointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What makes Tire Max different'**
+  String get whyPointsTitle;
+
+  /// No description provided for @whyQualityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product quality'**
+  String get whyQualityTitle;
+
+  /// No description provided for @whyQualityText.
+  ///
+  /// In en, this message translates to:
+  /// **'Original tires and batteries from trusted global brands.'**
+  String get whyQualityText;
+
+  /// No description provided for @whyPricesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Competitive prices'**
+  String get whyPricesTitle;
+
+  /// No description provided for @whyPricesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair prices, real discounts and installment options.'**
+  String get whyPricesText;
+
+  /// No description provided for @whyWarrantyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Real warranty'**
+  String get whyWarrantyTitle;
+
+  /// No description provided for @whyWarrantyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer and agency warranty on every product.'**
+  String get whyWarrantyText;
+
+  /// No description provided for @whyEquipmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'American equipment'**
+  String get whyEquipmentTitle;
+
+  /// No description provided for @whyEquipmentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitting and balancing with the latest American machines.'**
+  String get whyEquipmentText;
+
+  /// No description provided for @whyInstallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free fitting & balancing'**
+  String get whyInstallTitle;
+
+  /// No description provided for @whyInstallText.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional installation and free wheel balancing.'**
+  String get whyInstallText;
+
+  /// No description provided for @whyAfterSalesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'After-sales service'**
+  String get whyAfterSalesTitle;
+
+  /// No description provided for @whyAfterSalesText.
+  ///
+  /// In en, this message translates to:
+  /// **'We stay with you after the purchase for checks and support.'**
+  String get whyAfterSalesText;
+
+  /// No description provided for @brandsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Our brands'**
+  String get brandsTitle;
+
+  /// No description provided for @installTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy now, pay in installments'**
+  String get installTitle;
+
+  /// No description provided for @installDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Split your purchase over {months} months. Calculate your monthly payment below.'**
+  String installDesc(String months);
+
+  /// No description provided for @installPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase price'**
+  String get installPrice;
+
+  /// No description provided for @installMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get installMonths;
+
+  /// No description provided for @installDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment'**
+  String get installDown;
+
+  /// No description provided for @installMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly installment'**
+  String get installMonthly;
+
+  /// No description provided for @installNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate only; final terms are confirmed at checkout.'**
+  String get installNote;
+
+  /// No description provided for @hotOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hottest offers & discounts'**
+  String get hotOffers;
+
+  /// No description provided for @bestSellers.
+  ///
+  /// In en, this message translates to:
+  /// **'Best sellers'**
+  String get bestSellers;
+
+  /// No description provided for @ourServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Tire Max services'**
+  String get ourServices;
+
+  /// No description provided for @bookAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment'**
+  String get bookAppointment;
+
+  /// No description provided for @ourBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Our branches'**
+  String get ourBranches;
+
+  /// No description provided for @viewMap.
+  ///
+  /// In en, this message translates to:
+  /// **'View on map'**
+  String get viewMap;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What our customers say'**
+  String get reviewsTitle;
+
+  /// No description provided for @googleReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'See our Google reviews'**
+  String get googleReviews;
+
+  /// No description provided for @articlesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles & videos'**
+  String get articlesTitle;
+
+  /// No description provided for @readMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get readMore;
+
+  /// No description provided for @saveAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveAmount;
+
+  /// No description provided for @endsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends in'**
+  String get endsIn;
+
+  /// No description provided for @unitDays.
+  ///
+  /// In en, this message translates to:
+  /// **'d'**
+  String get unitDays;
+
+  /// No description provided for @unitHours.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get unitHours;
+
+  /// No description provided for @unitMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get unitMinutes;
+
+  /// No description provided for @unitSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get unitSeconds;
+
+  /// No description provided for @expertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a tire expert'**
+  String get expertTitle;
+
+  /// No description provided for @callNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call now'**
+  String get callNow;
+
+  /// No description provided for @whatsappLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsappLabel;
+
+  /// No description provided for @noArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles yet'**
+  String get noArticles;
+
+  /// No description provided for @productionYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Production year'**
+  String get productionYear;
+
+  /// No description provided for @reviewsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} reviews'**
+  String reviewsCount(int count);
+
+  /// No description provided for @selectQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Select quantity'**
+  String get selectQuantity;
+
+  /// No description provided for @buyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy now'**
+  String get buyNow;
+
+  /// No description provided for @aboutTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'TireMax — your trusted partner for tires, batteries and fitting services in Iraq'**
+  String get aboutTagline;
+
+  /// No description provided for @aboutStoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Our story'**
+  String get aboutStoryTitle;
+
+  /// No description provided for @aboutStatYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience'**
+  String get aboutStatYears;
+
+  /// No description provided for @aboutStatBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Brands'**
+  String get aboutStatBrands;
+
+  /// No description provided for @aboutStatCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy customers'**
+  String get aboutStatCustomers;
+
+  /// No description provided for @aboutStatGovernorates.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorates served'**
+  String get aboutStatGovernorates;
+
+  /// No description provided for @aboutVisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Our vision'**
+  String get aboutVisionTitle;
+
+  /// No description provided for @aboutVisionText.
+  ///
+  /// In en, this message translates to:
+  /// **'To be the first destination for vehicle care in Iraq.'**
+  String get aboutVisionText;
+
+  /// No description provided for @aboutQualityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality & warranty'**
+  String get aboutQualityTitle;
+
+  /// No description provided for @aboutQualityText.
+  ///
+  /// In en, this message translates to:
+  /// **'Genuine products with agency warranty and after-sales care.'**
+  String get aboutQualityText;
+
+  /// No description provided for @aboutExpertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitting experts'**
+  String get aboutExpertsTitle;
+
+  /// No description provided for @aboutExpertsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Trained technicians and modern American equipment for precise fitting.'**
+  String get aboutExpertsText;
+
+  /// No description provided for @aboutCtaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to equip your car?'**
+  String get aboutCtaTitle;
+
+  /// No description provided for @aboutShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop tires'**
+  String get aboutShop;
+
+  /// No description provided for @aboutBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment'**
+  String get aboutBook;
+
+  /// No description provided for @aboutUsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get aboutUsTitle;
 }
 
 class _AppLocalizationsDelegate

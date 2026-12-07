@@ -15,6 +15,8 @@ abstract class HomeRes with _$HomeRes {
     @Default(<Product>[]) List<Product> best_sellers,
     @Default(<Product>[]) List<Product> new_arrivals,
     @Default(<Product>[]) List<Product> offers,
+    @Default(<Product>[]) List<Product> top_sellers,
+    @Default(<Product>[]) List<Product> hot_offers,
     @Default(<Brand>[]) List<Brand> brands,
     @Default(<Governorate>[]) List<Governorate> governorates,
   }) = _HomeRes;

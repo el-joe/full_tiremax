@@ -27,6 +27,16 @@ _HomeRes _$HomeResFromJson(Map<String, dynamic> json) => _HomeRes(
           ?.map((e) => Product.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <Product>[],
+  top_sellers:
+      (json['top_sellers'] as List<dynamic>?)
+          ?.map((e) => Product.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <Product>[],
+  hot_offers:
+      (json['hot_offers'] as List<dynamic>?)
+          ?.map((e) => Product.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <Product>[],
   brands:
       (json['brands'] as List<dynamic>?)
           ?.map((e) => Brand.fromJson(e as Map<String, dynamic>))
@@ -44,6 +54,8 @@ Map<String, dynamic> _$HomeResToJson(_HomeRes instance) => <String, dynamic>{
   'best_sellers': instance.best_sellers,
   'new_arrivals': instance.new_arrivals,
   'offers': instance.offers,
+  'top_sellers': instance.top_sellers,
+  'hot_offers': instance.hot_offers,
   'brands': instance.brands,
   'governorates': instance.governorates,
 };

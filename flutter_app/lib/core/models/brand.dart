@@ -12,6 +12,7 @@ abstract class Brand with _$Brand {
     required String name,
     String? description,
     String? logo,
+    String? card_banner,
     required String country,
     required bool is_active,
   }) = _Brand;

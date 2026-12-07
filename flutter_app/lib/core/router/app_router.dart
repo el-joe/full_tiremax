@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/articles/presentation/articles_screen.dart';
+import '../../features/home/presentation/home_sections.dart';
 import '../../features/addresses/presentation/addresses_screen.dart';
 import '../../features/auth/presentation/auth_sheet.dart';
 import '../../features/auth/providers/auth_provider.dart';
@@ -108,7 +110,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(path: '/splash', builder: (context, state) => const SplashScreen()),
+      GoRoute(
+        path: '/splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
@@ -256,6 +261,17 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             ),
           ),
           GoRoute(
+            path: '/articles',
+            name: 'articles',
+            builder: (context, state) => const ArticlesScreen(),
+          ),
+          GoRoute(
+            path: '/articles/:slug',
+            name: 'article',
+            builder: (context, state) =>
+                ArticleDetailScreen(slug: state.pathParameters['slug']!),
+          ),
+          GoRoute(
             path: '/about',
             name: 'about',
             builder: (context, state) => const AboutScreen(),
@@ -293,6 +309,12 @@ class AppShell extends StatelessWidget {
             end: 16,
             bottom: 12,
             child: WhatsappFab(),
+          ),
+          // Talk to a tire expert: bottom-start, opposite WhatsApp (web).
+          const PositionedDirectional(
+            start: 16,
+            bottom: 12,
+            child: ExpertFab(),
           ),
         ],
       ),

@@ -54,6 +54,17 @@ class CartNotifier extends AsyncNotifier<CustomerCart> {
     }
   }
 
+  /// Web `useCart().buyNow`: sets the product's line to [quantity] (adding it
+  /// when missing) so checkout opens with exactly what was picked.
+  Future<String?> buyNow(int productId, int quantity) async {
+    final existing = state.value?.items
+        .where((i) => i.product_id == productId)
+        .firstOrNull;
+    return existing == null
+        ? addProduct(productId, quantity)
+        : updateQuantity(existing.id, quantity);
+  }
+
   Future<String?> updateQuantity(int itemId, int quantity) async {
     _appliedOffer = null;
     try {

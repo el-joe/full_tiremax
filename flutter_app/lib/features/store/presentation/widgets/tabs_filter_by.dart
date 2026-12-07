@@ -46,7 +46,8 @@ class _TabsFilterByState extends ConsumerState<TabsFilterBy> {
   @override
   void initState() {
     super.initState();
-    _bySize = f.width != null || f.aspectRatio != null || f.rimDiameter != null;
+    // Size is the default tab (web); vehicle only when one is already picked.
+    _bySize = f.makeId == null && f.vehicleId == null;
   }
 
   void _setTab(bool bySize) {
@@ -114,14 +115,14 @@ class _TabsFilterByState extends ConsumerState<TabsFilterBy> {
               child: Row(
                 children: [
                   _TabButton(
-                    label: context.l10n.searchByVehicle,
-                    selected: !_bySize,
-                    onTap: () => _setTab(false),
-                  ),
-                  _TabButton(
                     label: context.l10n.searchBySize,
                     selected: _bySize,
                     onTap: () => _setTab(true),
+                  ),
+                  _TabButton(
+                    label: context.l10n.searchByVehicle,
+                    selected: !_bySize,
+                    onTap: () => _setTab(false),
                   ),
                 ],
               ),
@@ -241,11 +242,11 @@ class _TabsFilterByState extends ConsumerState<TabsFilterBy> {
   }
 
   Widget _sizeTab() {
-    final sizes = ref.watch(tyreSizesProvider);
-    final list = sizes.value ?? const [];
-    List<DropdownMenuItem<num>> opts(Iterable<num> values) => [
-      for (final v in values.toSet())
-        DropdownMenuItem(value: v, child: Text('$v')),
+    final specs = ref.watch(tireSpecOptionsProvider);
+    List<DropdownMenuItem<num>> opts(String key, [String prefix = '']) => [
+      for (final o
+          in specs.value?[key] ?? const <({num value, String label})>[])
+        DropdownMenuItem(value: o.value, child: Text('$prefix${o.label}')),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -253,27 +254,27 @@ class _TabsFilterByState extends ConsumerState<TabsFilterBy> {
         WebDropdown<num>(
           label: context.l10n.width,
           placeholder: context.l10n.selectWidth,
-          isLoading: sizes.isLoading,
+          isLoading: specs.isLoading,
           value: f.width,
-          items: opts(list.map((e) => e.width)),
+          items: opts('width'),
           onChanged: (v) => widget.onChanged(f.copyWith(width: v)),
         ),
         const SizedBox(height: 12),
         WebDropdown<num>(
           label: context.l10n.aspectRatio,
           placeholder: context.l10n.selectAspectRatio,
-          isLoading: sizes.isLoading,
+          isLoading: specs.isLoading,
           value: f.aspectRatio,
-          items: opts(list.map((e) => e.aspect_ratio)),
+          items: opts('aspect_ratio'),
           onChanged: (v) => widget.onChanged(f.copyWith(aspectRatio: v)),
         ),
         const SizedBox(height: 12),
         WebDropdown<num>(
           label: context.l10n.rimDiameter,
           placeholder: context.l10n.selectRimDiameter,
-          isLoading: sizes.isLoading,
+          isLoading: specs.isLoading,
           value: f.rimDiameter,
-          items: opts(list.map((e) => e.rim_diameter)),
+          items: opts('rim_diameter', 'R'),
           onChanged: (v) => widget.onChanged(f.copyWith(rimDiameter: v)),
         ),
         ..._submit(),

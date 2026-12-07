@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Brand {
 
- int get id; String get slug; String get name; String? get description; String? get logo; String get country; bool get is_active;
+ int get id; String get slug; String get name; String? get description; String? get logo; String? get card_banner; String get country; bool get is_active;
 /// Create a copy of Brand
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $BrandCopyWith<Brand> get copyWith => _$BrandCopyWithImpl<Brand>(this as Brand, 
 @override
 bool operator ==(Object other) {
   final _this = this as Brand;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Brand&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.logo, _this.logo) || other.logo == _this.logo)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.is_active, _this.is_active) || other.is_active == _this.is_active));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Brand&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.logo, _this.logo) || other.logo == _this.logo)&&(identical(other.card_banner, _this.card_banner) || other.card_banner == _this.card_banner)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.is_active, _this.is_active) || other.is_active == _this.is_active));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Brand;
-  return Object.hash(runtimeType,_this.id,_this.slug,_this.name,_this.description,_this.logo,_this.country,_this.is_active);
+  return Object.hash(runtimeType,_this.id,_this.slug,_this.name,_this.description,_this.logo,_this.card_banner,_this.country,_this.is_active);
 }
 
 @override
 String toString() {
   final _this = this as Brand;
-  return 'Brand(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, description: ${_this.description}, logo: ${_this.logo}, country: ${_this.country}, is_active: ${_this.is_active})';
+  return 'Brand(id: ${_this.id}, slug: ${_this.slug}, name: ${_this.name}, description: ${_this.description}, logo: ${_this.logo}, card_banner: ${_this.card_banner}, country: ${_this.country}, is_active: ${_this.is_active})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $BrandCopyWith<$Res>  {
   factory $BrandCopyWith(Brand value, $Res Function(Brand) _then) = _$BrandCopyWithImpl;
 @useResult
 $Res call({
- int id, String slug, String name, String? description, String? logo, String country, bool is_active
+ int id, String slug, String name, String? description, String? logo, String? card_banner, String country, bool is_active
 });
 
 
@@ -71,13 +71,14 @@ class _$BrandCopyWithImpl<$Res>
 
 /// Create a copy of Brand
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = freezed,Object? logo = freezed,Object? country = null,Object? is_active = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = freezed,Object? logo = freezed,Object? card_banner = freezed,Object? country = null,Object? is_active = null,}) {
   return _then(Brand(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,logo: freezed == logo ? _self.logo : logo // ignore: cast_nullable_to_non_nullable
+as String?,card_banner: freezed == card_banner ? _self.card_banner : card_banner // ignore: cast_nullable_to_non_nullable
 as String?,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String,is_active: null == is_active ? _self.is_active : is_active // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String slug,  String name,  String? description,  String? logo,  String country,  bool is_active)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String slug,  String name,  String? description,  String? logo,  String? card_banner,  String country,  bool is_active)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Brand() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_that.country,_that.is_active);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_that.card_banner,_that.country,_that.is_active);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String slug,  String name,  String? description,  String? logo,  String country,  bool is_active)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String slug,  String name,  String? description,  String? logo,  String? card_banner,  String country,  bool is_active)  $default,) {final _that = this;
 switch (_that) {
 case _Brand():
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_that.country,_that.is_active);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_that.card_banner,_that.country,_that.is_active);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String slug,  String name,  String? description,  String? logo,  String country,  bool is_active)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String slug,  String name,  String? description,  String? logo,  String? card_banner,  String country,  bool is_active)?  $default,) {final _that = this;
 switch (_that) {
 case _Brand() when $default != null:
-return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_that.country,_that.is_active);case _:
+return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_that.card_banner,_that.country,_that.is_active);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_tha
 @JsonSerializable()
 
 class _Brand implements Brand {
-  const _Brand({required this.id, required this.slug, required this.name, this.description, this.logo, required this.country, required this.is_active});
+  const _Brand({required this.id, required this.slug, required this.name, this.description, this.logo, this.card_banner, required this.country, required this.is_active});
   factory _Brand.fromJson(Map<String, dynamic> json) => _$BrandFromJson(json);
 
 @override final  int id;
@@ -229,6 +230,7 @@ class _Brand implements Brand {
 @override final  String name;
 @override final  String? description;
 @override final  String? logo;
+@override final  String? card_banner;
 @override final  String country;
 @override final  bool is_active;
 
@@ -245,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Brand&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logo, logo) || other.logo == logo)&&(identical(other.country, country) || other.country == country)&&(identical(other.is_active, is_active) || other.is_active == is_active));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Brand&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.logo, logo) || other.logo == logo)&&(identical(other.card_banner, card_banner) || other.card_banner == card_banner)&&(identical(other.country, country) || other.country == country)&&(identical(other.is_active, is_active) || other.is_active == is_active));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,slug,name,description,logo,country,is_active);
+    return Object.hash(runtimeType,id,slug,name,description,logo,card_banner,country,is_active);
 }
 
 @override
 String toString() {
-    return 'Brand(id: $id, slug: $slug, name: $name, description: $description, logo: $logo, country: $country, is_active: $is_active)';
+    return 'Brand(id: $id, slug: $slug, name: $name, description: $description, logo: $logo, card_banner: $card_banner, country: $country, is_active: $is_active)';
 }
 
 
@@ -267,7 +269,7 @@ abstract mixin class _$BrandCopyWith<$Res> implements $BrandCopyWith<$Res> {
   factory _$BrandCopyWith(_Brand value, $Res Function(_Brand) _then) = __$BrandCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String slug, String name, String? description, String? logo, String country, bool is_active
+ int id, String slug, String name, String? description, String? logo, String? card_banner, String country, bool is_active
 });
 
 
@@ -284,13 +286,14 @@ class __$BrandCopyWithImpl<$Res>
 
 /// Create a copy of Brand
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = freezed,Object? logo = freezed,Object? country = null,Object? is_active = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? name = null,Object? description = freezed,Object? logo = freezed,Object? card_banner = freezed,Object? country = null,Object? is_active = null,}) {
   return _then(_Brand(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,logo: freezed == logo ? _self.logo : logo // ignore: cast_nullable_to_non_nullable
+as String?,card_banner: freezed == card_banner ? _self.card_banner : card_banner // ignore: cast_nullable_to_non_nullable
 as String?,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String,is_active: null == is_active ? _self.is_active : is_active // ignore: cast_nullable_to_non_nullable
 as bool,

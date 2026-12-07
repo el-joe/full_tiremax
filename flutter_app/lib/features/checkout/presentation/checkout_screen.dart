@@ -530,20 +530,28 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                               ),
                               const SizedBox(width: AppSpacing.md),
                               Expanded(
-                                child: Text(
-                                  '${item.quantity} x ${item.product.name}',
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTextStyles.label.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                  ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.product.name,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: AppTextStyles.label.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${item.quantity} × ${formatNumber(item.unit_price)}',
+                                      key: const ValueKey('checkout-item-qty'),
+                                      style: AppTextStyles.caption,
+                                    ),
+                                  ],
                                 ),
                               ),
                               const SizedBox(width: AppSpacing.sm),
                               Text(
-                                formatIqd(
-                                  item.product.effective_price * item.quantity,
-                                ),
+                                formatIqd(item.total),
                                 style: AppTextStyles.label,
                               ),
                             ],

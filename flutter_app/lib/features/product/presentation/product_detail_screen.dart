@@ -1,9 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
@@ -12,6 +14,7 @@ import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../cart/providers/cart_provider.dart';
 import '../../favorites/providers/favorites_provider.dart';
+import '../../settings/data/public_settings_repository.dart';
 import '../../compare/providers/compare_provider.dart';
 import '../data/product_repository.dart';
 import 'write_review_sheet.dart';
@@ -107,17 +110,30 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
     if (collapsed != _collapsed) setState(() => _collapsed = collapsed);
   }
 
-  Future<void> _addToCart() async {
+  /// Web `Actions.tsx`: both buttons open one quantity picker; [buy] skips
+  /// the cart page and opens checkout.
+  Future<void> _addToCart({bool buy = false}) async {
+    final qty = await showQuantitySheet(
+      context,
+      product: widget.product,
+      confirmLabel: buy ? context.l10n.buyNow : context.l10n.addToCart,
+    );
+    if (qty == null || !mounted) return;
     HapticFeedback.lightImpact();
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
     final router = GoRouter.maybeOf(context);
     setState(() => _adding = true);
-    final error = await ref
-        .read(cartProvider.notifier)
-        .addProduct(widget.product.id, 1);
+    final cart = ref.read(cartProvider.notifier);
+    final error = buy
+        ? await cart.buyNow(widget.product.id, qty)
+        : await cart.addProduct(widget.product.id, qty);
     if (!mounted) return;
     setState(() => _adding = false);
+    if (buy && error == null) {
+      router?.push('/checkout');
+      return;
+    }
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -172,11 +188,39 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
           oldPrice: product.has_discount ? product.price : null,
           fontSize: 18,
         ),
-        action: PrimaryButton(
-          label: l10n.addToCart,
-          icon: Icons.add_shopping_cart,
-          loading: _adding,
-          onPressed: product.in_stock && !_adding ? _addToCart : null,
+        action: Row(
+          children: [
+            Tooltip(
+              message: l10n.addToCart,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.square(AppSpacing.buttonHeight),
+                  padding: EdgeInsets.zero,
+                  side: const BorderSide(color: AppColors.foregroundLight),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppRadii.button),
+                  ),
+                ),
+                onPressed: product.in_stock && !_adding ? _addToCart : null,
+                child: Icon(
+                  Icons.add_shopping_cart_rounded,
+                  semanticLabel: l10n.addToCart,
+                  color: AppColors.foregroundLight,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: PrimaryButton(
+                label: l10n.buyNow,
+                icon: Icons.bolt_rounded,
+                loading: _adding,
+                onPressed: product.in_stock && !_adding
+                    ? () => _addToCart(buy: true)
+                    : null,
+              ),
+            ),
+          ],
         ),
       ),
       body: CustomScrollView(
@@ -253,6 +297,23 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 _PriceBlock(product: product),
+                // Gift / offer banners: brand banner (admin → Brands) then
+                // the global ones (admin → Settings), as on the web card.
+                for (final src in [
+                  ?product.brand.card_banner,
+                  ..._cardBanners(ref),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.sm),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadii.md),
+                      child: CachedNetworkImage(
+                        imageUrl: src,
+                        fit: BoxFit.fitWidth,
+                        errorWidget: (_, _, _) => const SizedBox.shrink(),
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: AppSpacing.md),
                 _Section(
                   title: l10n.sectionSpecs,
@@ -405,6 +466,11 @@ class _GalleryState extends State<_Gallery> {
       ),
     );
   }
+}
+
+List<String> _cardBanners(WidgetRef ref) {
+  final img = ref.watch(publicSettingsProvider).value?.images;
+  return [?img?['card_banner_1'], ?img?['card_banner_2']];
 }
 
 class _PriceBlock extends StatelessWidget {
@@ -863,4 +929,85 @@ class _ReviewsSection extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Quantity picker shared by "Add to cart" and "Buy now" (web `Actions.tsx`
+/// dialog). Returns the chosen quantity, or null when dismissed.
+Future<int?> showQuantitySheet(
+  BuildContext context, {
+  required Product product,
+  required String confirmLabel,
+}) {
+  final max = product.stock < 1 ? 1 : product.stock;
+  var qty = 1;
+  return showAppBottomSheet<int>(
+    context,
+    (ctx) => StatefulBuilder(
+      builder: (ctx, setState) {
+        final l = ctx.l10n;
+        Widget step(IconData icon, String label, int? next) =>
+            IconButton.filledTonal(
+              tooltip: label,
+              onPressed: next == null ? null : () => setState(() => qty = next),
+              icon: Icon(icon),
+            );
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.gutter),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l.selectQuantity, style: AppTextStyles.title),
+                const SizedBox(height: AppSpacing.lg),
+                Row(
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.primary),
+                        borderRadius: BorderRadius.circular(AppRadii.full),
+                      ),
+                      padding: const EdgeInsets.all(4),
+                      child: Row(
+                        children: [
+                          step(
+                            Icons.remove_rounded,
+                            '-',
+                            qty > 1 ? qty - 1 : null,
+                          ),
+                          SizedBox(
+                            width: 44,
+                            child: Text(
+                              '$qty',
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.title,
+                            ),
+                          ),
+                          step(
+                            Icons.add_rounded,
+                            '+',
+                            qty < max ? qty + 1 : null,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      formatIqd(product.effective_price * qty),
+                      style: AppTextStyles.title,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xl),
+                PrimaryButton(
+                  label: confirmLabel,
+                  onPressed: () => Navigator.of(ctx).pop(qty),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
 }

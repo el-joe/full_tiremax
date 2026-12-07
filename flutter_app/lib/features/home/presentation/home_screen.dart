@@ -13,7 +13,10 @@ import '../../notifications/providers/notifications_provider.dart';
 import '../../product/models/product.dart';
 import '../../store/data/store_repository.dart';
 import '../../store/presentation/widgets/tabs_filter_by.dart';
+import '../data/home_repository.dart';
 import '../models/home_res.dart';
+import '../../articles/data/articles_repository.dart';
+import 'home_sections.dart';
 import '../providers/home_provider.dart';
 
 /// Mobile Home: compact app bar (favorites + notifications with unread
@@ -34,7 +37,12 @@ class HomeScreen extends ConsumerWidget {
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: RefreshIndicator(
-          onRefresh: () => ref.refresh(homeProvider.future),
+          onRefresh: () {
+            ref
+              ..invalidate(siteReviewsProvider)
+              ..invalidate(articlesProvider);
+            return ref.refresh(homeProvider.future);
+          },
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
@@ -76,6 +84,7 @@ class HomeScreen extends ConsumerWidget {
         .toList();
 
     return [
+      const SliverToBoxAdapter(child: AnnouncementStrip()),
       const SliverToBoxAdapter(
         child: Padding(
           padding: EdgeInsets.fromLTRB(
@@ -108,14 +117,6 @@ class HomeScreen extends ConsumerWidget {
                   extra: const ProductFilters(type: 'battery'),
                 ),
               ),
-              for (final b in home.brands)
-                AppChip(
-                  label: b.name,
-                  onTap: () => context.go(
-                    '/store',
-                    extra: ProductFilters(brandId: b.id),
-                  ),
-                ),
             ],
           ),
         ),
@@ -139,19 +140,36 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       const SliverToBoxAdapter(child: _QuickActions()),
-      // Website home sections (BannersGrid, Reservation, WhyUs, ContactUs).
-      const SliverToBoxAdapter(
+      // Website home sections, in web order (frontend/app/[locale]/page.tsx).
+      SliverToBoxAdapter(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(height: AppSpacing.xl),
-            ServicesGridSection(),
-            SizedBox(height: AppSpacing.xl),
-            ReservationCtaSection(),
-            SizedBox(height: AppSpacing.xl),
-            WhyUsSection(),
-            SizedBox(height: AppSpacing.xl),
-            ContactInfoSection(),
-            SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.xl),
+            const ServicesGridSection(),
+            const SizedBox(height: AppSpacing.xl),
+            const ReservationCtaSection(),
+            const SizedBox(height: AppSpacing.xl),
+            const WhyUsSection(),
+            const WhyTiremaxPointsSection(),
+            BrandsStripSection(brands: home.brands),
+            const InstallmentBannerSection(),
+            HotOffersSection(products: home.hot_offers),
+            if (home.top_sellers.isNotEmpty)
+              _Carousel(
+                title: l10n.bestSellers,
+                products: home.top_sellers,
+                heroPrefix: 'best',
+                onSeeAll: () =>
+                    context.go('/store?filter_products_badge=best_seller'),
+              ),
+            const ServicesShowcaseSection(),
+            const BranchesSection(),
+            const SiteReviewsSection(),
+            const ArticlesSection(),
+            const SizedBox(height: AppSpacing.xl),
+            const ContactInfoSection(),
+            const SizedBox(height: AppSpacing.xl),
           ],
         ),
       ),
@@ -326,11 +344,16 @@ class _Carousel extends StatelessWidget {
     required this.title,
     required this.products,
     required this.onSeeAll,
+    this.heroPrefix,
   });
 
   final String title;
   final List<Product> products;
   final VoidCallback onSeeAll;
+
+  /// Set when the products may also appear in another carousel on the screen
+  /// (a Hero tag must be unique per screen).
+  final String? heroPrefix;
 
   static const double _cardWidth = 164;
 
@@ -361,7 +384,12 @@ class _Carousel extends StatelessWidget {
               separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
               itemBuilder: (_, i) => SizedBox(
                 width: _cardWidth,
-                child: ProductCard(product: products[i]),
+                child: ProductCard(
+                  product: products[i],
+                  heroTag: heroPrefix == null
+                      ? null
+                      : '$heroPrefix-${products[i].id}',
+                ),
               ),
             ),
           ),

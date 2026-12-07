@@ -766,5 +766,80 @@
     }
   },
   "paymentMethodRequired": "Payment method selection is required",
-  "notesMax500": "Notes must not exceed 500 characters"
+  "notesMax500": "Notes must not exceed 500 characters",
+  "whyPointsTitle": "What makes Tire Max different",
+  "whyQualityTitle": "Product quality",
+  "whyQualityText": "Original tires and batteries from trusted global brands.",
+  "whyPricesTitle": "Competitive prices",
+  "whyPricesText": "Fair prices, real discounts and installment options.",
+  "whyWarrantyTitle": "Real warranty",
+  "whyWarrantyText": "Manufacturer and agency warranty on every product.",
+  "whyEquipmentTitle": "American equipment",
+  "whyEquipmentText": "Fitting and balancing with the latest American machines.",
+  "whyInstallTitle": "Free fitting & balancing",
+  "whyInstallText": "Professional installation and free wheel balancing.",
+  "whyAfterSalesTitle": "After-sales service",
+  "whyAfterSalesText": "We stay with you after the purchase for checks and support.",
+  "brandsTitle": "Our brands",
+  "installTitle": "Buy now, pay in installments",
+  "installDesc": "Split your purchase over {months} months. Calculate your monthly payment below.",
+  "@installDesc": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "installPrice": "Purchase price",
+  "installMonths": "Months",
+  "installDown": "Down payment",
+  "installMonthly": "Monthly installment",
+  "installNote": "Estimate only; final terms are confirmed at checkout.",
+  "hotOffers": "Hottest offers & discounts",
+  "bestSellers": "Best sellers",
+  "ourServices": "Tire Max services",
+  "bookAppointment": "Book an appointment",
+  "ourBranches": "Our branches",
+  "viewMap": "View on map",
+  "reviewsTitle": "What our customers say",
+  "googleReviews": "See our Google reviews",
+  "articlesTitle": "Articles & videos",
+  "readMore": "Read more",
+  "saveAmount": "Save",
+  "endsIn": "Ends in",
+  "unitDays": "d",
+  "unitHours": "h",
+  "unitMinutes": "m",
+  "unitSeconds": "s",
+  "expertTitle": "Talk to a tire expert",
+  "callNow": "Call now",
+  "whatsappLabel": "WhatsApp",
+  "noArticles": "No articles yet",
+  "productionYear": "Production year",
+  "reviewsCount": "{count} reviews",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectQuantity": "Select quantity",
+  "buyNow": "Buy now",
+  "aboutTagline": "TireMax — your trusted partner for tires, batteries and fitting services in Iraq",
+  "aboutStoryTitle": "Our story",
+  "aboutStatYears": "Years of experience",
+  "aboutStatBrands": "Brands",
+  "aboutStatCustomers": "Happy customers",
+  "aboutStatGovernorates": "Governorates served",
+  "aboutVisionTitle": "Our vision",
+  "aboutVisionText": "To be the first destination for vehicle care in Iraq.",
+  "aboutQualityTitle": "Quality & warranty",
+  "aboutQualityText": "Genuine products with agency warranty and after-sales care.",
+  "aboutExpertsTitle": "Fitting experts",
+  "aboutExpertsText": "Trained technicians and modern American equipment for precise fitting.",
+  "aboutCtaTitle": "Ready to equip your car?",
+  "aboutShop": "Shop tires",
+  "aboutBook": "Book an appointment",
+  "aboutUsTitle": "About us"
 }

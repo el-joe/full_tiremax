@@ -2185,4 +2185,202 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesMax500 => 'Notes must not exceed 500 characters';
+
+  @override
+  String get whyPointsTitle => 'What makes Tire Max different';
+
+  @override
+  String get whyQualityTitle => 'Product quality';
+
+  @override
+  String get whyQualityText =>
+      'Original tires and batteries from trusted global brands.';
+
+  @override
+  String get whyPricesTitle => 'Competitive prices';
+
+  @override
+  String get whyPricesText =>
+      'Fair prices, real discounts and installment options.';
+
+  @override
+  String get whyWarrantyTitle => 'Real warranty';
+
+  @override
+  String get whyWarrantyText =>
+      'Manufacturer and agency warranty on every product.';
+
+  @override
+  String get whyEquipmentTitle => 'American equipment';
+
+  @override
+  String get whyEquipmentText =>
+      'Fitting and balancing with the latest American machines.';
+
+  @override
+  String get whyInstallTitle => 'Free fitting & balancing';
+
+  @override
+  String get whyInstallText =>
+      'Professional installation and free wheel balancing.';
+
+  @override
+  String get whyAfterSalesTitle => 'After-sales service';
+
+  @override
+  String get whyAfterSalesText =>
+      'We stay with you after the purchase for checks and support.';
+
+  @override
+  String get brandsTitle => 'Our brands';
+
+  @override
+  String get installTitle => 'Buy now, pay in installments';
+
+  @override
+  String installDesc(String months) {
+    return 'Split your purchase over $months months. Calculate your monthly payment below.';
+  }
+
+  @override
+  String get installPrice => 'Purchase price';
+
+  @override
+  String get installMonths => 'Months';
+
+  @override
+  String get installDown => 'Down payment';
+
+  @override
+  String get installMonthly => 'Monthly installment';
+
+  @override
+  String get installNote =>
+      'Estimate only; final terms are confirmed at checkout.';
+
+  @override
+  String get hotOffers => 'Hottest offers & discounts';
+
+  @override
+  String get bestSellers => 'Best sellers';
+
+  @override
+  String get ourServices => 'Tire Max services';
+
+  @override
+  String get bookAppointment => 'Book an appointment';
+
+  @override
+  String get ourBranches => 'Our branches';
+
+  @override
+  String get viewMap => 'View on map';
+
+  @override
+  String get reviewsTitle => 'What our customers say';
+
+  @override
+  String get googleReviews => 'See our Google reviews';
+
+  @override
+  String get articlesTitle => 'Articles & videos';
+
+  @override
+  String get readMore => 'Read more';
+
+  @override
+  String get saveAmount => 'Save';
+
+  @override
+  String get endsIn => 'Ends in';
+
+  @override
+  String get unitDays => 'd';
+
+  @override
+  String get unitHours => 'h';
+
+  @override
+  String get unitMinutes => 'm';
+
+  @override
+  String get unitSeconds => 's';
+
+  @override
+  String get expertTitle => 'Talk to a tire expert';
+
+  @override
+  String get callNow => 'Call now';
+
+  @override
+  String get whatsappLabel => 'WhatsApp';
+
+  @override
+  String get noArticles => 'No articles yet';
+
+  @override
+  String get productionYear => 'Production year';
+
+  @override
+  String reviewsCount(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String get selectQuantity => 'Select quantity';
+
+  @override
+  String get buyNow => 'Buy now';
+
+  @override
+  String get aboutTagline =>
+      'TireMax — your trusted partner for tires, batteries and fitting services in Iraq';
+
+  @override
+  String get aboutStoryTitle => 'Our story';
+
+  @override
+  String get aboutStatYears => 'Years of experience';
+
+  @override
+  String get aboutStatBrands => 'Brands';
+
+  @override
+  String get aboutStatCustomers => 'Happy customers';
+
+  @override
+  String get aboutStatGovernorates => 'Governorates served';
+
+  @override
+  String get aboutVisionTitle => 'Our vision';
+
+  @override
+  String get aboutVisionText =>
+      'To be the first destination for vehicle care in Iraq.';
+
+  @override
+  String get aboutQualityTitle => 'Quality & warranty';
+
+  @override
+  String get aboutQualityText =>
+      'Genuine products with agency warranty and after-sales care.';
+
+  @override
+  String get aboutExpertsTitle => 'Fitting experts';
+
+  @override
+  String get aboutExpertsText =>
+      'Trained technicians and modern American equipment for precise fitting.';
+
+  @override
+  String get aboutCtaTitle => 'Ready to equip your car?';
+
+  @override
+  String get aboutShop => 'Shop tires';
+
+  @override
+  String get aboutBook => 'Book an appointment';
+
+  @override
+  String get aboutUsTitle => 'About us';
 }

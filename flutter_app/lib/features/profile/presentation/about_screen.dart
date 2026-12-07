@@ -45,31 +45,137 @@ class AboutScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.gutter),
         children: [
-          const Row(
-            textDirection: TextDirection.ltr,
-            children: [
-              Text(
-                'TIRE',
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.foregroundLight,
-                ),
-              ),
-              Text(
-                'MAX',
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
-                ),
-              ),
-            ],
+          _AboutHero(
+            title: s.aboutTitle.isEmpty ? l.aboutUsTitle : s.aboutTitle,
           ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.footerCompanyDescription,
-            style: AppTextStyles.body.copyWith(color: AppColors.gray2),
+          const SizedBox(height: AppSpacing.lg),
+          if (s.aboutText.isNotEmpty) ...[
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l.aboutStoryTitle, style: AppTextStyles.title),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    s.aboutText,
+                    style: AppTextStyles.body.copyWith(height: 1.9),
+                  ),
+                  if (s.images['about_image'] case final img?) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    AppNetworkImage(
+                      url: img,
+                      height: 200,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+          ] else ...[
+            Text(
+              l.footerCompanyDescription,
+              style: AppTextStyles.body.copyWith(color: AppColors.gray2),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+          ],
+          const _Stats(),
+          const SizedBox(height: AppSpacing.lg),
+          for (final v in [
+            (
+              Icons.track_changes_rounded,
+              l.aboutVisionTitle,
+              l.aboutVisionText,
+            ),
+            (
+              Icons.verified_user_outlined,
+              l.aboutQualityTitle,
+              l.aboutQualityText,
+            ),
+            (
+              Icons.build_circle_outlined,
+              l.aboutExpertsTitle,
+              l.aboutExpertsText,
+            ),
+          ])
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: AppCard(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(v.$1, color: AppColors.onPrimary),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(v.$2, style: AppTextStyles.section),
+                          const SizedBox(height: 4),
+                          Text(v.$3, style: AppTextStyles.body),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l.aboutCtaTitle,
+                  style: AppTextStyles.title.copyWith(
+                    color: AppColors.onPrimary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.chrome,
+                          foregroundColor: Colors.white,
+                          shape: const StadiumBorder(),
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        onPressed: () => context.go('/store'),
+                        child: Text(l.aboutShop),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          foregroundColor: AppColors.foregroundLight,
+                          shape: const StadiumBorder(),
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        onPressed: () => context.push('/reservation'),
+                        child: Text(l.aboutBook),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.lg),
           AppCard(
@@ -174,4 +280,117 @@ class AboutScreen extends ConsumerWidget {
       ),
     ),
   );
+}
+
+/// Web about-us hero: photo with a dark gradient, title and tagline.
+class _AboutHero extends StatelessWidget {
+  const _AboutHero({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: SizedBox(
+        height: 240,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset('assets/images/about_hero.webp', fit: BoxFit.cover),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                  colors: [Color(0xF20E0E0E), Color(0x590E0E0E)],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTextStyles.display.copyWith(
+                      color: AppColors.primary,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    context.l10n.aboutTagline,
+                    style: AppTextStyles.bodyStrong.copyWith(
+                      color: Colors.white,
+                      height: 1.6,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Stats extends StatelessWidget {
+  const _Stats();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final stats = [
+      ('+10', l.aboutStatYears),
+      ('+25', l.aboutStatBrands),
+      ('+50K', l.aboutStatCustomers),
+      ('18', l.aboutStatGovernorates),
+    ];
+    return GridView.count(
+      crossAxisCount: 2,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: AppSpacing.md,
+      crossAxisSpacing: AppSpacing.md,
+      childAspectRatio: 1.8,
+      children: [
+        for (final st in stats)
+          Container(
+            decoration: BoxDecoration(
+              color: AppColors.cardDark,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  st.$1,
+                  textDirection: TextDirection.ltr,
+                  style: const TextStyle(
+                    color: AppColors.primary,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  st.$2,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  style: AppTextStyles.caption.copyWith(
+                    color: const Color(0xFFD4D4D8),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }

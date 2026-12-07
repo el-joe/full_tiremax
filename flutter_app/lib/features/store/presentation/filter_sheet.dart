@@ -20,6 +20,8 @@ int activeFilterCount(ProductFilters f, {bool ignoreBadge = false}) {
   if (f.minPrice != null || f.maxPrice != null) n++;
   if (f.vehicleId != null || f.makeId != null) n++;
   if (f.width != null || f.aspectRatio != null || f.rimDiameter != null) n++;
+  if (f.origin != null) n++;
+  if (f.productionYear != null) n++;
   if (!ignoreBadge && f.badge != null) n++;
   return n;
 }
@@ -120,6 +122,66 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
     );
   }
 
+  /// Web `OriginYearFilters`: brand country of origin + production year.
+  Widget _originYearSection() {
+    final l10n = context.l10n;
+    final origins = <String>{
+      for (final b in ref.watch(brandsProvider).value ?? const [])
+        if (b.country.trim().isNotEmpty) b.country.trim(),
+    }.toList()..sort();
+    final thisYear = DateTime.now().year;
+    Widget chips<T>(
+      String title,
+      List<T> values,
+      T? selected,
+      ProductFilters Function(T?) apply,
+    ) => Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xl),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: _titleStyle),
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              for (final v in values)
+                AppChip(
+                  label: '$v',
+                  selected: selected == v,
+                  onTap: () =>
+                      setState(() => _draft = apply(selected == v ? null : v)),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (origins.isNotEmpty)
+          chips<String>(
+            l10n.countryOfOrigin,
+            origins,
+            _draft.origin,
+            (v) => v == null
+                ? _draft.copyWith(clearOrigin: true)
+                : _draft.copyWith(origin: v),
+          ),
+        chips<int>(
+          l10n.productionYear,
+          [for (var i = 0; i < 8; i++) thisYear - i],
+          _draft.productionYear,
+          (v) => v == null
+              ? _draft.copyWith(clearProductionYear: true)
+              : _draft.copyWith(productionYear: v),
+        ),
+      ],
+    );
+  }
+
   static const _titleStyle = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w700,
@@ -174,6 +236,7 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
             onChanged: (next) => setState(() => _draft = next),
             sizeTabExtra: _brandSection(),
           ),
+          _originYearSection(),
           const SizedBox(height: AppSpacing.xl),
           Row(
             children: [

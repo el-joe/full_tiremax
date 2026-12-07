@@ -24,6 +24,8 @@ class ProductFilters {
     this.width,
     this.aspectRatio,
     this.rimDiameter,
+    this.origin,
+    this.productionYear,
   });
 
   final String? search;
@@ -48,6 +50,12 @@ class ProductFilters {
   final num? width;
   final num? aspectRatio;
   final num? rimDiameter;
+
+  /// Brand country of origin (web `filter_products_origin`).
+  final String? origin;
+
+  /// Manufacture year (web `filter_products_production_year`).
+  final int? productionYear;
 
   ProductFilters copyWith({
     String? search,
@@ -75,6 +83,10 @@ class ProductFilters {
     num? aspectRatio,
     num? rimDiameter,
     bool clearSize = false,
+    String? origin,
+    bool clearOrigin = false,
+    int? productionYear,
+    bool clearProductionYear = false,
   }) {
     return ProductFilters(
       search: clearSearch ? null : (search ?? this.search),
@@ -92,6 +104,10 @@ class ProductFilters {
       width: clearSize ? null : (width ?? this.width),
       aspectRatio: clearSize ? null : (aspectRatio ?? this.aspectRatio),
       rimDiameter: clearSize ? null : (rimDiameter ?? this.rimDiameter),
+      origin: clearOrigin ? null : (origin ?? this.origin),
+      productionYear: clearProductionYear
+          ? null
+          : (productionYear ?? this.productionYear),
     );
   }
 
@@ -110,6 +126,8 @@ class ProductFilters {
       if (width != null) 'width': width,
       if (aspectRatio != null) 'aspect_ratio': aspectRatio,
       if (rimDiameter != null) 'rim_diameter': rimDiameter,
+      if (origin != null && origin!.isNotEmpty) 'origin': origin,
+      if (productionYear != null) 'production_year': productionYear,
     };
   }
 }
@@ -226,6 +244,13 @@ class StoreRepository {
     return VehicleMatch(id: (v['id'] as num).toInt(), label: label);
   }
 
+  Future<TireSpecOptions> fetchTireSpecOptions() async {
+    final response = await _dio.get('tire-specs/options');
+    return parseTireSpecOptions(
+      (response.data as Map<String, dynamic>)['data'] as Map<String, dynamic>,
+    );
+  }
+
   Future<List<TyreSize>> fetchTyreSizes() async {
     final response = await _dio.get('fitments/sizes');
     final data =
@@ -235,6 +260,23 @@ class StoreRepository {
         .toList();
   }
 }
+
+typedef TireSpecOptions = Map<String, List<({num value, String label})>>;
+
+/// Parses `GET tire-specs/options`; values that are not numbers are skipped
+/// because the products API filters sizes numerically.
+TireSpecOptions parseTireSpecOptions(Map<String, dynamic> data) => {
+  for (final e in data.entries)
+    if (e.value is List)
+      e.key: [
+        for (final o in e.value as List)
+          if (o is Map && num.tryParse('${o['value']}') != null)
+            (
+              value: num.parse('${o['value']}'),
+              label: '${o['label'] ?? o['value']}',
+            ),
+      ],
+};
 
 final storeRepositoryProvider = Provider<StoreRepository>((ref) {
   return StoreRepository(ref.watch(apiClientProvider));
@@ -262,6 +304,8 @@ final vehicleYearsProvider = FutureProvider.family<List<int>, int>((
   return ref.watch(storeRepositoryProvider).fetchVehicleYears(modelId);
 });
 
-final tyreSizesProvider = FutureProvider<List<TyreSize>>((ref) {
-  return ref.watch(storeRepositoryProvider).fetchTyreSizes();
+/// Active tire size option lists from admin → Tire specs
+/// (`GET tire-specs/options`), keyed by `width`, `aspect_ratio`, `rim_diameter`, ….
+final tireSpecOptionsProvider = FutureProvider<TireSpecOptions>((ref) {
+  return ref.watch(storeRepositoryProvider).fetchTireSpecOptions();
 });

@@ -2146,4 +2146,197 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notesMax500 => 'يجب ألا تتجاوز الملاحظات 500 حرف';
+
+  @override
+  String get whyPointsTitle => 'ليش تختار تاير ماكس؟';
+
+  @override
+  String get whyQualityTitle => 'جودة المنتجات';
+
+  @override
+  String get whyQualityText =>
+      'إطارات وبطاريات أصلية من أفضل الماركات العالمية.';
+
+  @override
+  String get whyPricesTitle => 'أسعار منافسة';
+
+  @override
+  String get whyPricesText => 'أسعار عادلة وخصومات حقيقية وإمكانية التقسيط.';
+
+  @override
+  String get whyWarrantyTitle => 'ضمان حقيقي';
+
+  @override
+  String get whyWarrantyText => 'ضمان المصنع والوكالة على كل منتج.';
+
+  @override
+  String get whyEquipmentTitle => 'أجهزة أمريكية';
+
+  @override
+  String get whyEquipmentText => 'تركيب وموازنة بأحدث الأجهزة الأمريكية.';
+
+  @override
+  String get whyInstallTitle => 'تركيب وبلص مجاني';
+
+  @override
+  String get whyInstallText => 'تركيب احترافي وموازنة (بلص) مجانية.';
+
+  @override
+  String get whyAfterSalesTitle => 'خدمات ما بعد البيع';
+
+  @override
+  String get whyAfterSalesText => 'نبقى وياك بعد الشراء للفحص والمتابعة.';
+
+  @override
+  String get brandsTitle => 'العلامات التجارية';
+
+  @override
+  String get installTitle => 'اشترِ الآن وقسّط على أشهر';
+
+  @override
+  String installDesc(String months) {
+    return 'قسّط مشترياتك على $months أشهر. احسب قسطك الشهري من الأسفل.';
+  }
+
+  @override
+  String get installPrice => 'سعر المشتريات';
+
+  @override
+  String get installMonths => 'عدد الأشهر';
+
+  @override
+  String get installDown => 'الدفعة الأولى';
+
+  @override
+  String get installMonthly => 'القسط الشهري';
+
+  @override
+  String get installNote =>
+      'تقدير تقريبي؛ تُؤكَّد الشروط النهائية عند إتمام الطلب.';
+
+  @override
+  String get hotOffers => 'أقوى العروض والخصومات';
+
+  @override
+  String get bestSellers => 'الأكثر مبيعاً';
+
+  @override
+  String get ourServices => 'خدمات تاير ماكس';
+
+  @override
+  String get bookAppointment => 'احجز موعد';
+
+  @override
+  String get ourBranches => 'فروعنا';
+
+  @override
+  String get viewMap => 'عرض على الخريطة';
+
+  @override
+  String get reviewsTitle => 'آراء زبائننا';
+
+  @override
+  String get googleReviews => 'شاهد تقييماتنا على Google';
+
+  @override
+  String get articlesTitle => 'مقالات وفيديوهات';
+
+  @override
+  String get readMore => 'اقرأ المزيد';
+
+  @override
+  String get saveAmount => 'وفّر';
+
+  @override
+  String get endsIn => 'ينتهي خلال';
+
+  @override
+  String get unitDays => 'ي';
+
+  @override
+  String get unitHours => 'س';
+
+  @override
+  String get unitMinutes => 'د';
+
+  @override
+  String get unitSeconds => 'ث';
+
+  @override
+  String get expertTitle => 'تحدث مع خبير الإطارات';
+
+  @override
+  String get callNow => 'اتصل الآن';
+
+  @override
+  String get whatsappLabel => 'واتساب';
+
+  @override
+  String get noArticles => 'لا توجد مقالات بعد';
+
+  @override
+  String get productionYear => 'سنة الإنتاج';
+
+  @override
+  String reviewsCount(int count) {
+    return '$count تقييم';
+  }
+
+  @override
+  String get selectQuantity => 'اختر الكمية';
+
+  @override
+  String get buyNow => 'اشترِ الآن';
+
+  @override
+  String get aboutTagline =>
+      'تاير ماكس — شريكك الموثوق للإطارات والبطاريات وخدمات التركيب في العراق';
+
+  @override
+  String get aboutStoryTitle => 'قصتنا';
+
+  @override
+  String get aboutStatYears => 'سنوات خبرة';
+
+  @override
+  String get aboutStatBrands => 'علامة تجارية';
+
+  @override
+  String get aboutStatCustomers => 'عميل سعيد';
+
+  @override
+  String get aboutStatGovernorates => 'محافظة نخدمها';
+
+  @override
+  String get aboutVisionTitle => 'رؤيتنا';
+
+  @override
+  String get aboutVisionText =>
+      'أن نكون الوجهة الأولى للعناية بالمركبة في العراق.';
+
+  @override
+  String get aboutQualityTitle => 'الجودة والضمان';
+
+  @override
+  String get aboutQualityText =>
+      'منتجات أصلية بضمان الوكيل وخدمة ما بعد البيع.';
+
+  @override
+  String get aboutExpertsTitle => 'خبراء التركيب';
+
+  @override
+  String get aboutExpertsText =>
+      'فنيون مدربون وأجهزة أمريكية حديثة لتركيب دقيق.';
+
+  @override
+  String get aboutCtaTitle => 'جاهز لتجهيز سيارتك؟';
+
+  @override
+  String get aboutShop => 'تسوّق الإطارات';
+
+  @override
+  String get aboutBook => 'احجز موعد';
+
+  @override
+  String get aboutUsTitle => 'من نحن';
 }

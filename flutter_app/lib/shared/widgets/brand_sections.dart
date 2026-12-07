@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -27,17 +28,38 @@ class SectionTitle extends StatelessWidget {
 }
 
 /// Web `BannersGridSection`: four image tiles.
-class ServicesGridSection extends StatelessWidget {
+class ServicesGridSection extends ConsumerWidget {
   const ServicesGridSection({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final img = ref.watch(publicSettingsProvider).value?.images ?? const {};
     final tiles = [
-      ('tireInstallationBg.jpg', l.tireInstallation, '/services'),
-      ('battaryInstallationBg.jpg', l.batteryInstallation, '/services'),
-      ('maintenanceServicesBg.jpg', l.maintenanceServices, '/services'),
-      ('bookAtTheCenterBg.jpg', l.bookAtTheCenter, '/reservation'),
+      (
+        'tireInstallationBg.jpg',
+        l.tireInstallation,
+        '/services',
+        img['service_image_tire'],
+      ),
+      (
+        'battaryInstallationBg.jpg',
+        l.batteryInstallation,
+        '/services',
+        img['service_image_battery'],
+      ),
+      (
+        'maintenanceServicesBg.jpg',
+        l.maintenanceServices,
+        '/services',
+        img['service_image_maintenance'],
+      ),
+      (
+        'bookAtTheCenterBg.jpg',
+        l.bookAtTheCenter,
+        '/reservation',
+        img['service_image_booking'],
+      ),
     ];
     return Padding(
       padding: _gutter,
@@ -56,6 +78,7 @@ class ServicesGridSection extends StatelessWidget {
               for (final t in tiles)
                 _ImageTile(
                   asset: 'assets/images/${t.$1}',
+                  url: t.$4,
                   title: t.$2,
                   caption: l.explore,
                   onTap: () => context.push(t.$3),
@@ -71,6 +94,7 @@ class ServicesGridSection extends StatelessWidget {
 class _ImageTile extends StatelessWidget {
   const _ImageTile({
     required this.asset,
+    this.url,
     required this.title,
     this.caption,
     this.body,
@@ -79,6 +103,9 @@ class _ImageTile extends StatelessWidget {
   });
 
   final String asset;
+
+  /// Admin-uploaded image (Settings → Home); [asset] is the fallback.
+  final String? url;
   final String title;
   final String? caption;
   final String? body;
@@ -96,7 +123,16 @@ class _ImageTile extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Image.asset(asset, fit: BoxFit.cover),
+              if (url == null)
+                Image.asset(asset, fit: BoxFit.cover)
+              else
+                CachedNetworkImage(
+                  imageUrl: url!,
+                  fit: BoxFit.cover,
+                  placeholder: (_, _) => Image.asset(asset, fit: BoxFit.cover),
+                  errorWidget: (_, _, _) =>
+                      Image.asset(asset, fit: BoxFit.cover),
+                ),
               const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -230,16 +266,32 @@ class ReservationCtaSection extends StatelessWidget {
 }
 
 /// Web home `WhyUsSection` (cards) + testimonials.
-class WhyUsSection extends StatelessWidget {
+class WhyUsSection extends ConsumerWidget {
   const WhyUsSection({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final img = ref.watch(publicSettingsProvider).value?.images ?? const {};
     final cards = [
-      ('whyUsBg1.png', l.genuineWarranty, l.genuineWarrantyDescription),
-      ('whyUsBg2.jpg', l.routineMaintenance, l.genuineWarrantyDescription),
-      ('whyUsBg3.jpg', l.quickTurnaround, l.fastServiceDescription),
+      (
+        'whyUsBg1.png',
+        l.genuineWarranty,
+        l.genuineWarrantyDescription,
+        img['why_us_image_1'],
+      ),
+      (
+        'whyUsBg2.jpg',
+        l.routineMaintenance,
+        l.genuineWarrantyDescription,
+        img['why_us_image_2'],
+      ),
+      (
+        'whyUsBg3.jpg',
+        l.quickTurnaround,
+        l.fastServiceDescription,
+        img['why_us_image_3'],
+      ),
     ];
     final reviews = [
       (l.testimonialName1, l.testimonialCity1, l.testimonial1),
@@ -261,6 +313,7 @@ class WhyUsSection extends StatelessWidget {
               width: 220,
               child: _ImageTile(
                 asset: 'assets/images/${cards[i].$1}',
+                url: cards[i].$4,
                 title: cards[i].$2,
                 body: cards[i].$3,
                 titleColor: AppColors.primary,
