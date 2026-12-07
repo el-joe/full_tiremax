@@ -82,11 +82,14 @@
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.trim_en') }}</label><input
                             wire:model="form.translations.en.trim"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                    <div class="sm:col-span-2"><label class="text-xs text-stone-400">{{ __('messages.admin.tire_sizes') }}</label><input
-                            wire:model="form.tire_sizes" placeholder="205/55R16, 225/45R17"
-                            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm" dir="ltr">
+                    <div class="sm:col-span-2">
+                        <label class="text-xs text-stone-400">{{ __('messages.admin.tire_sizes') }}
+                            <a href="{{ route('admin.tire-sizes.index') }}" class="text-yellow-500 hover:underline ms-2" wire:navigate>{{ __('messages.admin.tire_specs.manage') }}</a></label>
+                        <x-admin.select wire:model="form.tire_size_ids" :multiple="true" :options="$tireSizeOptions" :searchable="true"
+                            placeholder="{{ __('messages.admin.tire_specs.select') }}" />
                         <p class="text-[11px] text-stone-500 mt-1">{{ __('messages.admin.tire_sizes_hint') }}</p>
-                        @error('form.tire_sizes') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror</div>
+                        @error('form.tire_size_ids') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
                     <label class="flex items-center gap-2 mt-6"><input type="checkbox" wire:model="form.is_active"
                             class="rounded bg-stone-800 text-yellow-500"> {{ __('messages.admin.active') }}</label>
                 </div>

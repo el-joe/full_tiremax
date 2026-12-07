@@ -53,10 +53,11 @@ const TabsFilterBy = ({
   const dir = useDir();
   const searchParams = useSearchParams();
   const { setFilter } = useProductFilterContext();
+  // "search by size" is the default; the vehicle tab opens only when the URL asks for it
   const [tab, setTab] = useState<TSearchTab>(
-    searchParams.get(SEARCH_TAB_PARAM) === SEARCH_TAB_QUERY.foundBySize
-      ? "foundBySize"
-      : "foundByVehicle",
+    searchParams.get(SEARCH_TAB_PARAM) === SEARCH_TAB_QUERY.foundByVehicle
+      ? "foundByVehicle"
+      : "foundBySize",
   );
   return (
     <Tabs.Root
@@ -84,21 +85,6 @@ const TabsFilterBy = ({
         {...triggerListProps}
       >
         <Tabs.Trigger
-          value="foundByVehicle"
-          bg="white"
-          flex="1"
-          justifyContent={"center"}
-          h={"auto"}
-          py={{ base: "2px", md: "8px", xl: "12px" }}
-          _selected={{
-            bg: "primary",
-            color: "white",
-            "--indicator-color": "transparent",
-          }}
-        >
-          {t("searchByVehicle")}
-        </Tabs.Trigger>
-        <Tabs.Trigger
           value="foundBySize"
           bg="white"
           flex="1"
@@ -112,6 +98,21 @@ const TabsFilterBy = ({
           }}
         >
           {t("searchBySize")}
+        </Tabs.Trigger>
+        <Tabs.Trigger
+          value="foundByVehicle"
+          bg="white"
+          flex="1"
+          justifyContent={"center"}
+          h={"auto"}
+          py={{ base: "2px", md: "8px", xl: "12px" }}
+          _selected={{
+            bg: "primary",
+            color: "white",
+            "--indicator-color": "transparent",
+          }}
+        >
+          {t("searchByVehicle")}
         </Tabs.Trigger>
       </Tabs.List>
       <Tabs.Content

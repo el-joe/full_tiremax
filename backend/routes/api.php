@@ -64,6 +64,7 @@ Route::prefix('v1')->group(function () {
         Route::get('products/{product}/related', [ProductController::class, 'related']);
 
         Route::get('fitments/sizes', [FitmentController::class, 'sizes']);
+        Route::get('tire-specs/options', [\App\Http\Controllers\Api\TireSpecController::class, 'options']);
         Route::get('fitments/by-vehicle/{vehicle}', [FitmentController::class, 'byVehicle']);
         Route::get('fitments/by-size', [FitmentController::class, 'bySize']);
 

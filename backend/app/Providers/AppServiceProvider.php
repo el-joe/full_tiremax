@@ -16,6 +16,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // admin uploads (hero video…) may be up to 20 MB, matching PHP's upload_max_filesize
+        config(['livewire.temporary_file_upload.rules' => ['required', 'file', 'max:20480']]);
+
         \Illuminate\Database\Eloquent\Model::preventLazyLoading(!app()->isProduction());
         Gate::before(function ($user, $ability) {
             if ($user instanceof \App\Models\Admin && $user->hasRole('super-admin')) {

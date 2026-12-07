@@ -20,6 +20,7 @@ class AdminPermissions
             'categories' => $crud,
             'fitments' => $crud,
             'vehicles' => $crud,
+            'tire_specs' => $crud,
             'orders' => [...$crud, 'change_status', 'export'],
             'bookings' => [...$crud, 'change_status'],
             'customers' => [...$crud, 'ban'],

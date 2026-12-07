@@ -18,6 +18,7 @@ export type PublicSettings = {
   hero_media_type?: string | null;
   hero_image?: string | null;
   hero_video_url?: string | null;
+  hero_video?: string | null;
   hero_poster?: string | null;
   about_title?: string | null;
   about_text?: string | null;

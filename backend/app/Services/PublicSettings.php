@@ -13,7 +13,7 @@ class PublicSettings
     private const TRANSLATED = ['site_name', 'site_tagline', 'address', 'whatsapp_default_message'];
     private const HOME_PLAIN = ['announcement_link', 'hero_media_type', 'hero_video_url', 'expert_phone', 'google_reviews_url', 'installments_count'];
     private const HOME_TR = ['announcement_text', 'about_title', 'about_text'];
-    private const HOME_IMG = ['hero_image', 'hero_poster', 'about_image', 'card_banner_1', 'card_banner_2', 'service_image_maintenance', 'service_image_booking', 'service_image_battery', 'service_image_tire', 'why_us_image_1', 'why_us_image_2', 'why_us_image_3'];
+    private const HOME_IMG = ['hero_image', 'hero_poster', 'hero_video', 'about_image', 'card_banner_1', 'card_banner_2', 'service_image_maintenance', 'service_image_booking', 'service_image_battery', 'service_image_tire', 'why_us_image_1', 'why_us_image_2', 'why_us_image_3'];
     private const TRACKING = ['meta_pixel_id', 'ga4_measurement_id', 'gsc_verification']; // never meta_capi_token
     private const SOCIAL = ['instagram', 'facebook', 'tiktok', 'snapchat', 'youtube'];
 

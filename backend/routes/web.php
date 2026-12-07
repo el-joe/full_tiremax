@@ -48,6 +48,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('brands', BrandManager::class)->name('brands.index')->middleware('can:brands.view');
         Route::get('categories', CategoryManager::class)->name('categories.index')->middleware('can:categories.view');
         Route::get('branches', BranchManager::class)->name('branches.index')->middleware('can:branches.view');
+        Route::get('tire-specs/{type}', \App\Livewire\Admin\TireSpecs\TireSpecOptionManager::class)
+            ->whereIn('type', \App\Models\TireSpecOption::TYPES)->name('tire-specs.index')->middleware('can:tire_specs.view');
+        Route::get('tire-sizes', \App\Livewire\Admin\TireSpecs\TireSizeManager::class)->name('tire-sizes.index')->middleware('can:tire_specs.view');
         Route::get('governorates', GovernorateManager::class)->name('governorates.index')->middleware('can:governorates.view');
         Route::get('services', ServiceManager::class)->name('services.index')->middleware('can:services.view');
 

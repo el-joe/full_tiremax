@@ -43,4 +43,27 @@ class SettingsGroupSaveTest extends TestCase
         $this->actingAsAdmin(['settings.view']);
         Livewire::test(SettingManager::class)->call('saveGroup', 'home')->assertForbidden();
     }
+
+    public function test_hero_video_file_can_be_uploaded_and_is_exposed(): void
+    {
+        Storage::fake('public');
+        $this->actingAsAdmin(['settings.view', 'settings.update']);
+        $id = fn (string $k) => Setting::where('key', $k)->value('id');
+
+        Livewire::test(SettingManager::class)
+            ->set("form.{$id('hero_media_type')}.value", 'video')
+            ->set("imageFiles.{$id('hero_video')}", UploadedFile::fake()->create('hero.mp4', 500, 'video/mp4'))
+            ->call('saveGroup', 'home')
+            ->assertHasNoErrors();
+
+        $s = PublicSettings::get('ar');
+        $this->assertSame('video', $s['hero_media_type']);
+        $this->assertStringContainsString('/storage/settings/', $s['hero_video']);
+
+        // a non-video file is rejected
+        Livewire::test(SettingManager::class)
+            ->set("imageFiles.{$id('hero_video')}", UploadedFile::fake()->create('x.pdf', 10, 'application/pdf'))
+            ->call('saveGroup', 'home')
+            ->assertHasErrors("imageFiles.{$id('hero_video')}");
+    }
 }
