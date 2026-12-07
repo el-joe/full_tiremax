@@ -333,33 +333,30 @@ const NavIconButton = ({ label, href, badge = 0, children, ...rest }: NavIconBut
   );
 };
 
+/** Brand tile: the uploaded logo (admin → Brands); the brand name only when there is no logo. */
 const BrandTile = ({ brand, dark }: { brand: IBrand; dark?: boolean }) => {
   const t = useTranslations("header");
   return (
-    <Link href={brandHref(brand)} aria-label={t("tiresOf", { name: brand.name })}>
-      <VStack
-        gap="6px"
+    <Link href={brandHref(brand)} aria-label={t("tiresOf", { name: brand.name })} title={brand.name}>
+      <Box
+        h={{ base: "56px", md: "72px" }}
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
         bg={dark ? "#262626" : "#F4F4F5"}
         rounded="14px"
         p="10px"
-        h="full"
         transition="transform .15s"
         _hover={{ transform: "translateY(-2px)", bg: dark ? "#333" : "#EEEEEE" }}
       >
-        <Box h={{ base: "32px", md: "40px" }} display="flex" alignItems="center">
-          {brand.logo ? (
-            <Image src={brand.logo} alt="" maxH="full" maxW="80px" objectFit="contain" loading="lazy" />
-          ) : (
-            <Text fontWeight="800" fontSize="13px">{brand.name}</Text>
-          )}
-        </Box>
-        {/* drawer tiles are small: the logo/name is enough */}
-        {!(dark && !brand.logo) && (
-          <Text fontSize="12px" fontWeight="bold" textAlign="center" lineClamp={1}>
-            {dark ? brand.name : t("tiresOf", { name: brand.name })}
+        {brand.logo ? (
+          <Image src={brand.logo} alt={brand.name} maxH="full" maxW="full" objectFit="contain" loading="lazy" />
+        ) : (
+          <Text fontWeight="800" fontSize={{ base: "12px", md: "14px" }} textAlign="center" lineClamp={2}>
+            {brand.name}
           </Text>
         )}
-      </VStack>
+      </Box>
     </Link>
   );
 };
