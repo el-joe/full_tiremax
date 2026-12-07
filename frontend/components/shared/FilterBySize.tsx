@@ -4,28 +4,28 @@ import DropSelectList from "@/components/ui/DropSelectList";
 import { Link } from "@/i18n/navigation";
 import { buildStoreHref } from "@/helpers/searchTabs";
 import { useProductFilterContext } from "@/providers/ProductFilterProvider";
-import { ITyreSize } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
 
 import { Button, HStack } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
+type TSpecOptions = Record<"width" | "aspect_ratio" | "rim_diameter" | "load_index" | "speed_rating", { value: string; label: string }[]>;
+
 const FoundBySize = ({ showButton }: { showButton?: boolean }) => {
   const t = useTranslations("home");
   const { applyFilter, getFiltersString } = useProductFilterContext();
 
-  // sizes
-  const { data: sizesData, isLoading: sizesIsLoading } = useQuery({
-    queryKey: ["tyreSizes"],
+  // option lists managed in admin → Tire specs (active values only)
+  const { data: specs, isLoading: sizesIsLoading } = useQuery({
+    queryKey: ["tireSpecOptions"],
     queryFn: async () => {
-      const { data } = await axiosInstance<{ data: ITyreSize[] }>(
-        "fitments/sizes",
-      );
-
+      const { data } = await axiosInstance<{ data: TSpecOptions }>("tire-specs/options");
       return data.data;
     },
   });
+  const toList = (key: keyof TSpecOptions, prefix = "") =>
+    (specs?.[key] ?? []).map((o) => ({ label: prefix + o.label, value: o.value }));
 
   return (
     <HStack
@@ -34,27 +34,21 @@ const FoundBySize = ({ showButton }: { showButton?: boolean }) => {
       flexWrap={"wrap"}
     >
       <DropFilterList
-        list={[...new Set(sizesData?.map((item) => item.width))].map(
-          (size) => ({ label: String(size), value: String(size) }),
-        )}
+        list={toList("width")}
         label={t("width")}
         isLoading={sizesIsLoading}
         placeholder={t("selectWidth")}
         name="width"
       />
       <DropFilterList
-        list={[...new Set(sizesData?.map((item) => item.aspect_ratio))].map(
-          (size) => ({ label: String(size), value: String(size) }),
-        )}
+        list={toList("aspect_ratio")}
         label={t("aspectRatio")}
         placeholder={t("selectAspectRatio")}
         isLoading={sizesIsLoading}
         name="aspect_ratio"
       />
       <DropFilterList
-        list={[...new Set(sizesData?.map((item) => item.rim_diameter))].map(
-          (size) => ({ label: String(size), value: String(size) }),
-        )}
+        list={toList("rim_diameter", "R")}
         label={t("rimDiameter")}
         placeholder={t("selectRimDiameter")}
         isLoading={sizesIsLoading}

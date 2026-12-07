@@ -38,7 +38,14 @@
         @php $groupKey = $tab; $groupSettings = $groups[$tab]; @endphp
         <div class="bg-stone-900 border border-stone-800 rounded-2xl" role="tabpanel" wire:key="tab-{{ $groupKey }}">
             <div class="divide-y divide-stone-800">
+                @php
+                    // hero: the media type select decides which media fields are shown
+                    $mediaId = $groupSettings->firstWhere('key', 'hero_media_type')?->id;
+                    $mediaType = $mediaId ? ($form[$mediaId]['value'] ?? 'image') : null;
+                    $heroHidden = $mediaType === 'video' ? ['hero_image'] : ['hero_poster', 'hero_video', 'hero_video_url'];
+                @endphp
                 @foreach ($groupSettings as $setting)
+                    @continue($mediaType !== null && in_array($setting->key, $heroHidden, true))
                     <div class="px-5 py-4 flex flex-col lg:flex-row lg:items-start gap-3">
                         <div class="lg:w-56 shrink-0 font-bold text-sm pt-2">
                             {{ __('messages.admin.setting_keys.' . $setting->key) }}
@@ -64,6 +71,27 @@
                                         class="rounded bg-stone-800 border-stone-700 text-yellow-500">
                                     {{ __('messages.admin.active') }}
                                 </label>
+                            @elseif ($setting->key === 'hero_media_type')
+                                <x-admin.select wire:model.live="form.{{ $setting->id }}.value" :searchable="false" :nullable="false"
+                                    :options="[['value' => 'image', 'label' => __('messages.admin.hero_type.image')], ['value' => 'video', 'label' => __('messages.admin.hero_type.video')]]" />
+                            @elseif ($setting->cast === 'video')
+                                <div class="space-y-2">
+                                    @if (!empty($imageFiles[$setting->id]))
+                                        <p class="text-xs text-yellow-500">{{ $imageFiles[$setting->id]->getClientOriginalName() }}</p>
+                                    @elseif (!empty($form[$setting->id]['value']))
+                                        <div class="relative inline-block">
+                                            <video src="{{ asset('storage/' . $form[$setting->id]['value']) }}" class="h-24 rounded-lg border border-stone-700" muted controls preload="metadata"></video>
+                                            @can('settings.update')
+                                                <button type="button" wire:click="removeImage({{ $setting->id }})" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs leading-none">×</button>
+                                            @endcan
+                                        </div>
+                                    @endif
+                                    <input type="file" wire:model="imageFiles.{{ $setting->id }}" accept="video/mp4,video/webm"
+                                        class="w-full text-xs text-stone-400 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-stone-700 file:text-stone-200 file:text-xs hover:file:bg-stone-600 cursor-pointer">
+                                    <div wire:loading wire:target="imageFiles.{{ $setting->id }}" class="text-xs text-stone-400">{{ __('messages.admin.uploading') }}</div>
+                                    <p class="text-xs text-stone-500">{{ __('messages.admin.hero_type.video_help') }}</p>
+                                    @error("imageFiles.{$setting->id}") <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+                                </div>
                             @elseif ($setting->cast === 'image')
                                 <div class="flex items-start gap-4">
                                     @if (!empty($imageFiles[$setting->id]))

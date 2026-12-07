@@ -33,8 +33,8 @@ const HeroSection = async ({ settings }: { settings?: PublicSettings | null }) =
         zIndex={-1}
       >
         {/* optional admin-controlled media (Settings → home); falls back to the default background */}
-        {settings?.hero_media_type === "video" && settings.hero_video_url && /\.(mp4|webm)(\?|$)/i.test(settings.hero_video_url) ? (
-          <video src={settings.hero_video_url} poster={settings.hero_poster ?? undefined} autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        {settings?.hero_media_type === "video" && (settings.hero_video || (settings.hero_video_url && /\.(mp4|webm)(\?|$)/i.test(settings.hero_video_url))) ? (
+          <video src={settings.hero_video || settings.hero_video_url || undefined} poster={settings.hero_poster ?? undefined} autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         ) : settings?.hero_image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={settings.hero_image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />

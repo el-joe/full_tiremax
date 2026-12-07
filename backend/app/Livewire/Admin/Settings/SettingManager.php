@@ -57,9 +57,11 @@ class SettingManager extends Component
         $settings = Setting::with('translations')->where('group', $group)->get();
 
         // validate every upload of the section before writing anything
-        $imageIds = $settings->where('cast', 'image')->pluck('id')->filter(fn ($id) => ! empty($this->imageFiles[$id]));
-        if ($imageIds->isNotEmpty()) {
-            $this->validate($imageIds->mapWithKeys(fn ($id) => ["imageFiles.$id" => ['nullable', 'image', 'max:2048']])->all());
+        $files = $settings->whereIn('cast', ['image', 'video'])->filter(fn ($st) => ! empty($this->imageFiles[$st->id]));
+        if ($files->isNotEmpty()) {
+            $this->validate($files->mapWithKeys(fn ($st) => ["imageFiles.{$st->id}" => $st->cast === 'video'
+                ? ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:20480']
+                : ['nullable', 'image', 'max:2048']])->all());
         }
 
         foreach ($settings as $setting) {
@@ -89,7 +91,7 @@ class SettingManager extends Component
             $setting->translateOrNew('ar')->fill(['value' => $data['ar']]);
             $setting->translateOrNew('en')->fill(['value' => $data['en']]);
             $setting->save();
-        } elseif ($setting->cast === 'image') {
+        } elseif (in_array($setting->cast, ['image', 'video'], true)) {
             $value = $data['value'] ?? null;
 
             if (!empty($this->imageFiles[$id])) {
@@ -126,6 +128,11 @@ class SettingManager extends Component
             ->orderBy('key')
             ->get()
             ->groupBy('group');
+
+        // hero fields follow the media type select
+        $heroOrder = ['hero_media_type' => 0, 'hero_image' => 1, 'hero_poster' => 2, 'hero_video' => 3, 'hero_video_url' => 4];
+        $groups = $groups->map(fn ($g) => $g->contains('key', 'hero_media_type')
+            ? $g->sortBy(fn ($st) => isset($heroOrder[$st->key]) ? 'hero_' . $heroOrder[$st->key] : $st->key)->values() : $g);
 
         if (! $groups->has($this->tab)) {
             $this->tab = (string) $groups->keys()->first();

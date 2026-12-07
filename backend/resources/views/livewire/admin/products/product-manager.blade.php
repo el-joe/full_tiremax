@@ -12,6 +12,9 @@
                 <x-admin.select wire:model.live="onSale" :options="[['value' => '1', 'label' => __('messages.admin.yes')], ['value' => '0', 'label' => __('messages.admin.no')]]" :searchable="false" placeholder="{{ __('messages.admin.on_sale') }}" class="w-36" />
                 <input type="number" wire:model.live.debounce.500ms="priceMin" placeholder="{{ __('messages.admin.min_price') }}" class="w-28 bg-stone-800 border border-stone-700 rounded-lg px-2 py-2 text-sm"><input type="number" wire:model.live.debounce.500ms="priceMax" placeholder="{{ __('messages.admin.max_price') }}" class="w-28 bg-stone-800 border border-stone-700 rounded-lg px-2 py-2 text-sm">
             </x-admin.filter-bar>
+            @can('products.import')
+                <a href="{{ route('admin.products.import') }}" wire:navigate class="bg-stone-800 hover:bg-stone-700 text-stone-100 font-bold px-4 py-2 rounded-lg text-sm">⬆ {{ __('messages.admin.import.button') }}</a>
+            @endcan
             @can('products.create')
 <a href="{{ route('admin.products.create') }}"
                 class="bg-yellow-500 text-stone-950 font-bold px-4 py-2 rounded-lg text-sm">+

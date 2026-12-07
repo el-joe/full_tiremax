@@ -88,17 +88,39 @@ class ProductForm extends Component
                     'usage_notes' => $t->usage_notes ?? '',
                 ];
             }
-            if ($p->tireSpec)
+            if ($p->tireSpec) {
                 $this->form['tire'] = $p->tireSpec->only(['width', 'aspect_ratio', 'rim_diameter', 'load_index', 'speed_rating', 'usage_type', 'runflat']);
+                // selects work on strings; older rows stored the load index with the speed letter ("91H")
+                foreach (['width', 'aspect_ratio', 'rim_diameter'] as $k) {
+                    $this->form['tire'][$k] = (string) $this->form['tire'][$k];
+                }
+                $this->form['tire']['load_index'] = preg_replace('/\D/', '', (string) $this->form['tire']['load_index']) ?: null;
+            }
             if ($p->batterySpec)
                 $this->form['battery'] = $p->batterySpec->only(['voltage', 'ampere_hour', 'cca', 'battery_type', 'terminal_position', 'size_code']);
             $this->badges = $p->badges->pluck('badge')->toArray();
         }
     }
 
+    /** Allowed values for a tire spec select: active options plus the value the product already has. */
+    private function specAllowed(string $type, ?string $current): array
+    {
+        return array_values(array_unique(array_filter([...array_map('strval', array_keys(\App\Models\TireSpecOption::choices($type))), $current], fn ($v) => $v !== null && $v !== '')));
+    }
+
     protected function rules(): array
     {
-        return [
+        $tire = [];
+        if (($this->form['type'] ?? '') === 'tire') {
+            $existing = $this->productId ? \App\Models\TireSpec::where('product_id', $this->productId)->first() : null;
+            foreach (['width', 'aspect_ratio', 'rim_diameter'] as $k) {
+                $tire["form.tire.$k"] = ['required', \Illuminate\Validation\Rule::in($this->specAllowed($k, $existing ? (string) $existing->$k : null))];
+            }
+            $tire['form.tire.load_index'] = ['nullable', \Illuminate\Validation\Rule::in($this->specAllowed('load_index', preg_replace('/\D/', '', (string) $existing?->load_index)))];
+            $tire['form.tire.speed_rating'] = ['nullable', \Illuminate\Validation\Rule::in($this->specAllowed('speed_rating', $existing?->speed_rating))];
+        }
+
+        return $tire + [
             'form.type' => ['required', 'in:tire,battery'],
             'form.sku' => ['required', 'string', 'max:80'],
             'form.brand_id' => ['required', 'integer', 'exists:brands,id'],
@@ -202,6 +224,17 @@ class ProductForm extends Component
             Product::BADGE_NEW,
         ];
         $images = $this->productId ? ProductImage::where('product_id', $this->productId)->orderBy('sort_order')->get() : collect();
-        return view('livewire.admin.products.product-form', compact('brands', 'categories', 'allBadges', 'images'));
+        // option lists managed in admin → Tire specs; keep the product's current value selectable even if deactivated
+        $specChoices = [];
+        foreach (['width', 'aspect_ratio', 'rim_diameter', 'load_index', 'speed_rating'] as $type) {
+            $choices = \App\Models\TireSpecOption::choices($type);
+            $cur = (string) ($this->form['tire'][$type] ?? '');
+            if ($cur !== '' && ! array_key_exists($cur, $choices)) {
+                $choices[$cur] = $cur;
+            }
+            $specChoices[$type] = collect($choices)->map(fn ($label, $v) => ['value' => (string) $v, 'label' => $type === 'rim_diameter' ? 'R' . $label : (string) $label])->values()->all();
+        }
+
+        return view('livewire.admin.products.product-form', compact('brands', 'categories', 'allBadges', 'images', 'specChoices'));
     }
 }

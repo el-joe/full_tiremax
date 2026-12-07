@@ -48,6 +48,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('brands', BrandManager::class)->name('brands.index')->middleware('can:brands.view');
         Route::get('categories', CategoryManager::class)->name('categories.index')->middleware('can:categories.view');
         Route::get('branches', BranchManager::class)->name('branches.index')->middleware('can:branches.view');
+        Route::get('tire-specs/{type}', \App\Livewire\Admin\TireSpecs\TireSpecOptionManager::class)
+            ->whereIn('type', \App\Models\TireSpecOption::TYPES)->name('tire-specs.index')->middleware('can:tire_specs.view');
+        Route::get('tire-sizes', \App\Livewire\Admin\TireSpecs\TireSizeManager::class)->name('tire-sizes.index')->middleware('can:tire_specs.view');
         Route::get('governorates', GovernorateManager::class)->name('governorates.index')->middleware('can:governorates.view');
         Route::get('services', ServiceManager::class)->name('services.index')->middleware('can:services.view');
 
@@ -56,6 +59,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('vehicles', VehicleManager::class)->name('vehicles.index')->middleware('can:vehicles.view');
 
         Route::get('products', ProductManager::class)->name('products.index')->middleware('can:products.view');
+        Route::get('products/import', \App\Livewire\Admin\Products\ProductImport::class)->name('products.import')->middleware('can:products.import');
         Route::get('products/create', ProductForm::class)->name('products.create')->middleware('can:products.create');
         Route::get('products/{productId}/edit', ProductForm::class)->name('products.edit')->middleware('can:products.update');
 

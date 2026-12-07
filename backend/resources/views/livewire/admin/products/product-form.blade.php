@@ -101,19 +101,16 @@
 
         @if ($form['type'] === 'tire')
             <div class="bg-stone-900 border border-stone-800 rounded-2xl p-5 grid sm:grid-cols-4 gap-4">
-                <h3 class="sm:col-span-4 font-bold text-stone-200">{{ __('messages.admin.tire_specifications') }}</h3>
-                <div><label class="text-xs text-stone-400">{{ __('messages.admin.width') }}</label><input type="number" wire:model="form.tire.width"
-                        class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                <div><label class="text-xs text-stone-400">{{ __('messages.admin.aspect_ratio') }}</label><input type="number"
-                        wire:model="form.tire.aspect_ratio"
-                        class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                <div><label class="text-xs text-stone-400">{{ __('messages.admin.rim_diameter') }}</label><input type="number"
-                        wire:model="form.tire.rim_diameter"
-                        class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                <div><label class="text-xs text-stone-400">{{ __('messages.admin.load_index') }}</label><input wire:model="form.tire.load_index"
-                        class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                <div><label class="text-xs text-stone-400">{{ __('messages.admin.speed_rating') }}</label><input wire:model="form.tire.speed_rating"
-                        class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
+                <h3 class="sm:col-span-4 font-bold text-stone-200">{{ __('messages.admin.tire_specifications') }}
+                    <a href="{{ route('admin.tire-specs.index', 'width') }}" class="text-xs text-yellow-500 hover:underline ms-3 font-normal" wire:navigate>{{ __('messages.admin.tire_specs.manage') }}</a></h3>
+                @foreach ([['width', 'width'], ['aspect_ratio', 'aspect_ratio'], ['rim_diameter', 'rim_diameter'], ['load_index', 'load_index'], ['speed_rating', 'speed_rating']] as [$key, $type])
+                    <div wire:key="spec-{{ $key }}">
+                        <label class="text-xs text-stone-400">{{ __('messages.admin.tire_specs.fields.' . $type) }}</label>
+                        <x-admin.select wire:model="form.tire.{{ $key }}" :options="$specChoices[$type]" :searchable="true" :nullable="! in_array($key, ['width', 'aspect_ratio', 'rim_diameter'])"
+                            placeholder="{{ __('messages.admin.tire_specs.select') }}" />
+                        @error("form.tire.$key") <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+                @endforeach
                 <div><label class="text-xs text-stone-400">{{ __('messages.admin.usage') }}</label>
                     <x-admin.select
                         wire:model="form.tire.usage_type"

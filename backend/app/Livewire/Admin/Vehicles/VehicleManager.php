@@ -43,7 +43,7 @@ class VehicleManager extends Component
         'year_from' => null,
         'year_to' => null,
         'is_active' => true,
-        'tire_sizes' => '',
+        'tire_size_ids' => [],
         'translations' => ['ar' => ['trim' => ''], 'en' => ['trim' => '']],
     ];
 
@@ -54,7 +54,8 @@ class VehicleManager extends Component
             'form.vehicle_model_id' => ['required', 'integer', 'exists:vehicle_models,id'],
             'form.year_from' => ['nullable', 'integer', 'min:1980', 'max:2099'],
             'form.year_to' => ['nullable', 'integer', 'min:1980', 'max:2099'],
-            'form.tire_sizes' => ['nullable', 'string', 'max:500'],
+            'form.tire_size_ids' => ['array', 'max:60'],
+            'form.tire_size_ids.*' => ['integer', 'exists:tire_sizes,id'],
         ];
     }
 
@@ -80,7 +81,8 @@ class VehicleManager extends Component
             'year_from' => $v->year_from,
             'year_to' => $v->year_to,
             'is_active' => $v->is_active,
-            'tire_sizes' => $v->tireSizes->map(fn ($t) => "{$t->width}/{$t->aspect_ratio}R{$t->rim_diameter}")->implode(', '),
+            // vehicle sizes are stored by value; map them back to the tire size records for the multi-select
+            'tire_size_ids' => $v->tireSizes->map(fn ($t) => \App\Models\TireSize::firstOrCreate(['width' => $t->width, 'aspect_ratio' => $t->aspect_ratio, 'rim_diameter' => $t->rim_diameter])->id)->map(fn ($id) => (string) $id)->values()->all(),
             'translations' => [
                 'ar' => ['trim' => optional($v->translate('ar'))->trim ?? ''],
                 'en' => ['trim' => optional($v->translate('en'))->trim ?? ''],
@@ -105,9 +107,10 @@ class VehicleManager extends Component
             $v->translateOrNew($locale)->fill($tr);
         }
         $v->save();
-        // tire sizes this vehicle takes ("205/55R16, 225/45R17") – drives the by-vehicle product filter
+        // tire sizes this vehicle takes (picked from admin → Tire sizes) – drives the by-vehicle product filter
         $v->tireSizes()->delete();
-        $v->tireSizes()->createMany(\App\Support\TireSize::parseMany($this->form['tire_sizes'] ?? ''));
+        $v->tireSizes()->createMany(\App\Models\TireSize::whereIn('id', $this->form['tire_size_ids'] ?? [])
+            ->get(['width', 'aspect_ratio', 'rim_diameter'])->map->only(['width', 'aspect_ratio', 'rim_diameter'])->all());
         $this->showForm = false;
         $this->editingId = null;
         $this->dispatch('toast', icon: 'success', title: __('messages.success'));
@@ -148,6 +151,10 @@ class VehicleManager extends Component
             ->paginate($this->pageSize());
         $makes = VehicleMake::with('translations')->orderBy('id')->get();
         $models = VehicleModel::with('translations')->when($this->makeId ?: ($this->form['vehicle_make_id'] ?? null), fn($q, $mid) => $q->where('vehicle_make_id', $mid))->get();
-        return view('livewire.admin.vehicles.vehicle-manager', compact('items', 'makes', 'models'));
+        $tireSizeOptions = \App\Models\TireSize::where('is_active', true)->orWhereIn('id', $this->form['tire_size_ids'] ?? [])
+            ->orderBy('width')->orderBy('aspect_ratio')->orderBy('rim_diameter')->get()
+            ->map(fn ($t) => ['value' => (string) $t->id, 'label' => $t->label])->all();
+
+        return view('livewire.admin.vehicles.vehicle-manager', compact('items', 'makes', 'models', 'tireSizeOptions'));
     }
 }

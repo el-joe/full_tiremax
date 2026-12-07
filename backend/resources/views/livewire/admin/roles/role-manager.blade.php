@@ -67,14 +67,14 @@
                                 <th class="px-2 py-2 text-start">{{ __('messages.admin.module') }}</th>
                                 <th class="px-2 py-2">{{ __('messages.admin.select_all') }}</th>
                                 @foreach ($allActions as $act)
-                                    <th class="px-2 py-2"><button type="button" wire:click="toggleColumn('{{ $act }}')" class="hover:text-yellow-500">{{ $act }}</button></th>
+                                    <th class="px-2 py-2"><button type="button" wire:click="toggleColumn('{{ $act }}')" class="hover:text-yellow-500">{{ __('messages.admin.perm_actions.' . $act) }}</button></th>
                                 @endforeach
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-stone-800">
                             @foreach ($groups as $module => $actions)
                                 <tr wire:key="m-{{ $module }}">
-                                    <td class="px-2 py-2 font-bold text-stone-200">{{ $module }}</td>
+                                    <td class="px-2 py-2 font-bold text-stone-200">{{ __('messages.admin.perm_modules.' . $module) }}</td>
                                     <td class="px-2 py-2 text-center"><button type="button" wire:click="toggleRow('{{ $module }}')" class="text-yellow-500 hover:underline">{{ __('messages.admin.select_all') }}</button></td>
                                     @foreach ($allActions as $act)
                                         <td class="px-2 py-2 text-center">
