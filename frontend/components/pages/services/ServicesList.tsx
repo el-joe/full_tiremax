@@ -96,7 +96,7 @@ const ServiceCard = async ({ service }: { service: IService }) => {
     >
       <Image
         src={service?.image_url ?? "/images/serviceImage.jpg"}
-        alt="Green double couch with wooden legs"
+        alt={service?.name ?? ""}
         h={{ base: "140px", lg: "200px" }}
       />
       <Card.Body gap="2" p={{ base: "8px", sm: "16px", xl: "32px" }}>

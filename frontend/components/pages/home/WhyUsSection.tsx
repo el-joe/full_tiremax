@@ -11,8 +11,9 @@ import {
 } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
 import React from "react";
+import type { PublicSettings } from "@/helpers/getPublicSettings";
 
-const WhyUsSection = async () => {
+const WhyUsSection = async ({ settings }: { settings?: PublicSettings | null }) => {
   const t = await getTranslations("home");
   return (
     <Container py="80px" color={"white"}>
@@ -28,17 +29,17 @@ const WhyUsSection = async () => {
       </Heading>
       <HStack gap={{ base: "12px", md: "16px", xl: "24px" }} flexWrap={"wrap"}>
         <WhyUsCart
-          bg="/images/whyUsBg1.png"
+          bg={settings?.why_us_image_1 || "/images/whyUsBg1.png"}
           heading={t("genuineWarranty")}
           text={t("genuineWarrantyDescription")}
         />
         <WhyUsCart
-          bg="/images/whyUsBg2.jpg"
+          bg={settings?.why_us_image_2 || "/images/whyUsBg2.jpg"}
           heading={t("routineMaintenance")}
           text={t("genuineWarrantyDescription")}
         />
         <WhyUsCart
-          bg="/images/whyUsBg3.jpg"
+          bg={settings?.why_us_image_3 || "/images/whyUsBg3.jpg"}
           heading={t("quickTurnaround")}
           text={t("fastServiceDescription")}
         />

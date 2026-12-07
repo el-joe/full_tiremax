@@ -21,6 +21,8 @@ import { ProductFilterProvider } from "@/providers/ProductFilterProvider";
 import AuthDialog from "@/components/dialogs/AuthDialog";
 import getDir from "@/helpers/getDir";
 import { getPublicSettings } from "@/helpers/getPublicSettings";
+import { getBrands } from "@/helpers/getBrands";
+import { SettingsProvider } from "@/providers/SettingsProvider";
 import WhatsappFloatingButton from "@/components/shared/WhatsappFloatingButton";
 
 const geistSans = Geist({
@@ -63,6 +65,7 @@ export default async function RootLayout({
   const locale = await getLocale();
   const dir = await getDir();
   const settings = await getPublicSettings();
+  const brands = await getBrands();
   return (
     <html
       lang={locale}
@@ -70,8 +73,9 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${almarai.variable} h-full antialiased`}
     >
-      <body suppressHydrationWarning className="bg-black pb-20! md:pb-0!">
+      <body suppressHydrationWarning className="bg-black">
         <NuqsAdapter>
+          <SettingsProvider value={settings}>
           <NextIntlClientProvider>
             <ReactQueryProvider>
               <ChakraUiProvider>
@@ -84,7 +88,7 @@ export default async function RootLayout({
                           toastOptions={{ duration: 6000 }}
                         />
                         <AnnouncementBar settings={settings} />
-                        <Header />
+                        <Header settings={settings} brands={brands} />
                         <main className="md:pt-26">{children}</main>
                         <Footer settings={settings} />
                         <WhatsappFloatingButton settings={settings} />
@@ -99,6 +103,7 @@ export default async function RootLayout({
               </ChakraUiProvider>
             </ReactQueryProvider>
           </NextIntlClientProvider>
+          </SettingsProvider>
         </NuqsAdapter>
       </body>
     </html>

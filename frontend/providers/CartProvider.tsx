@@ -9,6 +9,7 @@ interface ICartContext {
   existsInCart: (productId: number) => boolean;
   addItem: (product: IProduct | ICartProduct, quantity?: number) => void;
   addOrUpdateItem: (product: IProduct | ICartProduct, quantity: number) => void;
+  buyNow: (product: IProduct | ICartProduct, quantity?: number) => void;
   removeItem: (productId: number) => void;
   clearCart: () => void;
   refetchCart: () => void;
@@ -38,6 +39,7 @@ const initialState: ICartContext = {
   existsInCart: () => false,
   addItem() {},
   addOrUpdateItem() {},
+  buyNow() {},
   removeItem() {},
   clearCart() {},
   refetchCart() {},
@@ -63,6 +65,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     existsInCart,
     totalQuantity,
     addItem,
+    buyNow,
     addOrUpdateItem,
     removeItem,
     clearCart,
@@ -85,6 +88,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
         cart,
         existsInCart,
         addItem,
+        buyNow,
         addOrUpdateItem,
         removeItem,
         clearCart,

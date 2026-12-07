@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\Settings;
 
 use App\Models\Setting;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -14,6 +15,10 @@ class SettingManager extends Component
     use WithFileUploads;
 
     public array $form = [];
+
+    /** Open settings tab (= setting group), kept in the URL so refresh/share stays on it. */
+    #[Url(as: 'tab')]
+    public string $tab = '';
 
     /** @var array<int, \Livewire\Features\SupportFileUploads\TemporaryUploadedFile|null> */
     public array $imageFiles = [];
@@ -45,14 +50,39 @@ class SettingManager extends Component
         }
     }
 
-    public function save(int $id): void
+    /** One Save per settings section: persists every input of the group, then flushes caches once. */
+    public function saveGroup(string $group): void
     {
         $this->authorizePermission('settings.update');
-        $setting = Setting::with('translations')->findOrFail($id);
-        $data = $this->form[$id];
+        $settings = Setting::with('translations')->where('group', $group)->get();
 
-        if ($setting->cast === 'image') {
-            $this->validateOnly("imageFiles.{$id}");
+        // validate every upload of the section before writing anything
+        $imageIds = $settings->where('cast', 'image')->pluck('id')->filter(fn ($id) => ! empty($this->imageFiles[$id]));
+        if ($imageIds->isNotEmpty()) {
+            $this->validate($imageIds->mapWithKeys(fn ($id) => ["imageFiles.$id" => ['nullable', 'image', 'max:2048']])->all());
+        }
+
+        foreach ($settings as $setting) {
+            $this->persist($setting);
+        }
+
+        if ($group === 'daftra' && \App\Integrations\Daftra::isEnabled() && ! \App\Integrations\Daftra::isActive()) {
+            $this->dispatch('toast', icon: 'warning', title: __('messages.admin.daftra_not_configured'));
+        }
+
+        \App\Services\PublicSettings::flush();
+        \App\Support\MailSettings::flush();
+        $this->loadForm();
+
+        $this->dispatch('toast', icon: 'success', title: __('messages.admin.save'));
+    }
+
+    private function persist(Setting $setting): void
+    {
+        $id = $setting->id;
+        $data = $this->form[$id] ?? null;
+        if ($data === null) {
+            return;
         }
 
         if ($setting->is_translatable) {
@@ -76,16 +106,6 @@ class SettingManager extends Component
             }
             $setting->save();
         }
-
-        if ($setting->group === 'daftra' && \App\Integrations\Daftra::isEnabled() && ! \App\Integrations\Daftra::isActive()) {
-            $this->dispatch('toast', icon: 'warning', title: __('messages.admin.daftra_not_configured'));
-        }
-
-        \App\Services\PublicSettings::flush();
-        \App\Support\MailSettings::flush();
-        $this->loadForm();
-
-        $this->dispatch('toast', icon: 'success', title: __('messages.admin.save'));
     }
 
     public function removeImage(int $id): void
@@ -106,6 +126,10 @@ class SettingManager extends Component
             ->orderBy('key')
             ->get()
             ->groupBy('group');
+
+        if (! $groups->has($this->tab)) {
+            $this->tab = (string) $groups->keys()->first();
+        }
 
         return view('livewire.admin.settings.setting-manager', compact('groups'));
     }

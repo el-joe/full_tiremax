@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import type {
   ButtonProps,
   GroupProps,
@@ -93,6 +94,7 @@ export const PasswordInput = React.forwardRef<
 
 const VisibilityTrigger = React.forwardRef<HTMLButtonElement, ButtonProps>(
   function VisibilityTrigger(props, ref) {
+    const t = useTranslations();
     return (
       <IconButton
         tabIndex={-1}
@@ -102,7 +104,7 @@ const VisibilityTrigger = React.forwardRef<HTMLButtonElement, ButtonProps>(
         size="sm"
         variant="ghost"
         height="calc(100% - {spacing.2})"
-        aria-label="Toggle password visibility"
+        aria-label={t("passwordToggle")}
         {...props}
       />
     );

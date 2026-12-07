@@ -34,9 +34,9 @@
                         <td class="px-4 py-3 font-mono text-yellow-500">{{ $o->code }}</td>
                         <td class="px-4 py-3 font-bold">{{ $o->title }}</td>
                         <td class="px-4 py-3">
-                            {{ $o->discount_type === 'percent' ? $o->discount_value . '%' : number_format($o->discount_value) . ' IQD' }}
+                            {{ $o->discount_type === 'percent' ? $o->discount_value . '%' : number_format($o->discount_value) . ' ' . __('messages.admin.currency') }}
                         </td>
-                        <td class="px-4 py-3">{{ $o->min_subtotal > 0 ? number_format($o->min_subtotal) . ' IQD' : '—' }}</td>
+                        <td class="px-4 py-3">{{ $o->min_subtotal > 0 ? number_format($o->min_subtotal) . ' ' . __('messages.admin.currency') : '—' }}</td>
                         <td class="px-4 py-3 text-xs text-stone-400">{{ optional($o->starts_at)->format('Y-m-d') ?? '∞' }} →
                             {{ optional($o->ends_at)->format('Y-m-d') ?? '∞' }}
                         </td>

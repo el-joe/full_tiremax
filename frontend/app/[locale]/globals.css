@@ -65,6 +65,13 @@ img {
   outline-offset: 2px;
 }
 
+/* Announcement marquee: two identical tracks; move one track width, then loop. */
+.marquee { display: flex; width: max-content; animation: marquee var(--marquee-duration, 40s) linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.marquee-rtl { animation-name: marquee-rtl; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-rtl { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
 @keyframes compare-pop {
   0% { transform: scale(0.7); }
   60% { transform: scale(1.25); }

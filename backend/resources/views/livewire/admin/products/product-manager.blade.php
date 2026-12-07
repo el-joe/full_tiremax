@@ -46,7 +46,7 @@
                         </td>
                         <td class="px-4 py-3 text-stone-400">{{ optional($p->brand)->name }}</td>
                         <td class="px-4 py-3 text-stone-400">{{ $p->type }}</td>
-                        <td class="px-4 py-3">{{ number_format($p->effective_price) }} IQD</td>
+                        <td class="px-4 py-3">{{ number_format($p->effective_price) }} {{ __('messages.admin.currency') }}</td>
                         <td class="px-4 py-3 {{ $p->stock <= $p->low_stock_threshold ? 'text-amber-400' : '' }}">
                             {{ $p->stock }}
                         </td>

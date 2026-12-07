@@ -22,6 +22,16 @@ export type PublicSettings = {
   about_title?: string | null;
   about_text?: string | null;
   about_image?: string | null;
+  installments_count?: number | null;
+  card_banner_1?: string | null;
+  card_banner_2?: string | null;
+  service_image_maintenance?: string | null;
+  service_image_booking?: string | null;
+  service_image_battery?: string | null;
+  service_image_tire?: string | null;
+  why_us_image_1?: string | null;
+  why_us_image_2?: string | null;
+  why_us_image_3?: string | null;
   google_reviews_url?: string | null;
   expert_call_url?: string | null;
   expert_whatsapp_url?: string | null;

@@ -4,6 +4,7 @@ import { ICustomerCart, IProduct } from "@/types";
 import { IApplyOfferResult, ICartProduct } from "@/types/customerCart.type";
 import axiosInstance from "@/utils/axiosInstance";
 import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "@/i18n/navigation";
 import { AxiosError } from "axios";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
@@ -174,6 +175,18 @@ export const useCart = () => {
     [addToCart],
   );
 
+  // "Buy now": put the product in the cart, then skip the cart page and open checkout directly.
+  const router = useRouter();
+  const buyNow = useCallback(
+    (product: IProduct | ICartProduct, quantity = 1) => {
+      const existing = cart?.items.find((i) => i.product_id === product.id);
+      const go = { onSuccess: () => router.push("/checkout") };
+      if (existing) updateCart({ itemId: existing.id, quantity }, go);
+      else addToCart({ product_id: product.id, quantity }, go);
+    },
+    [addToCart, updateCart, cart?.items, router],
+  );
+
   const addOrUpdateItem = useCallback(
     (product: IProduct | ICartProduct, quantity: number) => {
       const existing = cart?.items.find((i) => i.product_id === product.id);
@@ -194,6 +207,7 @@ export const useCart = () => {
     refetchCart: getCart,
     totalQuantity: cart?.items_count,
     addItem,
+    buyNow,
     addOrUpdateItem,
     removeItem,
     clearCart,

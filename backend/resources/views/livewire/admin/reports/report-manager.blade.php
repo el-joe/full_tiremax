@@ -11,7 +11,7 @@
                 <th class="px-4 py-3 text-start">#</th>
                 <th class="px-4 py-3 text-start">{{ __('messages.admin.product') }}</th>
                 <th class="px-4 py-3 text-start">{{ __('messages.admin.views') }}</th>
-                <th class="px-4 py-3 text-start">Visitors</th>
+                <th class="px-4 py-3 text-start">{{ __('messages.admin.visitors') }}</th>
             </tr></thead>
             <tbody class="divide-y divide-stone-800">
                 @forelse ($rows as $i => $r)

@@ -1,348 +1,289 @@
 "use client";
 import { IProduct } from "@/types";
-import {
-  Badge,
-  Box,
-  Card,
-  HStack,
-  Icon,
-  IconButton,
-  Image,
-  RatingGroup,
-  Text,
-  VStack,
-} from "@chakra-ui/react";
-import React from "react";
-import {
-  BadgeBestIcon,
-  BestPriceCircleIcon,
-  CartPlusIcon,
-  NewIcon,
-  PercentageCircleIcon,
-} from "../Icons";
-import { Tooltip } from "../ui/tooltip";
+import { Box, Image, Text } from "@chakra-ui/react";
+import React, { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import CurrencySymbol from "../ui/CurrencySymbol";
 import { Link } from "@/i18n/navigation";
-import { useFavContext } from "@/providers/FavProvider";
-import { useCompare } from "@/hooks/useCompare";
-import { MdCompareArrows, MdCheck } from "react-icons/md";
-import toast from "react-hot-toast";
 import { useCartContext } from "@/providers/CartProvider";
-import { CiHeart } from "react-icons/ci";
-import { FaHeart } from "react-icons/fa";
-import { useAuthContext } from "@/providers/AuthProvider";
+import { useSettings } from "@/providers/SettingsProvider";
+import { useCompare } from "@/hooks/useCompare";
+import toast from "react-hot-toast";
+import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
-type Props = {
-  product: IProduct;
-};
+type Props = { product: IProduct };
+
+const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
+
+/**
+ * Store product card, matching tireex.com's card (Penpot boards 13–15):
+ * on desktop (≥1024px) hovering adds a shadow, slides the text block up over the image
+ * and fades in the quantity + add-to-cart bar; on touch screens the bar is always shown.
+ */
 const ProductCard = ({ product }: Props) => {
-  const t = useTranslations();
-  const locale = useLocale();
-  const { isFavorite, toggleFavorite, isToggling } = useFavContext();
+  const t = useTranslations("productCard");
+  const rtl = useLocale() === "ar";
+  const settings = useSettings();
   const { addItem, isAdding, targetedCartItem } = useCartContext();
-  const { protectedWithAuth } = useAuthContext();
+  const tc = useTranslations("compare");
   const compare = useCompare();
   const inCompare = compare.has(product?.id);
+
+  const isTire = product?.type === "tire";
+  const setSize = 4; // tires are sold per piece but usually bought as a set of four
+  const [qty, setQty] = useState(isTire ? setSize : 1);
+  const maxQty = Math.max(1, product?.stock || 1);
+  const busy = isAdding && targetedCartItem === product?.id;
+  const href = `/store/${product?.id}`;
+
+  const price = product?.effective_price ?? 0;
+  const discount = product?.has_discount && product.price > 0 ? Math.round(((product.price - price) / product.price) * 100) : 0;
+  const installments = Number(settings?.installments_count) || 4;
+  const warrantyMonths = product?.manufacturer_warranty_months || product?.agency_warranty_months || 0;
+  const warranty = warrantyMonths
+    ? warrantyMonths % 12 === 0
+      ? t("years", { n: warrantyMonths / 12 })
+      : t("months", { n: warrantyMonths })
+    : null;
+  const banners = [product?.brand?.card_banner, settings?.card_banner_1, settings?.card_banner_2].filter(Boolean) as string[];
+
   return (
-    <Link
-      href={`/store/${product?.id}`}
-      className="w-[calc((100%-14px)/2)] sm:w-[140px] md:w-[230px] lg:w-[215px] xl:w-[273px] 2xl:w-[306px]"
+    <Box
+      className="w-[calc((100%-14px)/2)] md:w-[230px] lg:w-[215px] xl:w-[273px] 2xl:w-[306px]"
+      data-testid="product-card"
+      position="relative"
+      bg="white"
+      color="black"
+      border="1px solid #E1E1E1"
+      display="flex"
+      flexDirection="column"
+      overflow="hidden"
+      transition="box-shadow .5s"
+      css={{
+        "@media (min-width: 1024px)": {
+          // keyboard focus opens the card exactly like hover, so the actions stay reachable
+          "&:hover, &:has(:focus-visible)": { boxShadow: "0 30px 40px rgba(21,21,21,.15)" },
+          "&:hover .pc-top, &:has(:focus-visible) .pc-top": { transform: "translateY(-113px)", paddingTop: "4px" },
+          "&:hover .pc-bottom, &:has(:focus-visible) .pc-bottom": { opacity: 1, pointerEvents: "auto" },
+          "& .pc-bottom": { position: "absolute", insetInline: "20px", bottom: 0, opacity: 0, pointerEvents: "none" },
+        },
+      }}
     >
-      <Card.Root
-        //  minW={"137px"}
-        //     maxW={"306px"}
-        // w={{
-        //   base: "calc((100% - 14px) / 2)",
-        //   sm: "140px",
-        //   md: "230px",
-        //   lg: "215px",
-        //   xl: "273px",
-        //   "2xl": "306px",
-        // }}
-        // w={{ base: "calc(100% / 2 - 14px)", md: "calc(100% / 3 - 14px)", lg: "calc(100% / 4 - 14px)", xl: "calc(100% / 4 - 22px)", "2xl": "calc(100% / 4 - 32px)" }}
-        overflow="hidden"
-        bg={"#F9F9F9"}
-        rounded={{ base: "12px", md: "19px", xl: "26px", "2xl": "32px" }}
-        p="0"
-        border="none"
-        className="shadow-[0px_8px_10px_-6px_rgba(26,28,28,0.05)]"
-        h={"full"}
-      >
-        <Box
-          p="0"
-          bg={"#EEEEEE"}
-          overflow="hidden"
-          h={{ base: "120px", md: "170px", "2xl": "249px" }}
-          position={"relative"}
-        >
-          {/* favorite button */}
-          <IconButton
-            variant="plain"
-            color={"primary"}
-            position={"absolute"}
-            zIndex={2}
-            top="2"
-            left="2"
-            bg="whiteAlpha.900"
-            backdropFilter="blur(6px)"
-            rounded="full"
-            boxShadow="0 2px 8px rgba(0,0,0,0.15)"
-            transition="all 0.2s"
-            _hover={{ bg: "primary", color: "white", transform: "scale(1.08)" }}
-            p={{ base: "5px", md: "7px" }}
-            minW={"auto"}
-            minH={"auto"}
-            loading={isToggling}
-            onClick={(e) => {
-              e.preventDefault();
-              protectedWithAuth(() => toggleFavorite(product));
-            }}
-            h={"auto"}
-          >
-            <Icon size={{ base: "xs", md: "md" }} strokeWidth={"2px"}>
-              {isFavorite(product?.id) ? <FaHeart /> : <CiHeart />}
-            </Icon>
-          </IconButton>
-          {/* compare button */}
-          <IconButton
-            variant="plain"
-            aria-label={t(inCompare ? "compare.added" : "compare.add")}
-            data-testid="compare-toggle"
-            color={inCompare ? "white" : "gray.700"}
-            position={"absolute"}
-            zIndex={2}
-            top={{ base: "34px", md: "46px" }}
-            left="2"
-            bg={inCompare ? "primary" : "whiteAlpha.900"}
-            backdropFilter="blur(6px)"
-            rounded="full"
-            boxShadow={
-              inCompare
-                ? "0 0 0 3px rgba(255,255,255,0.9), 0 4px 12px rgba(0,0,0,0.25)"
-                : "0 2px 8px rgba(0,0,0,0.15)"
-            }
-            transition="all 0.2s"
-            key={inCompare ? "on" : "off"}
-            animation={inCompare ? "compare-pop 0.35s ease-out" : undefined}
-            p={{ base: "5px", md: "7px" }}
-            minW={"auto"}
-            minH={"auto"}
-            h={"auto"}
-            _hover={{ bg: "primary", color: "white", transform: "scale(1.08)" }}
-            onClick={(e) => {
-              e.preventDefault();
-              if (!compare.toggle(product.id)) {
-                toast.error(t("compare.full"));
-                return;
-              }
-              if (!inCompare) toast.success(t("compare.addedToast"));
-            }}
-          >
-            <Icon size={{ base: "xs", md: "md" }}>
-              {inCompare ? <MdCheck /> : <MdCompareArrows />}
-            </Icon>
-          </IconButton>
-          {/* badge */}
-          {!!product?.badges.length && (
-            <CustomBadge content={product?.badges[0]} />
+      {/* top: discount label + brand logo */}
+      <Box position="absolute" top="0" insetX="0" h="40px" display="flex" justifyContent="space-between" alignItems="start" zIndex={1} dir="ltr">
+        {discount > 0 ? (
+          <Text bg="#FF0000" color="white" fontSize={{ base: "13px", md: "16px" }} fontWeight="bold" px="10px" lineHeight="30px">
+            {discount}%-
+          </Text>
+        ) : (
+          <span />
+        )}
+      </Box>
+
+      {/* image */}
+      <Link href={href} aria-label={product?.name} style={{ display: "block", position: "relative" }}>
+        <Image
+          src={product?.primary_image || product?.images?.[0]?.url || (isTire ? "/images/tire-placeholder.jpg" : "/images/product-image.jpg")}
+          alt={product?.name}
+          display="block"
+          w="100%"
+          h={{ base: "155px", md: "180px" }}
+          objectFit="cover"
+          objectPosition="center"
+          loading="lazy"
+        />
+        {/* brand logo pinned on the image (top-right, like tireex); multiply blends away the logo file's white background */}
+        <Box position="absolute" top="8px" right="8px" h={{ base: "26px", md: "34px" }} maxW="60%" display="flex" alignItems="center" pointerEvents="none">
+          {product?.brand?.logo ? (
+            <Image src={product.brand.logo} alt={product.brand.name} maxH="full" maxW="full" objectFit="contain" mixBlendMode="multiply" />
+          ) : (
+            // no logo uploaded: the name as a compact dark badge so it stays readable on any photo
+            <Text
+              as="span"
+              bg="rgba(14,14,14,.82)"
+              backdropFilter="blur(4px)"
+              color="white"
+              fontSize={{ base: "10px", md: "11px" }}
+              fontWeight="800"
+              letterSpacing="0.06em"
+              textTransform="uppercase"
+              lineHeight="1"
+              px={{ base: "8px", md: "10px" }}
+              py={{ base: "5px", md: "6px" }}
+              rounded="4px"
+              borderInlineStart="3px solid #FFB300"
+              boxShadow="0 2px 6px rgba(0,0,0,.18)"
+              whiteSpace="nowrap"
+              overflow="hidden"
+              textOverflow="ellipsis"
+              maxW="full"
+              dir="auto"
+            >
+              {product?.brand?.name}
+            </Text>
           )}
-          <Image
-            src={product?.images[0]?.url || "/images/product-image.jpg"}
-            alt={product?.name}
-            w={"full"}
-            h={"full"}
-            objectFit={"cover"}
-          />
         </Box>
-        <Card.Body
-          gap="8px"
-          alignItems={"start"}
-          px={{ base: "9px", md: "14px", xl: "19px", "2xl": "24px" }}
-          pt={{ base: "10px", md: "14px", xl: "18px", "2xl": "22px" }}
-        >
-          <Badge
-            size={{ base: "xs", md: "sm", xl: "md" }}
-            color={"gray-2"}
-            fontSize={{ base: "6px", md: "8px", xl: "10px" }}
-            rounded="12px"
-            fontWeight={"bold"}
-            textTransform={"uppercase"}
-            bg={"myGray"}
-          >
-            {product?.brand.name}
-          </Badge>
-          <Tooltip content={product?.name}>
-            <Card.Title
-              lineClamp={"1"}
-              fontSize={{ base: "12px", md: "15px", xl: "18px" }}
-              lineHeight={{ base: "14px", md: "20px", xl: "28px" }}
-            >
-              {product?.name}
-            </Card.Title>
-          </Tooltip>
-          <HStack>
-            {product?.battery_spec?.battery_type && (
-              <Badge
-                fontSize={{ base: "6px", md: "8px", xl: "10px" }}
-                fontWeight={"bold"}
-                rounded="12px"
-                bg="myGray"
-              >
-                {product?.battery_spec?.battery_type}
-              </Badge>
-            )}
-            {product?.tire_spec?.size_string && (
-              <Badge
-                fontSize={{ base: "6px", md: "8px", xl: "10px" }}
-                fontWeight={"bold"}
-                rounded="12px"
-                bg="myGray"
-              >
-                {product?.tire_spec?.size_string}
-              </Badge>
-            )}
-            {product?.category?.name && (
-              <Badge
-                fontSize={{ base: "6px", md: "8px", xl: "10px" }}
-                fontWeight={"bold"}
-                rounded="12px"
-                bg="myGray"
-              >
-                {product?.category?.name}
-              </Badge>
-            )}
-          </HStack>
-          <HStack alignItems={"center"}>
-            <RatingGroup.Root
-              readOnly
-              allowHalf
-              count={5}
-              defaultValue={product?.expert_rating ?? 0}
-              size={{ base: "xs", md: "sm" }}
-              colorPalette={"yellow"}
-            >
-              <RatingGroup.HiddenInput />
-              <RatingGroup.Control dir={locale === "en" ? "ltr" : "rtl"} />
-            </RatingGroup.Root>
-            <Text
-              color="gray-2"
-              fontSize={{ base: "8px", md: "12px" }}
-              lineHeight={"16px"}
-            >
-              ({product?.views_count})
+      </Link>
+
+      {/* content: slides up over the image on desktop hover */}
+      <Box
+        className="pc-top"
+        bg="white"
+        position="relative"
+        flex="1"
+        display="flex"
+        flexDirection="column"
+        minH="120px"
+        px={{ base: "10px", md: "20px" }}
+        pt="12px"
+        pb={{ base: "8px", lg: "19px" }}
+        transition="transform .3s, padding .3s"
+      >
+        <Link href={href}>
+          <Text dir="auto" textAlign="start" fontSize={{ base: "15px", md: "20px" }} fontWeight="bold" lineHeight="1.5" lineClamp={2} title={product?.name}>
+            {product?.name}
+          </Text>
+        </Link>
+        <Text fontSize="12px" lineHeight="1.4" mt="2px" display="flex" flexWrap="wrap" css={{ "& > .sep": { borderInlineStart: "1px solid #CCC", paddingInlineStart: "6px", marginInlineStart: "6px" } }}>
+          {product?.manufacture_year && (
+            <span>
+              {t("year")}: <b>{product.manufacture_year}</b>
+            </span>
+          )}
+          {warranty && (
+            <span className="sep">
+              {t("warranty")}: <b>{warranty}</b>
+            </span>
+          )}
+          {product?.brand?.country && <span className="sep">{product.brand.country}</span>}
+        </Text>
+        {product?.pattern_name && (
+          <Text fontSize={{ base: "13px", md: "15px" }} color="#777" mt="2px">
+            <b>{t("pattern")}:</b> <bdi>{product.pattern_name}</bdi>
+          </Text>
+        )}
+
+        {/* prices */}
+        {/* mt=auto keeps prices + banners on the same line across a row when cards have different amounts of detail */}
+        <Box display="flex" alignItems="baseline" gap="8px" flexWrap="wrap" mt="auto" pt="10px">
+          <Text fontSize={{ base: "22px", md: "28px" }} fontWeight="bold" lineHeight="1.25">
+            {fmt(price)} <CurrencySymbol />
+          </Text>
+          {product?.has_discount && (
+            <Text as="del" fontSize={{ base: "14px", md: "18px" }} color="#9E9E9E" textDecorationThickness="2px">
+              {fmt(product.price)}
             </Text>
-          </HStack>
-        </Card.Body>
-        <Card.Footer
-          gap="2"
-          justifyContent={"space-between"}
-          px={{ base: "9px", md: "14px", xl: "19px", "2xl": "24px" }}
-          pb={{ base: "9px", md: "14px", xl: "19px", "2xl": "24px" }}
-          pt={{ base: "6px", md: "12px", xl: "16px" }}
-        >
-          <VStack alignItems="start" gap="0">
-            <Text
-              fontSize={{ base: "16px", md: "20px", xl: "28px" }}
-              lineHeight={"28px"}
-              fontWeight="bold"
-              letterSpacing="tight"
-              mt="2"
-            >
-              {product?.effective_price?.toLocaleString()}
-              {/* {t("iqd")} */}
-              <CurrencySymbol />
-            </Text>
-            {product?.has_discount && (
-              <Text
-                fontSize={"12px"}
-                fontWeight="bold"
-                textDecoration={"line-through"}
-                color="gray-2"
-              >
-                {product?.price?.toLocaleString()}
-                {t("iqd")}
-              </Text>
-            )}
-          </VStack>
-          {/* add to cart button */}
-          <IconButton
-            variant="solid"
-            rounded={"8px"}
-            p={{ base: "8px" }}
-            minW={"auto"}
-            minH={"auto"}
-            h={"auto"}
-            disabled={isAdding && targetedCartItem === product?.id}
-            onClick={(e) => {
-              e.preventDefault();
-              addItem(product, 1);
-            }}
+          )}
+          <Text fontSize="14px" color="#4D4D4D">
+            {isTire ? t("perTire") : t("perItem")}
+          </Text>
+        </Box>
+        {isTire && (
+          <Text fontSize={{ base: "12px", md: "14px" }} color="#4D4D4D">
+            {t("setPrice", { n: setSize })}: {fmt(price * setSize)} <CurrencySymbol />
+          </Text>
+        )}
+        <Text fontSize="12px" color="#3DAB25" lineHeight="1.6">
+          {fmt(price / installments)} <CurrencySymbol /> / {t("monthlyInstallments", { n: installments })}
+        </Text>
+
+        {/* gift / offer banners (brand banner from admin → Brands, the rest from admin → Settings) */}
+        {banners.map((src) => (
+          <Image key={src} src={src} alt="" w="full" h="auto" mt="4px" loading="lazy" />
+        ))}
+      </Box>
+
+      {/* actions: quantity + add to cart (fade in on desktop hover, always visible on touch screens) */}
+      <Box className="pc-bottom" transition="opacity .3s" pb="7px" px={{ base: "10px", lg: "0" }}>
+        <Box display="flex" gap={{ base: "6px", md: "10px" }} alignItems="stretch" h="48px">
+          <Box
+            as="button"
+            flex="1"
+            minW="0"
+            bg="#FFB300"
+            color="black"
+            fontWeight="bold"
+            fontSize={{ base: "13px", md: "16px" }}
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            gap="8px"
+            transition="background-color .2s, color .2s"
+            _hover={{ bg: "black", color: "white" }}
+            _disabled={{ opacity: 0.5, cursor: "not-allowed", _hover: { bg: "#FFB300", color: "black" } }}
+            {...{ disabled: !product?.in_stock || busy, type: "button" }}
+            aria-busy={busy}
+            onClick={() => addItem(product, qty)}
+            data-testid="add-to-cart"
           >
-            <CartPlusIcon size={{ base: "xs", md: "sm", xl: "xl" }} />
-          </IconButton>
-        </Card.Footer>
-      </Card.Root>
-    </Link>
+            {product?.in_stock ? t("addToCartLong") : t("outOfStock")}
+            {product?.in_stock && (rtl ? <LuChevronLeft /> : <LuChevronRight />)}
+          </Box>
+          <Box display="flex" flexShrink={0} role="group" aria-label={t("quantity")}>
+            <Box
+              as="input"
+              {...{ type: "number", min: 1, max: maxQty, value: qty, inputMode: "numeric" }}
+              aria-label={t("quantity")}
+              w={{ base: "38px", md: "46px" }}
+              h="48px"
+              textAlign="center"
+              fontSize="16px"
+              border="1px solid #CCC"
+              css={{ appearance: "textfield", "&::-webkit-inner-spin-button, &::-webkit-outer-spin-button": { appearance: "none", margin: 0 } }}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQty(Math.min(maxQty, Math.max(1, Number(e.target.value) || 1)))}
+            />
+            <Box display="flex" flexDirection="column">
+              {[
+                { label: t("increase"), sign: "+", next: (q: number) => Math.min(maxQty, q + 1) },
+                { label: t("decrease"), sign: "-", next: (q: number) => Math.max(1, q - 1) },
+              ].map((b) => (
+                <Box
+                  key={b.sign}
+                  as="button"
+                  {...{ type: "button" }}
+                  aria-label={b.label}
+                  w="25px"
+                  h="24px"
+                  bg="#F7F7F7"
+                  border="1px solid #CCC"
+                  borderInlineStart="0"
+                  _first={{ borderBottom: "0" }}
+                  fontSize="13px"
+                  lineHeight="1"
+                  _hover={{ bg: "black", color: "white", borderColor: "black" }}
+                  onClick={() => setQty(b.next)}
+                >
+                  {b.sign}
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        </Box>
+        <Box
+          as="button"
+          {...{ type: "button" }}
+          mt="6px"
+          w="full"
+          h="36px"
+          border="1.5px solid black"
+          bg={inCompare ? "#FFB300" : "white"}
+          color="black"
+          fontWeight="bold"
+          fontSize={{ base: "13px", md: "14px" }}
+          transition="background-color .2s, color .2s"
+          _hover={{ bg: "black", color: "white" }}
+          aria-pressed={inCompare}
+          aria-label={tc(inCompare ? "added" : "add")}
+          onClick={() => {
+            if (!compare.toggle(product.id)) toast.error(tc("full"));
+          }}
+          data-testid="compare-toggle"
+        >
+          {inCompare ? t("inCompare") : t("compare")}
+        </Box>
+      </Box>
+    </Box>
   );
 };
 
 export default ProductCard;
-
-type badgeProps = {
-  content: string;
-};
-
-const CustomBadge = ({ content }: badgeProps) => {
-  const baseStyle = {
-    position: "absolute",
-    top: 2,
-    right: 2,
-    zIndex: 2,
-    color: "white",
-    fontSize: { base: "7px", md: "10px" },
-    fontWeight: "800",
-    rounded: "12px",
-    px: { base: "4px", md: "8px" },
-    py: { base: "2px", md: "4px" },
-    lineHeight: "16px",
-  };
-  const formattedContent = content.split("_").join(" ");
-  switch (content) {
-    case "special_offer":
-      return (
-        <Badge {...baseStyle} bg="#AE1819">
-          <PercentageCircleIcon size={"xs"} color="#FFD166" />
-          {formattedContent}
-        </Badge>
-      );
-    case "best_seller":
-      return (
-        <Badge {...baseStyle} bg={"primary"}>
-          <BadgeBestIcon size={"xs"} color="#5C4033" />
-          {formattedContent}
-        </Badge>
-      );
-    case "best_choice":
-      return (
-        <Badge {...baseStyle} bg="#2E7D32">
-          <BestPriceCircleIcon size={"xs"} color="#00F40A" />
-          {formattedContent}
-        </Badge>
-      );
-    case "new":
-      return (
-        <Badge {...baseStyle} bg="#1976D2">
-          <NewIcon size={"xs"} color="#B4DDFF" />
-          {formattedContent}
-        </Badge>
-      );
-    default:
-      return (
-        <Badge {...baseStyle}>
-          <BadgeBestIcon />
-          {formattedContent}
-        </Badge>
-      );
-  }
-};

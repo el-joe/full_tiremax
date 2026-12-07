@@ -31,7 +31,7 @@
                         <td class="px-4 py-3 text-stone-400">{{ $g->id }}</td>
                         <td class="px-4 py-3 font-bold">{{ $g->name }}</td>
                         <td class="px-4 py-3 text-stone-400">{{ $g->code }}</td>
-                        <td class="px-4 py-3">{{ number_format($g->shipping_fee) }} IQD</td>
+                        <td class="px-4 py-3">{{ number_format($g->shipping_fee) }} {{ __('messages.admin.currency') }}</td>
                         <td class="px-4 py-3">
                             {!! $g->is_basra ? '<span class="text-emerald-400">✓</span>' : '<span class="text-stone-500">—</span>' !!}
                         </td>
@@ -74,7 +74,7 @@
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.code') }}</label><input wire:model="form.code"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">@error('form.code')
                             <p class="text-red-400 text-xs">{{ $message }}</p>@enderror</div>
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.shipping_fee') }} (IQD)</label><input type="number"
+                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.shipping_fee') }} ({{ __('messages.admin.currency') }})</label><input type="number"
                             wire:model="form.shipping_fee"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.sort_order') }}</label><input type="number"

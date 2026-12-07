@@ -1,4 +1,5 @@
 import ProductCard from "@/components/shared/ProductCard";
+import { useTranslations } from "next-intl";
 import Pagination from "@/components/ui/Pagination";
 import { IApiMetaRes, IProduct } from "@/types";
 import { Box, Center, HStack, Image, Text } from "@chakra-ui/react";
@@ -9,13 +10,14 @@ type Props = {
 };
 
 const ProductListView = ({ data, paginationInfo }: Props) => {
+  const t = useTranslations();
   return (
     <Box>
       {!data.length && (
         <Center>
           <Image
             src="/images/no_products.webp"
-            alt="No products available"
+            alt={t("noProductsAvailable")}
             maxW={"400px"}
           />
           {/* <Text fontSize={"80px"}>Oops! No Data here</Text> */}

@@ -32,7 +32,7 @@ export default async function ProductSummary({ data }: Props) {
         {/* order id */}
         <Box>
           <Text fontSize={"12px"} color={"gray-2"}>
-            ORDER ID
+            {t("orderId")}
           </Text>
           <Text fontSize={"24px"} fontWeight={"black"}>
             #{data.reference}

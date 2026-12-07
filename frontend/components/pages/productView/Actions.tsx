@@ -8,6 +8,8 @@ import { IProduct } from "@/types";
 import { Box, Button, HStack, IconButton, Text } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
 import { CiHeart } from "react-icons/ci";
+import { useCompare } from "@/hooks/useCompare";
+import toast from "react-hot-toast";
 
 type Props = {
   product: IProduct;
@@ -15,7 +17,11 @@ type Props = {
 
 const Actions = ({ product }: Props) => {
   const t = useTranslations("productView");
-  const { addItem, isAdding: isAddingToCart } = useCartContext();
+  const { addItem, buyNow, isAdding: isAddingToCart, isUpdating } = useCartContext();
+  const tc = useTranslations("productCard");
+  const tcmp = useTranslations("compare");
+  const compare = useCompare();
+  const inCompare = compare.has(product.id);
   const { toggleFavorite } = useFavContext();
   const { protectedWithAuth } = useAuthContext();
   return (
@@ -58,6 +64,37 @@ const Actions = ({ product }: Props) => {
         >
           <CartPlusIcon />
           {t("addToCart")}
+        </Button>
+        {/* buy now: skip the cart and go straight to checkout */}
+        <Button
+          rounded={"8px"}
+          fontSize={{ base: "11px", md: "16px" }}
+          p={{ base: "8px", md: "11px", xl: "16px" }}
+          h={"auto"}
+          bg="black"
+          color="white"
+          disabled={!product.in_stock}
+          loading={isAddingToCart || isUpdating}
+          onClick={() => buyNow(product, 1)}
+          data-testid="buy-now"
+        >
+          {tc("buyNow")}
+        </Button>
+        <Button
+          rounded={"8px"}
+          fontSize={{ base: "11px", md: "16px" }}
+          p={{ base: "8px", md: "11px", xl: "16px" }}
+          h={"auto"}
+          variant="outline"
+          borderColor="black"
+          color="black"
+          bg={inCompare ? "primary" : "white"}
+          aria-pressed={inCompare}
+          onClick={() => {
+            if (!compare.toggle(product.id)) toast.error(tcmp("full"));
+          }}
+        >
+          {inCompare ? tc("inCompare") : tc("compare")}
         </Button>
         {/* add to fav button */}
         <IconButton
