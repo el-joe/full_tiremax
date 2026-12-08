@@ -122,7 +122,8 @@ class ProductForm extends Component
 
         return $tire + [
             'form.type' => ['required', 'in:tire,battery'],
-            'form.sku' => ['required', 'string', 'max:80'],
+            // soft-deleted products still hold their SKU in the unique index, so don't exclude them
+            'form.sku' => ['required', 'string', 'max:80', \Illuminate\Validation\Rule::unique('products', 'sku')->ignore($this->productId)],
             'form.brand_id' => ['required', 'integer', 'exists:brands,id'],
             'form.category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'form.price' => ['required', 'numeric', 'min:0'],
