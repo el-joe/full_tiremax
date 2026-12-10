@@ -17,7 +17,7 @@ typedef _Tab = ({
   bool auth,
 });
 
-/// Dark persistent bottom bar: Home, Store, Services, Cart (item-count badge),
+/// White persistent bottom bar (2026 redesign; yellow pill marks the active tab): Home, Store, Services, Cart (item-count badge),
 /// Profile (auth-gated). Favorites and notifications live in Profile.
 /// Sub-routes keep their parent tab highlighted (e.g. /product/* -> Store,
 /// /reservation -> Services, /checkout -> Cart, /profile/* -> Profile).
@@ -29,35 +29,35 @@ class BottomNavBar extends ConsumerWidget {
     return [
       (
         icon: Icons.home_outlined,
-        activeIcon: Icons.home,
+        activeIcon: Icons.home_rounded,
         label: l10n.navHome,
         path: '/',
         auth: false,
       ),
       (
         icon: Icons.storefront_outlined,
-        activeIcon: Icons.storefront,
+        activeIcon: Icons.storefront_rounded,
         label: l10n.navStore,
         path: '/store',
         auth: false,
       ),
       (
-        icon: Icons.tire_repair_outlined,
-        activeIcon: Icons.tire_repair,
+        icon: Icons.build_outlined,
+        activeIcon: Icons.build_rounded,
         label: l10n.navServices,
         path: '/services',
         auth: false,
       ),
       (
         icon: Icons.shopping_cart_outlined,
-        activeIcon: Icons.shopping_cart,
+        activeIcon: Icons.shopping_cart_rounded,
         label: l10n.cartTitle,
         path: '/cart',
         auth: false,
       ),
       (
         icon: Icons.person_outline,
-        activeIcon: Icons.person,
+        activeIcon: Icons.person_rounded,
         label: l10n.profileTitle,
         path: '/profile',
         auth: true,
@@ -93,15 +93,8 @@ class BottomNavBar extends ConsumerWidget {
 
     return Container(
       decoration: const BoxDecoration(
-        color: AppColors.chrome,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black38,
-            blurRadius: 12,
-            offset: Offset(0, -2),
-          ),
-        ],
+        color: AppColors.card,
+        border: Border(top: BorderSide(color: AppColors.gray)),
       ),
       child: SafeArea(
         top: false,
@@ -152,7 +145,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? AppColors.primary : AppColors.gray2;
+    final color = active ? AppColors.onPrimary : AppColors.gray2;
     return Semantics(
       button: true,
       selected: active,
@@ -165,31 +158,37 @@ class _NavItem extends StatelessWidget {
             Stack(
               clipBehavior: Clip.none,
               children: [
-                AnimatedScale(
-                  scale: active ? 1.1 : 1,
+                AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
+                  width: 56,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: active ? AppColors.primary : Colors.transparent,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: Icon(icon, color: color, size: 24),
                 ),
                 if (badgeCount > 0)
                   PositionedDirectional(
-                    top: -6,
-                    end: -10,
+                    top: -4,
+                    end: 4,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       constraints: const BoxConstraints(
-                        minWidth: 16,
-                        minHeight: 16,
+                        minWidth: 18,
+                        minHeight: 18,
                       ),
                       decoration: BoxDecoration(
                         color: AppColors.error,
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(9),
+                        border: Border.all(color: Colors.white, width: 2),
                       ),
                       child: Text(
                         badgeCount > 99 ? '99+' : '$badgeCount',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 11,
+                          fontSize: 10,
                           fontWeight: FontWeight.w700,
                           height: 1.2,
                         ),
@@ -198,7 +197,7 @@ class _NavItem extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: 4),
             Text(
               label,
               maxLines: 1,
@@ -206,7 +205,8 @@ class _NavItem extends StatelessWidget {
               textScaler: TextScaler.noScaling,
               style: AppTextStyles.caption.copyWith(
                 color: color,
-                fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+                fontSize: 11,
+                fontWeight: active ? FontWeight.w800 : FontWeight.w400,
               ),
             ),
           ],

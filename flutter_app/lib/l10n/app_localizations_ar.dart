@@ -2339,4 +2339,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutUsTitle => 'من نحن';
+
+  @override
+  String get freeInstallation => 'تركيب مجاني';
+
+  @override
+  String get homeHeadline => 'ما الذي تحتاجه لسيارتك اليوم؟';
+
+  @override
+  String get homeOffers => 'العروض';
+
+  @override
+  String get homeLimitedTime => 'لفترة محدودة';
+
+  @override
+  String get homeFreeInstallDesc => 'عند شراء أربعة إطارات';
+
+  @override
+  String get homeBookInMinute => 'احجز خلال دقيقة';
+
+  @override
+  String get homeBookServiceTitle => 'احجز صيانة سيارتك';
+
+  @override
+  String get homeBookServiceDesc =>
+      'اختر الخدمة والفرع والموعد المناسب — بدون انتظار.';
+
+  @override
+  String get homeTrackOrderDesc => 'أدخل رقم الطلب ورقم الهاتف';
+
+  @override
+  String get homeWelcome => 'أهلاً بك في TireMax';
+
+  @override
+  String productWarrantyMonths(int months) {
+    return 'ضمان $months شهر';
+  }
+
+  @override
+  String get productFastDelivery => 'توصيل سريع';
 }

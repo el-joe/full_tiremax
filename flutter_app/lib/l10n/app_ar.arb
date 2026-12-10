@@ -789,5 +789,24 @@
   "aboutCtaTitle": "جاهز لتجهيز سيارتك؟",
   "aboutShop": "تسوّق الإطارات",
   "aboutBook": "احجز موعد",
-  "aboutUsTitle": "من نحن"
+  "aboutUsTitle": "من نحن",
+  "freeInstallation": "تركيب مجاني",
+  "homeHeadline": "ما الذي تحتاجه لسيارتك اليوم؟",
+  "homeOffers": "العروض",
+  "homeLimitedTime": "لفترة محدودة",
+  "homeFreeInstallDesc": "عند شراء أربعة إطارات",
+  "homeBookInMinute": "احجز خلال دقيقة",
+  "homeBookServiceTitle": "احجز صيانة سيارتك",
+  "homeBookServiceDesc": "اختر الخدمة والفرع والموعد المناسب — بدون انتظار.",
+  "homeTrackOrderDesc": "أدخل رقم الطلب ورقم الهاتف",
+  "homeWelcome": "أهلاً بك في TireMax",
+  "productWarrantyMonths": "ضمان {months} شهر",
+  "@productWarrantyMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "productFastDelivery": "توصيل سريع"
 }

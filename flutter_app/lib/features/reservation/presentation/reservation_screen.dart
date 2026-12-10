@@ -206,15 +206,17 @@ class _ProgressHeader extends StatelessWidget {
                 Expanded(
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
-                    height: 4,
+                    height: 5,
                     margin: EdgeInsetsDirectional.only(
                       end: i == labels.length - 1 ? 0 : AppSpacing.xs,
                     ),
                     decoration: BoxDecoration(
-                      color: i <= currentStep
+                      color: i < currentStep
+                          ? AppColors.chrome
+                          : i == currentStep
                           ? AppColors.primary
                           : AppColors.gray,
-                      borderRadius: BorderRadius.circular(2),
+                      borderRadius: BorderRadius.circular(3),
                     ),
                   ),
                 ),
@@ -523,20 +525,26 @@ class _ChooseAppointmentStep extends ConsumerWidget {
                   l.noTimeAvailable,
                   style: const TextStyle(color: AppColors.gray2, fontSize: 13),
                 )
-              : Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    for (final slot in flow.slots)
-                      _TimeChip(
-                        label: slot.time,
-                        selected: flow.time == slot.time,
-                        enabled: slot.available,
-                        onTap: slot.available
-                            ? () => notifier.setTime(slot.time)
-                            : null,
-                      ),
-                  ],
+              : LayoutBuilder(
+                  // 4-column slot grid.
+                  builder: (context, c) => Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [
+                      for (final slot in flow.slots)
+                        SizedBox(
+                          width: (c.maxWidth - 3 * AppSpacing.sm) / 4,
+                          child: _TimeChip(
+                            label: slot.time,
+                            selected: flow.time == slot.time,
+                            enabled: slot.available,
+                            onTap: slot.available
+                                ? () => notifier.setTime(slot.time)
+                                : null,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
         ),
       ],
@@ -566,13 +574,18 @@ class _DateTile extends StatelessWidget {
     final fg = !enabled
         ? AppColors.gray
         : selected
-        ? AppColors.onPrimary
-        : AppColors.foregroundLight;
+        ? AppColors.gray5
+        : AppColors.gray2;
     return Material(
-      color: selected ? AppColors.primary : Colors.white,
-      borderRadius: BorderRadius.circular(14),
+      color: selected ? AppColors.chrome : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: selected
+            ? BorderSide.none
+            : const BorderSide(color: AppColors.gray),
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         onTap: enabled ? onTap : null,
         child: SizedBox(
           width: 60,
@@ -585,9 +598,13 @@ class _DateTile extends StatelessWidget {
                 Text(
                   day,
                   style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: fg,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                    color: !enabled
+                        ? AppColors.gray
+                        : selected
+                        ? AppColors.primary
+                        : AppColors.foregroundLight,
                   ),
                 ),
                 Text(month, style: TextStyle(fontSize: 11, color: fg)),
@@ -616,28 +633,30 @@ class _TimeChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.primary : Colors.white,
+      color: selected
+          ? AppColors.primary
+          : enabled
+          ? Colors.white
+          : AppColors.gray4,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: onTap,
         child: Container(
-          constraints: const BoxConstraints(
-            minWidth: 72,
-            minHeight: AppSpacing.minTap,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          constraints: const BoxConstraints(minHeight: AppSpacing.minTap),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? AppColors.primary : AppColors.gray,
+              color: selected || !enabled ? Colors.transparent : AppColors.gray,
             ),
           ),
           child: Text(
             label,
+            maxLines: 1,
             style: TextStyle(
-              fontWeight: FontWeight.w600,
+              fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
               color: !enabled
                   ? AppColors.gray2
                   : selected

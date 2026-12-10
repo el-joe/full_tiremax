@@ -40,7 +40,7 @@ class PrimaryButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.button),
           ),
-          textStyle: AppTextStyles.bodyStrong,
+          textStyle: AppTextStyles.bodyStrong.copyWith(fontSize: 15),
         ),
         child: _ButtonContent(
           label: label,
@@ -118,7 +118,16 @@ class _ButtonContent extends StatelessWidget {
         child: CircularProgressIndicator(strokeWidth: 2.5, color: color),
       );
     }
-    final text = Text(label, maxLines: 1, overflow: TextOverflow.ellipsis);
+    // ButtonStyle.textStyle replaces (not merges) the theme style, so restore
+    // the app font family explicitly.
+    final text = Text(
+      label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontFamily: Theme.of(context).textTheme.labelLarge?.fontFamily,
+      ),
+    );
     if (icon == null) return text;
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -131,7 +140,7 @@ class _ButtonContent extends StatelessWidget {
   }
 }
 
-/// Figma `TextField`: label above a filled 52px field (radius 12, gray4 fill)
+/// Text field: label above a white 52px field (radius 12, 1px gray border)
 /// with a red 1.5px outline and caption-sized helper text on error.
 /// Wraps [TextFormField] so it works in a `Form`.
 class AppTextField extends StatelessWidget {
@@ -172,10 +181,11 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    OutlineInputBorder border([Color? c, double w = 1.5]) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadii.xl),
-      borderSide: c == null ? BorderSide.none : BorderSide(color: c, width: w),
-    );
+    OutlineInputBorder border([Color c = AppColors.gray, double w = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadii.xl),
+          borderSide: BorderSide(color: c, width: w),
+        );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -200,8 +210,8 @@ class AppTextField extends StatelessWidget {
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: AppColors.gray4,
-            hintStyle: AppTextStyles.body.copyWith(color: AppColors.gray2),
+            fillColor: enabled ? AppColors.card : AppColors.gray4,
+            hintStyle: AppTextStyles.body.copyWith(color: AppColors.gray5),
             errorStyle: AppTextStyles.caption.copyWith(color: AppColors.error),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,
@@ -210,9 +220,9 @@ class AppTextField extends StatelessWidget {
             border: border(),
             enabledBorder: border(),
             disabledBorder: border(),
-            focusedBorder: border(AppColors.primary),
-            errorBorder: border(AppColors.error),
-            focusedErrorBorder: border(AppColors.error),
+            focusedBorder: border(AppColors.primary, 1.5),
+            errorBorder: border(AppColors.error, 1.5),
+            focusedErrorBorder: border(AppColors.error, 1.5),
           ),
         ),
       ],

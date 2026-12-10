@@ -841,5 +841,24 @@
   "aboutCtaTitle": "Ready to equip your car?",
   "aboutShop": "Shop tires",
   "aboutBook": "Book an appointment",
-  "aboutUsTitle": "About us"
+  "aboutUsTitle": "About us",
+  "freeInstallation": "Free installation",
+  "homeHeadline": "What does your car need today?",
+  "homeOffers": "Offers",
+  "homeLimitedTime": "Limited time",
+  "homeFreeInstallDesc": "When you buy 4 tires",
+  "homeBookInMinute": "Book in a minute",
+  "homeBookServiceTitle": "Book your car service",
+  "homeBookServiceDesc": "Pick the service, branch and time that suit you — no waiting.",
+  "homeTrackOrderDesc": "Enter your order number and phone",
+  "homeWelcome": "Welcome to TireMax",
+  "productWarrantyMonths": "{months}-month warranty",
+  "@productWarrantyMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "productFastDelivery": "Fast delivery"
 }

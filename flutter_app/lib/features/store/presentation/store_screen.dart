@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../compare/providers/compare_provider.dart';
@@ -94,7 +95,14 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
             slivers: [
               SliverAppBar(
                 pinned: true,
-                backgroundColor: AppColors.page,
+                backgroundColor: AppColors.chrome,
+                foregroundColor: Colors.white,
+                systemOverlayStyle: SystemUiOverlayStyle.light,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(28),
+                  ),
+                ),
                 surfaceTintColor: Colors.transparent,
                 scrolledUnderElevation: 0,
                 centerTitle: false,
@@ -114,7 +122,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                     : AppSpacing.gutter,
                 title: Text(
                   widget.isOffers ? l10n.offers : l10n.store,
-                  style: AppTextStyles.display,
+                  style: AppTextStyles.display.copyWith(color: Colors.white),
                 ),
                 actions: [
                   Badge(
@@ -124,7 +132,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                       tooltip: l10n.compareTitle,
                       onPressed: () => context.push('/compare'),
                       style: IconButton.styleFrom(
-                        backgroundColor: AppColors.chrome,
+                        backgroundColor: AppColors.cardDark,
                         foregroundColor: AppColors.foregroundDark,
                       ),
                       icon: const Icon(Icons.compare_arrows_rounded),
@@ -133,13 +141,13 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                   const SizedBox(width: AppSpacing.sm),
                 ],
                 bottom: PreferredSize(
-                  preferredSize: const Size.fromHeight(64),
+                  preferredSize: const Size.fromHeight(68),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(
                       AppSpacing.gutter,
                       0,
                       AppSpacing.gutter,
-                      AppSpacing.md,
+                      AppSpacing.lg,
                     ),
                     child: _searchRow(filters, activeCount),
                   ),
@@ -300,7 +308,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
           button: true,
           label: context.l10n.filters,
           child: Material(
-            color: AppColors.chrome,
+            color: AppColors.primary,
             borderRadius: BorderRadius.circular(AppRadii.xl),
             child: InkWell(
               borderRadius: BorderRadius.circular(AppRadii.xl),
@@ -312,12 +320,12 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                 child: Center(
                   child: Badge(
                     isLabelVisible: activeCount > 0,
-                    backgroundColor: AppColors.primary,
-                    textColor: AppColors.onPrimary,
+                    backgroundColor: AppColors.error,
+                    textColor: Colors.white,
                     label: Text('$activeCount'),
                     child: const Icon(
                       Icons.tune_rounded,
-                      color: AppColors.foregroundDark,
+                      color: AppColors.onPrimary,
                       size: 22,
                     ),
                   ),

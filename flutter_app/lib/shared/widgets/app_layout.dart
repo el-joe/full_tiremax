@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -35,11 +36,13 @@ class AppScaffold extends StatelessWidget {
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       appBar: showAppBar
           ? AppBar(
-              backgroundColor: AppColors.page,
-              foregroundColor: AppColors.foregroundLight,
+              backgroundColor: AppColors.chrome,
+              foregroundColor: Colors.white,
+              systemOverlayStyle: SystemUiOverlayStyle.light,
               elevation: 0,
               scrolledUnderElevation: 0,
               centerTitle: false,
+              toolbarHeight: 60,
               titleSpacing: Navigator.of(context).canPop()
                   ? 4
                   : AppSpacing.gutter,
@@ -53,9 +56,23 @@ class AppScaffold extends StatelessWidget {
                     )
                   : null,
               automaticallyImplyLeading: false,
+              iconTheme: const IconThemeData(color: Colors.white),
+              actionsIconTheme: const IconThemeData(color: Colors.white),
+              actionsPadding: const EdgeInsetsDirectional.only(
+                end: AppSpacing.sm,
+              ),
               title: title == null
                   ? null
-                  : Text(title!, style: AppTextStyles.title),
+                  : Text(
+                      title!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.title.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 18,
+                      ),
+                    ),
               actions: actions,
             )
           : null,
@@ -67,12 +84,14 @@ class AppScaffold extends StatelessWidget {
   }
 }
 
-/// Figma AppBar back control: 40px white circle with a direction-aware
-/// chevron (mirrors in RTL).
+/// App bar back control: 40px dark circle on the black chrome with a
+/// direction-aware arrow (points right in RTL). Pass [light] on white/image
+/// surfaces (e.g. the product gallery).
 class AppBackButton extends StatelessWidget {
-  const AppBackButton({super.key, this.onPressed});
+  const AppBackButton({super.key, this.onPressed, this.light = false});
 
   final VoidCallback? onPressed;
+  final bool light;
 
   @override
   Widget build(BuildContext context) {
@@ -80,18 +99,20 @@ class AppBackButton extends StatelessWidget {
       button: true,
       label: MaterialLocalizations.of(context).backButtonTooltip,
       child: Material(
-        color: AppColors.card,
-        shape: const CircleBorder(),
+        color: light ? AppColors.card : AppColors.cardDark,
+        shape: light
+            ? const CircleBorder(side: BorderSide(color: AppColors.gray))
+            : const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onPressed ?? () => Navigator.of(context).maybePop(),
-          child: const SizedBox(
+          child: SizedBox(
             width: 40,
             height: 40,
             child: Icon(
-              Icons.arrow_back_ios_new_rounded,
-              size: 18,
-              color: AppColors.foregroundLight,
+              Icons.arrow_back_rounded,
+              size: 22,
+              color: light ? AppColors.foregroundLight : Colors.white,
             ),
           ),
         ),
@@ -159,12 +180,24 @@ class SectionHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
+          Container(
+            width: 4,
+            height: 18,
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.section,
+              style: AppTextStyles.section.copyWith(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
           if (actionLabel != null)
@@ -172,10 +205,22 @@ class SectionHeader extends StatelessWidget {
               onPressed: onAction,
               style: TextButton.styleFrom(
                 minimumSize: const Size(AppSpacing.minTap, AppSpacing.minTap),
+                foregroundColor: AppColors.gray2,
               ),
-              child: Text(
-                actionLabel!,
-                style: AppTextStyles.label.copyWith(color: AppColors.onPrimary),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    actionLabel!,
+                    style: AppTextStyles.caption.copyWith(fontSize: 13),
+                  ),
+                  const SizedBox(width: 2),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 18,
+                    color: AppColors.gray2,
+                  ),
+                ],
               ),
             ),
         ],
@@ -184,7 +229,7 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// White 16px-radius card with a subtle shadow; tappable when [onTap] is set.
+/// White 16px-radius card with a 1px border; tappable when [onTap] is set.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -207,7 +252,7 @@ class AppCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: radius,
-        boxShadow: AppShadows.card,
+        border: Border.all(color: AppColors.gray),
       ),
       child: Material(
         color: Colors.transparent,
@@ -242,16 +287,22 @@ class StickyBottomBar extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.card,
-        border: Border(top: BorderSide(color: AppColors.gray)),
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x0F000000),
+            blurRadius: 16,
+            offset: Offset(0, -4),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.gutter,
-            AppSpacing.md,
+            14,
             AppSpacing.gutter,
-            AppSpacing.md,
+            14,
           ),
           child: Row(
             children: [
@@ -271,7 +322,7 @@ class StickyBottomBar extends StatelessWidget {
                         ),
                       if (value != null)
                         DefaultTextStyle.merge(
-                          style: AppTextStyles.price,
+                          style: AppTextStyles.price.copyWith(fontSize: 20),
                           child: value!,
                         ),
                     ],
@@ -315,9 +366,9 @@ class BottomSheetScaffold extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Container(
               width: 40,
-              height: 4,
+              height: 5,
               decoration: BoxDecoration(
-                color: AppColors.gray,
+                color: const Color(0xFFD4D4D8),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -332,8 +383,8 @@ class BottomSheetScaffold extends StatelessWidget {
                 child: Text(
                   title!,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
                     color: AppColors.foregroundLight,
                   ),
                 ),

@@ -4525,6 +4525,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'About us'**
   String get aboutUsTitle;
+
+  /// No description provided for @freeInstallation.
+  ///
+  /// In en, this message translates to:
+  /// **'Free installation'**
+  String get freeInstallation;
+
+  /// No description provided for @homeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'What does your car need today?'**
+  String get homeHeadline;
+
+  /// No description provided for @homeOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get homeOffers;
+
+  /// No description provided for @homeLimitedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited time'**
+  String get homeLimitedTime;
+
+  /// No description provided for @homeFreeInstallDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When you buy 4 tires'**
+  String get homeFreeInstallDesc;
+
+  /// No description provided for @homeBookInMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'Book in a minute'**
+  String get homeBookInMinute;
+
+  /// No description provided for @homeBookServiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book your car service'**
+  String get homeBookServiceTitle;
+
+  /// No description provided for @homeBookServiceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the service, branch and time that suit you — no waiting.'**
+  String get homeBookServiceDesc;
+
+  /// No description provided for @homeTrackOrderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your order number and phone'**
+  String get homeTrackOrderDesc;
+
+  /// No description provided for @homeWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to TireMax'**
+  String get homeWelcome;
+
+  /// No description provided for @productWarrantyMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months}-month warranty'**
+  String productWarrantyMonths(int months);
+
+  /// No description provided for @productFastDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast delivery'**
+  String get productFastDelivery;
 }
 
 class _AppLocalizationsDelegate

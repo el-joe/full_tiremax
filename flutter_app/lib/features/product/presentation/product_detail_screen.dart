@@ -229,7 +229,7 @@ class _ProductDetailBodyState extends ConsumerState<_ProductDetailBody> {
           SliverAppBar(
             pinned: true,
             expandedHeight: _expandedHeight,
-            backgroundColor: AppColors.gray4,
+            backgroundColor: AppColors.card,
             surfaceTintColor: Colors.transparent,
             scrolledUnderElevation: 1,
             automaticallyImplyLeading: false,
@@ -364,8 +364,10 @@ class _RoundAction extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
         child: Material(
-          color: AppColors.page,
-          shape: const CircleBorder(),
+          color: AppColors.card,
+          shape: const CircleBorder(side: BorderSide(color: AppColors.gray)),
+          elevation: 0,
+          shadowColor: Colors.black12,
           child: InkResponse(
             onTap: onPressed,
             radius: 22,
@@ -410,7 +412,7 @@ class _GalleryState extends State<_Gallery> {
   Widget build(BuildContext context) {
     final images = widget.images.isEmpty ? <String?>[null] : widget.images;
     return ColoredBox(
-      color: AppColors.gray4,
+      color: AppColors.card,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -485,28 +487,47 @@ class _PriceBlock extends StatelessWidget {
         ? ((product.price - product.effective_price) / product.price * 100)
               .round()
         : 0;
+    final isTire = product.tire_spec != null || product.type == 'tire';
+    final warranty = product.manufacturer_warranty_months;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          product.brand.name.toUpperCase(),
-          style: AppTextStyles.caption.copyWith(letterSpacing: 0.7),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            StatusPill(
+              label: product.brand.name,
+              color: AppColors.primary,
+              background: AppColors.chrome,
+            ),
+            StatusPill(
+              label: product.in_stock ? l10n.availableNow : l10n.notAvailable,
+              color: product.in_stock ? AppColors.green : AppColors.error,
+              background: product.in_stock
+                  ? AppColors.successSubtle
+                  : AppColors.errorSubtle,
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(product.name, style: AppTextStyles.title),
+        const SizedBox(height: AppSpacing.md),
+        Text(
+          product.name,
+          style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w800),
+        ),
         if ((product.expert_rating ?? 0) > 0) ...[
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
               const Icon(
                 Icons.star_rounded,
-                size: 16,
+                size: 18,
                 color: AppColors.primary,
               ),
               const SizedBox(width: AppSpacing.xs),
               Text(
                 product.expert_rating!.toStringAsFixed(1),
-                style: AppTextStyles.caption,
+                style: AppTextStyles.bodyStrong,
               ),
             ],
           ),
@@ -525,7 +546,7 @@ class _PriceBlock extends StatelessWidget {
               Text(
                 formatIqd(product.price),
                 style: AppTextStyles.body.copyWith(
-                  color: AppColors.gray2,
+                  color: AppColors.gray5,
                   decoration: TextDecoration.lineThrough,
                 ),
               ),
@@ -537,10 +558,34 @@ class _PriceBlock extends StatelessWidget {
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.sm),
-        StatusPill(
-          label: product.in_stock ? l10n.availableNow : l10n.notAvailable,
-          color: product.in_stock ? AppColors.green : AppColors.red,
+        const SizedBox(height: AppSpacing.lg),
+        Row(
+          children: [
+            if (isTire) ...[
+              Expanded(
+                child: _FeatureTile(
+                  icon: Icons.build_outlined,
+                  label: l10n.freeInstallation,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+            ],
+            if (warranty > 0) ...[
+              Expanded(
+                child: _FeatureTile(
+                  icon: Icons.verified_user_outlined,
+                  label: l10n.productWarrantyMonths(warranty),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+            ],
+            Expanded(
+              child: _FeatureTile(
+                icon: Icons.local_shipping_outlined,
+                label: l10n.productFastDelivery,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.md),
         _InfoRow(
@@ -553,6 +598,39 @@ class _PriceBlock extends StatelessWidget {
           text: l10n.shippingAvailableAllGovernorates,
         ),
       ],
+    );
+  }
+}
+
+/// Icon + label tile (free installation / warranty / delivery).
+class _FeatureTile extends StatelessWidget {
+  const _FeatureTile({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppRadii.xxl),
+        border: Border.all(color: AppColors.gray),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 24, color: AppColors.foregroundLight),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            label,
+            maxLines: 2,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.label.copyWith(fontSize: 12),
+          ),
+        ],
+      ),
     );
   }
 }

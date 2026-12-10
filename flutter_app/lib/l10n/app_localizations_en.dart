@@ -2383,4 +2383,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutUsTitle => 'About us';
+
+  @override
+  String get freeInstallation => 'Free installation';
+
+  @override
+  String get homeHeadline => 'What does your car need today?';
+
+  @override
+  String get homeOffers => 'Offers';
+
+  @override
+  String get homeLimitedTime => 'Limited time';
+
+  @override
+  String get homeFreeInstallDesc => 'When you buy 4 tires';
+
+  @override
+  String get homeBookInMinute => 'Book in a minute';
+
+  @override
+  String get homeBookServiceTitle => 'Book your car service';
+
+  @override
+  String get homeBookServiceDesc =>
+      'Pick the service, branch and time that suit you — no waiting.';
+
+  @override
+  String get homeTrackOrderDesc => 'Enter your order number and phone';
+
+  @override
+  String get homeWelcome => 'Welcome to TireMax';
+
+  @override
+  String productWarrantyMonths(int months) {
+    return '$months-month warranty';
+  }
+
+  @override
+  String get productFastDelivery => 'Fast delivery';
 }

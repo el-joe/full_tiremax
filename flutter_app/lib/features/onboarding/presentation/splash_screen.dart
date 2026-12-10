@@ -91,15 +91,26 @@ class _SplashScreenState extends State<SplashScreen>
                       offset: Offset(0, 24 * (1 - fade.value)),
                       child: Column(
                         children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            textDirection: TextDirection.ltr,
-                            children: [
-                              Text('TIRE', style: _logo(Colors.white)),
-                              Text('MAX', style: _logo(AppColors.primary)),
-                            ],
+                          Container(
+                            width: 168,
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(24),
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Color(0x40000000),
+                                  blurRadius: 24,
+                                  offset: Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            child: Image.asset(
+                              'assets/images/logo.jpg',
+                              semanticLabel: 'TireMax',
+                            ),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 20),
                           Text(
                             context.l10n.splashTagline,
                             style: const TextStyle(
@@ -134,6 +145,3 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 }
-
-TextStyle _logo(Color c) =>
-    TextStyle(color: c, fontSize: 44, fontWeight: FontWeight.w800, height: 1.2);

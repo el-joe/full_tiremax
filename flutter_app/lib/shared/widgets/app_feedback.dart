@@ -66,8 +66,8 @@ class StatusPill extends StatelessWidget {
       'pending' || 'rescheduled' => StatusPill(
         key: key,
         label: label,
-        color: AppColors.onPrimary,
-        background: AppColors.primarySubtle,
+        color: const Color(0xFFB45309),
+        background: const Color(0xFFFEF3C7),
       ),
       'delivered' ||
       'complete' ||

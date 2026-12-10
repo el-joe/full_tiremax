@@ -84,11 +84,17 @@ class ProductCard extends ConsumerWidget {
     Widget img = AppNetworkImage(url: image, fit: BoxFit.cover);
     img = Hero(tag: heroTag ?? productHeroTag(product.id), child: img);
 
+    final isTire = product.tire_spec != null || product.type == 'tire';
+    final chips = [
+      ?spec,
+      if (product.manufacture_year > 0) '${product.manufacture_year}',
+    ];
+
     return Container(
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(AppRadii.xxl),
-        boxShadow: AppShadows.card,
+        border: Border.all(color: AppColors.gray),
       ),
       child: Material(
         color: Colors.transparent,
@@ -97,7 +103,7 @@ class ProductCard extends ConsumerWidget {
         child: InkWell(
           onTap: () => context.push('/product/${product.id}'),
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -106,13 +112,18 @@ class ProductCard extends ConsumerWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(AppRadii.xl),
                     child: ColoredBox(
-                      color: AppColors.gray4,
+                      color: const Color(0xFFFAFAFA),
                       child: Stack(
                         children: [
-                          Positioned.fill(child: img),
+                          Positioned.fill(
+                            child: Padding(
+                              padding: const EdgeInsets.all(AppSpacing.sm),
+                              child: img,
+                            ),
+                          ),
                           PositionedDirectional(
                             top: 0,
-                            start: 0,
+                            end: 0,
                             child: _FavoriteButton(
                               isFavorited: isFavorited,
                               label: isFavorited
@@ -129,7 +140,7 @@ class ProductCard extends ConsumerWidget {
                           ),
                           PositionedDirectional(
                             top: 40,
-                            start: 0,
+                            end: 0,
                             child: _CompareButton(
                               active: ref
                                   .watch(compareProvider)
@@ -150,18 +161,27 @@ class ProductCard extends ConsumerWidget {
                             ),
                           ),
                           PositionedDirectional(
-                            top: 8,
-                            end: 6,
+                            top: 0,
+                            start: 0,
+                            end: 52,
+                            child: Align(
+                              alignment: AlignmentDirectional.topStart,
+                              child: _BrandTag(name: product.brand.name),
+                            ),
+                          ),
+                          PositionedDirectional(
+                            bottom: 8,
+                            start: 8,
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (discount != null)
-                                  _DiscountPill(percent: discount),
                                 if (product.badges.isNotEmpty) ...[
+                                  ProductBadge(content: product.badges.first),
                                   if (discount != null)
                                     const SizedBox(height: 4),
-                                  ProductBadge(content: product.badges.first),
                                 ],
+                                if (discount != null)
+                                  _DiscountPill(percent: discount),
                               ],
                             ),
                           ),
@@ -172,101 +192,182 @@ class ProductCard extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        product.brand.name.toUpperCase(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.caption.copyWith(
-                          letterSpacing: 0.7,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        product.name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.label,
-                      ),
-                      if (spec != null)
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          spec,
-                          maxLines: 1,
+                          product.name,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.caption,
+                          style: AppTextStyles.label.copyWith(height: 1.35),
                         ),
-                      if ((product.expert_rating ?? 0) > 0) ...[
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 6),
+                        if (chips.isNotEmpty)
+                          Row(
+                            children: [
+                              for (final c in chips)
+                                Flexible(child: _SpecChip(label: c)),
+                            ],
+                          ),
+                        if (isTire) ...[
+                          const SizedBox(height: 6),
+                          _FreeInstallTag(label: l10n.freeInstallation),
+                        ],
+                        const Spacer(),
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            const Icon(
-                              Icons.star_rounded,
-                              size: 14,
-                              color: AppColors.primary,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              product.expert_rating!.toStringAsFixed(1),
-                              style: AppTextStyles.caption,
-                            ),
-                          ],
-                        ),
-                      ],
-                      const Spacer(),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: AlignmentDirectional.centerStart,
-                              child: PriceText(
-                                price: product.effective_price,
-                                oldPrice: product.has_discount
-                                    ? product.price
-                                    : null,
-                                fontSize: 14,
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.bottomStart,
+                                child: PriceText(
+                                  price: product.effective_price,
+                                  oldPrice: product.has_discount
+                                      ? product.price
+                                      : null,
+                                  fontSize: 16,
+                                ),
                               ),
                             ),
-                          ),
-                          Semantics(
-                            button: true,
-                            label: l10n.commonAddToCart,
-                            child: InkResponse(
-                              radius: 22,
-                              onTap: () => _addToCart(context, ref),
-                              child: SizedBox(
-                                width: 44,
-                                height: 44,
-                                child: Center(
-                                  child: Container(
-                                    width: 36,
-                                    height: 36,
-                                    decoration: const BoxDecoration(
-                                      color: AppColors.primary,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: const Icon(
-                                      Icons.add_rounded,
-                                      size: 20,
-                                      color: AppColors.onPrimary,
+                            Semantics(
+                              button: true,
+                              label: l10n.commonAddToCart,
+                              child: InkResponse(
+                                radius: 22,
+                                onTap: () => _addToCart(context, ref),
+                                child: SizedBox(
+                                  width: 44,
+                                  height: 44,
+                                  child: Center(
+                                    child: Container(
+                                      width: 36,
+                                      height: 36,
+                                      decoration: const BoxDecoration(
+                                        color: AppColors.primary,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        Icons.add_rounded,
+                                        size: 22,
+                                        color: AppColors.onPrimary,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Black brand tag with yellow text, flush to the image well's top-start.
+class _BrandTag extends StatelessWidget {
+  const _BrandTag({required this.name});
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 24,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        color: AppColors.chrome,
+        borderRadius: BorderRadiusDirectional.only(
+          bottomEnd: Radius.circular(12),
+        ),
+      ),
+      child: Text(
+        name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+          color: AppColors.primary,
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+  }
+}
+
+/// Small gray spec chip (size / year).
+class _SpecChip extends StatelessWidget {
+  const _SpecChip({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 20,
+      margin: const EdgeInsetsDirectional.only(end: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.gray4,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        textDirection: TextDirection.ltr,
+        style: const TextStyle(
+          color: AppColors.gray2,
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+/// Soft-yellow "Free installation" tag shown on tire cards.
+class _FreeInstallTag extends StatelessWidget {
+  const _FreeInstallTag({required this.label});
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 20,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      decoration: BoxDecoration(
+        color: AppColors.primarySubtle,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.build_outlined, size: 11, color: Color(0xFF8A6100)),
+          const SizedBox(width: 3),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Color(0xFF8A6100),
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -299,9 +400,10 @@ class _FavoriteButton extends StatelessWidget {
             child: Container(
               width: 32,
               height: 32,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.card,
                 shape: BoxShape.circle,
+                border: Border.all(color: AppColors.gray),
               ),
               child: Icon(
                 isFavorited
@@ -404,10 +506,10 @@ class _DiscountPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
         color: AppColors.error,
-        borderRadius: BorderRadius.circular(AppRadii.full),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Directionality(
         textDirection: TextDirection.ltr,
@@ -415,8 +517,8 @@ class _DiscountPill extends StatelessWidget {
           '-$percent%',
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ),

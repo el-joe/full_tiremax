@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/providers/locale_provider.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../../notifications/providers/notifications_provider.dart';
@@ -46,13 +47,28 @@ class HomeScreen extends ConsumerWidget {
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
+              // One sliver so the finder card paints over the header's
+              // rounded bottom edge (earlier slivers paint on top).
               SliverToBoxAdapter(
-                child: _HomeHeader(
-                  title: l10n.theRightTire,
-                  caption: l10n.controlStartsWith,
-                  unread: unread,
-                  searchHint: l10n.searchPlaceholder,
-                  notificationsLabel: l10n.notifications,
+                child: Column(
+                  children: [
+                    _HomeHeader(
+                      title: l10n.homeHeadline,
+                      caption: l10n.homeWelcome,
+                      unread: unread,
+                      searchHint: l10n.searchPlaceholder,
+                      notificationsLabel: l10n.notifications,
+                    ),
+                    Transform.translate(
+                      offset: const Offset(0, -40),
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.gutter,
+                        ),
+                        child: _FinderCard(),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               ...homeAsync.when(
@@ -84,43 +100,9 @@ class HomeScreen extends ConsumerWidget {
         .toList();
 
     return [
+      const SliverToBoxAdapter(child: _CategoryTiles()),
       const SliverToBoxAdapter(child: AnnouncementStrip()),
-      const SliverToBoxAdapter(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            AppSpacing.gutter,
-            AppSpacing.xl,
-            AppSpacing.gutter,
-            0,
-          ),
-          child: _FinderCard(),
-        ),
-      ),
-      SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.lg),
-          child: ChipRow(
-            children: [
-              AppChip(
-                label: l10n.tires,
-                icon: Icons.tire_repair,
-                onTap: () => context.go(
-                  '/store',
-                  extra: const ProductFilters(type: 'tire'),
-                ),
-              ),
-              AppChip(
-                label: l10n.batteries,
-                icon: Icons.battery_charging_full,
-                onTap: () => context.go(
-                  '/store',
-                  extra: const ProductFilters(type: 'battery'),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      const SliverToBoxAdapter(child: _PromoBanner()),
       if (home.offers.isNotEmpty)
         SliverToBoxAdapter(
           child: _Carousel(
@@ -130,7 +112,6 @@ class HomeScreen extends ConsumerWidget {
                 context.go('/store?filter_products_badge=special_offer'),
           ),
         ),
-      const SliverToBoxAdapter(child: _PromoBanner()),
       if (recommended.isNotEmpty)
         SliverToBoxAdapter(
           child: _Carousel(
@@ -139,7 +120,8 @@ class HomeScreen extends ConsumerWidget {
             onSeeAll: () => context.go('/store?filter_products_type=tire'),
           ),
         ),
-      const SliverToBoxAdapter(child: _QuickActions()),
+      const SliverToBoxAdapter(child: _BookServiceCard()),
+      const SliverToBoxAdapter(child: _TrackOrderTile()),
       // Website home sections, in web order (frontend/app/[locale]/page.tsx).
       SliverToBoxAdapter(
         child: Column(
@@ -147,8 +129,6 @@ class HomeScreen extends ConsumerWidget {
           children: [
             const SizedBox(height: AppSpacing.xl),
             const ServicesGridSection(),
-            const SizedBox(height: AppSpacing.xl),
-            const ReservationCtaSection(),
             const SizedBox(height: AppSpacing.xl),
             const WhyUsSection(),
             const WhyTiremaxPointsSection(),
@@ -177,10 +157,11 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Figma Home header: dark chrome block with rounded bottom corners holding
-/// the greeting, a notifications button (unread badge) and a search field
-/// that opens Store.
-class _HomeHeader extends StatelessWidget {
+/// Home header: dark chrome block with a 28px rounded bottom holding the
+/// logo, notifications (unread badge) + language toggle, a greeting and a
+/// search field that opens Store. Bottom padding leaves room for the
+/// overlapping finder card.
+class _HomeHeader extends ConsumerWidget {
   const _HomeHeader({
     required this.title,
     required this.caption,
@@ -196,68 +177,131 @@ class _HomeHeader extends StatelessWidget {
   final String notificationsLabel;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final top = MediaQuery.paddingOf(context).top;
+    final isAr = ref.watch(localeProvider).languageCode == 'ar';
     return Container(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.gutter,
-        top + AppSpacing.md,
+        top + AppSpacing.sm,
         AppSpacing.gutter,
-        AppSpacing.xl,
+        56,
       ),
       decoration: const BoxDecoration(
         color: AppColors.chrome,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  'assets/images/logo.jpg',
+                  height: 40,
+                  semanticLabel: 'TireMax',
+                ),
+              ),
+              const Spacer(),
+              _ChromeIconButton(
+                tooltip: context.l10n.profileLanguage,
+                onTap: () => ref
+                    .read(localeProvider.notifier)
+                    .setLocale(Locale(isAr ? 'en' : 'ar')),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(caption, style: AppTextStyles.caption),
-                    const SizedBox(height: 2),
+                    const Icon(
+                      Icons.language_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 6),
                     Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.title.copyWith(
-                        color: AppColors.foregroundDark,
+                      isAr ? 'EN' : 'ع',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ],
                 ),
               ),
-              Material(
-                color: Colors.white.withValues(alpha: 0.1),
-                shape: const CircleBorder(),
-                child: IconButton(
-                  tooltip: notificationsLabel,
-                  constraints: const BoxConstraints.tightFor(
-                    width: 44,
-                    height: 44,
+              const SizedBox(width: AppSpacing.sm),
+              _ChromeIconButton(
+                tooltip: notificationsLabel,
+                onTap: () => context.push('/notifications'),
+                child: Badge(
+                  isLabelVisible: unread > 0,
+                  backgroundColor: AppColors.primary,
+                  textColor: AppColors.onPrimary,
+                  label: Text(unread > 99 ? '99+' : '$unread'),
+                  child: const Icon(
+                    Icons.notifications_none_rounded,
+                    color: Colors.white,
+                    size: 22,
                   ),
-                  icon: Badge(
-                    isLabelVisible: unread > 0,
-                    backgroundColor: AppColors.error,
-                    label: Text(unread > 99 ? '99+' : '$unread'),
-                    child: const Icon(
-                      Icons.notifications_none_rounded,
-                      color: AppColors.foregroundDark,
-                      size: 22,
-                    ),
-                  ),
-                  onPressed: () => context.push('/notifications'),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),
+          Text(
+            caption,
+            style: AppTextStyles.body.copyWith(color: AppColors.gray5),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.title.copyWith(
+              color: AppColors.foregroundDark,
+              fontWeight: FontWeight.w800,
+              fontSize: 21,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
           _SearchBar(hint: searchHint, onTap: () => context.go('/store')),
         ],
+      ),
+    );
+  }
+}
+
+/// 40px rounded control on the dark chrome (ink-2 fill).
+class _ChromeIconButton extends StatelessWidget {
+  const _ChromeIconButton({
+    required this.tooltip,
+    required this.onTap,
+    required this.child,
+  });
+
+  final String tooltip;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: AppColors.cardDark,
+        borderRadius: BorderRadius.circular(22),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Center(widthFactor: 1, child: child),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -320,11 +364,48 @@ class _FinderCardState extends State<_FinderCard> {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppRadii.xxl),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1F000000),
+            blurRadius: 24,
+            offset: Offset(0, 8),
+          ),
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(context.l10n.findYourTireNow, style: AppTextStyles.section),
+          Row(
+            children: [
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: AppColors.primarySubtle,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.search_rounded,
+                  size: 18,
+                  color: AppColors.onPrimary,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Text(
+                  context.l10n.findYourTireNow,
+                  style: AppTextStyles.section.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: AppSpacing.md),
           TabsFilterBy(
             filters: _filters,
@@ -399,99 +480,45 @@ class _Carousel extends StatelessWidget {
   }
 }
 
-class _PromoBanner extends StatelessWidget {
-  const _PromoBanner();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.gutter,
-        AppSpacing.lg,
-        AppSpacing.gutter,
-        0,
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: SizedBox(
-          height: 150,
-          child: Material(
-            color: AppColors.chrome,
-            child: InkWell(
-              onTap: () => context.go('/services'),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(
-                    'assets/images/maintenanceServicesBg.jpg',
-                    fit: BoxFit.cover,
-                  ),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [Color(0xCC000000), Color(0x00000000)],
-                      ),
-                    ),
-                  ),
-                  PositionedDirectional(
-                    start: AppSpacing.lg,
-                    end: AppSpacing.lg,
-                    bottom: AppSpacing.lg,
-                    child: Text(
-                      context.l10n.maintenanceServices,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _QuickActions extends StatelessWidget {
-  const _QuickActions();
+/// 4 category tiles: Tires, Batteries, Services, Offers.
+class _CategoryTiles extends StatelessWidget {
+  const _CategoryTiles();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    Widget tile(IconData icon, String label, String route) => Expanded(
+    Widget tile(
+      IconData icon,
+      String label,
+      VoidCallback onTap, {
+      bool hot = false,
+    }) => Expanded(
       child: AppCard(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: 14,
-        ),
-        onTap: () => context.push(route),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+        onTap: onTap,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
               width: 40,
               height: 40,
-              decoration: const BoxDecoration(
-                color: AppColors.primarySubtle,
-                shape: BoxShape.circle,
+              decoration: BoxDecoration(
+                color: hot ? AppColors.errorSubtle : AppColors.primarySubtle,
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, size: 20, color: AppColors.onPrimary),
+              child: Icon(
+                icon,
+                size: 22,
+                color: hot ? AppColors.error : AppColors.onPrimary,
+              ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               label,
-              maxLines: 2,
+              maxLines: 1,
               textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
-              style: AppTextStyles.label,
+              style: AppTextStyles.label.copyWith(fontSize: 12),
             ),
           ],
         ),
@@ -500,27 +527,330 @@ class _QuickActions extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.gutter,
+        0,
+        AppSpacing.gutter,
+        0,
+      ),
+      child: Row(
+        children: [
+          tile(
+            Icons.tire_repair_rounded,
+            l10n.tires,
+            () => context.go('/store', extra: const ProductFilters(type: 'tire')),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          tile(
+            Icons.battery_charging_full_rounded,
+            l10n.batteries,
+            () => context.go(
+              '/store',
+              extra: const ProductFilters(type: 'battery'),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          tile(
+            Icons.build_outlined,
+            l10n.navServices,
+            () => context.go('/services'),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          tile(
+            Icons.local_offer_outlined,
+            l10n.homeOffers,
+            () => context.go('/store?filter_products_badge=special_offer'),
+            hot: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Yellow "Free installation" promo that opens Services.
+class _PromoBanner extends StatelessWidget {
+  const _PromoBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.gutter,
         AppSpacing.lg,
         AppSpacing.gutter,
         0,
       ),
-      child: IntrinsicHeight(
+      child: Material(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.go('/services'),
+          child: Stack(
+            children: [
+              PositionedDirectional(
+                end: -30,
+                top: -40,
+                child: Container(
+                  width: 170,
+                  height: 170,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.chrome,
+                              borderRadius: BorderRadius.circular(11),
+                            ),
+                            child: Text(
+                              l10n.homeLimitedTime,
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            l10n.freeInstallation,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.onPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.homeFreeInstallDesc,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.caption.copyWith(
+                              fontSize: 13,
+                              color: const Color(0xFF3F2E00),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.md),
+                    Container(
+                      width: 84,
+                      height: 84,
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: AppShadows.card,
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.asset(
+                          'assets/images/product-placeholder.jpg',
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Dark "Book a service" card with a background photo and a yellow CTA.
+class _BookServiceCard extends StatelessWidget {
+  const _BookServiceCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.gutter,
+        AppSpacing.xl,
+        AppSpacing.gutter,
+        0,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: ColoredBox(
+          color: AppColors.chrome,
+          child: Stack(
+            children: [
+              PositionedDirectional(
+                top: 0,
+                bottom: 0,
+                end: 0,
+                width: 210,
+                child: Opacity(
+                  opacity: 0.55,
+                  child: Image.asset(
+                    'assets/images/battaryInstallationBg.jpg',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: rtl ? Alignment.centerRight : Alignment.centerLeft,
+                      end: rtl ? Alignment.centerLeft : Alignment.centerRight,
+                      colors: const [
+                        AppColors.chrome,
+                        AppColors.chrome,
+                        Color(0x000E0E0E),
+                      ],
+                      stops: const [0, 0.45, 1],
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+                      child: Text(
+                        l10n.homeBookInMinute,
+                        style: const TextStyle(
+                          color: AppColors.onPrimary,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      l10n.homeBookServiceTitle,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    FractionallySizedBox(
+                      widthFactor: 0.7,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        l10n.homeBookServiceDesc,
+                        style: AppTextStyles.caption.copyWith(
+                          fontSize: 13,
+                          color: AppColors.gray5,
+                          height: 1.5,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    SizedBox(
+                      height: 44,
+                      child: ElevatedButton.icon(
+                        onPressed: () => context.push('/reservation'),
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(44, 44),
+                          elevation: 0,
+                          foregroundColor: AppColors.onPrimary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        icon: const Icon(Icons.event_available_rounded, size: 20),
+                        label: Text(l10n.bookServiceNow),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Track your order" row.
+class _TrackOrderTile extends StatelessWidget {
+  const _TrackOrderTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.gutter,
+        AppSpacing.md,
+        AppSpacing.gutter,
+        0,
+      ),
+      child: AppCard(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        onTap: () => context.push('/track-order'),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            tile(
-              Icons.calendar_month_outlined,
-              l10n.bookServiceNow,
-              '/reservation',
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppColors.primarySubtle,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.local_shipping_outlined,
+                size: 20,
+                color: AppColors.onPrimary,
+              ),
             ),
             const SizedBox(width: AppSpacing.md),
-            tile(
-              Icons.local_shipping_outlined,
-              l10n.trackOrder,
-              '/track-order',
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.trackOrder,
+                    style: AppTextStyles.bodyStrong.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(l10n.homeTrackOrderDesc, style: AppTextStyles.caption),
+                ],
+              ),
             ),
-            const SizedBox(width: AppSpacing.md),
-            tile(Icons.support_agent, l10n.contactUs, '/contact'),
+            const Icon(
+              Icons.chevron_right_rounded,
+              color: AppColors.gray2,
+            ),
           ],
         ),
       ),

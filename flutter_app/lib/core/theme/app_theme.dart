@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
@@ -21,7 +22,7 @@ class AppTheme {
 
   static OutlineInputBorder _inputBorder(Color borderColor) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadii.lg),
+      borderRadius: BorderRadius.circular(AppRadii.xl),
       borderSide: BorderSide(color: borderColor),
     );
   }
@@ -143,7 +144,8 @@ class AppTheme {
         foregroundColor: Colors.white,
         scrolledUnderElevation: 0,
         elevation: 0,
-        centerTitle: true,
+        centerTitle: false,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
       ),
       cardTheme: CardThemeData(
         color: Colors.white,
@@ -178,7 +180,8 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.onPrimary,
+          foregroundColor: AppColors.link,
+          textStyle: GoogleFonts.almarai(fontWeight: FontWeight.w700),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.xl),
           ),
@@ -195,20 +198,30 @@ class AppTheme {
         hintStyle: GoogleFonts.almarai(color: AppColors.gray2),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.gray4,
-        selectedColor: AppColors.primary,
+        backgroundColor: Colors.white,
+        selectedColor: AppColors.chrome,
+        side: const BorderSide(color: AppColors.gray),
         labelStyle: GoogleFonts.almarai(color: AppColors.foregroundLight),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.full),
         ),
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: AppColors.chrome,
-        selectedItemColor: AppColors.primary,
+        backgroundColor: Colors.white,
+        selectedItemColor: AppColors.onPrimary,
         unselectedItemColor: AppColors.gray2,
         type: BottomNavigationBarType.fixed,
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.gray),
+      dividerTheme: const DividerThemeData(color: AppColors.gray, space: 1),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.chrome,
+        contentTextStyle: GoogleFonts.almarai(color: Colors.white),
+        actionTextColor: AppColors.primary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.xl),
+        ),
+      ),
     );
   }
 

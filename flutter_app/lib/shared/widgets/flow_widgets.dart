@@ -6,7 +6,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/format.dart';
 import '../../l10n/l10n.dart';
-import 'app_layout.dart';
 
 /// Label/value row for light summaries.
 class SummaryRow extends StatelessWidget {
@@ -105,21 +104,28 @@ class SuccessCheck extends StatelessWidget {
       curve: Curves.elasticOut,
       builder: (context, t, child) =>
           Transform.scale(scale: t.clamp(0.0, 1.2), child: child),
+      // Soft halo ring around the solid check (2026 design).
       child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: AppColors.green,
+        width: size * 1.45,
+        height: size * 1.45,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(
+          color: AppColors.successSubtle,
           shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.green.withValues(alpha: 0.3),
-              blurRadius: 24,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
-        child: Icon(Icons.check, color: Colors.white, size: size * 0.55),
+        child: Container(
+          width: size,
+          height: size,
+          decoration: const BoxDecoration(
+            color: AppColors.green,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.check_rounded,
+            color: Colors.white,
+            size: size * 0.55,
+          ),
+        ),
       ),
     );
   }
@@ -138,10 +144,16 @@ class CopyReference extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppCard(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.sm,
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.chrome,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -151,36 +163,46 @@ class CopyReference extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: const TextStyle(fontSize: 12, color: AppColors.gray2),
+                  style: const TextStyle(fontSize: 12, color: AppColors.gray5),
                 ),
+                const SizedBox(height: 2),
                 Text(
                   reference,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.foregroundLight,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.primary,
                   ),
                 ),
               ],
             ),
           ),
-          TextButton.icon(
-            style: TextButton.styleFrom(
-              minimumSize: const Size(AppSpacing.minTap, AppSpacing.minTap),
+          Material(
+            color: AppColors.cardDark,
+            shape: const CircleBorder(),
+            child: IconButton(
+              tooltip: context.l10n.copyReference,
+              constraints: const BoxConstraints.tightFor(
+                width: AppSpacing.minTap,
+                height: AppSpacing.minTap,
+              ),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: reference));
+                HapticFeedback.selectionClick();
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(content: Text(context.l10n.referenceCopied)),
+                  );
+              },
+              icon: const Icon(
+                Icons.copy_rounded,
+                size: 18,
+                color: Colors.white,
+              ),
             ),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: reference));
-              HapticFeedback.selectionClick();
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(content: Text(context.l10n.referenceCopied)),
-                );
-            },
-            icon: const Icon(Icons.copy_rounded, size: 18),
-            label: Text(context.l10n.copyReference),
           ),
         ],
       ),
@@ -208,7 +230,15 @@ class InfoLine extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: AppColors.primary),
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: AppColors.gray4,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 17, color: AppColors.foregroundLight),
+          ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
@@ -222,7 +252,7 @@ class InfoLine extends StatelessWidget {
                   value,
                   style: const TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w800,
                     color: AppColors.foregroundLight,
                   ),
                 ),
@@ -236,8 +266,8 @@ class InfoLine extends StatelessWidget {
 }
 
 /// Figma radio card (address / payment / branch / service options): optional
-/// 40px brand-tint icon well at the start, content, and a radio at the end.
-/// Selected = 2px brand border; otherwise a 1px gray border.
+/// 44px rounded icon well at the start, content, and a radio at the end.
+/// Selected = 2px brand border on a warm tint, yellow icon well.
 class SelectableCard extends StatelessWidget {
   const SelectableCard({
     super.key,
@@ -261,7 +291,7 @@ class SelectableCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: selected ? const Color(0xFFFFFBF0) : AppColors.card,
           borderRadius: radius,
           border: Border.all(
             color: selected ? AppColors.primary : AppColors.gray,
@@ -279,16 +309,17 @@ class SelectableCard extends StatelessWidget {
               child: Row(
                 children: [
                   if (leadingIcon != null) ...[
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: const BoxDecoration(
-                        color: AppColors.primarySubtle,
-                        shape: BoxShape.circle,
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: selected ? AppColors.primary : AppColors.gray4,
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
                         leadingIcon,
-                        size: 20,
+                        size: 22,
                         color: AppColors.onPrimary,
                       ),
                     ),
@@ -322,8 +353,8 @@ class _Radio extends StatelessWidget {
         shape: BoxShape.circle,
         color: AppColors.card,
         border: Border.all(
-          color: selected ? AppColors.primary : AppColors.gray,
-          width: selected ? 6 : 2,
+          color: selected ? AppColors.primary : const Color(0xFFD4D4D8),
+          width: selected ? 6 : 1.5,
         ),
       ),
     );

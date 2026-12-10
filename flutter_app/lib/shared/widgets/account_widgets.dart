@@ -146,7 +146,7 @@ class GroupTile extends StatelessWidget {
                   color: destructive
                       ? AppColors.error.withValues(alpha: 0.1)
                       : AppColors.gray4,
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, size: 18, color: color),
               ),
