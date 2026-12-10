@@ -11,7 +11,7 @@ const ExpertChatButton = ({ settings }: { settings: PublicSettings | null }) => 
   const [open, setOpen] = useState(false);
   if (!settings?.expert_call_url && !settings?.expert_whatsapp_url) return null;
   return (
-    <Box position="fixed" insetInlineStart={{ base: 4, md: 6 }} bottom={{ base: "96px", md: 6 }} zIndex={20}>
+    <Box hideBelow="lg" position="fixed" insetInlineStart={{ base: 4, md: 6 }} bottom={{ base: "96px", md: 6 }} zIndex={20}>
       {open && (
         <VStack align="stretch" bg="white" color="black" rounded="16px" shadow="xl" p="10px" mb="10px" gap="6px" minW="190px" data-testid="expert-menu">
           <Text fontWeight="bold" fontSize="13px" px="6px">{t("expertTitle")}</Text>

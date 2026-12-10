@@ -1,3 +1,4 @@
+import { MobileChooseService } from "@/components/mobile/pages/MobileReservationSteps";
 import ServiceCardsSkeleton from "@/components/skeletons/ServiceCardsSkeleton";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { useReservationContext } from "@/providers/ReservationProvider";
@@ -22,6 +23,8 @@ export default function ChooseService() {
   const { servicesList, isServicesListLoading } = useReservationContext();
   return (
     <>
+      <MobileChooseService />
+      <Box hideBelow="lg">
       <Heading
         textAlign={"center"}
         fontSize={"24px"}
@@ -46,6 +49,7 @@ export default function ChooseService() {
           ))}
         </HStack>
       )}
+      </Box>
     </>
   );
 }

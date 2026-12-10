@@ -91,13 +91,17 @@ const ContactUsForm = ({
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <VStack
-        gap={{ base: "9px", md: "22px", xl: "32px" }}
+        gap={{ base: "14px", md: "22px", xl: "32px" }}
         rounded={"16px"}
-        p={{ base: "9px", md: "22px", xl: "32px" }}
+        p={{ base: "14px", md: "22px", xl: "32px" }}
         border={"1px solid #E5E7EB"}
         alignItems={"stretch"}
       >
-        <HStack gap={{ base: "9px", md: "22px", xl: "32px" }}>
+        <HStack
+          gap={{ base: "14px", md: "22px", xl: "32px" }}
+          flexDir={{ base: "column", md: "row" }}
+          alignItems={{ base: "stretch", md: "center" }}
+        >
           <Input
             label={t("fullName")}
             placeholder={t("enterYourFullName")}
@@ -136,8 +140,8 @@ const ContactUsForm = ({
           minH={"160px"}
         />
         <HStack justifyContent={"space-between"} gap={{ base: "4px" }}>
-          <HStack gap={{ base: "1px", md: "8px" }}>
-            <Text fontSize={{ base: "10px", md: "16px" }}>
+          <HStack gap={{ base: "6px", md: "8px" }}>
+            <Text fontSize={{ base: "12px", md: "16px" }}>
               {t("orContactImmediatelyVia")}
             </Text>
             <Link href={data?.whatsapp_url ?? "#"} target="_blank">
@@ -145,19 +149,19 @@ const ContactUsForm = ({
                 bg="#25D366"
                 rounded={"8px"}
                 color={"white"}
-                w={{ base: "24px", md: "38px", xl: "48px" }}
-                h={{ base: "24px", md: "38px", xl: "48px" }}
+                w={{ base: "44px", lg: "38px", xl: "48px" }}
+                h={{ base: "44px", lg: "38px", xl: "48px" }}
               >
                 <FaWhatsapp size={30} />
               </Center>
             </Link>
           </HStack>
           <Button
-            fontSize={{ base: "13px", md: "16px", xl: "20px" }}
-            rounded={{ base: "11px", md: "16px" }}
-            gap={{ base: "3px", md: "11px" }}
-            px={{ base: "9px", md: "24px", xl: "48px" }}
-            py={{ base: "7px", md: "14px", xl: "20px" }}
+            fontSize={{ base: "15px", md: "16px", xl: "20px" }}
+            rounded={{ base: "14px", md: "16px" }}
+            gap={{ base: "6px", md: "11px" }}
+            px={{ base: "16px", md: "24px", xl: "48px" }}
+            py={{ base: "12px", md: "14px", xl: "20px" }}
             type="submit"
             loading={isPending}
           >

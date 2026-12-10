@@ -10,6 +10,7 @@ import { useSettings } from "@/providers/SettingsProvider";
 import { useCompare } from "@/hooks/useCompare";
 import toast from "react-hot-toast";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import MobileProductCard from "../mobile/MobileProductCard";
 
 type Props = { product: IProduct };
 
@@ -48,7 +49,11 @@ const ProductCard = ({ product }: Props) => {
   const banners = [product?.brand?.card_banner, settings?.card_banner_1, settings?.card_banner_2].filter(Boolean) as string[];
 
   return (
+    <>
+    {/* mobile + tablet: compact app card (Penpot "Mobile Redesign 2026"); 2 columns on phones, 3 on tablets */}
+    <MobileProductCard product={product} hideFrom="lg" w={{ base: "calc((100% - 14px) / 2)", md: "calc((100% - 28px) / 3)" }} />
     <Box
+      hideBelow="lg"
       className="w-[calc((100%-14px)/2)] md:w-[230px] lg:w-[215px] xl:w-[273px] 2xl:w-[306px]"
       data-testid="product-card"
       position="relative"
@@ -283,6 +288,7 @@ const ProductCard = ({ product }: Props) => {
         </Box>
       </Box>
     </Box>
+    </>
   );
 };
 

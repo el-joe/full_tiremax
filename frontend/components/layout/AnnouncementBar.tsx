@@ -36,7 +36,7 @@ const AnnouncementBar = async ({ settings }: { settings: PublicSettings | null }
   );
 
   return (
-    <Box bg="primary" color="black" py="8px" overflow="hidden" data-testid="announcement-bar" dir={rtl ? "rtl" : "ltr"}>
+    <Box hideBelow="lg" bg="primary" color="black" py="8px" overflow="hidden" data-testid="announcement-bar" dir={rtl ? "rtl" : "ltr"}>
       {link ? (
         /^https?:\/\//.test(link) ? (
           <a href={link} target="_blank" rel="noopener noreferrer">{content}</a>

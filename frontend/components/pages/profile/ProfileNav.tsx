@@ -53,6 +53,7 @@ export default function ProfileNav() {
   const dir = useDir();
   return (
     <VStack
+      hideBelow="lg"
       bg="#FAFAFA"
       flex={"0.3"}
       // ms={{ md: "-30px", xl: "-40px", "2xl": "-60px" }}

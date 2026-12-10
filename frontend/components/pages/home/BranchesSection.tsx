@@ -3,15 +3,21 @@ import { IBranch } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, Link as CLink, Text, VStack } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
+import { cache } from "react";
 
-const hhmm = (s: string | null) => (s ? s.slice(0, 5) : "");
+export const getBranches = cache(async (): Promise<IBranch[]> => {
+  try {
+    return (await axiosInstance<{ data: IBranch[] }>("branches")).data.data;
+  } catch {
+    return [];
+  }
+});
+
+export const hhmm = (s: string | null) => (s ? s.slice(0, 5) : "");
 
 const BranchesSection = async () => {
   const t = await getTranslations("newHome");
-  let branches: IBranch[] = [];
-  try {
-    branches = (await axiosInstance<{ data: IBranch[] }>("branches")).data.data;
-  } catch {}
+  const branches = await getBranches();
   if (!branches.length) return null;
   return (
     <Container roundedTop="0" data-testid="branches-section">

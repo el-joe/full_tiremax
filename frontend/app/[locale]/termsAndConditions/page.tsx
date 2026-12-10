@@ -1,4 +1,5 @@
 import Container from "@/components/ui/Container";
+import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import {
   Box,
   Center,
@@ -24,9 +25,12 @@ export default async function page() {
   const t = await getTranslations("termsAndConditions");
   const locale = await getLocale();
   return (
-    <Container>
-      <VStack gap="48px" align="stretch">
+    <>
+    <MTitle rtl={locale === "ar"} title={t("termsAndConditions")} sub={t("termsAndConditionsDescription")} />
+    <Container {...sheet}>
+      <VStack gap={{ base: "12px", lg: "48px" }} align="stretch" maxW={{ base: "720px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
         <Heading
+          hideBelow="lg"
           fontSize={{ base: "22px", md: "38px" }}
           fontWeight={"extrabold"}
           textAlign={"center"}
@@ -35,6 +39,7 @@ export default async function page() {
           {t("termsAndConditions")}
         </Heading>
         <Text
+          hideBelow="lg"
           fontSize={{ base: "14px", md: "18px" }}
           color={"gray-2"}
           maxW={"670px"}
@@ -47,12 +52,12 @@ export default async function page() {
         <VStack
           align={"stretch"}
           gap="24px"
-          bg="gray-4"
-          p={{ base: "18px", md: "48px" }}
+          bg={{ base: "white", lg: "gray-4" }}
+          p={{ base: "16px", md: "24px", lg: "48px" }}
           rounded={"12px"}
         >
           <Heading
-            fontSize={"24px"}
+            fontSize={{ base: "18px", lg: "24px" }}
             fontWeight={"bold"}
             position={"relative"}
             ps={"20px"}
@@ -79,7 +84,7 @@ export default async function page() {
         <HStack
           align={"stretch"}
           gap="24px"
-          p={{ base: "18px", md: "48px" }}
+          p={{ base: "16px", md: "24px", lg: "48px" }}
           position={"relative"}
           flexWrap={"wrap"}
           _before={{
@@ -92,7 +97,7 @@ export default async function page() {
           }}
         >
           <Heading
-            fontSize={"24px"}
+            fontSize={{ base: "18px", lg: "24px" }}
             fontWeight={"bold"}
             ps={"20px"}
             minW={"full"}
@@ -142,12 +147,12 @@ export default async function page() {
         <VStack
           align={"stretch"}
           gap="24px"
-          bg="gray-4"
-          p={{ base: "18px", md: "48px" }}
+          bg={{ base: "white", lg: "gray-4" }}
+          p={{ base: "16px", md: "24px", lg: "48px" }}
           rounded={"12px"}
         >
           <Heading
-            fontSize={"24px"}
+            fontSize={{ base: "18px", lg: "24px" }}
             fontWeight={"bold"}
             position={"relative"}
             ps={"20px"}
@@ -166,7 +171,7 @@ export default async function page() {
           <Text color="gray-2" maxW="690px">
             {t("purchasesAndPaymentsParagraph1")}
           </Text>
-          <List.Root gap="2" variant="plain" align="center" ms={{ md: "30%" }}>
+          <List.Root gap="2" variant="plain" align="center" ms={{ base: "0", lg: "30%" }}>
             <List.Item color="gray-2">
               <List.Indicator asChild color="primary">
                 <FaRegCheckCircle />
@@ -185,7 +190,7 @@ export default async function page() {
         <VStack
           align={"stretch"}
           gap="24px"
-          p={{ base: "18px", md: "48px" }}
+          p={{ base: "16px", md: "24px", lg: "48px" }}
           position={"relative"}
           flexWrap={"wrap"}
           _before={{
@@ -197,17 +202,17 @@ export default async function page() {
             position: "absolute",
           }}
         >
-          <Heading fontSize={"24px"} fontWeight={"bold"} ps={"20px"}>
+          <Heading fontSize={{ base: "18px", lg: "24px" }} fontWeight={"bold"} ps={"20px"}>
             4. {t("warranties")}
           </Heading>
           <Text color="gray-2" maxW="690px" ps="20px">
             {t("warrantiesDescription")}
           </Text>
-          <HStack gap={"8px"} ms={{ md: "30%" }}>
+          <HStack gap={"8px"} ms={{ base: "0", lg: "30%" }}>
             <Box
               p={"8px 16px"}
               rounded="12px"
-              bg="gray-4"
+              bg={{ base: "white", lg: "gray-4" }}
               fontSize={"12px"}
               color={"gray-2"}
               fontWeight={"bold"}
@@ -217,7 +222,7 @@ export default async function page() {
             <Box
               p={"8px 16px"}
               rounded="12px"
-              bg="gray-4"
+              bg={{ base: "white", lg: "gray-4" }}
               fontSize={"12px"}
               color={"gray-2"}
               fontWeight={"bold"}
@@ -227,7 +232,7 @@ export default async function page() {
             <Box
               p={"8px 16px"}
               rounded="12px"
-              bg="gray-4"
+              bg={{ base: "white", lg: "gray-4" }}
               fontSize={"12px"}
               color={"gray-2"}
               fontWeight={"bold"}
@@ -237,7 +242,7 @@ export default async function page() {
             <Box
               p={"8px 16px"}
               rounded="12px"
-              bg="gray-4"
+              bg={{ base: "white", lg: "gray-4" }}
               fontSize={"12px"}
               color={"gray-2"}
               fontWeight={"bold"}
@@ -251,12 +256,12 @@ export default async function page() {
           align={"stretch"}
           gap="24px"
           bg="black"
-          p={{ base: "18px", md: "48px" }}
+          p={{ base: "16px", md: "24px", lg: "48px" }}
           rounded={"12px"}
           color={"white"}
         >
           <Heading
-            fontSize={"24px"}
+            fontSize={{ base: "18px", lg: "24px" }}
             fontWeight={"bold"}
             position={"relative"}
             color="primary"
@@ -284,5 +289,6 @@ export default async function page() {
         </Button> */}
       </VStack>
     </Container>
+    </>
   );
 }

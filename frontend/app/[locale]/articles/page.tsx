@@ -3,7 +3,8 @@ import Container from "@/components/ui/Container";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, Text } from "@chakra-ui/react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { MTitle, sheet } from "@/components/mobile/pages/ui";
 
 export const metadata: Metadata = { title: "articles" };
 
@@ -13,16 +14,20 @@ export default async function ArticlesPage() {
   try {
     items = (await axiosInstance<{ data: Article[] }>("articles", { params: { limit: 50 } })).data.data;
   } catch {}
+  const rtl = (await getLocale()) === "ar";
   return (
-    <Container>
-      <Heading as="h1" fontWeight="700" fontSize={{ base: "24px", md: "40px" }} mb="32px">{t("articlesTitle")}</Heading>
+    <>
+    <MTitle rtl={rtl} title={t("articlesTitle")} />
+    <Container {...sheet}>
+      <Heading as="h1" fontWeight="700" fontSize={{ base: "24px", md: "40px" }} mb="32px" hideBelow="lg">{t("articlesTitle")}</Heading>
       {items.length ? (
-        <Box display="grid" gridTemplateColumns={{ base: "1fr", md: "repeat(2,1fr)", xl: "repeat(3,1fr)" }} gap="20px">
+        <Box display="grid" gridTemplateColumns={{ base: "1fr", md: "repeat(2,1fr)", xl: "repeat(3,1fr)" }} gap={{ base: "12px", lg: "20px" }} maxW={{ base: "960px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
           {items.map((a) => <ArticleCard key={a.id} a={a} readMore={t("readMore")} />)}
         </Box>
       ) : (
         <Text>{t("noArticles")}</Text>
       )}
     </Container>
+    </>
   );
 }

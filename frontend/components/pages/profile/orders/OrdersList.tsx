@@ -15,6 +15,7 @@ import {
 } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
 import React from "react";
+import { MobileOrderCards } from "@/components/mobile/pages/MobileProfileLists";
 
 export default async function OrdersList({
   data,
@@ -26,14 +27,28 @@ export default async function OrdersList({
   const t = await getTranslations("profile");
   if (!data.length)
     return (
-      <Center>
+      <>
+      <MobileOrderCards data={data} />
+      <Center hideBelow="lg">
         <Text py="40px" fontSize={"28px"} fontWeight={"bold"}>
           {t("noOrdersYet")}
         </Text>
       </Center>
+      </>
     );
   return (
-    <VStack gap={"16px"} mt="24px" align={"stretch"}>
+    <>
+    <MobileOrderCards data={data} />
+    {paginationInfo && (
+      <Box hideFrom="lg" mt="12px">
+        <Pagination
+          currentPage={paginationInfo.pagination.current_page}
+          itemsCount={paginationInfo.pagination.total}
+          pageSize={paginationInfo.pagination.per_page}
+        />
+      </Box>
+    )}
+    <VStack gap={"16px"} mt="24px" align={"stretch"} hideBelow="lg">
       {data.map((order) => (
         <HStack
           key={order.id}
@@ -113,5 +128,6 @@ export default async function OrdersList({
         />
       )}
     </VStack>
+    </>
   );
 }

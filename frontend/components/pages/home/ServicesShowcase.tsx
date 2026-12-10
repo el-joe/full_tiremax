@@ -4,13 +4,20 @@ import { IService } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Button, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
+import { cache } from "react";
+
+// shared with the mobile home so the API is hit once per request
+export const getServices = cache(async (): Promise<IService[]> => {
+  try {
+    return (await axiosInstance<{ data: IService[] }>("services")).data.data;
+  } catch {
+    return [];
+  }
+});
 
 const ServicesShowcase = async () => {
   const t = await getTranslations("newHome");
-  let services: IService[] = [];
-  try {
-    services = (await axiosInstance<{ data: IService[] }>("services")).data.data;
-  } catch {}
+  const services = await getServices();
   if (!services.length) return null;
   return (
     <Container roundedTop="0" data-testid="services-showcase">

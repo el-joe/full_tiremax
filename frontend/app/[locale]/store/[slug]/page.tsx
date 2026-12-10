@@ -3,7 +3,8 @@ import ProductDetails from "@/components/pages/productView/ProductDetails";
 import ProductImagesPreview from "@/components/pages/productView/ProductImagesPreview";
 import { IProduct, IProductReviewMeta, IReview } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
-import { HStack } from "@chakra-ui/react";
+import { Box, HStack } from "@chakra-ui/react";
+import MobileProductView from "@/components/mobile/store/MobileProductView";
 
 interface props {
   params: Promise<{ slug: string }>;
@@ -16,8 +17,13 @@ const page = async ({ params }: props) => {
     data: IReview[];
     meta: IProductReviewMeta;
   }>(`reviews/${slug}`);
+  const related = await axiosInstance<{ data: IProduct[] }>(`products/${slug}/related`)
+    .then((r) => r.data.data ?? [])
+    .catch(() => [] as IProduct[]);
   return (
     <>
+      <MobileProductView hideFrom="lg" product={data.data} reviews={reviewsData} related={related} />
+      <Box hideBelow="lg">
       <HStack
         gap={{ base: "16px", md: "26px", lg: "32px", xl: "40px" }}
         flexWrap={"wrap"}
@@ -28,6 +34,7 @@ const page = async ({ params }: props) => {
         <ProductDetails product={data.data} reviews={reviewsData} />
       </HStack>
       <Actions product={data.data} />
+      </Box>
     </>
   );
 };

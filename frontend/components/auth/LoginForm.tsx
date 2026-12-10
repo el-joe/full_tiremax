@@ -33,7 +33,7 @@ export default function LoginForm() {
   );
 
   return (
-    <Box minW="320px" w="full">
+    <Box minW={{ base: "0", md: "320px" }} w="full">
       <form onSubmit={handleSubmit(onSubmit)}>
         <VStack gap="20px" alignItems="stretch">
           <Input
@@ -44,7 +44,8 @@ export default function LoginForm() {
             errMes={getErrorMessage(errors.identifier?.message?.toString())}
             type="text"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "16px" }}
           />
 
           <Input
@@ -55,7 +56,8 @@ export default function LoginForm() {
             errMes={getErrorMessage(errors.password?.message?.toString())}
             type="password"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "sm" }}
           />
 
           {loginIsError && (
@@ -74,7 +76,10 @@ export default function LoginForm() {
           <Button
             type="submit"
             size="lg"
-            rounded="16px"
+            rounded={{ base: "14px", md: "16px" }}
+            h={{ base: "52px", md: "11" }}
+            color={{ base: "#0E0E0E", md: "white" }}
+            fontWeight={{ base: "800", md: "medium" }}
             loading={isLogging}
             w="full"
           >

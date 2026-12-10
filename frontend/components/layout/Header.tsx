@@ -77,7 +77,7 @@ const Header = ({ settings, brands }: Props) => {
   const openAccount = () => protectedWithAuth(() => router.push("/profile"));
 
   return (
-    <header>
+    <Box as="header" hideBelow="lg">
       {/* ── top info bar (tablet+) ── */}
       <Box bg="#161616" color="#D4D4D8" fontSize="13px" display={{ base: "none", md: "block" }} data-testid="top-bar">
         <Container>
@@ -262,7 +262,7 @@ const Header = ({ settings, brands }: Props) => {
           </Drawer.Positioner>
         </Portal>
       </Drawer.Root>
-    </header>
+    </Box>
   );
 };
 

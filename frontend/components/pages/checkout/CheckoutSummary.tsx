@@ -22,6 +22,7 @@ const CheckoutSummary = () => {
   const { cart, appliedOffer } = useCartContext();
   return (
     <VStack
+      hideBelow="lg"
       py={{ base: "14px", lg: "26px", "2xl": "40px" }}
       px={{ base: "14px", md: "8px", lg: "22px", "2xl": "32px" }}
       rounded={"16px"}

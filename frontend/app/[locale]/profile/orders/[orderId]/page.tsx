@@ -33,6 +33,8 @@ type props = {
 export default async function page({ params }: props) {
   const { orderId } = await params;
   const t = await getTranslations("profile");
+  const tStatus = await getTranslations("mobilePages.status");
+  const tPay = await getTranslations("mobileCheckout");
   const locale = await getLocale();
   try {
     const {
@@ -40,6 +42,7 @@ export default async function page({ params }: props) {
     } = await axiosInstance<{ data: IOrder }>(`orders/${orderId}`);
     return (
       <>
+        <Box hideBelow="lg">
         <Link href={"/profile/orders"}>
           <Icon size={"2xl"} strokeWidth={"1px"}>
             {locale === "ar" ? <BsArrowRight /> : <BiArrowBack />}
@@ -59,11 +62,12 @@ export default async function page({ params }: props) {
             {t("orderDetailsDescription")}
           </Text>
         </VStack>
-        <HStack align={"start"} justify={"center"} gap="40px" flexWrap={"wrap"}>
+        </Box>
+        <HStack align={"start"} justify={"center"} gap={{ base: "12px", lg: "40px" }} flexWrap={"wrap"} maxW={{ base: "720px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
           {/* products summary */}
           <VStack
-            gap={"24px"}
-            w={"528px"}
+            gap={{ base: "12px", lg: "24px" }}
+            w={{ base: "full", lg: "528px" }}
             align={"stretch"}
             textAlign={"start"}
           >
@@ -71,11 +75,11 @@ export default async function page({ params }: props) {
             {/*  */}
             <HStack
               gap={"16px"}
-              px={"32px"}
+              px={{ base: "16px", lg: "32px" }}
               py={"16px"}
               borderStart={"4px solid {colors.primary}"}
               rounded={"8px"}
-              bg="#FAFAFA"
+              bg={{ base: "white", lg: "#FAFAFA" }}
               align="start"
             >
               <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
@@ -110,7 +114,8 @@ export default async function page({ params }: props) {
                   </>
                 ) : (
                   <Text fontSize={"14px"} color={"gray-2"}>
-                    {data.status}
+                    <Box as="span" hideBelow="lg">{data.status}</Box>
+                    <Box as="span" hideFrom="lg">{tStatus.has(data.status) ? tStatus(data.status) : data.status}</Box>
                   </Text>
                 )}
               </Box>
@@ -118,11 +123,11 @@ export default async function page({ params }: props) {
             {/*  */}
             <HStack
               gap={"16px"}
-              px={"32px"}
+              px={{ base: "16px", lg: "32px" }}
               py={"16px"}
               borderStart={"4px solid {colors.primary}"}
               rounded={"8px"}
-              bg="#FAFAFA"
+              bg={{ base: "white", lg: "#FAFAFA" }}
               align="start"
             >
               <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
@@ -135,7 +140,8 @@ export default async function page({ params }: props) {
                   {t("paymentMethod")}
                 </Text>
                 <Text fontSize={"14px"} color={"gray-2"}>
-                  {data.payment_method}
+                  <Box as="span" hideBelow="lg">{data.payment_method}</Box>
+                  <Box as="span" hideFrom="lg">{tPay.has(`pm_${data.payment_method}`) ? tPay(`pm_${data.payment_method}`) : data.payment_method}</Box>
                 </Text>
               </Box>
             </HStack>
@@ -144,11 +150,11 @@ export default async function page({ params }: props) {
             {data.type === "delivery" && (
               <HStack
                 gap={"16px"}
-                px={"32px"}
+                px={{ base: "16px", lg: "32px" }}
                 py={"16px"}
                 borderStart={"4px solid {colors.primary}"}
                 rounded={"8px"}
-                bg="#FAFAFA"
+                bg={{ base: "white", lg: "#FAFAFA" }}
                 align="start"
               >
                 <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
@@ -172,7 +178,7 @@ export default async function page({ params }: props) {
             {data.status === "cancelled" && data.cancellation_reason && (
               <HStack
                 gap={"16px"}
-                px={"32px"}
+                px={{ base: "16px", lg: "32px" }}
                 py={"16px"}
                 borderStart={"4px solid red"}
                 rounded={"8px"}
@@ -191,7 +197,7 @@ export default async function page({ params }: props) {
             )}
           </VStack>
           {/* order summary */}
-          <VStack gap={"32px"} maxW={"392px"}>
+          <VStack gap={{ base: "12px", lg: "32px" }} maxW={{ base: "none", lg: "392px" }} w={{ base: "full", lg: "auto" }}>
             <OrderSummary data={data} />
             {(data.status === "pending" || data.status === "confirmed") && (
               <CancelOrderButton orderId={data.id} />

@@ -14,6 +14,8 @@ import ServicesShowcase from "@/components/pages/home/ServicesShowcase";
 import BranchesSection from "@/components/pages/home/BranchesSection";
 import ReviewsSection from "@/components/pages/home/ReviewsSection";
 import ArticlesSection from "@/components/pages/home/ArticlesSection";
+import MobileHome from "@/components/mobile/home/MobileHome";
+import { Box } from "@chakra-ui/react";
 import { getPublicSettings } from "@/helpers/getPublicSettings";
 import { IHomeResponse } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
@@ -24,24 +26,28 @@ export default async function Home() {
   const settings = await getPublicSettings();
   return (
     <>
-      <HeroSection settings={settings} />
-      {/* Recommended Tires for You section */}
-      <RecommendedSection data={data.data.featured} />
-      <BannersGridSection settings={settings} />
-      <ReservationSection />
-      <RecommendedOffersSection data={data.data.offers} />
-      <WhyUsSection settings={settings} />
-      {/* new sections */}
-      <WhyTiremaxPoints />
-      <BrandsStrip brands={data.data.brands} />
-      <InstallmentBanner />
-      <HotOffersSection data={data.data.hot_offers} />
-      <BestSellersSection data={data.data.top_sellers} />
-      <ServicesShowcase />
-      <BranchesSection />
-      <ReviewsSection settings={settings} />
-      <ArticlesSection />
-      <ContactUsSection />
+      {/* mobile + tablet (< lg): app-style home; desktop keeps the original sections untouched */}
+      <MobileHome data={data.data} settings={settings} />
+      <Box hideBelow="lg" data-desktop-home>
+        <HeroSection settings={settings} />
+        {/* Recommended Tires for You section */}
+        <RecommendedSection data={data.data.featured} />
+        <BannersGridSection settings={settings} />
+        <ReservationSection />
+        <RecommendedOffersSection data={data.data.offers} />
+        <WhyUsSection settings={settings} />
+        {/* new sections */}
+        <WhyTiremaxPoints />
+        <BrandsStrip brands={data.data.brands} />
+        <InstallmentBanner />
+        <HotOffersSection data={data.data.hot_offers} />
+        <BestSellersSection data={data.data.top_sellers} />
+        <ServicesShowcase />
+        <BranchesSection />
+        <ReviewsSection settings={settings} />
+        <ArticlesSection />
+        <ContactUsSection />
+      </Box>
     </>
   );
 }

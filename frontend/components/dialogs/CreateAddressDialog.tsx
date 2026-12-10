@@ -123,7 +123,8 @@ export default function CreateAddressDialog({ trigger }: Props) {
           <VStack gap="20px" alignItems="stretch">
             <HStack
               gap={{ base: "14px", lg: "26px", xl: "40px" }}
-              align={"start"}
+              align={{ base: "stretch", md: "start" }}
+              flexDirection={{ base: "column", md: "row" }}
             >
               <Input
                 label={t("fullName")}
@@ -151,7 +152,8 @@ export default function CreateAddressDialog({ trigger }: Props) {
             </HStack>
             <HStack
               gap={{ base: "14px", lg: "26px", xl: "40px" }}
-              align={"start"}
+              align={{ base: "stretch", md: "start" }}
+              flexDirection={{ base: "column", md: "row" }}
             >
               <DropSelectList
                 label={t("governorate")}

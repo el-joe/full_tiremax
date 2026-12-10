@@ -91,7 +91,7 @@ export default function RegisterForm() {
   );
 
   return (
-    <Box minW="320px" w="full">
+    <Box minW={{ base: "0", md: "320px" }} w="full">
       <form onSubmit={handleSubmit(onSubmit)}>
         <VStack gap="20px" alignItems="stretch">
           <Input
@@ -102,7 +102,8 @@ export default function RegisterForm() {
             errMes={getErrorMessage(errors.name)}
             type="text"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "16px" }}
           />
 
           <Input
@@ -113,7 +114,8 @@ export default function RegisterForm() {
             errMes={getErrorMessage(errors.phone)}
             type="tel"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "16px" }}
           />
 
           <Input
@@ -124,7 +126,8 @@ export default function RegisterForm() {
             errMes={getErrorMessage(errors.email)}
             type="email"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "16px" }}
           />
 
           <Input
@@ -135,7 +138,8 @@ export default function RegisterForm() {
             errMes={getErrorMessage(errors.password)}
             type="password"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "sm" }}
           />
 
           <Input
@@ -146,7 +150,8 @@ export default function RegisterForm() {
             errMes={getErrorMessage(errors.password_confirmation)}
             type="password"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "sm" }}
           />
 
           <Input
@@ -157,7 +162,8 @@ export default function RegisterForm() {
             errMes={getErrorMessage(errors.address)}
             type="text"
             h="auto"
-            p="16px"
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "16px" }}
           />
 
           {registerIsError && !hasFieldErrors && (
@@ -175,7 +181,10 @@ export default function RegisterForm() {
           <Button
             type="submit"
             size="lg"
-            rounded="16px"
+            rounded={{ base: "14px", md: "16px" }}
+            h={{ base: "52px", md: "11" }}
+            color={{ base: "#0E0E0E", md: "white" }}
+            fontWeight={{ base: "800", md: "medium" }}
             loading={isRegistering}
             w="full"
           >

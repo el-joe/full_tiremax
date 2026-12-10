@@ -17,6 +17,7 @@ import {
 } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
 import React from "react";
+import { MobileReservationCards } from "@/components/mobile/pages/MobileProfileLists";
 import { AiOutlineTool } from "react-icons/ai";
 import { FaRegCalendarAlt, FaRegClock } from "react-icons/fa";
 import { FaClockRotateLeft } from "react-icons/fa6";
@@ -33,14 +34,28 @@ export default function ReservationList({
   const t = useTranslations("profile");
   if (!data.length)
     return (
-      <Center>
+      <>
+      <MobileReservationCards data={data} />
+      <Center hideBelow="lg">
         <Text py="40px" fontSize={"28px"} fontWeight={"bold"}>
           {t("noBookingYet")}
         </Text>
       </Center>
+      </>
     );
   return (
-    <VStack gap={"16px"} mt="24px" align={"stretch"}>
+    <>
+    <MobileReservationCards data={data} />
+    {paginationInfo && (
+      <Box hideFrom="lg" mt="12px">
+        <Pagination
+          currentPage={paginationInfo.pagination.current_page}
+          itemsCount={paginationInfo.pagination.total}
+          pageSize={paginationInfo.pagination.per_page}
+        />
+      </Box>
+    )}
+    <VStack gap={"16px"} mt="24px" align={"stretch"} hideBelow="lg">
       {data.map((reserve) => (
         <HStack
           key={reserve.id}
@@ -208,5 +223,6 @@ export default function ReservationList({
         />
       )}
     </VStack>
+    </>
   );
 }

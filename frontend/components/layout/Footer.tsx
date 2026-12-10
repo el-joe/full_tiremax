@@ -24,7 +24,7 @@ import type { PublicSettings } from "@/helpers/getPublicSettings";
 const Footer = async ({ settings }: { settings?: PublicSettings | null }) => {
   const t = await getTranslations("footer");
   return (
-    <Container px={"46px"} pt="80px" pb={"32px"} color={"white"}>
+    <Container hideBelow="lg" px={"46px"} pt="80px" pb={"32px"} color={"white"}>
       <HStack justify={"space-between"} align={"start"} flexWrap="wrap">
         <Box>
           <Image src="/images/logo.svg" mb={"16px"} alt="logo" />

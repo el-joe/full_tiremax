@@ -204,9 +204,9 @@ export const ReservationProvider = ({
   const {
     data: availableTimeSlots = [],
     isFetching: isAvailableTimeSlotsLoading,
-    refetch: getAvailableTimesSlots,
   } = useQuery({
-    queryKey: ["availableTimes"],
+    // keyed by branch + date so a new pick always fetches that day's slots
+    queryKey: ["availableTimes", reservationData.branch?.id, reservationData.date],
     queryFn: async () => {
       const { data } = await axiosInstance<{ data: TAvailableTimeSlot[] }>(
         `bookings/branch/${reservationData.branch?.id}/slots`,
@@ -218,7 +218,7 @@ export const ReservationProvider = ({
       );
       return data.data;
     },
-    enabled: false,
+    enabled: !!reservationData.branch && !!reservationData.date,
   });
   //   mutation booking
   const { mutate: mutateBooking, isPending: isCreatingBooking } = useMutation({
@@ -255,9 +255,6 @@ export const ReservationProvider = ({
   //   set date
   const setDate = (date: string) => {
     setSelection((p) => ({ ...p, time: null, date }));
-    if (reservationData.branch) {
-      getAvailableTimesSlots();
-    }
   };
   //   set time
   const setTime = (time: string) => setSelection((p) => ({ ...p, time }));

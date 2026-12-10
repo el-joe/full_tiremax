@@ -4,16 +4,22 @@ import axiosInstance from "@/utils/axiosInstance";
 import Container from "@/components/ui/Container";
 import InstallmentCalculator from "./InstallmentCalculator";
 
+import { cache } from "react";
+
 type Cfg = { enabled: boolean; months: number[]; min_down_percent: number };
+
+export const getInstallments = cache(async (): Promise<Cfg | null> => {
+  try {
+    return (await axiosInstance<{ installments: Cfg }>("payment-gateways")).data.installments;
+  } catch {
+    return null;
+  }
+});
 
 /** Installment strip + calculator; terms come from admin → Settings → Installments. */
 const InstallmentBanner = async () => {
   const t = await getTranslations("newHome");
-  let cfg: Cfg | null = null;
-  try {
-    const res = await axiosInstance<{ installments: Cfg }>("payment-gateways");
-    cfg = res.data.installments;
-  } catch {}
+  const cfg = await getInstallments();
   if (!cfg?.enabled || !cfg.months.length) return null;
   const max = Math.max(...cfg.months);
   return (

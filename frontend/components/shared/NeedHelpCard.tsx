@@ -11,7 +11,9 @@ const NeedHelpCard = async () => {
   const t = await getTranslations("cartAndPayment");
   const locale = await getLocale();
   return (
+    // hidden below lg: the mobile footer already carries the same help card
     <VStack
+      hideBelow="lg"
       p={"24px"}
       rounded={"8px"}
       bg="#1A1C1C"

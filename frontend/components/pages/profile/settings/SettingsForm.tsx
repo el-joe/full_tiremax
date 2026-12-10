@@ -93,9 +93,11 @@ export default function SettingsForm() {
     <VStack
       as="form"
       onSubmit={handleSubmit(onSubmit)}
-      mt={"25px"}
+      mt={{ base: "0", lg: "25px" }}
       align={"stretch"}
-      gap="24px"
+      gap={{ base: "12px", lg: "24px" }}
+      maxW={{ base: "720px", lg: "none" }}
+      mx={{ base: "auto", lg: "0" }}
     >
       <GroupContainer>
         <HStack>
@@ -104,7 +106,7 @@ export default function SettingsForm() {
               <FaRegUser />
             </Icon>
           </Center>
-          <Heading fontSize={"20px"} fontWeight={"bold"}>
+          <Heading fontSize={{ base: "17px", lg: "20px" }} fontWeight={"bold"}>
             {t("personalInformation")}
           </Heading>
         </HStack>
@@ -117,7 +119,8 @@ export default function SettingsForm() {
             errMes={getErrorMessage(errors.name?.message?.toString())}
             type="text"
             h="auto"
-            p={{ base: "8px", md: "16px" }}
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "16px" }}
           />
         </HStack>
         <Input
@@ -128,7 +131,8 @@ export default function SettingsForm() {
           errMes={getErrorMessage(errors.email?.message?.toString())}
           type="text"
           h="auto"
-          p={{ base: "8px", md: "16px" }}
+          p={{ base: "14px", md: "16px" }}
+          fontSize={{ base: "16px", md: "16px" }}
         />
       </GroupContainer>
       {/* security settings */}
@@ -139,11 +143,11 @@ export default function SettingsForm() {
               <IoLockClosedOutline />
             </Icon>
           </Center>
-          <Heading fontSize={"20px"} fontWeight={"bold"}>
+          <Heading fontSize={{ base: "17px", lg: "20px" }} fontWeight={"bold"}>
             {t("securityAndPassword")}
           </Heading>
         </HStack>
-        <HStack gap={"24px"}>
+        <HStack gap={{ base: "16px", lg: "24px" }} flexDir={{ base: "column", md: "row" }} align={{ base: "stretch", md: "center" }}>
           <Input
             label={t("newPassword")}
             register={register("password")}
@@ -151,7 +155,8 @@ export default function SettingsForm() {
             errMes={getErrorMessage(errors.password?.message?.toString())}
             type="password"
             h="auto"
-            p={{ base: "8px", md: "16px" }}
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "sm" }}
           />
           <Input
             label={t("confirmPassword")}
@@ -162,7 +167,8 @@ export default function SettingsForm() {
             )}
             type="password"
             h="auto"
-            p={{ base: "8px", md: "16px" }}
+            p={{ base: "14px", md: "16px" }}
+            fontSize={{ base: "16px", md: "sm" }}
           />
         </HStack>
       </GroupContainer>
@@ -173,21 +179,21 @@ export default function SettingsForm() {
               <GoBell />
             </Icon>
           </Center>
-          <Heading fontSize={"20px"} fontWeight={"bold"}>
+          <Heading fontSize={{ base: "17px", lg: "20px" }} fontWeight={"bold"}>
             {t("notificationSettings")}
           </Heading>
         </HStack>
         {NOTIFICATIONS_SETTINGS_LIST.map((e) => (
           <HStack
             key={e.id}
-            p="16px"
-            ps={{ lg: "121px" }}
+            p={{ base: "12px", lg: "16px" }}
+            ps={{ base: "12px", lg: "121px" }}
             bg={"gray-4"}
             rounded="14px"
             justify={"space-between"}
           >
             <VStack align={"start"}>
-              <Text fontSize={"18px"} fontWeight={"medium"}>
+              <Text fontSize={{ base: "15px", lg: "18px" }} fontWeight={"medium"}>
                 {t(e.name)}
               </Text>
               <Text fontSize={"14px"} color={"gray-2"}>
@@ -212,7 +218,7 @@ export default function SettingsForm() {
           {updateCustomerError?.message}
         </Badge>
       )}
-      <HStack justify={"end"} pe={"105px"} gap={"16px"}>
+      <HStack justify={"end"} pe={{ base: "0", lg: "105px" }} gap={"16px"}>
         {/* <Button
           variant={"outline"}
           color={"black"}
@@ -225,7 +231,10 @@ export default function SettingsForm() {
         <Button
           color={"black"}
           px="24px"
-          h="50px"
+          h={{ base: "52px", lg: "50px" }}
+          w={{ base: "full", lg: "auto" }}
+          rounded={{ base: "14px", lg: "20px" }}
+          fontWeight={{ base: "800", lg: "medium" }}
           type="submit"
           loading={updateCustomerIsPending}
         >
@@ -238,12 +247,13 @@ export default function SettingsForm() {
 
 const GroupContainer = ({ children }: { children: React.ReactNode }) => (
   <VStack
-    gap="24px"
     align="stretch"
-    p={{ base: "12px", lg: "32px" }}
+    p={{ base: "16px", lg: "32px" }}
+    gap={{ base: "16px", lg: "24px" }}
+    bg={{ base: "white", lg: "transparent" }}
     border="1px solid #E5E7EB"
     rounded="16px"
-    boxShadow={"0 1px 2px -1px #0000001A, 0 1px 3px 0px #0000001A"}
+    boxShadow={{ base: "none", lg: "0 1px 2px -1px #0000001A, 0 1px 3px 0px #0000001A" }}
   >
     {children}
   </VStack>

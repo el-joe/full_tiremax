@@ -8,7 +8,9 @@ import { IService } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, Text, VStack } from "@chakra-ui/react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import MobileServices from "@/components/mobile/pages/MobileServices";
+import { MTitle, sheet } from "@/components/mobile/pages/ui";
 
 export const metadata: Metadata = {
   title: "services",
@@ -19,8 +21,15 @@ export default async function page() {
   const { data: services } = await axiosInstance<{ data: IService[] }>(
     "services",
   );
+  const rtl = (await getLocale()) === "ar";
   return (
-    <Container>
+    <>
+    <MTitle rtl={rtl} title={t("completeVehicleServices")} sub={t("completeVehicleServicesDescription")} />
+    <Container {...sheet}>
+      <Box hideFrom="lg">
+        <MobileServices services={services.data} />
+      </Box>
+      <Box hideBelow="lg">
       <VStack
         textAlign={"center"}
         mx={"auto"}
@@ -40,6 +49,8 @@ export default async function page() {
       <WhyChoose />
       <FeaturesSection />
       <ReservationBanner />
+      </Box>
     </Container>
+    </>
   );
 }

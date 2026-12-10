@@ -31,7 +31,7 @@ const Row = ({
     <Text
       fontSize={sizes}
       fontWeight={"bold"}
-      color={negative ? "red" : undefined}
+      color={negative ? { base: "#16A34A", lg: "red" } : undefined}
     >
       {negative && "-"}
       {value.toLocaleString()} <CurrencySymbol />

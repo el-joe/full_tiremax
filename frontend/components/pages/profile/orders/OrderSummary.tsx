@@ -3,7 +3,7 @@ import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import PriceBreakdown from "@/components/shared/PriceBreakdown";
 import { Link } from "@/i18n/navigation";
 import { IOrder } from "@/types";
-import { Badge, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
+import { Badge, Box, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
 
 type props = {
@@ -12,6 +12,7 @@ type props = {
 
 const OrderSummary = ({ data }: props) => {
   const t = useTranslations("cartAndPayment");
+  const tStatus = useTranslations("mobilePages.status");
   // const { cart } = useCartContext();
   return (
     <VStack
@@ -43,7 +44,9 @@ const OrderSummary = ({ data }: props) => {
           rounded={"12px"}
           fontSize={"12px"}
         >
-          {data.status}
+          {/* desktop keeps the raw value; mobile/tablet show the translated status */}
+          <Box as="span" hideBelow="lg">{data.status}</Box>
+          <Box as="span" hideFrom="lg">{tStatus.has(data.status) ? tStatus(data.status) : data.status}</Box>
         </Badge>
       </HStack>
       {/* products list */}

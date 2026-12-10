@@ -2,6 +2,7 @@
 import useApiFilter from "@/hooks/useApiFilter";
 import { Box, Button, Heading, HStack, Text } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
+import { MobileOrderChips } from "@/components/mobile/pages/MobileProfileLists";
 
 const statusFilter = [
   {
@@ -31,7 +32,10 @@ export default function OrdersHeader({ ordersCount }: { ordersCount: number }) {
   const { applyFilter, filters } = useApiFilter();
   const activeStatus = filters.find((e) => e.filterBy === "status")?.query;
   return (
+    <>
+    <MobileOrderChips />
     <HStack
+      hideBelow="lg"
       justify={"space-between"}
       p={{ base: "10px", md: "16px", lg: "24px" }}
       border={"1px solid #E5E7EB"}
@@ -108,5 +112,6 @@ export default function OrdersHeader({ ordersCount }: { ordersCount: number }) {
         ))}
       </HStack>
     </HStack>
+    </>
   );
 }

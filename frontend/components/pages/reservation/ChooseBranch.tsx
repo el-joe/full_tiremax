@@ -1,3 +1,4 @@
+import { MobileChooseBranch } from "@/components/mobile/pages/MobileReservationSteps";
 import { useReservationContext } from "@/providers/ReservationProvider";
 import { IBranch } from "@/types";
 import {
@@ -38,6 +39,8 @@ export default function ChooseBranch() {
   const locale = useLocale();
   return (
     <>
+      <MobileChooseBranch />
+      <Box hideBelow="lg">
       <HStack gap={"16px"} mb={"32px"}>
         <IconButton
           variant={"ghost"}
@@ -69,6 +72,7 @@ export default function ChooseBranch() {
           ))}
         </HStack>
       )}
+      </Box>
     </>
   );
 }

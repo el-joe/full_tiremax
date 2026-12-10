@@ -1,4 +1,5 @@
 import Container from "@/components/ui/Container";
+import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import { Link } from "@/i18n/navigation";
 import {
   Box,
@@ -14,7 +15,7 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import React from "react";
 import { BsClipboardData, BsDatabase, BsShieldLock } from "react-icons/bs";
 import { FiPhone } from "react-icons/fi";
@@ -23,9 +24,13 @@ import { MdMailOutline } from "react-icons/md";
 
 export default async function page() {
   const t = await getTranslations("privacyPolicy");
+  const locale = await getLocale();
   return (
-    <Container>
+    <>
+    <MTitle rtl={locale === "ar"} title={t("privacyPolicy")} sub={t("privacyPolicyDescription")} />
+    <Container {...sheet}>
       <Heading
+        hideBelow="lg"
         fontSize={{ base: "22px", md: "38px" }}
         fontWeight={"extrabold"}
         textAlign={"center"}
@@ -34,6 +39,7 @@ export default async function page() {
         {t("privacyPolicy")}
       </Heading>
       <Text
+        hideBelow="lg"
         fontSize={{ base: "14px", md: "18px" }}
         color={"gray-2"}
         maxW={"670px"}
@@ -42,12 +48,12 @@ export default async function page() {
       >
         {t("privacyPolicyDescription")}
       </Text>
-      <Grid mt="54px" gridTemplateColumns={"repeat(12, 1fr)"} gap={"32px"}>
+      <Grid mt={{ base: "0", lg: "54px" }} gridTemplateColumns={"repeat(12, 1fr)"} gap={{ base: "12px", lg: "32px" }} maxW={{ base: "720px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
         {/* data collection card */}
         <GridItem colSpan={{ base: 12, lg: 8 }}>
           <Flex
             p={{ base: "14px", lg: "40px" }}
-            bg="gray-4"
+            bg={{ base: "white", lg: "gray-4" }}
             rounded={"12px"}
             gap={"16px"}
           >
@@ -57,13 +63,13 @@ export default async function page() {
               </Icon>
             </Center>
             <Box>
-              <Heading mb="23px" fontSize={"36px"} fontWeight={"bold"}>
+              <Heading mb="23px" fontSize={{ base: "20px", lg: "36px" }} fontWeight={"bold"}>
                 {t("dataCollection")}
               </Heading>
               <Text
                 maxW={"420px"}
                 color="gray"
-                fontSize={"18px"}
+                fontSize={{ base: "15px", lg: "18px" }}
                 my={"23px 16px"}
               >
                 {t("dataCollectionDescription")}
@@ -75,16 +81,16 @@ export default async function page() {
                 ps={"16px"}
                 borderStart={"4px solid {colors.primary}"}
               >
-                <List.Item color={"gray"} fontSize={"18px"}>
+                <List.Item color={"gray"} fontSize={{ base: "15px", lg: "18px" }}>
                   {t("personalInformation")}
                 </List.Item>
-                <List.Item color={"gray"} fontSize={"18px"}>
+                <List.Item color={"gray"} fontSize={{ base: "15px", lg: "18px" }}>
                   {t("vehicleData")}
                 </List.Item>
-                <List.Item color={"gray"} fontSize={"18px"}>
+                <List.Item color={"gray"} fontSize={{ base: "15px", lg: "18px" }}>
                   {t("paymentInformation")}
                 </List.Item>
-                <List.Item color={"gray"} fontSize={"18px"}>
+                <List.Item color={"gray"} fontSize={{ base: "15px", lg: "18px" }}>
                   {t("locationData")}
                 </List.Item>
               </List.Root>
@@ -135,7 +141,7 @@ export default async function page() {
             <Icon color={"primary"} size={"xl"}>
               <BsClipboardData />
             </Icon>
-            <Heading fontSize={"24px"} fontWeight={"bold"}>
+            <Heading fontSize={{ base: "18px", lg: "24px" }} fontWeight={"bold"}>
               {t("howWeUseInformation")}
             </Heading>
             <Text maxW={"370px"}>{t("howWeUseInformationDescription")}</Text>
@@ -147,13 +153,13 @@ export default async function page() {
             p={{ base: "14px", lg: "40px" }}
             rounded="12px"
             align={"start"}
-            bg="gray-4"
+            bg={{ base: "white", lg: "gray-4" }}
             gap={"16px"}
           >
             <Icon color={"primary"} size={"xl"}>
               <BsShieldLock />
             </Icon>
-            <Heading fontSize={"24px"} fontWeight={"bold"}>
+            <Heading fontSize={{ base: "18px", lg: "24px" }} fontWeight={"bold"}>
               {t("dataProtection")}
             </Heading>
             <Text maxW={"370px"}>{t("dataProtectionDescription")}</Text>
@@ -164,20 +170,22 @@ export default async function page() {
           <Flex
             bg={"black"}
             rounded={"12px"}
-            p={{ base: "14px", lg: "40px" }}
+            p={{ base: "16px", lg: "40px" }}
             justify={"space-between"}
-            align={"center"}
+            align={{ base: "start", lg: "center" }}
+            flexDir={{ base: "column", lg: "row" }}
+            gap={{ base: "16px", lg: "0" }}
           >
             <Box maxW={"530px"}>
               <Heading
-                fontSize={"30px"}
+                fontSize={{ base: "20px", lg: "30px" }}
                 fontWeight={"black"}
                 color={"primary"}
                 mb="16px"
               >
                 {t("userRights")}
               </Heading>
-              <Text color={"gray-4"} fontSize="18px">
+              <Text color={"gray-4"} fontSize={{ base: "15px", lg: "18px" }}>
                 {t("userRightsDescription")}
               </Text>
             </Box>
@@ -199,13 +207,13 @@ export default async function page() {
             gap={"12px"}
             rounded={"12px"}
             p={{ base: "14px", lg: "48px" }}
-            bg="gray-4"
+            bg={{ base: "white", lg: "gray-4" }}
           >
             <Heading fontSize={"20px"} fontWeight={"bold"}>
               {t("havePrivacyQuestions")}
             </Heading>
             <Text color={"gray-2"}>{t("havePrivacyQuestionsDescription")}</Text>
-            <Flex gap={{ base: "12px", lg: "48px" }} pt="16px">
+            <Flex gap={{ base: "12px", lg: "48px" }} pt="16px" flexWrap={{ base: "wrap", lg: "nowrap" }} justify={{ base: "center", lg: "normal" }}>
               <Link href={"mailto:privacy@tiremax-iq.com"}>
                 <VStack gap={"8px"}>
                   <Icon color={"primary"} size={"xl"}>
@@ -227,6 +235,7 @@ export default async function page() {
         </GridItem>
       </Grid>
     </Container>
+    </>
   );
 }
 

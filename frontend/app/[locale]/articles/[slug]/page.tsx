@@ -1,7 +1,9 @@
 import { Article } from "@/components/pages/home/ArticlesSection";
 import Container from "@/components/ui/Container";
 import axiosInstance from "@/utils/axiosInstance";
-import { Heading, Image, Link as CLink, Text } from "@chakra-ui/react";
+import { Box, Heading, Image, Link as CLink, Text } from "@chakra-ui/react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -26,11 +28,24 @@ export default async function ArticlePage({ params }: Props) {
   const a = await load((await params).slug);
   if (!a) notFound();
   const yt = a.video_url ? youtubeId(a.video_url) : undefined;
+  const t = await getTranslations("newHome");
+  const tm = await getTranslations("mobilePages");
+  const rtl = (await getLocale()) === "ar";
   return (
-    <Container>
-      <article>
+    <>
+    <MTitle rtl={rtl} title={t("articlesTitle")} back="/articles" backLabel={tm("back")} />
+    <Container {...sheet}>
+      <Box
+        as="article"
+        bg={{ base: "white", lg: "transparent" }}
+        p={{ base: "16px", lg: "0" }}
+        rounded={{ base: "16px", lg: "0" }}
+        border={{ base: "1px solid #E7E7EA", lg: "none" }}
+        maxW={{ base: "720px", lg: "none" }}
+        mx={{ base: "auto", lg: "0" }}
+      >
         <Heading as="h1" fontWeight="800" fontSize={{ base: "24px", md: "40px" }} mb="16px">{a.title}</Heading>
-        {a.cover && <Image src={a.cover} alt={a.title} w="full" maxH="420px" objectFit="cover" rounded="24px" mb="24px" />}
+        {a.cover && <Image src={a.cover} alt={a.title} w="full" maxH="420px" objectFit="cover" rounded={{ base: "12px", lg: "24px" }} mb={{ base: "16px", lg: "24px" }} />}
         {yt ? (
           <iframe
             title={a.title} width="100%" style={{ aspectRatio: "16/9", border: 0, borderRadius: 24, marginBottom: 24 }}
@@ -45,7 +60,8 @@ export default async function ArticlePage({ params }: Props) {
         ) : null}
         {/* plain text only (pre-line): admin content is never injected as HTML */}
         <Text fontSize={{ base: "15px", md: "18px" }} lineHeight="2" whiteSpace="pre-line">{a.body}</Text>
-      </article>
+      </Box>
     </Container>
+    </>
   );
 }

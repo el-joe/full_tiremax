@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, HStack, Image, Text, VStack } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
+import { cache } from "react";
 
 export type Article = { id: number; slug: string; title: string; excerpt: string | null; cover: string | null; video_url: string | null; body?: string | null; published_at: string };
 
@@ -17,12 +18,17 @@ export const ArticleCard = ({ a, readMore }: { a: Article; readMore: string }) =
   </Link>
 );
 
+export const getHomeArticles = cache(async (): Promise<Article[]> => {
+  try {
+    return (await axiosInstance<{ data: Article[] }>("articles", { params: { limit: 3 } })).data.data;
+  } catch {
+    return [];
+  }
+});
+
 const ArticlesSection = async () => {
   const t = await getTranslations("newHome");
-  let items: Article[] = [];
-  try {
-    items = (await axiosInstance<{ data: Article[] }>("articles", { params: { limit: 3 } })).data.data;
-  } catch {}
+  const items = await getHomeArticles();
   if (!items.length) return null;
   return (
     <Container roundedTop="0" data-testid="articles-section">

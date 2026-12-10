@@ -69,21 +69,29 @@ export default function TrackForm() {
   }, []);
 
   return (
-    <VStack align={"stretch"} maxW={"520px"} gap={"16px"}>
-      <Text color={"gray-2"}>{t("description")}</Text>
+    <VStack align={"stretch"} maxW={{ base: "720px", lg: "520px" }} mx={{ base: "auto", lg: "0" }} gap={{ base: "12px", lg: "16px" }}>
+      <Text color={"gray-2"} hideBelow="lg">{t("description")}</Text>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           search(reference, phone);
         }}
       >
-        <VStack align={"stretch"} gap={"16px"}>
+        <VStack
+          align={"stretch"}
+          gap={"16px"}
+          bg={{ base: "white", lg: "transparent" }}
+          p={{ base: "16px", lg: "0" }}
+          rounded={{ base: "16px", lg: "0" }}
+          border={{ base: "1px solid #E7E7EA", lg: "none" }}
+        >
           <Input
             label={t("reference")}
             value={reference}
             onChange={(e) => setReference(e.target.value)}
             h="auto"
             p="16px"
+            fontSize={{ base: "16px", md: "16px" }}
           />
           <Input
             label={t("phone")}
@@ -92,15 +100,23 @@ export default function TrackForm() {
             onChange={(e) => setPhone(e.target.value)}
             h="auto"
             p="16px"
+            fontSize={{ base: "16px", md: "16px" }}
           />
-          <Button type="submit" loading={loading}>
+          <Button
+            type="submit"
+            loading={loading}
+            h={{ base: "52px", lg: "10" }}
+            rounded={{ base: "14px", lg: "20px" }}
+            color={{ base: "#0E0E0E", lg: "white" }}
+            fontWeight={{ base: "800", lg: "medium" }}
+          >
             {t("track")}
           </Button>
         </VStack>
       </form>
       {error && <Text color={"red"}>{error}</Text>}
       {result && (
-        <Box p="20px" border={"1px solid #E5E7EB"} rounded={"16px"}>
+        <Box p={{ base: "16px", lg: "20px" }} border={"1px solid #E5E7EB"} rounded={"16px"} bg={{ base: "white", lg: "transparent" }}>
           <HStack justify={"space-between"} mb={"12px"}>
             <Text fontWeight={"bold"}>{result.data.reference}</Text>
             <Badge>{result.data.status}</Badge>

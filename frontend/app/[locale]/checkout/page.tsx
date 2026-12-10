@@ -12,8 +12,14 @@ export const metadata: Metadata = {
 const page = async () => {
   const t = await getTranslations("cartAndPayment");
   return (
-    <Container>
+    <Container
+      bg={{ base: "#F5F5F6", lg: "white" }}
+      roundedTop={{ base: "0", lg: "50px" }}
+      py={{ base: "16px", lg: "42px", xl: "80px" }}
+      overflow={{ base: "clip", lg: "hidden" }}
+    >
       <Heading
+        hideBelow="lg"
         as="h1"
         font={"48px"}
         fontWeight={"extrabold"}

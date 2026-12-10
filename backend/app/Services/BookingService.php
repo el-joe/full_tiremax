@@ -21,7 +21,7 @@ class BookingService
     public function paginateForCustomer(Customer $customer, array $filters = []): LengthAwarePaginator
     {
         return $customer->bookings()
-            ->with(['branch', 'branch.translations', 'service', 'service.translations'])
+            ->with(['customer', 'branch', 'branch.translations', 'service', 'service.translations'])
             ->latest('scheduled_at')
             ->paginate((int) ($filters['per_page'] ?? 15));
     }

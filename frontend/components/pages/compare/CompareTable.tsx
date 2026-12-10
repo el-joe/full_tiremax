@@ -1,4 +1,6 @@
 "use client";
+import { EmptyState } from "@/components/mobile/pages/ui";
+import { LuScale } from "react-icons/lu";
 import { Box, Button, Center, HStack, Image, Spinner, Text, VStack } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -28,12 +30,25 @@ export default function CompareTable() {
 
   if (!ids.length)
     return (
-      <VStack py="80px" gap="16px">
+      <>
+      <Box hideFrom="lg" maxW="720px" mx="auto">
+        <EmptyState
+          icon={<LuScale />}
+          title={t("empty")}
+          cta={
+            <Link href="/store">
+              <Button mt="6px" h="48px" px="28px" rounded="14px" fontWeight="800" bg="primary" color="#0E0E0E">{t("browse")}</Button>
+            </Link>
+          }
+        />
+      </Box>
+      <VStack py="80px" gap="16px" hideBelow="lg">
         <Text color="gray-2">{t("empty")}</Text>
         <Link href="/store">
           <Button bg="primary" color="black" rounded="12px">{t("browse")}</Button>
         </Link>
       </VStack>
+      </>
     );
   if (isLoading)
     return <Center py="80px"><Spinner size="xl" /></Center>;
@@ -65,11 +80,12 @@ export default function CompareTable() {
 
   return (
     <Box>
-      <HStack justify="space-between" mb="24px">
-        <Text color="gray-2">{t("subtitle")}</Text>
-        <Button variant="outline" rounded="12px" color="black" borderColor="#D1D5DC" onClick={clear}>{t("clear")}</Button>
+      <HStack justify="space-between" mb={{ base: "12px", lg: "24px" }}>
+        <Text color="gray-2" fontSize={{ base: "13px", lg: "inherit" }}>{t("subtitle")}</Text>
+        <Button variant="outline" rounded="12px" color="black" borderColor="#D1D5DC" bg={{ base: "white", lg: "transparent" }} h={{ base: "44px", lg: "10" }} onClick={clear}>{t("clear")}</Button>
       </HStack>
-      <Box overflowX="auto">
+      {/* below lg the table scrolls sideways inside its own card, never the page */}
+      <Box overflowX="auto" data-scroll-x bg={{ base: "white", lg: "transparent" }} border={{ base: "1px solid #E7E7EA", lg: "none" }} rounded={{ base: "16px", lg: "0" }}>
         <Box as="table" w="full" minW="640px" borderCollapse="separate" css={{ "& td, & th": { padding: "14px 16px", textAlign: "start", verticalAlign: "middle" } }}>
           <thead>
             <tr>

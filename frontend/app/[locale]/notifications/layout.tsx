@@ -11,7 +11,8 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import React, { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -23,12 +24,16 @@ type Props = { children: React.ReactNode };
 export default async function layout({ children }: Props) {
   const t = await getTranslations("notifications");
 
+  const rtl = (await getLocale()) === "ar";
   return (
-    <Container>
-      <Heading textAlign={"center"} font={"36px"} fontWeight={"extrabold"}>
+    <>
+    <MTitle rtl={rtl} title={t("notifications")} sub={t("notificationsHeadingDescription")} />
+    <Container {...sheet}>
+      <Heading hideBelow="lg" textAlign={"center"} font={"36px"} fontWeight={"extrabold"}>
         {t("notifications")}
       </Heading>
       <Text
+        hideBelow="lg"
         fontSize={"18px"}
         color="gray"
         textAlign={"center"}
@@ -37,7 +42,7 @@ export default async function layout({ children }: Props) {
       >
         {t("notificationsHeadingDescription")}
       </Text>
-      <VStack gap={"12px"} align={"stretch"}>
+      <VStack gap={{ base: "10px", lg: "12px" }} align={"stretch"} maxW={{ base: "720px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
         <Suspense
           fallback={Array.from({ length: 4 }).map((e, i) => (
             <Skeleton key={i} h="56px" rounded="12px" />
@@ -46,17 +51,17 @@ export default async function layout({ children }: Props) {
           {children}
         </Suspense>
       </VStack>
-      <HStack mt="48px" gap="24px" flexWrap={"wrap"}>
+      <HStack mt={{ base: "24px", lg: "48px" }} gap={{ base: "12px", lg: "24px" }} flexWrap={"wrap"} maxW={{ base: "720px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
         <Link href={"/store"} className="flex-1">
           <VStack
-            rounded={"8px"}
             overflow={"hidden"}
             position={"relative"}
-            h={"256px"}
+            h={{ base: "200px", lg: "256px" }}
             minH={"185px"}
             align={"start"}
             justify={"end"}
-            minW={"300px"}
+            minW={{ base: "0", lg: "300px" }}
+            rounded={{ base: "16px", lg: "8px" }}
           >
             <Image
               src={"/images/notifications-banner.png"}
@@ -77,7 +82,7 @@ export default async function layout({ children }: Props) {
               >
                 {t("bestTiresInIraq")}
               </Text>
-              <Heading color={"white"} fontSize={"30px"} my={"16px 8px"}>
+              <Heading color={"white"} fontSize={{ base: "20px", lg: "30px" }} my={"16px 8px"}>
                 {t("chooseYourPerfectTire")}
               </Heading>
               <Text color={"gray-4"} fontSize={"14px"}>
@@ -89,6 +94,7 @@ export default async function layout({ children }: Props) {
         <NeedHelpCard />
       </HStack>
     </Container>
+    </>
   );
 }
 

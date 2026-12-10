@@ -10,12 +10,14 @@ export default function AddressesHeader() {
   return (
     <HStack
       justify={"space-between"}
-      p={{ base: "10px", md: "16px", lg: "24px" }}
-      border={"1px solid #E5E7EB"}
+      p={{ base: "0", lg: "24px" }}
+      border={{ base: "none", lg: "1px solid #E5E7EB" }}
       rounded={"16px"}
-      shadow={"0 1px 2px -1px #0000001A, 0 1px 3px 0px #0000001A"}
+      shadow={{ base: "none", lg: "0 1px 2px -1px #0000001A, 0 1px 3px 0px #0000001A" }}
+      maxW={{ base: "720px", lg: "none" }}
+      mx={{ base: "auto", lg: "0" }}
     >
-      <Box>
+      <Box hideBelow="lg">
         <Heading
           pb={"8px"}
           fontSize={{ base: "16px", md: "18px", lg: "30px" }}
@@ -34,10 +36,12 @@ export default function AddressesHeader() {
         trigger={
           <Button
             color={"black"}
-            rounded={"12px"}
-            h={{ base: "auto", md: "48px" }}
-            fontSize={{ base: "12px", lg: "16px" }}
-            p={{ base: "4px", md: "8px", lg: "12px" }}
+            h={{ base: "52px", lg: "48px" }}
+            w={{ base: "full", lg: "auto" }}
+            rounded={{ base: "14px", lg: "12px" }}
+            fontWeight={{ base: "800", lg: "medium" }}
+            fontSize={{ base: "15px", lg: "16px" }}
+            p={{ base: "12px", lg: "12px" }}
           >
             <FaPlus />
             {t("addAddress")}

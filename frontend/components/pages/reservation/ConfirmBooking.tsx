@@ -1,3 +1,4 @@
+import { MobileConfirmBar } from "@/components/mobile/pages/MobileReservationSteps";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import formatTimeRange from "@/helpers/formatTimeRange";
 import { useReservationContext } from "@/providers/ReservationProvider";
@@ -50,7 +51,7 @@ export default function ConfirmBooking() {
             <LuCircleCheckBig />
           </Icon>
         </Center>
-        <Heading fontSize={"32px"} fontWeight={"extrabold"}>
+        <Heading fontSize={{ base: "24px", lg: "32px" }} fontWeight={"extrabold"}>
           {t("bookingSuccess")}
         </Heading>
         <Text color={"gray-2"}>
@@ -84,11 +85,12 @@ export default function ConfirmBooking() {
   }
   return (
     <>
-      <HStack gap={"16px"} mb={"32px"}>
+      <HStack gap={"16px"} mb={{ base: "16px", lg: "32px" }} maxW={{ base: "720px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
         <IconButton
           variant={"ghost"}
           color={"#6B7280"}
           onClick={() => goToPrevStep()}
+          hideBelow="lg"
         >
           {locale === "ar" ? <FaArrowRight /> : <FaArrowLeft />}
         </IconButton>
@@ -103,16 +105,19 @@ export default function ConfirmBooking() {
       </HStack>
       <HStack
         gap={{ base: "22px", xl: "66px" }}
-        align={{ base: "stretch", md: "start" }}
-        flexDir={{ base: "column", md: "row" }}
+        align={{ base: "stretch", lg: "start" }}
+        flexDir={{ base: "column", lg: "row" }}
         w={"full"}
+        maxW={{ base: "720px", lg: "none" }}
+        mx={{ base: "auto", lg: "0" }}
       >
         <ReservationDetailsCard />
         <VStack
-          gap={"24px"}
-          flex={{ base: "1", md: "0.6" }}
+          gap={{ base: "12px", lg: "24px" }}
+          flex={{ base: "1", lg: "0.6" }}
           align={"stretch"}
-          maxW={"346px"}
+          maxW={{ base: "none", lg: "346px" }}
+          w={{ base: "full", lg: "auto" }}
           mx={"auto"}
         >
           {!isLogged && <GuestContactCard />}
@@ -124,10 +129,12 @@ export default function ConfirmBooking() {
             fontWeight={"extrabold"}
             onClick={() => createBooking()}
             loading={isCreatingBooking}
+            hideBelow="lg"
           >
             <FaCheck />
             {t("confirmBookingButton")}
           </Button>
+          <MobileConfirmBar />
         </VStack>
       </HStack>
     </>
@@ -272,8 +279,9 @@ const BranchInfoCard = () => {
   } = useReservationContext();
   return (
     <VStack
-      p="24px"
+      p={{ base: "16px", lg: "24px" }}
       border={"1px solid #E5E7EB"}
+      bg={{ base: "white", lg: "transparent" }}
       rounded={"16px"}
       align={"stretch"}
       gap={"12px"}
@@ -329,7 +337,7 @@ const NotesCard = () => {
       border={"1px solid #BEDBFF"}
       bg={"#EFF6FF"}
       rounded={"16px"}
-      p="24px"
+      p={{ base: "16px", lg: "24px" }}
       align={"stretch"}
     >
       <Heading fontSize={"18px"} pb={"4px"}>
@@ -357,8 +365,9 @@ const GuestContactCard = () => {
     contactErrors[k] ? t(contactErrors[k] as string) : "";
   return (
     <VStack
-      p="24px"
+      p={{ base: "16px", lg: "24px" }}
       border={"1px solid #E5E7EB"}
+      bg={{ base: "white", lg: "transparent" }}
       rounded={"16px"}
       align={"stretch"}
       gap={"12px"}
@@ -373,6 +382,7 @@ const GuestContactCard = () => {
         errMes={err("name")}
         h="auto"
         p="12px"
+        fontSize={{ base: "16px", md: "16px" }}
       />
       <Input
         label={t("phoneNumber")}
@@ -384,6 +394,7 @@ const GuestContactCard = () => {
         errMes={err("phone")}
         h="auto"
         p="12px"
+        fontSize={{ base: "16px", md: "16px" }}
       />
       <Input
         label={t("emailOptional")}
@@ -395,6 +406,7 @@ const GuestContactCard = () => {
         errMes={err("email")}
         h="auto"
         p="12px"
+        fontSize={{ base: "16px", md: "16px" }}
       />
     </VStack>
   );

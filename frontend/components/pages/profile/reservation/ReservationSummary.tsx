@@ -1,6 +1,6 @@
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { IReservation } from "@/types";
-import { Badge, Heading, HStack, Text, VStack } from "@chakra-ui/react";
+import { Badge, Box, Heading, HStack, Text, VStack } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
 
 type props = {
@@ -14,6 +14,7 @@ const statusColors: Record<string, { color: string; bg: string }> = {
 
 const ReservationSummary = async ({ data }: props) => {
   const t = await getTranslations("profile");
+  const tStatus = await getTranslations("mobilePages.status");
   const badgeColors = statusColors[data.status] ?? {
     color: "primary",
     bg: "#FFB80033",
@@ -47,7 +48,8 @@ const ReservationSummary = async ({ data }: props) => {
           rounded={"12px"}
           fontSize={"12px"}
         >
-          {data.status}
+          <Box as="span" hideBelow="lg">{data.status}</Box>
+          <Box as="span" hideFrom="lg">{tStatus.has(data.status) ? tStatus(data.status) : data.status}</Box>
         </Badge>
       </HStack>
 

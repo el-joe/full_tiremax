@@ -1,3 +1,4 @@
+import { MobileChooseAppointment } from "@/components/mobile/pages/MobileReservationSteps";
 import DatePicker from "@/components/ui/DatePicker";
 import { useReservationContext } from "@/providers/ReservationProvider";
 import {
@@ -33,7 +34,9 @@ export default function ChooseAppointment() {
     isAvailableTimeSlotsLoading,
   } = useReservationContext();
   return (
-    <Box maxW={"1086px"} mx={"auto"}>
+    <>
+    <MobileChooseAppointment />
+    <Box maxW={"1086px"} mx={"auto"} hideBelow="lg">
       <HStack gap={"16px"} mb={"32px"}>
         <IconButton
           variant={"ghost"}
@@ -300,6 +303,7 @@ export default function ChooseAppointment() {
         </Button>
       </HStack>
     </Box>
+    </>
   );
 }
 

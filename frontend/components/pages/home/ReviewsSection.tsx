@@ -3,15 +3,23 @@ import type { PublicSettings } from "@/helpers/getPublicSettings";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, HStack, Link as CLink, Text, VStack } from "@chakra-ui/react";
 import { getTranslations } from "next-intl/server";
+import { cache } from "react";
 
-type R = { id: number; rating: number; comment: string; name: string | null };
+export type SiteReview = { id: number; rating: number; comment: string; name: string | null };
+type R = SiteReview;
+type Reviews = { average: number; count: number; items: R[] };
+
+export const getSiteReviews = cache(async (): Promise<Reviews | null> => {
+  try {
+    return (await axiosInstance<{ data: Reviews }>("site-reviews")).data.data;
+  } catch {
+    return null;
+  }
+});
 
 const ReviewsSection = async ({ settings }: { settings: PublicSettings | null }) => {
   const t = await getTranslations("newHome");
-  let d: { average: number; count: number; items: R[] } | null = null;
-  try {
-    d = (await axiosInstance<{ data: { average: number; count: number; items: R[] } }>("site-reviews")).data.data;
-  } catch {}
+  const d = await getSiteReviews();
   if (!d?.items.length && !settings?.google_reviews_url) return null;
   return (
     <Container roundedTop="0" data-testid="reviews-section">

@@ -24,6 +24,8 @@ import { getPublicSettings } from "@/helpers/getPublicSettings";
 import { getBrands } from "@/helpers/getBrands";
 import { SettingsProvider } from "@/providers/SettingsProvider";
 import WhatsappFloatingButton from "@/components/shared/WhatsappFloatingButton";
+import { BottomNav, MobileHeader } from "@/components/mobile/MobileShell";
+import MobileFooter from "@/components/mobile/MobileFooter";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -89,8 +91,11 @@ export default async function RootLayout({
                         />
                         <AnnouncementBar settings={settings} />
                         <Header settings={settings} brands={brands} />
-                        <main className="md:pt-26">{children}</main>
+                        <MobileHeader settings={settings} />
+                        <main className="lg:pt-26">{children}</main>
                         <Footer settings={settings} />
+                        <MobileFooter settings={settings} />
+                        <BottomNav />
                         <WhatsappFloatingButton settings={settings} />
                         <ExpertChatButton settings={settings} />
                         <TrackingScripts settings={settings} />

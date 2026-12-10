@@ -21,7 +21,18 @@ export default function AuthDialog() {
       value={authDialog}
       closeIconButton
       onExitComplete={() => setAuthDialogPram(null)}
-      contentProps={{ maxW: "lg" }}
+      // below md: full-width bottom sheet; md+ values equal the Dialog/recipe defaults
+      contentProps={{
+        maxW: { base: "100%", md: "lg" },
+        w: { base: "100%", md: "unset" },
+        minW: { base: "0", md: "320px" },
+        mt: { base: "auto", md: "var(--dialog-margin, var(--dialog-base-margin))" },
+        mb: { base: "0", md: "var(--dialog-margin, var(--dialog-base-margin))" },
+        borderRadius: { base: "24px 24px 0 0", md: "l3" },
+        maxH: { base: "92dvh", md: "none" },
+        overflowY: { base: "auto", md: "visible" },
+        pb: { base: "env(safe-area-inset-bottom)", md: "0" },
+      }}
     >
       <Tabs.Root defaultValue={hasPhone ? "register" : "login"}>
         <Tabs.List dir={dir}>
@@ -34,11 +45,11 @@ export default function AuthDialog() {
             {t("register")}
           </Tabs.Trigger>
         </Tabs.List>
-        <Tabs.Content value="login" dir={dir} minW={"440px"}>
+        <Tabs.Content value="login" dir={dir} minW={{ base: "0", md: "440px" }}>
           {" "}
           <LoginForm />
         </Tabs.Content>
-        <Tabs.Content value="register" dir={dir} minW={"440px"}>
+        <Tabs.Content value="register" dir={dir} minW={{ base: "0", md: "440px" }}>
           {" "}
           <RegisterForm />
         </Tabs.Content>

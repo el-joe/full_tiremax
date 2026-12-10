@@ -77,3 +77,19 @@ img {
   60% { transform: scale(1.25); }
   100% { transform: scale(1); }
 }
+
+/* mobile/tablet app shell: keep toasts above the fixed bottom tab bar */
+@media (max-width: 1023.98px) {
+  /* the mobile header is sticky (64px): keep scroll-into-view targets clear of it */
+  html {
+    scroll-padding-top: 72px;
+  }
+  [data-rht-toaster] {
+    bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+  /* pages with a sticky action bar above the tab bar: lift the WhatsApp FAB and toasts above it too */
+  body:has([data-testid="m-product-bar"], [data-testid="m-cart-bar"], [data-testid="m-checkout-bar"], [data-testid="m-action-bar"]) [data-testid="whatsapp-fab"],
+  body:has([data-testid="m-product-bar"], [data-testid="m-cart-bar"], [data-testid="m-checkout-bar"], [data-testid="m-action-bar"]) [data-rht-toaster] {
+    bottom: calc(172px + env(safe-area-inset-bottom)) !important;
+  }
+}

@@ -40,8 +40,8 @@ export default function InstallmentSection({
   ];
   return (
     <>
-      <VStack align="stretch" gap="20px" p="32px" rounded="16px" border="1px solid #E5E7EB" data-testid="installment-plan">
-        <Heading fontSize="24px" fontWeight="extrabold">{t("installmentPlan")}</Heading>
+      <VStack align="stretch" gap={{ base: "16px", lg: "20px" }} p={{ base: "16px", lg: "32px" }} rounded={{ base: "18px", lg: "16px" }} bg={{ base: "white", lg: "transparent" }} border={{ base: "1px solid #E7E7EA", lg: "1px solid #E5E7EB" }} data-testid="installment-plan">
+        <Heading fontSize={{ base: "16px", lg: "24px" }} fontWeight="extrabold">{t("installmentPlan")}</Heading>
         <Box>
           <Text fontWeight="bold" fontSize="13px" mb="6px">
             {t("downPayment")} ({t("minDownPayment", { percent: config.min_down_percent })}: {fmt(min)} <CurrencySymbol />)
@@ -85,8 +85,8 @@ export default function InstallmentSection({
         </VStack>
       </VStack>
 
-      <VStack align="stretch" gap="16px" p="32px" rounded="16px" border="1px solid #E5E7EB" data-testid="down-payment-proof">
-        <Heading fontSize="24px" fontWeight="extrabold">{t("proofOfDownPayment")}</Heading>
+      <VStack align="stretch" gap="16px" p={{ base: "16px", lg: "32px" }} rounded={{ base: "18px", lg: "16px" }} bg={{ base: "white", lg: "transparent" }} border={{ base: "1px solid #E7E7EA", lg: "1px solid #E5E7EB" }} data-testid="down-payment-proof">
+        <Heading fontSize={{ base: "16px", lg: "24px" }} fontWeight="extrabold">{t("proofOfDownPayment")}</Heading>
         <Text fontSize="14px" color="gray-2">{t("transferDownPaymentTo", { amount: fmt(downPayment) })}</Text>
         <VStack align="stretch" gap="0" bg="#FFF8E1" border="1px solid" borderColor="primary" rounded="12px" p="16px" data-testid="bank-details">
           {bankRows.filter(([, v]) => v).map(([l, v]) => (
@@ -99,7 +99,7 @@ export default function InstallmentSection({
         </VStack>
         <label style={{ cursor: "pointer" }}>
           <VStack
-            gap="4px" p="32px" rounded="16px" border="2px dashed" borderColor="primary" bg="#FFFAF0" textAlign="center"
+            gap="4px" p={{ base: "20px", lg: "32px" }} rounded="16px" border="2px dashed" borderColor="primary" bg="#FFFAF0" textAlign="center"
           >
             <Text fontWeight="bold">{proof ? proof.name : t("uploadProof")}</Text>
             <Text fontSize="12px" color="gray-2">JPG, PNG, PDF · max {MAX_PROOF_MB}MB</Text>

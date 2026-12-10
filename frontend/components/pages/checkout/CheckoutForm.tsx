@@ -47,12 +47,22 @@ import { useAuthContext } from "@/providers/AuthProvider";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import InstallmentSection, { IInstallmentConfig, MAX_PROOF_MB } from "./InstallmentSection";
+import { IAddress } from "@/types";
+import {
+  CheckoutSteps,
+  MobileAddressCards,
+  MobileCheckoutBar,
+  MobileOrderSummary,
+  MobileRadioVisual,
+  mRadioItem,
+} from "@/components/mobile/checkout/MobileCheckout";
 // shown when the governorate has no delivery estimate configured
 const DEFAULT_DELIVERY_DAYS = 3;
 
 export default function CheckoutForm() {
   const t = useTranslations("cartAndPayment");
   const tc = useTranslations();
+  const tm = useTranslations("mobileCheckout");
   const router = useRouter();
   const locale = useLocale();
   const {
@@ -110,6 +120,15 @@ export default function CheckoutForm() {
       },
     },
   );
+  // saved addresses (mobile quick-pick; fills the same governorate/address fields)
+  const { data: addresses } = useQuery({
+    queryKey: ["checkout-addresses"],
+    enabled: isLogged,
+    queryFn: async () => {
+      const { data } = await axiosInstance<{ data: IAddress[] }>("addresses");
+      return data.data;
+    },
+  });
   //   fetch branches data
   const { data: branchesData, isLoading: branchesIsLoading } = useQuery({
     queryKey: ["branches"],
@@ -263,7 +282,13 @@ export default function CheckoutForm() {
   };
 
   return (
-    <Box flex={1} w={"880px"} minW={"420px"}>
+    <Box
+      flex={1}
+      w={{ base: "full", lg: "880px" }}
+      minW={{ base: "0", lg: "420px" }}
+      maxW={{ base: "720px", lg: "none" }}
+      mx={{ base: "auto", lg: "0" }}
+    >
       {isCreatingOrder && (
         <Center position={"fixed"} inset={0} zIndex={"10"} bg={"black/20"}>
           <Spinner size={"xl"} />
@@ -282,10 +307,11 @@ export default function CheckoutForm() {
           <Text>{tc("redirectingToPayment")}</Text>
         </Center>
       )}
+      <CheckoutSteps step={paymentMethod ? 3 : 2} />
       <form id="checkoutForm" onSubmit={handleSubmit(onSubmit)}>
-        <VStack gap={{ base: "32px", xl: "80px" }} align={"stretch"}>
+        <VStack gap={{ base: "20px", lg: "32px", xl: "80px" }} align={"stretch"}>
           {/* order type */}
-          <GroupContainer>
+          <GroupContainer flat>
             <RadioCard.Root
               value={orderType}
               onValueChange={(e) => {
@@ -294,8 +320,9 @@ export default function CheckoutForm() {
               dir={dir}
             >
               <RadioCard.Label dir={dir} gap="8px">
-                <Heading fontSize={"24px"} fontWeight={"extrabold"}>
-                  {t("orderType")}
+                <Heading fontSize={{ base: "16px", lg: "24px" }} fontWeight={"extrabold"}>
+                  <Box as="span" hideBelow="lg">{t("orderType")}</Box>
+                  <Box as="span" hideFrom="lg">{tm("receivingMethod")}</Box>
                 </Heading>
                 {!!errors?.type?.message && (
                   <Text mt="6px" color="red">
@@ -306,41 +333,47 @@ export default function CheckoutForm() {
               <HStack
                 align="stretch"
                 gapX={"40px"}
-                gapY={"24px"}
+                gapY={{ base: "10px", lg: "24px" }}
                 flexWrap={"wrap"}
               >
                 <RadioCard.Item
                   value="delivery"
-                  minW={"200px"}
-                  w={"calc((100% - 40px) / 2)"}
+                  minW={{ base: "0", lg: "200px" }}
+                  w={{ base: "full", lg: "calc((100% - 40px) / 2)" }}
                   flex={"auto"}
-                  rounded={"24px"}
+                  rounded={{ base: "16px", lg: "24px" }}
                   dir={dir}
+                  {...mRadioItem}
                 >
                   <RadioCard.ItemHiddenInput />
                   <RadioCard.ItemControl>
                     <RadioCard.ItemContent>
-                      <RadioCard.ItemText fontWeight={"bold"}>
-                        {t("delivery")}
-                      </RadioCard.ItemText>
+                      <MobileRadioVisual kind="delivery">
+                        <RadioCard.ItemText fontWeight={"bold"}>
+                          {t("delivery")}
+                        </RadioCard.ItemText>
+                      </MobileRadioVisual>
                     </RadioCard.ItemContent>
                     <RadioCard.ItemIndicator />
                   </RadioCard.ItemControl>
                 </RadioCard.Item>
                 <RadioCard.Item
                   value="basra"
-                  minW={"200px"}
-                  w={"calc((100% - 40px) / 2)"}
+                  minW={{ base: "0", lg: "200px" }}
+                  w={{ base: "full", lg: "calc((100% - 40px) / 2)" }}
                   flex={"auto"}
-                  rounded={"24px"}
+                  rounded={{ base: "16px", lg: "24px" }}
                   dir={dir}
+                  {...mRadioItem}
                 >
                   <RadioCard.ItemHiddenInput />
                   <RadioCard.ItemControl>
                     <RadioCard.ItemContent>
-                      <RadioCard.ItemText fontWeight={"bold"}>
-                        {t("branchPickup")}
-                      </RadioCard.ItemText>
+                      <MobileRadioVisual kind="basra">
+                        <RadioCard.ItemText fontWeight={"bold"}>
+                          {t("branchPickup")}
+                        </RadioCard.ItemText>
+                      </MobileRadioVisual>
                     </RadioCard.ItemContent>
                     <RadioCard.ItemIndicator />
                   </RadioCard.ItemControl>
@@ -350,7 +383,7 @@ export default function CheckoutForm() {
           </GroupContainer>
           {/* personal information */}
           <GroupContainer>
-            <Heading>{t("personalInformation")}</Heading>
+            <Heading fontSize={{ lgDown: "16px" }}>{t("personalInformation")}</Heading>
             {!isLogged && (
               <Text fontSize={"14px"} color={"gray-2"}>
                 {t("haveAnAccount")}{" "}
@@ -371,7 +404,8 @@ export default function CheckoutForm() {
             )}
             <HStack
               gap={{ base: "14px", lg: "26px", xl: "40px" }}
-              align={"start"}
+              align={{ base: "stretch", lg: "start" }}
+              flexDirection={{ base: "column", lg: "row" }}
             >
               <Input
                 label={t("fullName")}
@@ -404,7 +438,8 @@ export default function CheckoutForm() {
             </HStack>
             <HStack
               gap={{ base: "14px", lg: "26px", xl: "40px" }}
-              align={"start"}
+              align={{ base: "stretch", lg: "start" }}
+              flexDirection={{ base: "column", lg: "row" }}
             >
               <Input
                 label={t("emailOptional")}
@@ -454,8 +489,23 @@ export default function CheckoutForm() {
             )}
             <HStack
               gap={{ base: "14px", lg: "26px", xl: "40px" }}
-              align={"start"}
+              align={{ base: "stretch", lg: "start" }}
+              flexDirection={{ base: "column", lg: "row" }}
             >
+              {orderType !== "basra" && !!addresses?.length && (
+                <MobileAddressCards
+                  addresses={addresses}
+                  governorateId={governorateId}
+                  onPick={(a) => {
+                    setValue("governorate_id", String(a.governorate?.id ?? ""), { shouldValidate: true });
+                    setValue("shipping_address", a.address, { shouldValidate: true });
+                  }}
+                  onNew={() => {
+                    setValue("shipping_address", "");
+                    document.querySelector<HTMLTextAreaElement>('textarea[name="shipping_address"]')?.focus();
+                  }}
+                />
+              )}
               {orderType === "basra" ? (
                 /* branch pickup */
                 <DropSelectList
@@ -530,9 +580,9 @@ export default function CheckoutForm() {
                       : ""
                   }
                   containerProps={{
-                    w: "calc((100% - 40px) / 2)",
-                    minW: "220px",
-                    flex: 1,
+                    w: { base: "full", lg: "calc((100% - 40px) / 2)" },
+                    minW: { base: "0", lg: "220px" },
+                    flex: { base: "auto", lg: 1 },
                   }}
                 />
               )}
@@ -545,9 +595,9 @@ export default function CheckoutForm() {
                   !!errors?.notes?.message ? t(errors?.notes?.message) : ""
                 }
                 containerProps={{
-                  w: "calc((100% - 40px) / 2)",
-                  minW: "200px",
-                  flex: 1,
+                  w: { base: "full", lg: "calc((100% - 40px) / 2)" },
+                  minW: { base: "0", lg: "200px" },
+                  flex: { base: "auto", lg: 1 },
                 }}
               />
             </HStack>
@@ -557,9 +607,9 @@ export default function CheckoutForm() {
             <GroupContainer>
               {watch("governorate_id") ? (
                 // if governorate selected
-                <VStack gap={"40px"} align={"stretch"}>
+                <VStack gap={{ base: "16px", lg: "40px" }} align={"stretch"}>
                   <Box>
-                    <Heading fontSize={"24px"} fontWeight={"extrabold"}>
+                    <Heading fontSize={{ base: "16px", lg: "24px" }} fontWeight={"extrabold"}>
                       <Icon color={"primary"} size={"xl"} me={"8px"}>
                         <MdOutlineLocalShipping />
                       </Icon>
@@ -629,7 +679,7 @@ export default function CheckoutForm() {
             </GroupContainer>
           )}
           {/* payment methods */}
-          <GroupContainer>
+          <GroupContainer flat>
             <RadioCard.Root
               onValueChange={(e) => {
                 setValue(
@@ -640,7 +690,7 @@ export default function CheckoutForm() {
               dir={dir}
             >
               <RadioCard.Label dir={dir} gap="8px">
-                <Heading mb={"40px"} fontSize={"24px"} fontWeight={"extrabold"}>
+                <Heading mb={{ base: "4px", lg: "40px" }} fontSize={{ base: "16px", lg: "24px" }} fontWeight={"extrabold"}>
                   {t("paymentMethod")}
                 </Heading>
                 {!!errors?.payment_method?.message && (
@@ -652,7 +702,7 @@ export default function CheckoutForm() {
               <HStack
                 align="stretch"
                 gapX={"40px"}
-                gapY={"24px"}
+                gapY={{ base: "10px", lg: "24px" }}
                 flexWrap={"wrap"}
               >
                 {paymentMethodsIsLoading &&
@@ -674,17 +724,19 @@ export default function CheckoutForm() {
                   <RadioCard.Item
                     key={item.id}
                     value={item.name}
-                    minW={"200px"}
-                    w={"calc((100% - 40px) / 2)"}
+                    minW={{ base: "0", lg: "200px" }}
+                    w={{ base: "full", lg: "calc((100% - 40px) / 2)" }}
                     // maxW={"calc((100% - 40px) / 2)"}
                     flex={"auto"}
-                    rounded={"24px"}
+                    rounded={{ base: "16px", lg: "24px" }}
                     dir={dir}
+                    {...mRadioItem}
                   >
                     <RadioCard.ItemHiddenInput />
                     <RadioCard.ItemControl>
                       <RadioCard.ItemContent>
-                        <HStack gap="12px">
+                        <MobileRadioVisual kind={item.driver} fallback={item.display_name} months={installmentConfig?.months} />
+                        <HStack gap="12px" hideBelow="lg">
                           <Center
                             minW={"48px"}
                             h={"48px"}
@@ -716,17 +768,19 @@ export default function CheckoutForm() {
                 {bankGateway && installmentConfig?.enabled && (
                   <RadioCard.Item
                     value="installment"
-                    minW={"200px"}
-                    w={"calc((100% - 40px) / 2)"}
+                    minW={{ base: "0", lg: "200px" }}
+                    w={{ base: "full", lg: "calc((100% - 40px) / 2)" }}
                     flex={"auto"}
-                    rounded={"24px"}
+                    rounded={{ base: "16px", lg: "24px" }}
                     dir={dir}
                     data-testid="pay-installment"
+                    {...mRadioItem}
                   >
                     <RadioCard.ItemHiddenInput />
                     <RadioCard.ItemControl>
                       <RadioCard.ItemContent>
-                        <HStack gap="12px">
+                        <MobileRadioVisual kind="installment" months={installmentConfig?.months} />
+                        <HStack gap="12px" hideBelow="lg">
                           <Center minW={"48px"} h={"48px"} bg={"primary"} rounded={"12px"} color={"white"}>
                             <Icon size={"lg"}><FaMoneyBills /></Icon>
                           </Center>
@@ -745,7 +799,7 @@ export default function CheckoutForm() {
               </HStack>
             </RadioCard.Root>
 
-            <HStack></HStack>
+            <HStack hideBelow="lg"></HStack>
           </GroupContainer>
           {isInstallment && installmentConfig?.enabled && (
             <InstallmentSection
@@ -761,19 +815,23 @@ export default function CheckoutForm() {
               error={instError}
             />
           )}
+          <MobileOrderSummary shippingFee={shippingFee} total={orderTotal} />
         </VStack>
       </form>
+      <MobileCheckoutBar total={orderTotal} busy={isCreatingOrder || isRedirectingToPayment} />
     </Box>
   );
 }
 
-const GroupContainer = ({ children }: { children: React.ReactNode }) => (
+// desktop: bordered box. mobile: white card, or no frame at all (`flat`) when it only holds radio cards
+const GroupContainer = ({ children, flat }: { children: React.ReactNode; flat?: boolean }) => (
   <VStack
     gap={{ base: "12px", xl: "24px" }}
     align={"stretch"}
-    p={"32px"}
-    rounded={"16px"}
-    border={"1px solid #E5E7EB"}
+    p={{ base: flat ? "0" : "16px", lg: "32px" }}
+    rounded={{ base: "18px", lg: "16px" }}
+    border={{ base: flat ? "none" : "1px solid #E7E7EA", lg: "1px solid #E5E7EB" }}
+    bg={{ base: flat ? "transparent" : "white", lg: "transparent" }}
   >
     {children}
   </VStack>

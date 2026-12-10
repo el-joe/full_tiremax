@@ -22,6 +22,7 @@ import axiosInstance from "@/utils/axiosInstance";
 import { IOrder } from "@/types";
 import { redirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
+import MobileOrderConfirm from "@/components/mobile/checkout/MobileOrderConfirm";
 
 type props = {
   params: Promise<{ orderId: string }>;
@@ -36,155 +37,78 @@ export default async function page({ params }: props) {
       data: { data },
     } = await axiosInstance<{ data: IOrder }>(`orders/${orderId}`);
     return (
-      <Container>
-        <VStack
-          gap={"16px"}
-          maxW={"445px"}
-          mx={"auto"}
-          mb={"32px"}
-          textAlign={"center"}
-        >
-          <Center
-            w={"96px"}
-            py={"24px"}
-            bg={"primary"}
-            rounded={"12px"}
-            mx={"auto"}
-          >
-            <Icon size={"xl"} color={"white"}>
-              <FaCircleCheck />
-            </Icon>
-          </Center>
-          <Heading fontSize="38px" fontWeight="extrabold">
-            {t("orderConfirmedSuccessfully")}
-          </Heading>
-          <Text fontSize={"18px"} color={"gray-2"}>
-            {t("orderConfirmationMessage")}
-          </Text>
-        </VStack>
-        {data.is_guest && (
+      <>
+        <MobileOrderConfirm data={data} />
+        <Container hideBelow="lg">
           <VStack
-            maxW={"528px"}
+            gap={"16px"}
+            maxW={"445px"}
             mx={"auto"}
             mb={"32px"}
-            p={"20px"}
-            rounded={"12px"}
-            bg={"#FAFAFA"}
-            borderStart={"4px solid {colors.primary}"}
-            gap={"8px"}
-            align={"start"}
+            textAlign={"center"}
           >
-            <Text fontWeight={"bold"}>
-              {t("orderReference")}: {data.reference}
-            </Text>
-            <Text fontSize={"14px"} color={"gray-2"}>
-              {t("createAccountToTrack")}
-            </Text>
-            <Link
-              href={`/?authDialog=on&phone=${encodeURIComponent(data.customer_phone ?? "")}`}
-              style={{ color: "var(--chakra-colors-primary)", fontWeight: 700 }}
+            <Center
+              w={"96px"}
+              py={"24px"}
+              bg={"primary"}
+              rounded={"12px"}
+              mx={"auto"}
             >
-              {t("createAccountCta")}
-            </Link>
+              <Icon size={"xl"} color={"white"}>
+                <FaCircleCheck />
+              </Icon>
+            </Center>
+            <Heading fontSize="38px" fontWeight="extrabold">
+              {t("orderConfirmedSuccessfully")}
+            </Heading>
+            <Text fontSize={"18px"} color={"gray-2"}>
+              {t("orderConfirmationMessage")}
+            </Text>
           </VStack>
-        )}
-        <HStack align={"start"} justify={"center"} gap="40px" flexWrap={"wrap"}>
-          {/* products summary */}
-          <VStack
-            gap={"24px"}
-            w={"528px"}
-            align={"stretch"}
-            textAlign={"start"}
-          >
-            <ProductSummary data={data} />
-            {/*  */}
-            <HStack
-              gap={"16px"}
-              px={"32px"}
-              py={"16px"}
+          {data.is_guest && (
+            <VStack
+              maxW={"528px"}
+              mx={"auto"}
+              mb={"32px"}
+              p={"20px"}
+              rounded={"12px"}
+              bg={"#FAFAFA"}
               borderStart={"4px solid {colors.primary}"}
-              rounded={"8px"}
-              bg="#FAFAFA"
-              align="start"
+              gap={"8px"}
+              align={"start"}
             >
-              <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
-                <Icon size={"xl"} color={"white"}>
-                  {data.type === "basra" ? (
-                    <FaStoreAlt />
-                  ) : (
-                    <MdOutlineLocalShipping />
-                  )}
-                </Icon>
-              </Center>
-              <Box>
-                <Text fontSize={"18px"} fontWeight={"bold"}>
-                  {data.type === "basra"
-                    ? t("branchPickup")
-                    : t("estimatedDeliveryDate")}
-                </Text>
-                {data.type === "basra" ? (
-                  <>
-                    <Text fontSize={"14px"} color={"gray-2"}>
-                      {data.branch?.name}
-                    </Text>
-                    <Text fontSize={"14px"} color={"gray-2"}>
-                      {data.branch?.address}
-                    </Text>
-                    <Text fontSize={"14px"} color={"gray-2"}>
-                      {data.branch?.phone}
-                    </Text>
-                  </>
-                ) : (
-                  <Text fontSize={"14px"} color={"gray-2"}>
-                    {data.governorate?.delivery_days || 3} {t("businessDays")}
-                  </Text>
-                )}
-              </Box>
-              <Badge
-                ms={"auto"}
-                bg="#FFB80033"
-                color={"primary"}
-                p={"7px 16px"}
-                rounded={"12px"}
-                fontSize={"12px"}
+              <Text fontWeight={"bold"}>
+                {t("orderReference")}: {data.reference}
+              </Text>
+              <Text fontSize={"14px"} color={"gray-2"}>
+                {t("createAccountToTrack")}
+              </Text>
+              <Link
+                href={`/?authDialog=on&phone=${encodeURIComponent(data.customer_phone ?? "")}`}
+                style={{
+                  color: "var(--chakra-colors-primary)",
+                  fontWeight: 700,
+                }}
               >
-                {data.type === "basra" ? t("readyForPickup") : data.status}
-              </Badge>
-            </HStack>
-            {/*  */}
-            <HStack
-              gap={"16px"}
-              px={"32px"}
-              py={"16px"}
-              borderStart={"4px solid {colors.primary}"}
-              rounded={"8px"}
-              bg="#FAFAFA"
-              align="start"
+                {t("createAccountCta")}
+              </Link>
+            </VStack>
+          )}
+          <HStack
+            align={"start"}
+            justify={"center"}
+            gap="40px"
+            flexWrap={"wrap"}
+          >
+            {/* products summary */}
+            <VStack
+              gap={"24px"}
+              w={"528px"}
+              align={"stretch"}
+              textAlign={"start"}
             >
-              <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
-                <Icon size={"xl"} color={"white"}>
-                  <RiBankLine />
-                </Icon>
-              </Center>
-              <Box>
-                <Text fontSize={"18px"} fontWeight={"bold"}>
-                  {t("paymentMethod")}
-                </Text>
-                <Text fontSize={"14px"} color={"gray-2"}>
-                  {data.payment_method === "installment"
-                    ? t("payInInstallments")
-                    : data.payment_method}
-                </Text>
-                {data.payment_method === "installment" && (
-                  <Text fontSize={"14px"} color={"gray-2"}>
-                    {t("dueToday")}: {data.down_payment?.toLocaleString()} ·{" "}
-                    {data.installment_months} × {data.installment_amount?.toLocaleString()} / {t("monthly")}
-                  </Text>
-                )}
-              </Box>
-            </HStack>
-            {/*  */}
-            {data.type === "delivery" && (
+              <ProductSummary data={data} />
+              {/*  */}
               <HStack
                 gap={"16px"}
                 px={"32px"}
@@ -196,30 +120,120 @@ export default async function page({ params }: props) {
               >
                 <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
                   <Icon size={"xl"} color={"white"}>
-                    <FiMapPin />
+                    {data.type === "basra" ? (
+                      <FaStoreAlt />
+                    ) : (
+                      <MdOutlineLocalShipping />
+                    )}
                   </Icon>
                 </Center>
                 <Box>
                   <Text fontSize={"18px"} fontWeight={"bold"}>
-                    {t("deliveryAddress")}
+                    {data.type === "basra"
+                      ? t("branchPickup")
+                      : t("estimatedDeliveryDate")}
+                  </Text>
+                  {data.type === "basra" ? (
+                    <>
+                      <Text fontSize={"14px"} color={"gray-2"}>
+                        {data.branch?.name}
+                      </Text>
+                      <Text fontSize={"14px"} color={"gray-2"}>
+                        {data.branch?.address}
+                      </Text>
+                      <Text fontSize={"14px"} color={"gray-2"}>
+                        {data.branch?.phone}
+                      </Text>
+                    </>
+                  ) : (
+                    <Text fontSize={"14px"} color={"gray-2"}>
+                      {data.governorate?.delivery_days || 3} {t("businessDays")}
+                    </Text>
+                  )}
+                </Box>
+                <Badge
+                  ms={"auto"}
+                  bg="#FFB80033"
+                  color={"primary"}
+                  p={"7px 16px"}
+                  rounded={"12px"}
+                  fontSize={"12px"}
+                >
+                  {data.type === "basra" ? t("readyForPickup") : data.status}
+                </Badge>
+              </HStack>
+              {/*  */}
+              <HStack
+                gap={"16px"}
+                px={"32px"}
+                py={"16px"}
+                borderStart={"4px solid {colors.primary}"}
+                rounded={"8px"}
+                bg="#FAFAFA"
+                align="start"
+              >
+                <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
+                  <Icon size={"xl"} color={"white"}>
+                    <RiBankLine />
+                  </Icon>
+                </Center>
+                <Box>
+                  <Text fontSize={"18px"} fontWeight={"bold"}>
+                    {t("paymentMethod")}
                   </Text>
                   <Text fontSize={"14px"} color={"gray-2"}>
-                    {data.shipping_address}
+                    {data.payment_method === "installment"
+                      ? t("payInInstallments")
+                      : data.payment_method}
                   </Text>
-                  <Text fontSize={"14px"} color={"gray-2"}>
-                    {data.customer_phone}
-                  </Text>
+                  {data.payment_method === "installment" && (
+                    <Text fontSize={"14px"} color={"gray-2"}>
+                      {t("dueToday")}: {data.down_payment?.toLocaleString()} ·{" "}
+                      {data.installment_months} ×{" "}
+                      {data.installment_amount?.toLocaleString()} /{" "}
+                      {t("monthly")}
+                    </Text>
+                  )}
                 </Box>
               </HStack>
-            )}
-          </VStack>
-          {/* order summary */}
-          <VStack gap={"32px"} maxW={"392px"}>
-            <OrderSummary data={data} />
-            <NeedHelpCard />
-          </VStack>
-        </HStack>
-      </Container>
+              {/*  */}
+              {data.type === "delivery" && (
+                <HStack
+                  gap={"16px"}
+                  px={"32px"}
+                  py={"16px"}
+                  borderStart={"4px solid {colors.primary}"}
+                  rounded={"8px"}
+                  bg="#FAFAFA"
+                  align="start"
+                >
+                  <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
+                    <Icon size={"xl"} color={"white"}>
+                      <FiMapPin />
+                    </Icon>
+                  </Center>
+                  <Box>
+                    <Text fontSize={"18px"} fontWeight={"bold"}>
+                      {t("deliveryAddress")}
+                    </Text>
+                    <Text fontSize={"14px"} color={"gray-2"}>
+                      {data.shipping_address}
+                    </Text>
+                    <Text fontSize={"14px"} color={"gray-2"}>
+                      {data.customer_phone}
+                    </Text>
+                  </Box>
+                </HStack>
+              )}
+            </VStack>
+            {/* order summary */}
+            <VStack gap={"32px"} maxW={"392px"}>
+              <OrderSummary data={data} />
+              <NeedHelpCard />
+            </VStack>
+          </HStack>
+        </Container>
+      </>
     );
   } catch {
     redirect(`/${locale}`);

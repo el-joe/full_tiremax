@@ -13,7 +13,12 @@ type Props = {
 
 const layout = ({ children }: Props) => {
   return (
-    <Container>
+    <Container
+      px={{ base: "0", lg: "30px", xl: "40px", "2xl": "60px" }}
+      py={{ base: "0", lg: "42px", xl: "80px" }}
+      roundedTop={{ base: "0", lg: "50px" }}
+      overflow={{ base: "visible", lg: "hidden" }}
+    >
       <Suspense fallback={<Text fontSize={"48px"}>...</Text>}>
         {children}
       </Suspense>

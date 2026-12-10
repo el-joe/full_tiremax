@@ -6,6 +6,7 @@ export default async function SettingsHeader() {
   const t = await getTranslations("profile");
   return (
     <HStack
+      hideBelow="lg"
       justify={"space-between"}
       p={{ base: "10px", md: "16px", lg: "24px" }}
       border={"1px solid #E5E7EB"}

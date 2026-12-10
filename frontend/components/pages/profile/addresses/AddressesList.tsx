@@ -2,6 +2,8 @@
 import RemoveAddressDialog from "@/components/dialogs/RemoveAddressDialog";
 import SetAsDefaultAddressDialog from "@/components/dialogs/SetDefaultAddressDialog";
 import { IAddress } from "@/types";
+import { EmptyState } from "@/components/mobile/pages/ui";
+import { LuMapPin } from "react-icons/lu";
 import {
   Badge,
   Box,
@@ -30,28 +32,36 @@ export default function AddressesList({ data }: Props) {
   const locale = useLocale();
   if (!data.length)
     return (
-      <Center>
-        <Text py="40px" fontSize={"28px"} fontWeight={"bold"}>
-          {t("noAddressYet")}
-        </Text>
-      </Center>
+      <>
+        <Box hideFrom="lg" maxW="720px" mx="auto" mt="16px">
+          <EmptyState icon={<LuMapPin />} title={t("noAddressYet")} />
+        </Box>
+        <Center hideBelow="lg">
+          <Text py="40px" fontSize={"28px"} fontWeight={"bold"}>
+            {t("noAddressYet")}
+          </Text>
+        </Center>
+      </>
     );
   return (
     <HStack
       justify={"space-between"}
-      mt={"24px"}
+      mt={{ base: "28px", lg: "24px" }}
       align={"stretch"}
       flexWrap={"wrap"}
-      gap={"16px"}
+      gap={{ base: "24px", md: "16px" }}
+      maxW={{ base: "720px", lg: "none" }}
+      mx={{ base: "auto", lg: "0" }}
     >
       {data.map((address) => (
         <VStack
           key={address.id}
           position={"relative"}
           w={{ base: "full", md: "calc((100% - 16px) / 2)" }}
-          maxW={"420px"}
+          maxW={{ base: "none", lg: "420px" }}
           rounded="16px"
-          p="24px"
+          p={{ base: "16px", lg: "24px" }}
+          bg={{ base: "white", lg: "transparent" }}
           border={"1px solid"}
           borderColor={address.is_default ? "primary" : "#E5E7EB"}
           align={"stretch"}
@@ -88,8 +98,8 @@ export default function AddressesList({ data }: Props) {
                   variant={"ghost"}
                   color={"black"}
                   size={{ base: "xs", lg: "sm", xl: "md" }}
-                  minW={"auto"}
-                  h="auto"
+                  minW={{ base: "44px", lg: "auto" }}
+                  h={{ base: "44px", lg: "auto" }}
                   ms={"auto"}
                 >
                   <RiDeleteBin6Line className="w-3! lg:w-4! xl:w-8!" />

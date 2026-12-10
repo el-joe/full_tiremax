@@ -1,5 +1,7 @@
 "use client";
 import Container from "@/components/ui/Container";
+import { MobileStepper } from "@/components/mobile/pages/MobileReservationSteps";
+import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import { useReservationContext } from "@/providers/ReservationProvider";
 import {
   Box,
@@ -19,8 +21,11 @@ export default function Page() {
   const locale = useLocale();
   const dir = locale === "ar" ? "rlt" : "ltr";
   return (
-    <Container>
+    <>
+    <MTitle rtl={locale === "ar"} title={t("bookServiceAppointment")} />
+    <Container {...sheet}>
       <Heading
+        hideBelow="lg"
         textAlign={"center"}
         fontSize={{ base: "24px", md: "36px" }}
         fontWeight={"extrabold"}
@@ -28,6 +33,7 @@ export default function Page() {
         {t("bookServiceAppointment")}
       </Heading>
       <Text
+        hideBelow="lg"
         textAlign={"center"}
         mt={{ base: "8px", md: "16px" }}
         mb={{ base: "12px", md: "48px" }}
@@ -37,7 +43,8 @@ export default function Page() {
         {t("bookServiceAppointmentDescription")}
       </Text>
       <Steps.RootProvider value={useSteps} dir={dir}>
-        <Steps.List dir={dir} w={{ base: "100%", lg: "740px" }} mx={"auto"}>
+        <MobileStepper />
+        <Steps.List dir={dir} w={{ base: "100%", lg: "740px" }} mx={"auto"} hideBelow="lg">
           {steps.map((step, index) => (
             <Steps.Item key={step.id} index={index} dir={dir}>
               <Steps.Status
@@ -76,7 +83,7 @@ export default function Page() {
             key={index}
             index={index}
             dir={dir}
-            pt={{ base: "0", md: "47px" }}
+            pt={{ base: "0", lg: "47px" }}
           >
             {step.content}
           </Steps.Content>
@@ -84,6 +91,7 @@ export default function Page() {
         <Steps.CompletedContent>{t("allStepsComplete")}</Steps.CompletedContent>
       </Steps.RootProvider>
     </Container>
+    </>
   );
 }
 const StepIndicator = ({

@@ -38,6 +38,7 @@ export default async function page({ params }: props) {
     );
     return (
       <>
+        <Box hideBelow="lg">
         <Link href={"/profile/reservation"}>
           <Icon size={"2xl"} strokeWidth={"1px"}>
             {locale === "ar" ? <BsArrowRight /> : <BiArrowBack />}
@@ -57,21 +58,22 @@ export default async function page({ params }: props) {
             {t("reservationDetailsDescription")}
           </Text>
         </VStack>
-        <HStack align={"start"} justify={"center"} gap="40px" flexWrap={"wrap"}>
+        </Box>
+        <HStack align={"start"} justify={"center"} gap={{ base: "12px", lg: "40px" }} flexWrap={"wrap"} maxW={{ base: "720px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
           {/* reservation details */}
           <VStack
-            gap={"24px"}
-            w={"528px"}
+            gap={{ base: "12px", lg: "24px" }}
+            w={{ base: "full", lg: "528px" }}
             align={"stretch"}
             textAlign={"start"}
           >
             <HStack
               gap={"16px"}
-              px={"32px"}
+              px={{ base: "16px", lg: "32px" }}
               py={"16px"}
               borderStart={"4px solid {colors.primary}"}
               rounded={"8px"}
-              bg="#FAFAFA"
+              bg={{ base: "white", lg: "#FAFAFA" }}
               align="start"
             >
               <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
@@ -91,11 +93,11 @@ export default async function page({ params }: props) {
             {/*  */}
             <HStack
               gap={"16px"}
-              px={"32px"}
+              px={{ base: "16px", lg: "32px" }}
               py={"16px"}
               borderStart={"4px solid {colors.primary}"}
               rounded={"8px"}
-              bg="#FAFAFA"
+              bg={{ base: "white", lg: "#FAFAFA" }}
               align="start"
             >
               <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
@@ -134,11 +136,11 @@ export default async function page({ params }: props) {
             {/*  */}
             <HStack
               gap={"16px"}
-              px={"32px"}
+              px={{ base: "16px", lg: "32px" }}
               py={"16px"}
               borderStart={"4px solid {colors.primary}"}
               rounded={"8px"}
-              bg="#FAFAFA"
+              bg={{ base: "white", lg: "#FAFAFA" }}
               align="start"
             >
               <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
@@ -167,11 +169,11 @@ export default async function page({ params }: props) {
             {data.customer_notes && (
               <HStack
                 gap={"16px"}
-                px={"32px"}
+                px={{ base: "16px", lg: "32px" }}
                 py={"16px"}
                 borderStart={"4px solid {colors.primary}"}
                 rounded={"8px"}
-                bg="#FAFAFA"
+                bg={{ base: "white", lg: "#FAFAFA" }}
                 align="start"
               >
                 <Center minW="48px" h={"48px"} bg="primary" rounded={"8px"}>
@@ -191,7 +193,7 @@ export default async function page({ params }: props) {
             )}
           </VStack>
           {/* reservation summary */}
-          <VStack gap={"32px"} maxW={"392px"}>
+          <VStack gap={{ base: "12px", lg: "32px" }} maxW={{ base: "none", lg: "392px" }} w={{ base: "full", lg: "auto" }}>
             <ReservationSummary data={data} />
             {(data.status === "pending" || data.status === "confirmed") && (
               <CancelReservationButton reservationId={data.id} />
