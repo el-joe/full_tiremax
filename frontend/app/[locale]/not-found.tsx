@@ -18,7 +18,7 @@ export default async function NotFound() {
         <Button asChild rounded="14px" minH="44px">
           <Link href="/"><LuHouse /> {t("home")}</Link>
         </Button>
-        <Button asChild variant="outline" rounded="14px" minH="44px">
+        <Button asChild variant="outline" rounded="14px" minH="44px" color="black" borderColor="primary" bg="white" _hover={{ bg: "primary" }}>
           <Link href="/store"><LuStore /> {t("store")}</Link>
         </Button>
       </HStack>

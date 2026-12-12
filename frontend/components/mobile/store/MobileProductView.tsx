@@ -412,13 +412,15 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
             _disabled={{ bg: "#E4E4E7", color: "#A1A1AA", cursor: "not-allowed" }}
           >
             <LuShoppingCart size={20} />
-            {product.in_stock ? tm("addToCart") : tc("outOfStock")}
-            {/* audit M-02: the price stays visible while the bar covers the page */}
-            {product.in_stock && (
-              <Text as="span" fontSize="13px" fontWeight="700" opacity={0.85} data-testid="m-product-bar-price">
-                · {fmt(product.effective_price * qty)} <CurrencySymbol fontSize="11px" />
-              </Text>
-            )}
+            <Box as="span" display="flex" flexDirection="column" alignItems="start" lineHeight="1.15" whiteSpace="nowrap">
+              {product.in_stock ? tm("addToCart") : tc("outOfStock")}
+              {/* audit M-02: the price stays visible while the bar covers the page */}
+              {product.in_stock && (
+                <Text as="span" fontSize="12px" fontWeight="700" opacity={0.8} data-testid="m-product-bar-price">
+                  {fmt(product.effective_price * qty)} <CurrencySymbol fontSize="10px" />
+                </Text>
+              )}
+            </Box>
           </Box>
           {/* WhatsApp lives in the bar on this page instead of a floating bubble over the content */}
           {settings?.whatsapp_button_enabled && settings.whatsapp_url && (

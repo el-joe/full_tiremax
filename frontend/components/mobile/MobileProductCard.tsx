@@ -1,8 +1,9 @@
 "use client";
 import { IProduct } from "@/types";
-import { Box, HStack, Image, Text } from "@chakra-ui/react";
+import { Box, HStack, Text } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import NextImage from "next/image";
 import { useCartContext } from "@/providers/CartProvider";
 import { useFavContext } from "@/providers/FavProvider";
 import CurrencySymbol from "../ui/CurrencySymbol";
@@ -45,16 +46,16 @@ const MobileProductCard = ({ product, ...rest }: { product: IProduct } & React.C
       {...rest}
     >
       <Box position="relative" bg="white" aspectRatio={1 / 0.92}>
-        <Link href={href} aria-label={product?.name} style={{ display: "block", position: "absolute", inset: 0 }}>
-          <Image
-            src={product?.primary_image || product?.images?.[0]?.url || (isTire ? "/images/tire-placeholder.jpg" : "/images/product-image.jpg")}
-            alt={product?.name}
-            w="full"
-            h="full"
-            objectFit="contain"
-            p="8%"
-            loading="lazy"
-          />
+        <Link href={href} prefetch={false} aria-label={product?.name} style={{ display: "block", position: "absolute", inset: 0 }}>
+          <Box position="absolute" inset="8%">
+            <NextImage
+              src={product?.primary_image || product?.images?.[0]?.url || (isTire ? "/images/tire-placeholder.jpg" : "/images/product-image.jpg")}
+              alt={product?.name ?? ""}
+              fill
+              sizes="(min-width: 768px) 30vw, 46vw"
+              style={{ objectFit: "contain" }}
+            />
+          </Box>
         </Link>
         {/* top row follows the reading direction: brand tab in the start corner (right in AR, left in EN), favourite at the end */}
         <Box position="absolute" top="0" insetX="0" display="flex" justifyContent="space-between" alignItems="start" pointerEvents="none">
@@ -105,7 +106,7 @@ const MobileProductCard = ({ product, ...rest }: { product: IProduct } & React.C
         )}
       </Box>
       <Box px="12px" pt="10px" pb="12px" display="flex" flexDirection="column" gap="6px" flex="1">
-        <Link href={href}>
+        <Link href={href} prefetch={false}>
           <Text fontSize="13px" fontWeight="700" lineHeight="1.35" lineClamp={2} minH="35px" dir="auto" textAlign="start" title={product?.name}>
             {product?.name}
           </Text>

@@ -4,6 +4,16 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1",'tiremaxiq.com','api.tiremaxiq.com'],
   poweredByHeader: false, // audit H-05: don't advertise the stack
+  // audit H-03: product photos are uploaded at 2000px+; serve resized WebP/AVIF through next/image
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75],
+    remotePatterns: [
+      { protocol: "https", hostname: "api.tiremaxiq.com", pathname: "/storage/**" },
+      { protocol: "http", hostname: "localhost", port: "8000", pathname: "/storage/**" },
+    ],
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development", // local API only in dev
+  },
   async headers() {
     return [
       {
