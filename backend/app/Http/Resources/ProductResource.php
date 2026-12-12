@@ -23,7 +23,8 @@ class ProductResource extends JsonResource
             'type' => $this->type,
             'name' => $this->displayName(),
             'short_description' => $this->short_description,
-            'description' => $this->description,
+            // audit H-03: home cards never show the long description; it doubled the home HTML
+            'description' => $this->when(!$request->is('api/v1/home'), $this->description),
             'pattern_name' => $this->pattern_name,
             'usage_notes' => $this->usage_notes,
             'price' => (float) $this->price,
