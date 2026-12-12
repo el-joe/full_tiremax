@@ -46,7 +46,7 @@
         "footerServiceBookingDescription": "Book your appointment with ease and choose the time that suits you best—no waiting required.",
         "bookYourAppointmentNow": "Book Your Appointment Now",
         "privacyPolicy": "Privacy policy",
-        "allRightsReserved": "© 2024 TiraMax Iraq. All rights reserved",
+        "allRightsReserved": "© 2026 TireMax Iraq. All rights reserved",
         "termsAndConditions": "Terms and conditions",
         "trackOrder": "Track your order"
     },
@@ -822,9 +822,7 @@
         "title": "About us",
         "tagline": "TireMax — your trusted partner for tires, batteries and fitting services in Iraq",
         "storyTitle": "Our story",
-        "statYears": "Years of experience",
         "statBrands": "Brands",
-        "statCustomers": "Happy customers",
         "statGovernorates": "Governorates served",
         "visionTitle": "Our vision",
         "visionText": "To be the first destination for vehicle care in Iraq.",
@@ -834,7 +832,8 @@
         "expertsText": "Trained technicians and modern American equipment for precise fitting.",
         "ctaTitle": "Ready to equip your car?",
         "shop": "Shop tires",
-        "book": "Book an appointment"
+        "book": "Book an appointment",
+        "statProducts": "Products available"
     },
     "passwordToggle": "Toggle password visibility",
     "errorPage": {
