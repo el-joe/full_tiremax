@@ -130,6 +130,7 @@
                                     type="{{ $secret ? 'password' : 'text' }}" autocomplete="{{ $secret ? 'new-password' : 'off' }}"
                                     data-lpignore="true" data-1p-ignore data-bwignore
                                     class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
+                                @error("form.{$setting->id}.value") <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                             @endif
                         </div>
 

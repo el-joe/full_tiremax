@@ -46,14 +46,14 @@
         "footerServiceBookingDescription": "Book your appointment with ease and choose the time that suits you best—no waiting required.",
         "bookYourAppointmentNow": "Book Your Appointment Now",
         "privacyPolicy": "Privacy policy",
-        "allRightsReserved": "© 2024 TiraMax Iraq. All rights reserved",
+        "allRightsReserved": "© 2026 TireMax Iraq. All rights reserved",
         "termsAndConditions": "Terms and conditions",
         "trackOrder": "Track your order"
     },
     "home": {
         "controlStartsWith": "Control starts with",
         "theRightTire": "The right tire",
-        "shop,book,andInstall—allInOnePlace,PoweredByTheLatestGlobalTireServiceTechnologies": "Shop, book, andInstall—allInOnePlace, Powered by the latest global tire service technologies",
+        "shop,book,andInstall—allInOnePlace,PoweredByTheLatestGlobalTireServiceTechnologies": "Shop, book and install — all in one place, powered by the latest global tire service technologies",
         "watchVideo": "Watch Video",
         "chooseYourTireNow": "Choose Your Tire Now",
         "searchByVehicle": "Search by Vehicle",
@@ -97,15 +97,6 @@
         "quickTurnaround": "Quick Turnaround",
         "fastServiceDescription": "Our experienced technicians and state-of-the-art equipment guarantee tire installation within minutes.",
         "whatOurCustomersSay": "What Our Customers Say",
-        "testimonialName1": "Ahmad Mohamed",
-        "testimonialCity1": "Baghdad",
-        "testimonial1": "The best tire service in Baghdad. Punctual appointments, highly competitive prices, and the laser wheel balancing made a noticeable difference in my driving experience.",
-        "testimonialName2": "Ahmad Mohamed",
-        "testimonialCity2": "Baghdad",
-        "testimonial2": "The warranty is truly genuine. I had a minor issue with one of the tires, and it was replaced immediately with no hassle at all. I highly recommend them.",
-        "testimonialName3": "Ahmad Mohamed",
-        "testimonialCity3": "Baghdad",
-        "testimonial3": "A very smooth purchase experience on the website. I booked an appointment and went to the branch, and my tires were installed in less than 15 minutes. Thank you, TireMax.",
         "contactUs": "Contact Us",
         "contactUsDescription": "Do you have a question or want to book a service? Our expert team is always here to help you and ensure your vehicle performs at its best.",
         "customerServiceNumber": "Customer Service Number",
@@ -117,7 +108,7 @@
         "fullName": "Full name",
         "enterYourFullName": "Enter your full name",
         "phoneNumber": "Phone number",
-        "phoneNumberPlaceholder": "+98560054",
+        "phoneNumberPlaceholder": "07XX XXX XXXX",
         "inquirySubject": "Inquiry Subject",
         "inquiryAboutPrices": "Inquiry about prices",
         "message": "Message",
@@ -136,7 +127,8 @@
         "aspectRatio": "Aspect Ratio",
         "selectAspectRatio": "Select Aspect Ratio",
         "rimDiameter": "Rim Diameter",
-        "selectRimDiameter": "Select Rim Diameter"
+        "selectRimDiameter": "Select Rim Diameter",
+        "routineMaintenanceDescription": "Regular tire and battery checks, alignment and balancing at our branches to keep your car safe for longer."
     },
     "store": {
         "store": "Product Catalog",
@@ -217,7 +209,9 @@
         "reviewSubmittedPendingApproval": "Review submitted and pending approval",
         "ratingIsRequired": "Please select a rating",
         "commentMustBeAtLeast10Characters": "Comment must be at least 10 characters",
-        "commentMustBeLessThan1000Characters": "Comment must be less than 1000 characters"
+        "commentMustBeLessThan1000Characters": "Comment must be less than 1000 characters",
+        "readMore": "Read more",
+        "readLess": "Show less"
     },
     "cartAndPayment": {
         "shoppingCart": "Shopping cart",
@@ -248,7 +242,7 @@
         "fullName": "Full name",
         "enterYourFullName": "Enter your full name",
         "phoneNumber": "Phone number",
-        "phoneNumberPlaceholder": "+98560054",
+        "phoneNumberPlaceholder": "07XX XXX XXXX",
         "governorate": "Governorate",
         "selectGovernorate": "Select governorate",
         "city": "City",
@@ -491,7 +485,9 @@
         "logoutConfirm": "Log out",
         "logoutCancel": "Cancel",
         "linkedItems": "{orders} previous orders and {bookings} bookings were linked to your account",
-        "profileUpdated": "Profile updated successfully"
+        "profileUpdated": "Profile updated successfully",
+        "forgotPassword": "Forgot password?",
+        "forgotPasswordMessage": "Hello, I forgot my TireMax account password and need help resetting it."
     },
     "cart": {
         "cart": "Cart",
@@ -564,7 +560,7 @@
         "selectCityIsRequired": "City selection is required",
         "createAddress": "Add Address",
         "enterYourFullName": "Enter your full name",
-        "phoneNumberPlaceholder": "+98560054",
+        "phoneNumberPlaceholder": "07XX XXX XXXX",
         "accountSettings": "Account Settings",
         "accountSettingsDescription": "Manage your personal information and security settings",
         "email": "Email Address",
@@ -817,7 +813,8 @@
         "addFav": "Add to favorites",
         "outOfStock": "Out of stock",
         "addToCartLong": "Add to cart",
-        "monthlyInstallments": "{n} monthly installments"
+        "monthlyInstallments": "{n} monthly installments",
+        "offerBanner": "Special offer on this product"
     },
     "aboutPage": {
         "metaTitle": "About us",
@@ -825,9 +822,7 @@
         "title": "About us",
         "tagline": "TireMax — your trusted partner for tires, batteries and fitting services in Iraq",
         "storyTitle": "Our story",
-        "statYears": "Years of experience",
         "statBrands": "Brands",
-        "statCustomers": "Happy customers",
         "statGovernorates": "Governorates served",
         "visionTitle": "Our vision",
         "visionText": "To be the first destination for vehicle care in Iraq.",
@@ -837,7 +832,8 @@
         "expertsText": "Trained technicians and modern American equipment for precise fitting.",
         "ctaTitle": "Ready to equip your car?",
         "shop": "Shop tires",
-        "book": "Book an appointment"
+        "book": "Book an appointment",
+        "statProducts": "Products available"
     },
     "passwordToggle": "Toggle password visibility",
     "errorPage": {
@@ -999,5 +995,102 @@
             "paid": "Paid",
             "no_show": "No show"
         }
+    },
+    "seo": {
+        "home": {
+            "title": "TireMax Iraq | Genuine Tires & Batteries with Fitting",
+            "description": "TireMax Iraq: shop genuine tires and batteries from Bridgestone, Michelin, Nexen and more, with fitting, delivery to every governorate and a real warranty."
+        },
+        "store": {
+            "title": "Tires & Batteries Store",
+            "description": "Browse genuine tires and batteries by size or vehicle, with clear prices and live stock at TireMax Iraq."
+        },
+        "offers": {
+            "title": "Offers & Discounts",
+            "description": "The latest tire and battery deals at TireMax Iraq."
+        },
+        "services": {
+            "title": "Fitting & Maintenance Services",
+            "description": "Tire fitting, balancing, alignment and battery checks at TireMax branches. Book online."
+        },
+        "reservation": {
+            "title": "Book a Service",
+            "description": "Book a fitting or maintenance slot at a TireMax branch in four simple steps."
+        },
+        "contact": {
+            "title": "Contact Us",
+            "description": "Reach TireMax Iraq by phone, WhatsApp or email, or visit our Basra branch."
+        },
+        "about": {
+            "title": "About Us",
+            "description": "Learn about TireMax, tire and battery trading in Iraq."
+        },
+        "cart": {
+            "title": "Shopping Cart",
+            "description": "Review your cart before checkout."
+        },
+        "checkout": {
+            "title": "Checkout",
+            "description": "Complete your TireMax Iraq order."
+        },
+        "compare": {
+            "title": "Compare Tires",
+            "description": "Compare tires side by side: size, origin, warranty and price."
+        },
+        "articles": {
+            "title": "Articles & Tips",
+            "description": "Guides for choosing the right tire and battery for your car."
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Your TireMax account notifications."
+        },
+        "terms": {
+            "title": "Terms & Conditions",
+            "description": "Terms and conditions for purchases and services at TireMax Iraq."
+        },
+        "privacy": {
+            "title": "Privacy Policy",
+            "description": "How TireMax Iraq protects your personal data."
+        },
+        "profile": {
+            "title": "My Account",
+            "description": "Manage your orders, bookings and addresses."
+        },
+        "favorites": {
+            "title": "Favorites",
+            "description": "Products you saved to favorites."
+        },
+        "trackOrder": {
+            "title": "Track Order",
+            "description": "Track your order or booking with its reference and phone number."
+        }
+    },
+    "notFoundPage": {
+        "title": "Page not found",
+        "text": "The page may have moved or the link is wrong. Go back home or browse the store.",
+        "home": "Home",
+        "store": "Browse the store"
+    },
+    "labels": {
+        "comfort": "Comfort",
+        "sport": "Sport",
+        "off-road": "Off-road",
+        "all-season": "All-season",
+        "summer": "Summer",
+        "winter": "Winter",
+        "all-terrain": "All-terrain",
+        "highway": "Highway",
+        "best_seller": "Best seller",
+        "new": "New",
+        "best_choice": "Best choice",
+        "special_offer": "Special offer",
+        "cod": "Cash on delivery",
+        "bank_transfer": "Bank transfer",
+        "paymob": "Visa / Mastercard",
+        "installment": "Installments"
+    },
+    "common": {
+        "clear": "Clear selection"
     }
 }

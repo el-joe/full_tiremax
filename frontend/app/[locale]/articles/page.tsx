@@ -1,12 +1,12 @@
+import { pageMeta } from "@/helpers/seo";
 import { Article, ArticleCard } from "@/components/pages/home/ArticlesSection";
 import Container from "@/components/ui/Container";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, Text } from "@chakra-ui/react";
-import { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MTitle, sheet } from "@/components/mobile/pages/ui";
 
-export const metadata: Metadata = { title: "articles" };
+export const generateMetadata = () => pageMeta("articles", "/articles");
 
 export default async function ArticlesPage() {
   const t = await getTranslations("newHome");

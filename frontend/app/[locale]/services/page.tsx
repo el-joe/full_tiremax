@@ -1,3 +1,4 @@
+import { pageMeta } from "@/helpers/seo";
 import FeaturesSection from "@/components/pages/services/FeaturesSection";
 import ReservationBanner from "@/components/pages/services/ReservationBanner";
 import ServicesList from "@/components/pages/services/ServicesList";
@@ -7,14 +8,11 @@ import Container from "@/components/ui/Container";
 import { IService } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, Text, VStack } from "@chakra-ui/react";
-import { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import MobileServices from "@/components/mobile/pages/MobileServices";
 import { MTitle, sheet } from "@/components/mobile/pages/ui";
 
-export const metadata: Metadata = {
-  title: "services",
-};
+export const generateMetadata = () => pageMeta("services", "/services");
 
 export default async function page() {
   const t = await getTranslations("services");

@@ -8,6 +8,7 @@ import {
   Spinner,
 } from "@chakra-ui/react";
 import React, { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 import { groupBy } from "es-toolkit";
 
@@ -45,6 +46,7 @@ function DropSelectList<T extends FieldValues>({
   grouped,
   ...rest
 }: IProps<T>) {
+  const tClear = useTranslations("common");
   // const collection = createListCollection({ items: list })
   const collection = useMemo(() => {
     return createListCollection({
@@ -83,7 +85,7 @@ function DropSelectList<T extends FieldValues>({
                   {isLoading && (
                     <Spinner size="xs" borderWidth="1.5px" color="fg.muted" />
                   )}
-                  <Select.ClearTrigger cursor={"pointer"} />
+                  <Select.ClearTrigger cursor={"pointer"} aria-label={tClear("clear")} />
                   <Select.Indicator />
                 </Select.IndicatorGroup>
               </Select.Control>
@@ -131,7 +133,7 @@ function DropSelectList<T extends FieldValues>({
               {isLoading && (
                 <Spinner size="xs" borderWidth="1.5px" color="fg.muted" />
               )}
-              <Select.ClearTrigger cursor={"pointer"} />
+              <Select.ClearTrigger cursor={"pointer"} aria-label={tClear("clear")} />
               <Select.Indicator />
             </Select.IndicatorGroup>
           </Select.Control>

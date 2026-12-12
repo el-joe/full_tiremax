@@ -7,7 +7,7 @@ const Logo = () => {
     <Link href={"/"}>
       <Image
         src={"/images/logo.svg"}
-        alt=""
+        alt="TireMax — تاير ماكس"
         w={{ base: "44px", md: "64px", xl: "94px", "2xl": "121px" }}
       />
     </Link>

@@ -1,4 +1,5 @@
 "use client";
+import { label } from "@/helpers/label";
 import { Box, Drawer, Heading, HStack, Portal, VStack } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
@@ -51,6 +52,7 @@ const MobileFiltersSheet = ({ open, onOpenChange }: { open: boolean; onOpenChang
   const tm = useTranslations("mobile");
   const ts = useTranslations("store");
   const tn = useTranslations("newHome");
+  const tl = useTranslations("labels");
   const rtl = useLocale() === "ar";
   const sp = useSearchParams();
   const { filters, setFilter, applyFilter, removeAllFilters } = useProductFilterContext();
@@ -178,7 +180,7 @@ const MobileFiltersSheet = ({ open, onOpenChange }: { open: boolean; onOpenChang
                     <HStack flexWrap="wrap" gap="8px">
                       {origins.map((o) => (
                         <Chip key={o} active={val("origin") === o} onClick={() => toggle("origin", o)}>
-                          {o}
+                          {label(tl, o)}
                         </Chip>
                       ))}
                     </HStack>

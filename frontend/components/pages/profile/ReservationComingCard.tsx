@@ -135,7 +135,7 @@ export default function ReservationComingCard() {
                   <FaRegClock />
                 </Icon>
                 {new Date(upcomingReservation?.scheduled_at)
-                  .toLocaleTimeString()
+                  .toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
                   .split(":")
                   .slice(0, 2)
                   .join(":")}{" "}

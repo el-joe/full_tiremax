@@ -112,7 +112,7 @@ export const MobileChooseService = () => {
                 <Text fontSize="15px" fontWeight="800" color="#18181B">{s.name}</Text>
                 <HStack gap="10px" fontSize="12px" color="#71717A" mt="2px">
                   <HStack gap="4px"><LuClock size={13} />{s.duration_minutes} {t("minute")}</HStack>
-                  <Text fontWeight="800" color="#18181B">{s.price < 1 ? t("free") : <>{s.price.toLocaleString()} <CurrencySymbol /></>}</Text>
+                  <Text fontWeight="800" color="#18181B">{s.price < 1 ? t("free") : <>{s.price.toLocaleString("en-US")} <CurrencySymbol /></>}</Text>
                 </HStack>
               </Box>
             </Choice>
@@ -182,7 +182,7 @@ export const MobileChooseAppointment = () => {
     <Box hideFrom="lg" maxW="720px" mx="auto">
       <StepHead title={t("chooseDateAndTime")} sub={<>{t("selectedBranch")}: <b>{reservationData.branch?.name}</b></>} />
       <Box {...card} p="14px" mb="12px">
-        <Text fontSize="14px" fontWeight="800" mb="10px">{t("chooseDate")}</Text>
+        <Text fontWeight="800" fontSize="14px" mb="10px">{t("chooseDate")}</Text>
         <HStack gap="8px" overflowX="auto" mx="-14px" px="14px" pb="2px" css={hideScrollbar} data-scroll-x role="radiogroup" aria-label={t("chooseDate")}>
           {days.map((d) => {
             const on = reservationData.date === d.value;
@@ -218,7 +218,7 @@ export const MobileChooseAppointment = () => {
         <Text fontSize="12px" color="#71717A" mt="10px">{t("bookUpTo30DaysAhead")}</Text>
       </Box>
       <Box {...card} p="14px">
-        <Text fontSize="14px" fontWeight="800" mb="10px">{t("chooseTime")}</Text>
+        <Text fontWeight="800" fontSize="14px" mb="10px">{t("chooseTime")}</Text>
         {!reservationData.date ? (
           <Text fontSize="13px" color="#71717A" py="12px" textAlign="center">{t("chooseDateFirst")}</Text>
         ) : isAvailableTimeSlotsLoading ? (

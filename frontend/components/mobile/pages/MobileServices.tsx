@@ -35,7 +35,7 @@ export default async function MobileServices({ services }: { services: IService[
                   {s.duration_minutes} {tr("minute")}
                 </HStack>
                 <Box bg="#FFF6DB" rounded="8px" px="8px" h="26px" lineHeight="26px" fontSize="12px" fontWeight="800" color="#18181B">
-                  {s.price < 1 ? tr("free") : <>{s.price.toLocaleString()} <CurrencySymbol /></>}
+                  {s.price < 1 ? tr("free") : <>{s.price.toLocaleString("en-US")} <CurrencySymbol /></>}
                 </Box>
               </HStack>
               <Link href={`/services/reservation?service_id=${s.id}`}>
@@ -60,7 +60,7 @@ export default async function MobileServices({ services }: { services: IService[
               {i < steps.length - 1 && <Box w="2px" flex="1" minH="16px" bg="#E7E7EA" />}
             </VStack>
             <Box pb={i < steps.length - 1 ? "16px" : 0} pt="2px">
-              <Text fontSize="14px" fontWeight="800" color="#18181B">{title}</Text>
+              <Text fontWeight="800" fontSize="14px" color="#18181B">{title}</Text>
               <Text fontSize="13px" color="#71717A">{desc}</Text>
             </Box>
           </HStack>

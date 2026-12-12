@@ -1,11 +1,9 @@
+import { pageMeta } from "@/helpers/seo";
 import { Text } from "@chakra-ui/react";
-import { Metadata } from "next";
 
 import React, { Suspense } from "react";
 
-export const metadata: Metadata = {
-  title: "offers",
-};
+export const generateMetadata = () => pageMeta("offers", "/offers");
 
 type props = {
   allOffersList: React.ReactNode;

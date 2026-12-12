@@ -1,10 +1,12 @@
 "use client";
+import { label } from "@/helpers/label";
 import { Accordion, Box, Grid, HStack, Image, Text, VStack } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper/types";
 import toast from "react-hot-toast";
+import { FaWhatsapp } from "react-icons/fa";
 import {
   LuCircleCheck,
   LuHeart,
@@ -26,6 +28,7 @@ import { useSettings } from "@/providers/SettingsProvider";
 import { useCompare } from "@/hooks/useCompare";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import MobileProductCard from "@/components/mobile/MobileProductCard";
+import ProductDescription from "@/components/shared/ProductDescription";
 import ProductReviews from "@/components/pages/productView/ProductReviews";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -49,6 +52,7 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
   const tc = useTranslations("productCard");
   const th = useTranslations("header");
   const tcmp = useTranslations("compare");
+  const tl = useTranslations("labels");
   const settings = useSettings();
   const { addItem, buyNow, isAdding, isUpdating } = useCartContext();
   const { isFavorite, toggleFavorite } = useFavContext();
@@ -75,15 +79,15 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
   const specs: [string, string | number | undefined][] = isTire
     ? [
         [tv("size"), product.tire_spec?.size_string],
-        [tv("countryOfOrigin"), product.brand?.country],
+        [tv("countryOfOrigin"), label(tl, product.brand?.country)],
         [tv("manufactureYear"), product.manufacture_year],
-        [tv("usageType"), product.tire_spec?.usage_type],
+        [tv("usageType"), label(tl, product.tire_spec?.usage_type)],
         [tv("treadPattern"), product.pattern_name],
         [tv("loadAndSpeed"), product.tire_spec?.load_index ? `${product.tire_spec.load_index}${product.tire_spec.speed_rating ?? ""}` : undefined],
       ]
     : [
         [tv("cca"), product.battery_spec?.cca],
-        [tv("countryOfOrigin"), product.brand?.country],
+        [tv("countryOfOrigin"), label(tl, product.brand?.country)],
         [tv("sizeCode"), product.battery_spec?.size_code],
         [tv("manufactureYear"), product.manufacture_year],
         [tv("batteryType"), product.battery_spec?.battery_type],
@@ -177,7 +181,7 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
 
         {/* info */}
         <VStack align="stretch" gap="12px" bg="white" px="16px" pt="8px" pb="20px">
-          <HStack gap="8px" flexWrap="wrap">
+          <HStack flexWrap="wrap" gap="8px">
             <HStack
               gap="4px"
               px="10px"
@@ -301,9 +305,7 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
                   value: "description",
                   title: t("description"),
                   body: (
-                    <Text fontSize="13px" lineHeight="1.8" color="#3F3F46" whiteSpace="pre-line">
-                      {product.description || product.short_description}
-                    </Text>
+                    <ProductDescription text={product.description || product.short_description} fontSize="13px" />
                   ),
                 },
                 {
@@ -410,8 +412,24 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
             _disabled={{ bg: "#E4E4E7", color: "#A1A1AA", cursor: "not-allowed" }}
           >
             <LuShoppingCart size={20} />
-            {product.in_stock ? tm("addToCart") : tc("outOfStock")}
+            <Box as="span" display="flex" flexDirection="column" alignItems="start" lineHeight="1.15" whiteSpace="nowrap">
+              {product.in_stock ? tm("addToCart") : tc("outOfStock")}
+              {/* audit M-02: the price stays visible while the bar covers the page */}
+              {product.in_stock && (
+                <Text as="span" fontSize="12px" fontWeight="700" opacity={0.8} data-testid="m-product-bar-price">
+                  {fmt(product.effective_price * qty)} <CurrencySymbol fontSize="10px" />
+                </Text>
+              )}
+            </Box>
           </Box>
+          {/* WhatsApp lives in the bar on this page instead of a floating bubble over the content */}
+          {settings?.whatsapp_button_enabled && settings.whatsapp_url && (
+            <Box asChild flexShrink={0} w="52px" h="52px" rounded="14px" bg="#25D366" color="white" display="flex" alignItems="center" justifyContent="center">
+              <a href={settings.whatsapp_url} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-testid="m-product-bar-whatsapp">
+                <FaWhatsapp size={26} />
+              </a>
+            </Box>
+          )}
         </HStack>
       </Box>
     </Box>

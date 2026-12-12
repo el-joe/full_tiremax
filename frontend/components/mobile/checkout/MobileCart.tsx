@@ -79,7 +79,7 @@ export default function MobileCart() {
               <Box flex="1" minW="0">
                 <Text fontSize="12px" color="#71717A">{tm("total")}</Text>
                 <Text fontSize="18px" fontWeight="800" lineHeight="1.2" whiteSpace="nowrap">
-                  {total.toLocaleString()} <CurrencySymbol fontSize="13px" />
+                  {total.toLocaleString("en-US")} <CurrencySymbol fontSize="13px" />
                 </Text>
               </Box>
               <Link href="/checkout" style={{ flex: 1.3 }}>
@@ -112,7 +112,7 @@ const CartItem = ({ data }: { data: ICartItem }) => {
       <VStack flex="1" minW="0" align="stretch" gap="6px">
         <HStack align="start" gap="4px">
           <Link href={`/store/${p.id}`} style={{ flex: 1, minWidth: 0 }}>
-            <Text fontSize="14px" fontWeight="800" lineClamp={2} color="#18181B">{p.name}</Text>
+            <Text fontWeight="800" fontSize="14px" lineClamp={2} color="#18181B">{p.name}</Text>
           </Link>
           <IconButton
             aria-label={t("remove")}
@@ -145,7 +145,7 @@ const CartItem = ({ data }: { data: ICartItem }) => {
             </IconButton>
           </HStack>
           <Text fontSize="16px" fontWeight="800" whiteSpace="nowrap">
-            {p.effective_price.toLocaleString()} <CurrencySymbol fontSize="12px" />
+            {p.effective_price.toLocaleString("en-US")} <CurrencySymbol fontSize="12px" />
           </Text>
         </HStack>
       </VStack>

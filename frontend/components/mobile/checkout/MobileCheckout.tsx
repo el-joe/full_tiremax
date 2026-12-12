@@ -84,7 +84,7 @@ export const MobileRadioVisual = ({
       </Center>
       <VStack display={{ base: "flex", lg: "contents" }} align="start" gap="2px" flex="1" minW="0">
         {children ?? (
-          <Text fontWeight="800" fontSize="15px" color="#18181B">
+          <Text fontSize="15px" fontWeight="800" color="#18181B">
             {title}
           </Text>
         )}
@@ -250,11 +250,11 @@ export const MobileOrderSummary = ({ shippingFee, total }: { shippingFee: number
                   {item.product.name}
                 </Text>
                 <Text fontSize="12px" color="#71717A" data-testid="checkout-item-qty">
-                  {item.quantity} × {item.unit_price.toLocaleString()}
+                  {item.quantity} × {item.unit_price.toLocaleString("en-US")}
                 </Text>
               </Box>
               <Text fontSize="13px" fontWeight="800" whiteSpace="nowrap">
-                {item.total.toLocaleString()} <CurrencySymbol />
+                {item.total.toLocaleString("en-US")} <CurrencySymbol />
               </Text>
             </HStack>
           ))}
@@ -292,7 +292,7 @@ export const MobileCheckoutBar = ({ total, busy }: { total: number; busy: boolea
     >
       <Button type="submit" form="checkoutForm" loading={busy} w="full" h="52px" rounded="14px" fontWeight="800" fontSize="16px" gap="8px">
         <LuShieldCheck />
-        {t("confirmOrder")} · {total.toLocaleString()} <CurrencySymbol />
+        {t("confirmOrder")} · {total.toLocaleString("en-US")} <CurrencySymbol />
       </Button>
       <HStack gap="6px" fontSize="11px" color="#71717A">
         <Box color="#16A34A" fontSize="14px">

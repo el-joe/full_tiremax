@@ -1,14 +1,12 @@
+import { pageMeta } from "@/helpers/seo";
 import FavList from "@/components/pages/favorites/FavoritesList";
 import Container from "@/components/ui/Container";
 import { Heading, Text } from "@chakra-ui/react";
-import { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import React from "react";
 
-export const metadata: Metadata = {
-  title: "favorites",
-};
+export const generateMetadata = () => pageMeta("favorites", "/favorites");
 
 export default async function page() {
   const t = await getTranslations("favorites");

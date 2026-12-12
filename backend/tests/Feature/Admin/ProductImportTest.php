@@ -163,14 +163,14 @@ class ProductImportTest extends TestCase
     {
         app()->setLocale('en');
         $rows = [
-            ['', 'PT5', '265/65R17', 'Japan', 2026, 100],                 // 2  brand missing
-            ['DUNLOP', 'PT5', '999/99R99', 'Japan', 2026, 100],           // 3  bad size
-            ['DUNLOP', 'PT5', '265/65R17', 'Japan', 1850, 100],           // 4  bad year
+            ['', 'PT5', '265/65R17', 'Japan', 2026, 100000],                 // 2  brand missing
+            ['DUNLOP', 'PT5', '999/99R99', 'Japan', 2026, 100000],           // 3  bad size
+            ['DUNLOP', 'PT5', '265/65R17', 'Japan', 1850, 100000],           // 4  bad year
             ['DUNLOP', 'PT5', '265/65R17', 'Japan', 2026, 'abc'],         // 5  price not a number
             ['DUNLOP', 'PT5', '265/65R17', 'Japan', 2026, 0],             // 6  price must be > 0
-            ['DUNLOP', 'AT5', '285/60R18', '', 2026, 100],                // 7  origin missing
-            ['DUNLOP', 'ST1', '205/55R16', 'Japan', 2026, 100],           // 8  ok
-            ['DUNLOP', 'ST1', '205/55R16', 'Japan', 2026, 100],           // 9  duplicate of 8
+            ['DUNLOP', 'AT5', '285/60R18', '', 2026, 100000],                // 7  origin missing
+            ['DUNLOP', 'ST1', '205/55R16', 'Japan', 2026, 100000],           // 8  ok
+            ['DUNLOP', 'ST1', '205/55R16', 'Japan', 2026, 100000],           // 9  duplicate of 8
         ];
         $path = $this->sheet(self::CORE, $rows);
         [$plan] = $this->importFile($path);
@@ -180,7 +180,7 @@ class ProductImportTest extends TestCase
         $this->assertStringContainsString('Invalid size', $by(3));
         $this->assertStringContainsString('Invalid production year', $by(4));
         $this->assertStringContainsString('must be a number', $by(5));
-        $this->assertStringContainsString('greater than zero', $by(6));
+        $this->assertStringContainsString('at least 1,000', $by(6));
         $this->assertStringContainsString('Origin', $by(7));
         $this->assertSame('create', $plan['rows'][8]['action']);
         $this->assertStringContainsString('Duplicate in the file (same as row 8)', $by(9));
@@ -281,9 +281,9 @@ class ProductImportTest extends TestCase
     public function test_a_new_brand_used_by_many_rows_is_created_once(): void
     {
         $path = $this->sheet(self::CORE, [
-            ['NEWBRAND', 'A1', '205/55R16', 'China', 2026, 100],
-            ['newbrand', 'A2', '215/55R16', 'China', 2026, 110],
-            ['NewBrand ', 'A3', '225/55R16', 'China', 2026, 120],
+            ['NEWBRAND', 'A1', '205/55R16', 'China', 2026, 100000],
+            ['newbrand', 'A2', '215/55R16', 'China', 2026, 110000],
+            ['NewBrand ', 'A3', '225/55R16', 'China', 2026, 120000],
         ]);
         [, $res] = $this->importFile($path);
         $this->assertSame(3, $res['created']);

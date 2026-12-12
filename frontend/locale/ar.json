@@ -10,7 +10,7 @@
         "search": "بحث",
         "bookNow": "احجز الآن",
         "locale": "EN",
-        "toggleLang": "Switch to english language",
+        "toggleLang": "التبديل إلى اللغة الإنجليزية",
         "cart": "سلة التسوق",
         "notifications": "الإشعارات",
         "profile": "الملف الشخصي",
@@ -32,7 +32,7 @@
     "footer": {
         "footerCompanyDescription": "نحن ملتزمون بتقديم أعلى مستويات الجودة في خدمات الإطارات وصيانة السيارات لعملائنا في العراق، مع ماركات عالمية وأداء مضمون.",
         "quickLinks": "روابط سريعة",
-        "home": "الرئيسيه",
+        "home": "الرئيسية",
         "aboutUs": "من نحن",
         "store": "المتجر",
         "offers": "العروض",
@@ -42,11 +42,11 @@
         "serviceCenter": "مركز الصيانة",
         "contactUs": "تواصل معنا",
         "footerAddress": "بغداد، الكرادة، شارع السعدون",
-        "serviceBooking": "حجز الصيانه",
+        "serviceBooking": "حجز الصيانة",
         "footerServiceBookingDescription": "احجز موعدك بسهولة واختر الوقت المناسب بدون انتظار.",
         "bookYourAppointmentNow": "احجز موعدك الآن",
         "privacyPolicy": "سياسة الخصوصية",
-        "allRightsReserved": "© ٢٠٢٤ تایير ماكس العراق. جميع الحقوق محفوظة",
+        "allRightsReserved": "© 2026 تاير ماكس العراق. جميع الحقوق محفوظة",
         "termsAndConditions": "الشروط والأحكام",
         "trackOrder": "تتبع طلبك"
     },
@@ -77,7 +77,7 @@
         "showAll": "عرض الكل",
         "allInOneSolutionsForYourVehicle": "حلول متكاملة لسيارتك",
         "findEverythingYourVehicleNeedsInOnePlace,FromPremiumTiresAndDependableBatteriesToExpertMaintenanceAndInstallationServices": "نوفر لك كل ما تحتاجه لسيارتك في مكان واحد، من إطارات عالية الجودة وبطاريات موثوقة إلى خدمات الصيانة والتركيب بأعلى مستوى من الاحترافية.",
-        "maintenanceServices": "خدمات الصيانه",
+        "maintenanceServices": "خدمات الصيانة",
         "bookAtServiceCenter": "الحجز داخل المركز",
         "batteryInstallation": "تركيب البطاريات",
         "tireInstallation": "تركيب الإطارات",
@@ -93,19 +93,10 @@
         "tireMax": "TireMax",
         "genuineWarranty": "ضمان حقيقي",
         "genuineWarrantyDescription": "ضمان استبدال فوري يصل لثلاث سنوات على جميع الإطارات والبطاريات.",
-        "routineMaintenance": "صيانه دوريه",
+        "routineMaintenance": "صيانة دورية",
         "quickTurnaround": "سرعة الإنجاز",
         "fastServiceDescription": "فريق عمل مدرب وأجهزة حديثة لضمان تركيب الإطارات في دقائق معدودة.",
         "whatOurCustomersSay": "آراء عملائنا",
-        "testimonialName1": "أحمد محمد",
-        "testimonialCity1": "بغداد",
-        "testimonial1": "أفضل خدمة إطارات في بغداد. دقة في المواعيد وأسعار منافسة جداً. الموازنة بالليزر فرقت كتير في قيادة السيارة.",
-        "testimonialName2": "أحمد محمد",
-        "testimonialCity2": "بغداد",
-        "testimonial2": "الضمان حقيقي فعلاً. كان عندي مشكلة بسيطة في أحد الإطارات وتم استبداله فوراً بدون أي تعقيدات. أنصح بالتعامل معهم",
-        "testimonialName3": "أحمد محمد",
-        "testimonialCity3": "بغداد",
-        "testimonial3": "تجربة شراء سهلة جداً من الموقع الإلكتروني. حجزت الموعد ورحت الفرع ركبت في أقل من ربع ساعة. شكراً تير ماكس",
         "contactUs": "تواصل معنا",
         "contactUsDescription": "هل لديك استفسار أو ترغب في حجز خدمة؟ فريقنا المتخصص متواجد دائماً لمساعدتك وضمان أفضل أداء لسيارتك.",
         "customerServiceNumber": "الرقم الموحد",
@@ -117,7 +108,7 @@
         "fullName": "الاسم الكامل",
         "enterYourFullName": "أدخل اسمك الثلاثي",
         "phoneNumber": "رقم الهاتف",
-        "phoneNumberPlaceholder": "+98560054",
+        "phoneNumberPlaceholder": "07XX XXX XXXX",
         "inquirySubject": "موضوع الاستفسار",
         "inquiryAboutPrices": "استفسار عن الأسعار",
         "message": "الرسالة",
@@ -136,7 +127,8 @@
         "aspectRatio": "نسبة الارتفاع",
         "selectAspectRatio": "اختر نسبة الارتفاع",
         "rimDiameter": "قياس الويل",
-        "selectRimDiameter": "اختر قياس الويل"
+        "selectRimDiameter": "اختر قياس الويل",
+        "routineMaintenanceDescription": "فحص دوري للإطارات والبطارية وضبط الزوايا والترصيص في فروعنا، لتبقى سيارتك آمنة لمسافات أطول."
     },
     "store": {
         "store": "كتالوج المنتجات",
@@ -202,7 +194,7 @@
         "manufacture'sWarrantyDescription": " ضمان من الشركة المصنعة ضد عيوب التصنيع لمدة.",
         "months": "شهر",
         "authorizedWarranty": "ضمان وكالة",
-        "tireMaxExclusiveMaintenance": "خدمة صيانة ومتابعة دورية مقدمة حصرياً من وكاله TireMax.",
+        "tireMaxExclusiveMaintenance": "خدمة صيانة ومتابعة دورية مقدمة حصرياً من وكالة تاير ماكس.",
         "userReviews": "تقييمات المستخدمين",
         "showAllReviews": "عرض كافة المراجعات",
         "total": "المجموع الكلي",
@@ -217,7 +209,9 @@
         "reviewSubmittedPendingApproval": "تم إرسال التقييم وهو بانتظار الموافقة",
         "ratingIsRequired": "الرجاء اختيار تقييم",
         "commentMustBeAtLeast10Characters": "يجب أن يتكون التعليق من 10 أحرف على الأقل",
-        "commentMustBeLessThan1000Characters": "يجب ألا يتجاوز التعليق 1000 حرف"
+        "commentMustBeLessThan1000Characters": "يجب ألا يتجاوز التعليق 1000 حرف",
+        "readMore": "اقرأ المزيد",
+        "readLess": "عرض أقل"
     },
     "cartAndPayment": {
         "shoppingCart": "سلة التسوق",
@@ -231,7 +225,7 @@
         "apply": "تطبيق",
         "removeOffer": "إزالة",
         "offerApplied": "تم تطبيق العرض: {title}",
-        "proceedToCheckout": "تابع عمليه الشراء",
+        "proceedToCheckout": "تابع عملية الشراء",
         "flexible72HourReturnGuarantee": "ضمان استرجاع مرن خلال 72 ساعة",
         "easyReturnsAndExchangesDescription": "حقك محفوظ! إمكانية الإرجاع والتبديل بكل سهولة.",
         "sixMonthAfterSalesSupport": "دعم ما بعد البيع لمدة 6 شهور",
@@ -244,19 +238,19 @@
         "selectBranch": "اختر الفرع",
         "selectBranchIsRequired": "الرجاء اختيار الفرع",
         "selectOrderTypeIsRequired": "الرجاء اختيار نوع الطلب",
-        "personalInformation": "البيانات الشخصيه",
+        "personalInformation": "البيانات الشخصية",
         "fullName": "الاسم بالكامل",
         "enterYourFullName": "أدخل اسمك الثلاثي",
         "phoneNumber": "رقم الهاتف",
-        "phoneNumberPlaceholder": "+98560054",
+        "phoneNumberPlaceholder": "07XX XXX XXXX",
         "governorate": "المحافظة",
-        "selectGovernorate": "أختر المحافظة",
+        "selectGovernorate": "اختر المحافظة",
         "city": "المدينة",
         "selectCity": "أختر المدينة",
         "fullAddress": "العنوان بالتفصيل",
         "fullAddressPlaceholder": "أدخل الشارع، رقم الدار، أقرب نقطة دالة لموقعك...",
         "notes": "الملاحظات",
-        "notesPlaceholder": "ادخل الملاحظات",
+        "notesPlaceholder": "أدخل الملاحظات",
         "total": "المجموع الكلي",
         "confirmOrderDisclaimer": "بالنقر على 'تأكيد الطلب'، فإنك توافق على الشروط والأحكام.",
         "selectYourAddressToShowTheAvailableServices": "حدد موقعك لعرض الخدمة المتاحة",
@@ -284,7 +278,7 @@
         "theAddressMustBeMoreThen12Character": "يجب أن يكون العنوان أكثر من 12 حرفًا",
         "theAddressMustBeLessThen12Character": "يجب ألا يزيد العنوان عن 12 حرفًا",
         "orderConfirmedSuccessfully": "تم تأكيد طلبك بنجاح",
-        "orderConfirmationMessage": "شكراً لثقتك بـ Tire Max. لقد تم استلام طلبك وبدأنا في تجهيزه بكل عناية.",
+        "orderConfirmationMessage": "شكراً لثقتك بـ تاير ماكس. لقد تم استلام طلبك وبدأنا في تجهيزه بكل عناية.",
         "date": "التاريخ",
         "productSummary": "ملخص المنتجات",
         "estimatedDeliveryDate": "موعد التوصيل المتوقع",
@@ -346,7 +340,7 @@
     },
     "services": {
         "completeVehicleServices": "خدمات وصيانة متكاملة لسيارتك",
-        "completeVehicleServicesDescription": "نقدم لك جميع خدمات صيانة السيارات بأعلى جودة تحت سقف واحد في تير ماكس العراق. دقة، سرعة، وضمان حقيقي لكل خدمة نقدمها.",
+        "completeVehicleServicesDescription": "نقدم لك جميع خدمات صيانة السيارات بأعلى جودة تحت سقف واحد في تاير ماكس العراق. دقة، سرعة، وضمان حقيقي لكل خدمة نقدمها.",
         "bookNow": "احجز الآن",
         "modernTechnology": "تكنولوجيا حديثة",
         "modernTechnologyDescription": "دقة لا تضاهى في كل فحص رقمي.",
@@ -359,7 +353,7 @@
         "visitServiceCenterDescription": "سنكون بانتظارك في مركز الخدمة.",
         "pickUpVehicle": "استلم سيارتك",
         "pickUpVehicleDescription": "استلم سيارتك جاهزة مع ضمان الخدمة.",
-        "whyChooseTireMax": "لماذا تختار Tire Max؟",
+        "whyChooseTireMax": "لماذا تختار تاير ماكس؟",
         "certifiedExperts": "خبراء معتمدون",
         "certifiedExpertsDescription": "فريق عمل مدرب دولياً.",
         "advancedEquipment": "أجهزة حديثة",
@@ -491,7 +485,9 @@
         "logoutConfirm": "تسجيل الخروج",
         "logoutCancel": "إلغاء",
         "linkedItems": "تم ربط {orders} طلبات سابقة و{bookings} حجوزات بحسابك",
-        "profileUpdated": "تم تحديث الملف الشخصي بنجاح"
+        "profileUpdated": "تم تحديث الملف الشخصي بنجاح",
+        "forgotPassword": "نسيت كلمة المرور؟",
+        "forgotPasswordMessage": "مرحباً، نسيت كلمة مرور حسابي في موقع تاير ماكس وأحتاج مساعدة لإعادة تعيينها."
     },
     "cart": {
         "cart": "السلة",
@@ -551,7 +547,7 @@
         "addAddress": "إضافة عنوان",
         "defaultAddress": "عنوان افتراضي",
         "setAsDefaultAddress": "تعيين كعنوان افتراضي",
-        "selectGovernorate": "أختر المحافظة",
+        "selectGovernorate": "اختر المحافظة",
         "selectGovernorateIsRequired": "اختيار المحافظة مطلوب",
         "fullAddress": "العنوان بالتفصيل",
         "fullAddressPlaceholder": "أدخل الشارع، رقم الدار، أقرب نقطة دالة لموقعك...",
@@ -564,7 +560,7 @@
         "selectCityIsRequired": "اختيار المدينة مطلوب",
         "createAddress": "إضافة عنوان",
         "enterYourFullName": "أدخل اسمك الثلاثي",
-        "phoneNumberPlaceholder": "+98560054",
+        "phoneNumberPlaceholder": "07XX XXX XXXX",
         "accountSettings": "إعدادات الحساب",
         "accountSettingsDescription": "إدارة معلوماتك الشخصية وإعدادات الأمان",
         "email": "البريد الإلكتروني",
@@ -647,7 +643,7 @@
     },
     "privacyPolicy": {
         "privacyPolicy": "سياسة الخصوصية",
-        "privacyPolicyDescription": "في Tire Max Iraq، نلتزم بحماية خصوصيتك وضمان أمان بياناتك الشخصية. توضح هذه السياسة كيفية تعاملنا مع معلوماتك بكل شفافية ودقة.",
+        "privacyPolicyDescription": "في تاير ماكس العراق، نلتزم بحماية خصوصيتك وضمان أمان بياناتك الشخصية. توضح هذه السياسة كيفية تعاملنا مع معلوماتك بكل شفافية ودقة.",
         "dataCollection": "جمع البيانات",
         "dataCollectionDescription": "نقوم بجمع المعلومات التي تقدمها لنا مباشرة عند استخدام خدماتنا، بما في ذلك:",
         "personalInformation": "المعلومات الشخصية: الاسم، عنوان البريد الإلكتروني، ورقم الهاتف.",
@@ -748,8 +744,8 @@
                 "text": "تركيب وموازنة بأحدث الأجهزة الأمريكية."
             },
             "install": {
-                "title": "تركيب وبلص مجاني",
-                "text": "تركيب احترافي وموازنة (بلص) مجانية."
+                "title": "تركيب وترصيص مجاني مع الإطارات",
+                "text": "تركيب احترافي وترصيص مجاني عند شراء الإطارات من تاير ماكس."
             },
             "afterSales": {
                 "title": "خدمات ما بعد البيع",
@@ -817,7 +813,8 @@
         "addFav": "أضف للمفضلة",
         "outOfStock": "غير متوفر",
         "addToCartLong": "إضافة إلى السلة",
-        "monthlyInstallments": "{n} أقساط شهريًا"
+        "monthlyInstallments": "{n} أقساط شهريًا",
+        "offerBanner": "عرض خاص على هذا المنتج"
     },
     "aboutPage": {
         "metaTitle": "من نحن",
@@ -825,9 +822,7 @@
         "title": "من نحن",
         "tagline": "تاير ماكس — شريكك الموثوق للإطارات والبطاريات وخدمات التركيب في العراق",
         "storyTitle": "قصتنا",
-        "statYears": "سنوات خبرة",
         "statBrands": "علامة تجارية",
-        "statCustomers": "عميل سعيد",
         "statGovernorates": "محافظة نخدمها",
         "visionTitle": "رؤيتنا",
         "visionText": "أن نكون الوجهة الأولى للعناية بالمركبة في العراق.",
@@ -837,7 +832,8 @@
         "expertsText": "فنيون مدربون وأجهزة أمريكية حديثة لتركيب دقيق.",
         "ctaTitle": "جاهز لتجهيز سيارتك؟",
         "shop": "تسوّق الإطارات",
-        "book": "احجز موعد"
+        "book": "احجز موعد",
+        "statProducts": "منتج متوفر"
     },
     "passwordToggle": "إظهار/إخفاء كلمة المرور",
     "errorPage": {
@@ -861,7 +857,7 @@
         "tires": "إطارات",
         "batteries": "بطاريات",
         "seeAll": "عرض الكل",
-        "freeInstall": "تركيب مجاني",
+        "freeInstall": "تركيب مجاني مع الإطار",
         "addToCart": "أضف للسلة",
         "filters": "الفلاتر",
         "results": "{n} منتج",
@@ -999,5 +995,118 @@
             "paid": "مدفوع",
             "no_show": "لم يحضر"
         }
+    },
+    "seo": {
+        "home": {
+            "title": "تاير ماكس العراق | إطارات وبطاريات أصلية مع التركيب",
+            "description": "تاير ماكس العراق: تسوّق إطارات وبطاريات أصلية من بريدجستون وميشلان ونكسن وغيرها، مع التركيب والتوصيل لجميع المحافظات وضمان حقيقي."
+        },
+        "store": {
+            "title": "متجر الإطارات والبطاريات",
+            "description": "تصفّح إطارات وبطاريات أصلية حسب المقاس أو نوع السيارة، بأسعار واضحة وتوفر فوري من تاير ماكس العراق."
+        },
+        "offers": {
+            "title": "العروض والخصومات",
+            "description": "أحدث عروض وخصومات الإطارات والبطاريات لدى تاير ماكس العراق."
+        },
+        "services": {
+            "title": "خدمات الصيانة والتركيب",
+            "description": "تركيب وترصيص وضبط زوايا وفحص بطاريات في فروع تاير ماكس، احجز موعدك أونلاين."
+        },
+        "reservation": {
+            "title": "حجز موعد صيانة",
+            "description": "احجز موعد تركيب أو صيانة في فرع تاير ماكس بأربع خطوات بسيطة."
+        },
+        "contact": {
+            "title": "تواصل معنا",
+            "description": "تواصل مع تاير ماكس العراق عبر الهاتف أو واتساب أو البريد الإلكتروني، أو زُر فرعنا في البصرة."
+        },
+        "about": {
+            "title": "من نحن",
+            "description": "تعرّف على تاير ماكس لتجارة الإطارات والبطاريات في العراق."
+        },
+        "cart": {
+            "title": "سلة التسوق",
+            "description": "راجع منتجات سلة التسوق قبل إتمام الطلب."
+        },
+        "checkout": {
+            "title": "إتمام الشراء",
+            "description": "أكمل طلبك من تاير ماكس العراق."
+        },
+        "compare": {
+            "title": "مقارنة الإطارات",
+            "description": "قارن بين الإطارات جنباً إلى جنب: المقاس، بلد الصنع، الضمان والسعر."
+        },
+        "articles": {
+            "title": "مقالات ونصائح",
+            "description": "نصائح وإرشادات لاختيار الإطار والبطارية المناسبين لسيارتك."
+        },
+        "notifications": {
+            "title": "الإشعارات",
+            "description": "إشعارات حسابك في تاير ماكس."
+        },
+        "terms": {
+            "title": "الشروط والأحكام",
+            "description": "الشروط والأحكام الخاصة بالشراء والخدمات في تاير ماكس العراق."
+        },
+        "privacy": {
+            "title": "سياسة الخصوصية",
+            "description": "كيف يحمي تاير ماكس العراق بياناتك الشخصية."
+        },
+        "profile": {
+            "title": "حسابي",
+            "description": "إدارة طلباتك وحجوزاتك وعناوينك."
+        },
+        "favorites": {
+            "title": "المفضلة",
+            "description": "المنتجات التي حفظتها في المفضلة."
+        },
+        "trackOrder": {
+            "title": "تتبع الطلب",
+            "description": "تتبع حالة طلبك أو حجزك برقم الطلب ورقم الهاتف."
+        }
+    },
+    "notFoundPage": {
+        "title": "الصفحة غير موجودة",
+        "text": "ربما تم نقل الصفحة أو أن الرابط غير صحيح. يمكنك العودة للرئيسية أو تصفّح المتجر.",
+        "home": "الرئيسية",
+        "store": "تصفّح المتجر"
+    },
+    "labels": {
+        "France": "فرنسا",
+        "Japan": "اليابان",
+        "Germany": "ألمانيا",
+        "Italy": "إيطاليا",
+        "USA": "الولايات المتحدة",
+        "UK": "المملكة المتحدة",
+        "South Korea": "كوريا الجنوبية",
+        "Taiwan": "تايوان",
+        "China": "الصين",
+        "Thailand": "تايلاند",
+        "Indonesia": "إندونيسيا",
+        "Turkey": "تركيا",
+        "Spain": "إسبانيا",
+        "Poland": "بولندا",
+        "Finland": "فنلندا",
+        "Netherlands": "هولندا",
+        "comfort": "مريح",
+        "sport": "رياضي",
+        "off-road": "طرق وعرة",
+        "all-season": "لجميع الفصول",
+        "summer": "صيفي",
+        "winter": "شتوي",
+        "all-terrain": "لجميع التضاريس",
+        "highway": "طرق سريعة",
+        "best_seller": "الأكثر مبيعاً",
+        "new": "جديد",
+        "best_choice": "أفضل اختيار",
+        "special_offer": "عرض خاص",
+        "cod": "الدفع عند الاستلام",
+        "bank_transfer": "تحويل بنكي",
+        "paymob": "بطاقة فيزا / ماستركارد",
+        "installment": "تقسيط"
+    },
+    "common": {
+        "clear": "مسح الاختيار"
     }
 }

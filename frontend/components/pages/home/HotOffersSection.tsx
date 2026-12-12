@@ -34,11 +34,11 @@ const HotOffersSection = async ({ data }: { data?: IProduct[] }) => {
                   <Image src={p.images[0]?.url || "/images/product-image.jpg"} alt={p.name} w="full" h="full" objectFit="cover" loading="lazy" />
                 </Box>
                 <Text fontWeight="bold" lineClamp={1}>{p.name}</Text>
-                <HStack gap="8px" flexWrap="wrap">
+                <HStack flexWrap="wrap" gap="8px">
                   <Text fontWeight="800" color="secondary" fontSize={{ base: "14px", md: "18px" }}>{fmt(after)} <CurrencySymbol /></Text>
                   <Text as="s" color="gray.500" fontSize="12px">{fmt(before)}</Text>
                 </HStack>
-                {pct > 0 && <Text fontSize="12px" color="green.600" fontWeight="bold">{t("save")} {fmt(before - after)} <CurrencySymbol /> ({pct}%)</Text>}
+                {pct > 0 && <Text fontSize="12px" color="green.600" fontWeight="bold">{t("save")} {fmt(before - after)} <CurrencySymbol /> (<bdi dir="ltr">{pct}%</bdi>)</Text>}
                 {p.flash_sale && <Countdown endsAt={p.flash_sale.ends_at} />}
               </VStack>
             </Link>

@@ -2,6 +2,8 @@
 import { IProduct } from "@/types";
 import { Badge, Box, Image } from "@chakra-ui/react";
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
+import { label } from "@/helpers/label";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, FreeMode, Thumbs } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper/types";
@@ -43,7 +45,7 @@ export default function ProductImagesPreview({ product }: Props) {
       <Swiper
         modules={[EffectFade, Thumbs]}
         effect="fade"
-        loop
+        loop={product.images.length > 1}
         thumbs={{
           swiper: thumbsSwiper,
         }}
@@ -55,7 +57,7 @@ export default function ProductImagesPreview({ product }: Props) {
           <SwiperSlide key={image}>
             <Image
               src={image}
-              alt=""
+              alt={product.name}
               w="full"
               aspectRatio={"1/0.8"}
               objectFit={"fill"}
@@ -72,7 +74,6 @@ export default function ProductImagesPreview({ product }: Props) {
           slidesPerView={"auto"}
           freeMode={true}
           watchSlidesProgress={true}
-          loop
           modules={[FreeMode, Thumbs]}
         >
           {(product?.images.length
@@ -107,6 +108,7 @@ type badgeProps = {
 };
 
 const CustomBadge = ({ content }: badgeProps) => {
+  const tl = useTranslations("labels");
   const baseStyle = {
     position: "absolute",
     top: "16px",
@@ -120,7 +122,7 @@ const CustomBadge = ({ content }: badgeProps) => {
     py: { base: "2px", md: "5px" },
     lineHeight: "16px",
   };
-  const formattedContent = content.split("_").join(" ");
+  const formattedContent = label(tl, content, content.split("_").join(" "));
   switch (content) {
     case "special_offer":
       return (

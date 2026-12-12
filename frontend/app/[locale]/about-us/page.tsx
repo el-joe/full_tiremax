@@ -1,6 +1,9 @@
+import { pageMeta } from "@/helpers/seo";
 import Container from "@/components/ui/Container";
 import { Link } from "@/i18n/navigation";
 import { getPublicSettings } from "@/helpers/getPublicSettings";
+import { getBrands } from "@/helpers/getBrands";
+import axiosInstance from "@/utils/axiosInstance";
 import { Box, Heading, HStack, Image, SimpleGrid, Text } from "@chakra-ui/react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -8,7 +11,7 @@ import { LuShieldCheck, LuTarget, LuWrench } from "react-icons/lu";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("aboutPage");
-  return { title: t("metaTitle") };
+  return { ...(await pageMeta("about", "/about-us")), title: t("metaTitle") };
 }
 
 /** /about-us — content (title, text, image) comes from admin → Settings → home; layout from Penpot "About Us" boards. */
@@ -17,12 +20,19 @@ export default async function AboutUsPage() {
   const s = await getPublicSettings();
   const image = s?.about_image || "/images/about-hero.jpg";
 
+  // audit H-06/C-04: only numbers the site can back up, read live from the API
+  const count = (path: string, pick: (d: { data: unknown[]; meta?: { pagination?: { total?: number } } }) => number) =>
+    axiosInstance(path).then((r) => pick(r.data)).catch(() => 0);
+  const [brands, products, governorates] = await Promise.all([
+    getBrands().then((b) => b.length),
+    count("products?per_page=1", (d) => d.meta?.pagination?.total ?? 0),
+    count("governorates", (d) => d.data?.length ?? 0),
+  ]);
   const stats = [
-    ["+10", t("statYears")],
-    ["+25", t("statBrands")],
-    ["+50K", t("statCustomers")],
-    ["18", t("statGovernorates")],
-  ];
+    [String(brands), t("statBrands")],
+    [String(products), t("statProducts")],
+    [String(governorates), t("statGovernorates")],
+  ].filter(([n]) => n !== "0");
   const values = [
     { icon: LuTarget, title: t("visionTitle"), text: t("visionText") },
     { icon: LuShieldCheck, title: t("qualityTitle"), text: t("qualityText") },
@@ -67,11 +77,11 @@ export default async function AboutUsPage() {
         </Box>
 
         {/* stats */}
-        <SimpleGrid columns={{ base: 2, md: 4 }} gap="16px">
+        <SimpleGrid columns={stats.length} gap={{ base: "8px", md: "16px" }}>
           {stats.map(([n, label]) => (
             <Box key={label} bg="#161616" rounded="20px" py="18px" textAlign="center">
               <Text color="primary" fontWeight="800" fontSize={{ base: "26px", md: "36px" }} dir="ltr">{n}</Text>
-              <Text color="#D4D4D8" fontSize="14px">{label}</Text>
+              <Text color="#D4D4D8" fontSize={{ base: "12px", md: "14px" }} px="4px">{label}</Text>
             </Box>
           ))}
         </SimpleGrid>

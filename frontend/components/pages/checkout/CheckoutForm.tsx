@@ -1,4 +1,6 @@
 "use client";
+import CheckoutSummary from "./CheckoutSummary";
+import { label } from "@/helpers/label";
 import {
   Box,
   Center,
@@ -63,6 +65,7 @@ export default function CheckoutForm() {
   const t = useTranslations("cartAndPayment");
   const tc = useTranslations();
   const tm = useTranslations("mobileCheckout");
+  const tl = useTranslations("labels");
   const router = useRouter();
   const locale = useLocale();
   const {
@@ -282,6 +285,7 @@ export default function CheckoutForm() {
   };
 
   return (
+    <>
     <Box
       flex={1}
       w={{ base: "full", lg: "880px" }}
@@ -750,7 +754,7 @@ export default function CheckoutForm() {
                           </Center>
                           <Box>
                             <RadioCard.ItemText fontWeight={"bold"}>
-                              {item.display_name}
+                              {label(tl, item.driver, item.display_name)}
                             </RadioCard.ItemText>
                             {/* <RadioCard.ItemDescription
                               fontSize={"12px"}
@@ -820,6 +824,9 @@ export default function CheckoutForm() {
       </form>
       <MobileCheckoutBar total={orderTotal} busy={isCreatingOrder || isRedirectingToPayment} />
     </Box>
+    {/* audit H-07: the summary shows the delivery fee and the real total before confirming */}
+    <CheckoutSummary shippingFee={shippingFee} total={orderTotal} />
+    </>
   );
 }
 

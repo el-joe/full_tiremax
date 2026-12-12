@@ -36,7 +36,7 @@ const MobileServices = async ({ settings }: { settings: PublicSettings | null })
                 <Image src={s.img} alt="" position="absolute" inset="0" w="full" h="full" objectFit="cover" loading="lazy" />
                 <Box position="absolute" inset="0" bgGradient="to-b" gradientFrom="transparent" gradientVia="transparent" gradientTo="rgba(0,0,0,.85)" />
                 <HStack position="absolute" bottom="12px" insetInline="12px" justify="space-between" color="white" gap="6px">
-                  <Text fontSize="14px" fontWeight="800" lineClamp={1}>{s.label}</Text>
+                  <Text fontWeight="800" fontSize="14px" lineClamp={1}>{s.label}</Text>
                   <Box color="primary" flexShrink={0}><Arrow size={18} /></Box>
                 </HStack>
               </Box>
@@ -73,13 +73,14 @@ const MobileServices = async ({ settings }: { settings: PublicSettings | null })
           <Rail>
             {branches.map((b) => {
               const open = b.schedules?.find((s) => !s.is_closed && s.opens_at);
-              const map = b.latitude && b.longitude;
+              // no coordinates yet -> locate by address so the card still has a map (audit M-03)
+              const map = b.latitude && b.longitude ? `${b.latitude},${b.longitude}` : b.address ? encodeURIComponent(`${b.name} ${b.address}`) : null;
               return (
-                <VStack key={b.id} {...card} w={{ base: "280px", md: "300px" }} align="stretch" gap="0">
+                <VStack key={b.id} {...card} w={branches.length === 1 ? "full" : { base: "280px", md: "300px" }} align="stretch" gap="0">
                   {map && (
                     <iframe
                       title={b.name} loading="lazy" width="100%" height="130" style={{ border: 0, display: "block" }}
-                      src={`https://www.google.com/maps?q=${b.latitude},${b.longitude}&z=15&output=embed`}
+                      src={`https://www.google.com/maps?q=${map}&z=15&output=embed`}
                     />
                   )}
                   <VStack align="stretch" p="12px" gap="6px" flex="1" fontSize="13px">
@@ -94,7 +95,7 @@ const MobileServices = async ({ settings }: { settings: PublicSettings | null })
                         </CLink>
                       )}
                       {map && (
-                        <CLink href={`https://www.google.com/maps?q=${b.latitude},${b.longitude}`} target="_blank" rel="noopener noreferrer" flex="1" h="44px" rounded="14px" bg="#0E0E0E" color="white" justifyContent="center" fontWeight="700" textDecoration="none">
+                        <CLink href={`https://www.google.com/maps?q=${map}`} target="_blank" rel="noopener noreferrer" flex="1" h="44px" rounded="14px" bg="#0E0E0E" color="white" justifyContent="center" fontWeight="700" textDecoration="none">
                           {tn("viewMap")}
                         </CLink>
                       )}

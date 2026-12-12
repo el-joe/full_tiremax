@@ -142,7 +142,7 @@ export default function TrackForm() {
             <VStack align={"stretch"} gap={"6px"}>
               <Text>{result.data.service?.name}</Text>
               <Text>{result.data.branch?.name}</Text>
-              <Text>{new Date(result.data.scheduled_at).toLocaleString()}</Text>
+              <Text>{new Date(result.data.scheduled_at).toLocaleString("en-US")}</Text>
             </VStack>
           )}
         </Box>

@@ -53,7 +53,7 @@ export const MTitle = ({
             </Center>
           </Link>
         )}
-        <Box minW="0" flex="1">
+        <Box flex="1" minW="0">
           <Heading as="h1" fontSize="24px" fontWeight="800" lineHeight="1.3">
             {title}
           </Heading>

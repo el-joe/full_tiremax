@@ -1,4 +1,5 @@
 "use client";
+import { label } from "@/helpers/label";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { Link } from "@/i18n/navigation";
 import { useCartContext } from "@/providers/CartProvider";
@@ -61,6 +62,7 @@ const ItemsList = () => {
 export default ItemsList;
 
 const Item = ({ data }: { data: ICartItem }) => {
+  const tl = useTranslations("labels");
   const {
     removeItem,
     isUpdating: isLoading,
@@ -150,7 +152,7 @@ const Item = ({ data }: { data: ICartItem }) => {
           textTransform={"uppercase"}
           bg={"myGray"}
         >
-          {data?.product?.brand.country}
+          {label(tl, data?.product?.brand.country)}
         </Badge>
         <HStack justify={"space-between"}>
           <NumberInput.Root
@@ -222,7 +224,7 @@ const Item = ({ data }: { data: ICartItem }) => {
             fontSize={{ base: "12px", md: "16px", lg: "18px", "2xl": "28px" }}
             fontWeight={"bold"}
           >
-            {data.product.effective_price.toLocaleString()} <CurrencySymbol />
+            {data.product.effective_price.toLocaleString("en-US")} <CurrencySymbol />
           </Text>
         </HStack>
       </VStack>

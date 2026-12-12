@@ -1,3 +1,5 @@
+import ProductDescription from "@/components/shared/ProductDescription";
+import { label } from "@/helpers/label";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { IProduct, IProductReviewMeta, IReview } from "@/types";
 import {
@@ -42,9 +44,7 @@ const ProductDetails = async ({ product, reviews }: Props) => {
         {product?.name}
       </Heading>
       {/* product description */}
-      <Text fontSize={{ base: "12px", md: "14px", lg: "16px", xl: "18px" }}>
-        {product?.description ?? product?.short_description}
-      </Text>
+      <ProductDescription text={product?.description || product?.short_description} fontSize={{ base: "12px", md: "14px", lg: "16px" }} />
       {/* price card */}
       <Box
         bg="gray-4"
@@ -59,7 +59,7 @@ const ProductDetails = async ({ product, reviews }: Props) => {
           color={"primary"}
           mb={"16px"}
         >
-          {product.effective_price.toLocaleString()}
+          {product.effective_price.toLocaleString("en-US")}
           <CurrencySymbol
             fontSize={{ base: "12px", xl: "18px" }}
             color={"black"}
@@ -182,6 +182,7 @@ const ProductDetails = async ({ product, reviews }: Props) => {
 export default ProductDetails;
 
 const DetailsByType = async ({ product }: { product: IProduct }) => {
+  const tl = await getTranslations("labels");
   const t = await getTranslations("productView");
   if (product?.type === "battery") {
     return (
@@ -192,7 +193,7 @@ const DetailsByType = async ({ product }: { product: IProduct }) => {
         />
         <DetailCard
           title={t("countryOfOrigin")}
-          body={product?.brand?.country}
+          body={label(tl, product?.brand?.country)}
         />
         <DetailCard title={t("make")} body={product?.brand?.name} />
         <DetailCard
@@ -225,7 +226,7 @@ const DetailsByType = async ({ product }: { product: IProduct }) => {
         <DetailCard title={t("size")} body={product?.tire_spec?.size_string} />
         <DetailCard
           title={t("countryOfOrigin")}
-          body={product?.brand?.country}
+          body={label(tl, product?.brand?.country)}
         />
         <DetailCard title={t("make")} body={product?.brand?.name} />
         <DetailCard title={t("treadPattern")} body={product?.pattern_name} />
@@ -235,7 +236,7 @@ const DetailsByType = async ({ product }: { product: IProduct }) => {
         />
         <DetailCard
           title={t("usageType")}
-          body={product?.tire_spec?.usage_type}
+          body={label(tl, product?.tire_spec?.usage_type)}
         />
         <DetailCard
           title={t("loadAndSpeed")}

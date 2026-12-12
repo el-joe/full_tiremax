@@ -1,14 +1,12 @@
+import { pageMeta } from "@/helpers/seo";
 import ProfileNav from "@/components/pages/profile/ProfileNav";
 import Container from "@/components/ui/Container";
 import { MobileProfileTitle } from "@/components/mobile/pages/MobileProfile";
 import { sheet } from "@/components/mobile/pages/ui";
 import { Box, HStack } from "@chakra-ui/react";
-import { Metadata } from "next";
 import React from "react";
 
-export const metadata: Metadata = {
-  title: "profile",
-};
+export const generateMetadata = () => pageMeta("profile", "/profile");
 
 type Props = {
   children: React.ReactNode;

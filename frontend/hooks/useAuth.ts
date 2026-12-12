@@ -170,7 +170,7 @@ export const useAuth = () => {
       setCustomer(customerInfo);
       localStorage.setItem("customerInfo", JSON.stringify(customerInfo));
       if (token) {
-        setCookie("tiremax_token", token, { maxAge: expiresIn });
+        setCookie("tiremax_token", token, { maxAge: expiresIn, sameSite: "lax", secure: location.protocol === "https:" });
       }
       setIsLogged(true);
       setAuthDialogParam(null);

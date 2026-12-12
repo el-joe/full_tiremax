@@ -31,6 +31,7 @@ class StorefrontMediaTest extends TestCase
 
         $brand = Brand::where('slug', 'atlas')->firstOrFail();
         Storage::disk('public')->assertExists([$brand->logo, $brand->card_banner]);
+        \App\Models\Product::factory()->create(['brand_id' => $brand->id]); // API lists only brands with products
 
         $row = collect($this->getJson('/api/v1/brands')->assertOk()->json('data'))->firstWhere('id', $brand->id);
         $this->assertStringEndsWith($brand->card_banner, $row['card_banner']);

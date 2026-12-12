@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn() => redirect()->route('admin.dashboard'));
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('admin.ip')->group(function () {
     Route::middleware('admin.guest')->group(function () {
         Route::get('login', Login::class)->name('login');
     });

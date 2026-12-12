@@ -126,7 +126,7 @@ export default function ReservationList({
                   color="gray-2"
                 >
                   {new Date(reserve.scheduled_at)
-                    .toLocaleTimeString()
+                    .toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
                     .split(" ")
                     .map((e) => e.split(":").slice(0, 2).join(":"))
                     .join(" ")}

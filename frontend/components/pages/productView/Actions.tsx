@@ -8,16 +8,13 @@ import { IProduct } from "@/types";
 import {
   Box,
   Button,
-  Heading,
   HStack,
   IconButton,
   NumberInput,
   Text,
-  useDialog,
 } from "@chakra-ui/react";
 import { useState } from "react";
 import { FaMinus, FaPlus } from "react-icons/fa";
-import Dialog from "@/components/ui/Dialog";
 import { useTranslations } from "next-intl";
 import { CiHeart } from "react-icons/ci";
 import { useCompare } from "@/hooks/useCompare";
@@ -41,21 +38,9 @@ const Actions = ({ product }: Props) => {
   const inCompare = compare.has(product.id);
   const { toggleFavorite } = useFavContext();
   const { protectedWithAuth } = useAuthContext();
-  // Both buttons open the same quantity picker; `mode` decides what Confirm does.
-  const dialog = useDialog();
-  const [mode, setMode] = useState<"cart" | "buy">("cart");
-  const [qty, setQty] = useState(1);
+  // audit M-12: quantity is picked inline; the buttons act at once (no second dialog)
   const maxQty = Math.max(1, product.stock);
-  const openPicker = (m: "cart" | "buy") => {
-    setMode(m);
-    setQty(1);
-    dialog.setOpen(true);
-  };
-  const confirm = () => {
-    if (mode === "buy") buyNow(product, qty);
-    else addItem(product, qty);
-    dialog.setOpen(false);
-  };
+  const [qty, setQty] = useState(product.type === "tire" ? Math.min(4, maxQty) : 1);
   return (
     <>
       <HStack
@@ -81,11 +66,34 @@ const Actions = ({ product }: Props) => {
             fontWeight="bold"
             letterSpacing="tight"
           >
-            {product.effective_price.toLocaleString()}
+            {(product.effective_price * qty).toLocaleString("en-US")}
             <CurrencySymbol />
           </Text>
         </Box>
         <HStack gap={"12px"}>
+          <NumberInput.Root
+            unstyled
+            spinOnPress={false}
+            min={1}
+            max={maxQty}
+            value={String(qty)}
+            onValueChange={(e) => setQty(Math.min(maxQty, Math.max(1, e.valueAsNumber || 1)))}
+            aria-label={t("selectQuantity")}
+          >
+            <HStack gap="1" border={"1px solid {colors.primary}"} rounded="full" bg="white">
+              <NumberInput.DecrementTrigger asChild>
+                <IconButton variant="ghost" size="sm" color={"black"} aria-label="-">
+                  <FaMinus />
+                </IconButton>
+              </NumberInput.DecrementTrigger>
+              <NumberInput.ValueText textAlign="center" fontSize="lg" minW="3ch" data-testid="qty-value" />
+              <NumberInput.IncrementTrigger asChild>
+                <IconButton variant="ghost" size="sm" color={"black"} aria-label="+">
+                  <FaPlus />
+                </IconButton>
+              </NumberInput.IncrementTrigger>
+            </HStack>
+          </NumberInput.Root>
           {/* add to cart button */}
           <Button
             rounded={"8px"}
@@ -93,7 +101,8 @@ const Actions = ({ product }: Props) => {
             p={{ base: "8px", md: "11px", xl: "16px" }}
             h={"auto"}
             loading={isAddingToCart}
-            onClick={() => openPicker("cart")}
+            disabled={!product.in_stock}
+            onClick={() => addItem(product, qty)}
           >
             <CartPlusIcon />
             {t("addToCart")}
@@ -108,7 +117,7 @@ const Actions = ({ product }: Props) => {
             color="white"
             disabled={!product.in_stock}
             loading={isAddingToCart || isUpdating}
-            onClick={() => openPicker("buy")}
+            onClick={() => buyNow(product, qty)}
             data-testid="buy-now"
           >
             {tc("buyNow")}
@@ -141,60 +150,6 @@ const Actions = ({ product }: Props) => {
           </IconButton>
         </HStack>
       </HStack>
-      <Dialog value={dialog} placement={"center"} closeIconButton>
-        <Heading size="md" mb={4}>
-          {t("selectQuantity")}
-        </Heading>
-        <HStack justify={"space-between"} mb={6}>
-          <NumberInput.Root
-            unstyled
-            spinOnPress={false}
-            min={1}
-            max={maxQty}
-            value={String(qty)}
-            onValueChange={(e) =>
-              setQty(Math.min(maxQty, Math.max(1, e.valueAsNumber || 1)))
-            }
-          >
-            <HStack
-              gap="2"
-              border={"1px solid {colors.primary}"}
-              rounded="full"
-            >
-              <NumberInput.DecrementTrigger asChild>
-                <IconButton variant="ghost" size="sm" color={"black"}>
-                  <FaMinus />
-                </IconButton>
-              </NumberInput.DecrementTrigger>
-              <NumberInput.ValueText
-                textAlign="center"
-                fontSize="lg"
-                minW="3ch"
-              />
-              <NumberInput.IncrementTrigger asChild>
-                <IconButton variant="ghost" size="sm" color={"black"}>
-                  <FaPlus />
-                </IconButton>
-              </NumberInput.IncrementTrigger>
-            </HStack>
-          </NumberInput.Root>
-          <Text fontWeight="bold" fontSize="lg">
-            {(product.effective_price * qty).toLocaleString()}
-            <CurrencySymbol />
-          </Text>
-        </HStack>
-        <Button
-          w="full"
-          rounded={"8px"}
-          bg={mode === "buy" ? "black" : undefined}
-          color={mode === "buy" ? "white" : undefined}
-          loading={isAddingToCart || isUpdating}
-          onClick={confirm}
-          data-testid="qty-confirm"
-        >
-          {mode === "buy" ? tc("buyNow") : t("addToCart")}
-        </Button>
-      </Dialog>
     </>
   );
 };

@@ -34,7 +34,7 @@ const Row = ({
       color={negative ? { base: "#16A34A", lg: "red" } : undefined}
     >
       {negative && "-"}
-      {value.toLocaleString()} <CurrencySymbol />
+      {value.toLocaleString("en-US")} <CurrencySymbol />
     </Text>
   </HStack>
 );
@@ -53,7 +53,7 @@ const PriceBreakdown = ({
       <Row label={t("subtotal")} value={subtotal} />
       {discount > 0 && (
         <Row
-          label={`${t("discount")}${discountPercent ? ` (${+discountPercent.toFixed(2)}%)` : ""}`}
+          label={`${t("discount")}${discountPercent ? ` (\u2066${+discountPercent.toFixed(2)}%\u2069)` : ""}`}
           value={discount}
           negative
         />
@@ -76,7 +76,7 @@ const PriceBreakdown = ({
           color={"primary"}
           ps={"12px"}
         >
-          {total.toLocaleString()} <CurrencySymbol />
+          {total.toLocaleString("en-US")} <CurrencySymbol />
         </Text>
       </HStack>
     </VStack>

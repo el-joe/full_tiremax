@@ -56,7 +56,7 @@ const ApplyOfferInput = ({ mobile }: { mobile?: boolean }) => {
         {appliedOffer && (
           <Text px="8px" pt="6px" fontSize="13px" fontWeight="bold" color="#16A34A">
             {t("offerApplied", { title: appliedOffer.offer.title })} (-
-            {appliedOffer.discount.toLocaleString()} <CurrencySymbol />)
+            {appliedOffer.discount.toLocaleString("en-US")} <CurrencySymbol />)
           </Text>
         )}
         {!appliedOffer && applyOfferError && (
@@ -102,7 +102,7 @@ const ApplyOfferInput = ({ mobile }: { mobile?: boolean }) => {
       {appliedOffer && (
         <Text mt="8px" fontSize={"14px"} fontWeight={"bold"} color={"green"}>
           {t("offerApplied", { title: appliedOffer.offer.title })} (-
-          {appliedOffer.discount.toLocaleString()}
+          {appliedOffer.discount.toLocaleString("en-US")}
           <CurrencySymbol />)
         </Text>
       )}

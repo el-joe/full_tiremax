@@ -38,13 +38,15 @@ class CatalogApiTest extends TestCase
 
     public function test_brands_branches_governorates_cities_services(): void
     {
-        Brand::create(['slug' => 'b1', 'is_active' => true]);
+        $b1 = Brand::create(['slug' => 'b1', 'is_active' => true]);
+        Brand::create(['slug' => 'empty', 'is_active' => true]); // no products -> hidden (audit H-02)
+        Product::factory()->create(['brand_id' => $b1->id]);
         Branch::factory()->create();
         $g = Governorate::create(['code' => 'BSR', 'is_basra' => true, 'is_active' => true, 'ar' => ['name' => 'البصرة'], 'en' => ['name' => 'Basra']]);
         City::create(['governorate_id' => $g->id, 'name_ar' => 'الزبير', 'name_en' => 'Zubair', 'is_active' => true]);
         Service::factory()->create();
 
-        $this->getJson('/api/v1/brands')->assertOk()->assertJsonStructure(['data' => [['id']]]);
+        $this->getJson('/api/v1/brands')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $b1->id);
         $this->getJson('/api/v1/branches')->assertOk()->assertJsonStructure(['data' => [['id', 'name']]]);
         $this->getJson('/api/v1/governorates')->assertOk()->assertJsonStructure(['data' => [['id', 'name']]]);
         $this->getJson("/api/v1/governorates/{$g->id}/cities")->assertOk()->assertJsonCount(1, 'data')->assertJsonStructure(['data' => [['id', 'name_ar', 'name_en']]]);

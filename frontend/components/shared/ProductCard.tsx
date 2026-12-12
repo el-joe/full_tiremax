@@ -1,10 +1,12 @@
 "use client";
+import { label } from "@/helpers/label";
 import { IProduct } from "@/types";
 import { Box, Image, Text } from "@chakra-ui/react";
 import React, { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import CurrencySymbol from "../ui/CurrencySymbol";
 import { Link } from "@/i18n/navigation";
+import NextImage from "next/image";
 import { useCartContext } from "@/providers/CartProvider";
 import { useSettings } from "@/providers/SettingsProvider";
 import { useCompare } from "@/hooks/useCompare";
@@ -27,6 +29,7 @@ const ProductCard = ({ product }: Props) => {
   const settings = useSettings();
   const { addItem, isAdding, targetedCartItem } = useCartContext();
   const tc = useTranslations("compare");
+  const tl = useTranslations("labels");
   const compare = useCompare();
   const inCompare = compare.has(product?.id);
 
@@ -78,7 +81,7 @@ const ProductCard = ({ product }: Props) => {
       <Box position="absolute" top="0" insetX="0" h="40px" display="flex" justifyContent="space-between" alignItems="start" zIndex={1} dir="ltr">
         {discount > 0 ? (
           <Text bg="#FF0000" color="white" fontSize={{ base: "13px", md: "16px" }} fontWeight="bold" px="10px" lineHeight="30px">
-            {discount}%-
+            -{discount}%
           </Text>
         ) : (
           <span />
@@ -86,17 +89,16 @@ const ProductCard = ({ product }: Props) => {
       </Box>
 
       {/* image */}
-      <Link href={href} aria-label={product?.name} style={{ display: "block", position: "relative" }}>
-        <Image
-          src={product?.primary_image || product?.images?.[0]?.url || (isTire ? "/images/tire-placeholder.jpg" : "/images/product-image.jpg")}
-          alt={product?.name}
-          display="block"
-          w="100%"
-          h={{ base: "155px", md: "180px" }}
-          objectFit="cover"
-          objectPosition="center"
-          loading="lazy"
-        />
+      <Link href={href} prefetch={false} aria-label={product?.name} style={{ display: "block", position: "relative" }}>
+        <Box position="relative" w="100%" h={{ base: "155px", md: "180px" }}>
+          <NextImage
+            src={product?.primary_image || product?.images?.[0]?.url || (isTire ? "/images/tire-placeholder.jpg" : "/images/product-image.jpg")}
+            alt={product?.name ?? ""}
+            fill
+            sizes="(min-width: 1536px) 306px, (min-width: 1280px) 273px, 230px"
+            style={{ objectFit: "cover", objectPosition: "center" }}
+          />
+        </Box>
         {/* brand logo pinned on the image (top-right, like tireex); multiply blends away the logo file's white background */}
         <Box position="absolute" top="8px" right="8px" h={{ base: "26px", md: "34px" }} maxW="60%" display="flex" alignItems="center" pointerEvents="none">
           {product?.brand?.logo ? (
@@ -144,7 +146,7 @@ const ProductCard = ({ product }: Props) => {
         pb={{ base: "8px", lg: "19px" }}
         transition="transform .3s, padding .3s"
       >
-        <Link href={href}>
+        <Link href={href} prefetch={false}>
           <Text dir="auto" textAlign="start" fontSize={{ base: "15px", md: "20px" }} fontWeight="bold" lineHeight="1.5" lineClamp={2} title={product?.name}>
             {product?.name}
           </Text>
@@ -160,7 +162,7 @@ const ProductCard = ({ product }: Props) => {
               {t("warranty")}: <b>{warranty}</b>
             </span>
           )}
-          {product?.brand?.country && <span className="sep">{product.brand.country}</span>}
+          {product?.brand?.country && <span className="sep">{label(tl, product.brand.country)}</span>}
         </Text>
         {product?.pattern_name && (
           <Text fontSize={{ base: "13px", md: "15px" }} color="#777" mt="2px">
@@ -194,7 +196,7 @@ const ProductCard = ({ product }: Props) => {
 
         {/* gift / offer banners (brand banner from admin → Brands, the rest from admin → Settings) */}
         {banners.map((src) => (
-          <Image key={src} src={src} alt="" w="full" h="auto" mt="4px" loading="lazy" />
+          <Image key={src} src={src} alt={t("offerBanner")} w="full" h="auto" mt="4px" loading="lazy" />
         ))}
       </Box>
 

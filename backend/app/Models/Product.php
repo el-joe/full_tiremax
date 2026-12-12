@@ -124,9 +124,20 @@ class Product extends Model implements TranslatableContract
             ->where('ends_at', '>=', $now);
     }
 
+    /** Lowest believable price in IQD; placeholder prices (0, 0.01, 70) are below it (audit C-01/C-03). */
+    public const MIN_PRICE = 1000;
+
+    // Storefront visibility: active AND a real price (audit C-01: zero-price items were orderable)
     public function scopeActive(Builder $q): Builder
     {
-        return $q->where('is_active', true);
+        return $q->where('is_active', true)
+            ->where('price', '>=', self::MIN_PRICE)
+            ->where(fn ($w) => $w->whereNull('sale_price')->orWhere('sale_price', '>=', self::MIN_PRICE));
+    }
+
+    public function getIsSellableAttribute(): bool
+    {
+        return $this->is_active && $this->effective_price >= self::MIN_PRICE;
     }
 
     public function scopeOfType(Builder $q, string $type): Builder

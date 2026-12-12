@@ -5,7 +5,6 @@ import {
   Highlight,
   HStack,
   Image,
-  RatingGroup,
   Text,
   VStack,
 } from "@chakra-ui/react";
@@ -36,52 +35,12 @@ const WhyUsSection = async ({ settings }: { settings?: PublicSettings | null }) 
         <WhyUsCart
           bg={settings?.why_us_image_2 || "/images/whyUsBg2.jpg"}
           heading={t("routineMaintenance")}
-          text={t("genuineWarrantyDescription")}
+          text={t("routineMaintenanceDescription")}
         />
         <WhyUsCart
           bg={settings?.why_us_image_3 || "/images/whyUsBg3.jpg"}
           heading={t("quickTurnaround")}
           text={t("fastServiceDescription")}
-        />
-      </HStack>
-      {/* testimonial */}
-      <VStack mt={"120px"} mb={"64px"} gap={"16px"}>
-        <Heading textAlign={"center"} fontSize={"36px"} fontWeight={"bold"}>
-          {t("whatOurCustomersSay")}
-        </Heading>
-        <RatingGroup.Root
-          readOnly
-          colorPalette={"yellow"}
-          count={5}
-          defaultValue={5}
-          size="lg"
-        >
-          <RatingGroup.HiddenInput />
-          <RatingGroup.Control />
-        </RatingGroup.Root>
-      </VStack>
-      <HStack
-        gap={{ base: "12px", md: "18px", xl: "30px" }}
-        flexWrap={"wrap"}
-        alignItems={"stretch"}
-      >
-        <ReviewCard
-          name={t("testimonialName1")}
-          address={t("testimonialCity1")}
-          avatar="/images/testimonialUserAvatar.jpg"
-          content={t("testimonial1")}
-        />
-        <ReviewCard
-          name={t("testimonialName2")}
-          address={t("testimonialCity2")}
-          avatar="/images/testimonialUserAvatar.jpg"
-          content={t("testimonial2")}
-        />
-        <ReviewCard
-          name={t("testimonialName3")}
-          address={t("testimonialCity3")}
-          avatar="/images/testimonialUserAvatar.jpg"
-          content={t("testimonial3")}
         />
       </HStack>
     </Container>
@@ -127,45 +86,4 @@ const WhyUsCart = ({
     </Heading>
     <Text fontSize={"14px"}>{text}</Text>
   </VStack>
-);
-
-const ReviewCard = ({
-  name,
-  address,
-  avatar,
-  content,
-}: {
-  name: string;
-  address: string;
-  avatar: string;
-  content: string;
-}) => (
-  <Box
-    p={{ base: "12px", md: "20px", xl: "32px" }}
-    flex="1"
-    bg="white"
-    color={"black"}
-    rounded={"24px"}
-  >
-    <HStack mb={"24px"} justifyContent={"space-between"} minW={"260px"}>
-      <Box>
-        <Heading fontSize={"16px"} fontWeight={"semibold"}>
-          {name}
-        </Heading>
-        <Text fontSize={"12px"}>{address}</Text>
-      </Box>
-      <Image
-        src={avatar}
-        alt="avatar"
-        w="48px"
-        h={"48px"}
-        rounded={"12px"}
-        outline={"2px solid {colors.primary}"}
-        outlineOffset={"1px"}
-      />
-    </HStack>
-    <Text color={"gray-2"} fontSize={{ base: "9px", md: "12px", lg: "16px" }}>
-      &quot;{content}&quot;
-    </Text>
-  </Box>
 );

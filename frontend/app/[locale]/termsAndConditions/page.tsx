@@ -1,3 +1,4 @@
+import { pageMeta } from "@/helpers/seo";
 import Container from "@/components/ui/Container";
 import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import {
@@ -10,16 +11,13 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import React from "react";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { GiCheckedShield } from "react-icons/gi";
 import { PiShieldCheck } from "react-icons/pi";
 
-export const metadata: Metadata = {
-  title: "terms and conditions",
-};
+export const generateMetadata = () => pageMeta("terms", "/termsAndConditions");
 
 export default async function page() {
   const t = await getTranslations("termsAndConditions");
