@@ -48,7 +48,7 @@ const MobileHome = async ({ data, settings }: { data: IHomeResponse; settings: P
     <Box hideFrom="lg" data-testid="mobile-home" color="#18181B">
       {/* hero */}
       <Box position="relative" bg="#0E0E0E" color="white" overflow="hidden" pt="56px" pb={{ base: "64px", md: "88px" }} minH={{ base: "400px", md: "420px" }}>
-        <Box position="absolute" inset="0" bgImage="url(/images/heroBg.png)" bgSize="cover" bgPos="center">
+        <Box position="absolute" inset="0" bgImage="url(/images/hero-clean.jpg)" bgSize="cover" bgPos="center">
           {settings?.hero_media_type === "video" && (settings.hero_video || (settings.hero_video_url && /\.(mp4|webm)(\?|$)/i.test(settings.hero_video_url))) ? (
             <video src={settings.hero_video || settings.hero_video_url || undefined} poster={settings.hero_poster ?? undefined} autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           ) : settings?.hero_image ? (

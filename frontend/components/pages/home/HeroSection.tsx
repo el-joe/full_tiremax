@@ -27,7 +27,7 @@ const HeroSection = async ({ settings }: { settings?: PublicSettings | null }) =
     >
       <Box
         bgSize={"cover"}
-        bgImage={"url(/images/heroBg.png)"}
+        bgImage={"url(/images/hero-clean.jpg)"}
         position={"absolute"}
         inset={0}
         zIndex={-1}
