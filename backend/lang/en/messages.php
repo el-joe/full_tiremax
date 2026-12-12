@@ -43,6 +43,7 @@ return [
     'slot_full' => 'The selected time slot is fully booked.',
 
     'admin' => [
+        'deep_discount_blocked' => 'A discount above 50% of the price needs super-admin approval.',
         'login_title' => 'Admin Sign in',
         'email' => 'Email',
         'password' => 'Password',

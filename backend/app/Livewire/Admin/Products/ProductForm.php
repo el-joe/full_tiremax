@@ -126,7 +126,15 @@ class ProductForm extends Component
             'form.sku' => ['required', 'string', 'max:80', \Illuminate\Validation\Rule::unique('products', 'sku')->ignore($this->productId)],
             'form.brand_id' => ['required', 'integer', 'exists:brands,id'],
             'form.category_id' => ['nullable', 'integer', 'exists:categories,id'],
-            'form.price' => ['required', 'numeric', 'min:0'],
+            'form.price' => ['required', 'numeric', 'gt:0'],
+            // >50% off needs a super-admin (Gate::before) — audit C-03
+            'form.sale_price' => ['nullable', 'numeric', 'gt:0', 'lt:form.price', function ($attr, $value, $fail) {
+                $price = (float) ($this->form['price'] ?? 0);
+                if ($value !== null && $value !== '' && $price > 0 && (float) $value < $price * 0.5
+                    && !auth('admin')->user()?->can('products.deep_discount')) {
+                    $fail(__('messages.admin.deep_discount_blocked'));
+                }
+            }],
             'form.stock' => ['integer', 'min:0'],
             'newImages.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'form.translations.ar.name' => ['required', 'string'],

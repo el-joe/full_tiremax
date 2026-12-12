@@ -124,9 +124,17 @@ class Product extends Model implements TranslatableContract
             ->where('ends_at', '>=', $now);
     }
 
+    // Storefront visibility: active AND a real price (audit C-01: zero-price items were orderable)
     public function scopeActive(Builder $q): Builder
     {
-        return $q->where('is_active', true);
+        return $q->where('is_active', true)
+            ->where('price', '>', 0)
+            ->where(fn ($w) => $w->whereNull('sale_price')->orWhere('sale_price', '>', 0));
+    }
+
+    public function getIsSellableAttribute(): bool
+    {
+        return $this->is_active && $this->effective_price > 0;
     }
 
     public function scopeOfType(Builder $q, string $type): Builder

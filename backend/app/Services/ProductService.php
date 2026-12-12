@@ -66,7 +66,16 @@ class ProductService
                 // a full size typed in the search box ("205/55R16") matches the tire spec
                 $q->whereHas('tireSpec', fn($qb) => $qb->where($size));
             } else {
-                $q->whereHas('translations', fn($qb) => $qb->where('name', 'like', "%{$term}%"));
+                $type = \App\Support\SearchSynonyms::type($term);
+                if ($type) {
+                    $q->ofType($type);
+                } else {
+                    $like = '%' . addcslashes($term, '%_\\') . '%';
+                    $q->where(fn ($w) => $w
+                        ->whereHas('translations', fn ($t) => $t->where('name', 'like', $like)->orWhere('pattern_name', 'like', $like))
+                        ->orWhereHas('brand.translations', fn ($b) => $b->where('name', 'like', $like))
+                        ->orWhere('sku', 'like', $like));
+                }
             }
         }
 
@@ -105,7 +114,7 @@ class ProductService
         if (!in_array($sort, $allowed, true)) {
             $sort = 'sort_order';
         }
-        $q->orderBy($sort, $dir === 'desc' ? 'desc' : 'asc');
+        $q->orderBy($sort, $dir === 'desc' ? 'desc' : 'asc')->orderBy('products.id', 'desc');
 
         return $q;
     }

@@ -81,7 +81,7 @@ class OrderService
 
             foreach ($cart->items as $item) {
                 $product = Product::lockForUpdate()->find($item->product_id);
-                if (!$product || !$product->is_active) {
+                if (!$product || !$product->is_sellable) {
                     throw ApiException::badRequest(__('messages.product_unavailable'));
                 }
                 if ($product->stock < $item->quantity) {
@@ -119,6 +119,9 @@ class OrderService
                 }
             }
             $total = max(0, $subtotal - $discount + $shippingFee + $installationFee);
+            if ($subtotal <= 0 || $total <= 0) {
+                throw ApiException::badRequest(__('messages.product_unavailable'));
+            }
 
             $installment = ($data['payment_method'] ?? null) === 'installment';
             $proofPath = null;
