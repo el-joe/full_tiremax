@@ -163,7 +163,7 @@ Then ask the owner to open the site in a browser and check F12 → Console on ho
 cd /var/www/tiremax
 git log --oneline -1                                  # note the merge commit
 git revert -m 1 --no-edit <merge-commit-sha>          # creates a revert commit; nothing is deleted (the settings migration can stay: it only fixed two values)
-cd .. && ./deploy.sh all
+./deploy.sh all
 ```
 
 Restore the database from `~/backups/` only if data is damaged, and only with the owner's explicit approval.
