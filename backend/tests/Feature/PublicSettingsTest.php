@@ -29,7 +29,7 @@ class PublicSettingsTest extends TestCase
     public function test_cache_busted_on_save(): void
     {
         $this->seed(SettingSeeder::class);
-        $this->getJson('/api/v1/settings/public')->assertJsonPath('data.site_email', 'info@iraqmaxtire.iq');
+        $this->getJson('/api/v1/settings/public')->assertJsonPath('data.site_email', 'info@tiremaxiq.com');
         Setting::where('key', 'site_email')->first()->update(['value' => 'new@x.iq']);
         $this->getJson('/api/v1/settings/public')->assertJsonPath('data.site_email', 'new@x.iq');
     }

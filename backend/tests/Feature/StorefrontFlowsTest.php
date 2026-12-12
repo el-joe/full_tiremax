@@ -113,7 +113,7 @@ class StorefrontFlowsTest extends TestCase
     {
         $badged = Product::factory()->create(['sale_price' => null]);
         ProductBadge::create(['product_id' => $badged->id, 'badge' => Product::BADGE_SPECIAL_OFFER]);
-        $onSale = Product::factory()->create(['price' => 1000, 'sale_price' => 800]);
+        $onSale = Product::factory()->create(['price' => 100000, 'sale_price' => 80000]);
         $plain = Product::factory()->create(['sale_price' => null]);
         $best = Product::factory()->create(['sale_price' => null]);
         ProductBadge::create(['product_id' => $best->id, 'badge' => Product::BADGE_BEST_SELLER]);

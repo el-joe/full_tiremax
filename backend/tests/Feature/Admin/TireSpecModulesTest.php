@@ -54,7 +54,7 @@ class TireSpecModulesTest extends TestCase
         $brand = Brand::first() ?? Brand::create(['slug' => 'b', 'is_active' => true]);
 
         Livewire::test(ProductForm::class)
-            ->set('form.type', 'tire')->set('form.sku', 'T-1')->set('form.brand_id', $brand->id)->set('form.price', 100)->set('form.stock', 5)
+            ->set('form.type', 'tire')->set('form.sku', 'T-1')->set('form.brand_id', $brand->id)->set('form.price', 100000)->set('form.stock', 5)
             ->set('form.translations.ar.name', 'إطار')->set('form.translations.en.name', 'Tire')
             ->set('form.tire.width', '205')->set('form.tire.aspect_ratio', '55')->set('form.tire.rim_diameter', '16')
             ->call('save')->assertHasNoErrors();
@@ -70,7 +70,7 @@ class TireSpecModulesTest extends TestCase
         $this->actingAsAdmin(['products.view', 'products.create', 'products.update']);
         $brand = Brand::first() ?? Brand::create(['slug' => 'b', 'is_active' => true]);
         $base = fn () => Livewire::test(ProductForm::class)
-            ->set('form.type', 'tire')->set('form.sku', 'T-2')->set('form.brand_id', $brand->id)->set('form.price', 100)->set('form.stock', 5)
+            ->set('form.type', 'tire')->set('form.sku', 'T-2')->set('form.brand_id', $brand->id)->set('form.price', 100000)->set('form.stock', 5)
             ->set('form.translations.ar.name', 'إطار')->set('form.translations.en.name', 'Tire')
             ->set('form.tire.aspect_ratio', '55')->set('form.tire.rim_diameter', '16');
 

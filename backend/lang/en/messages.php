@@ -697,7 +697,7 @@ return [
             'err' => [
                 'required' => '":field" is required',
                 'number' => '":field" must be a number (value: :value)',
-                'price' => 'Price must be greater than zero',
+                'price' => 'Price must be at least 1,000 IQD',
                 'year' => 'Invalid production year (value: :value)',
                 'size' => 'Invalid size (value: :value) — use the format 265/65R17',
                 'type' => 'Unknown type (value: :value) — use tire or battery',

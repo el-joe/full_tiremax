@@ -16,11 +16,15 @@ class AuditFixesTest extends TestCase
         $ok = Product::factory()->create();
         $zero = Product::factory()->create(['price' => 0]);
         $zeroSale = Product::factory()->create(['sale_price' => 0]);
+        $placeholder = Product::factory()->create(['price' => 0.01]); // renders as "0 د.ع"
+        $testPrice = Product::factory()->create(['price' => 215, 'sale_price' => 70]);
 
         $ids = collect($this->getJson('/api/v1/products')->assertOk()->json('data'))->pluck('id');
         $this->assertTrue($ids->contains($ok->id));
         $this->assertFalse($ids->contains($zero->id));
         $this->assertFalse($ids->contains($zeroSale->id));
+        $this->assertFalse($ids->contains($placeholder->id));
+        $this->assertFalse($ids->contains($testPrice->id));
 
         $this->getJson("/api/v1/products/{$zero->id}")->assertNotFound();
         $this->postJson('/api/v1/cart/items', ['product_id' => $zero->id, 'quantity' => 1], ['X-Guest-Token' => 'audit-guest-token-0123456789'])->assertStatus(404);

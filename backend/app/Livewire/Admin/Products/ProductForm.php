@@ -126,9 +126,9 @@ class ProductForm extends Component
             'form.sku' => ['required', 'string', 'max:80', \Illuminate\Validation\Rule::unique('products', 'sku')->ignore($this->productId)],
             'form.brand_id' => ['required', 'integer', 'exists:brands,id'],
             'form.category_id' => ['nullable', 'integer', 'exists:categories,id'],
-            'form.price' => ['required', 'numeric', 'gt:0'],
+            'form.price' => ['required', 'numeric', 'min:' . \App\Models\Product::MIN_PRICE],
             // >50% off needs a super-admin (Gate::before) — audit C-03
-            'form.sale_price' => ['nullable', 'numeric', 'gt:0', 'lt:form.price', function ($attr, $value, $fail) {
+            'form.sale_price' => ['nullable', 'numeric', 'min:' . \App\Models\Product::MIN_PRICE, 'lt:form.price', function ($attr, $value, $fail) {
                 $price = (float) ($this->form['price'] ?? 0);
                 if ($value !== null && $value !== '' && $price > 0 && (float) $value < $price * 0.5
                     && !auth('admin')->user()?->can('products.deep_discount')) {

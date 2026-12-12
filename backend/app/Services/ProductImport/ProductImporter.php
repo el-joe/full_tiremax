@@ -317,7 +317,7 @@ class ProductImporter
             if (($raw['price'] ?? null) === null || trim((string) $raw['price']) === '') {
                 $errors[] = __('messages.admin.import.err.required', ['field' => $f('price')]);
             }
-        } elseif ($price <= 0) {
+        } elseif ($price < \App\Models\Product::MIN_PRICE) {
             $errors[] = __('messages.admin.import.err.price');
         }
         $sale = $number('sale_price');
