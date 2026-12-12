@@ -1,4 +1,5 @@
 "use client";
+import { label } from "@/helpers/label";
 import { IProduct } from "@/types";
 import { Box, Image, Text } from "@chakra-ui/react";
 import React, { useState } from "react";
@@ -27,6 +28,7 @@ const ProductCard = ({ product }: Props) => {
   const settings = useSettings();
   const { addItem, isAdding, targetedCartItem } = useCartContext();
   const tc = useTranslations("compare");
+  const tl = useTranslations("labels");
   const compare = useCompare();
   const inCompare = compare.has(product?.id);
 
@@ -160,7 +162,7 @@ const ProductCard = ({ product }: Props) => {
               {t("warranty")}: <b>{warranty}</b>
             </span>
           )}
-          {product?.brand?.country && <span className="sep">{product.brand.country}</span>}
+          {product?.brand?.country && <span className="sep">{label(tl, product.brand.country)}</span>}
         </Text>
         {product?.pattern_name && (
           <Text fontSize={{ base: "13px", md: "15px" }} color="#777" mt="2px">

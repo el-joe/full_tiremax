@@ -70,7 +70,7 @@ const ReviewCard = ({ review }: { review: IReview }) => {
           </Text>
           <Text fontSize={"12px"} color={"gray-2"}>
             {review?.created_at
-              ? new Date(review.created_at).toLocaleDateString()
+              ? new Date(review.created_at).toLocaleDateString("en-GB")
               : ""}
           </Text>
         </Box>

@@ -188,9 +188,9 @@ export default async function page({ params }: props) {
                   </Text>
                   {data.payment_method === "installment" && (
                     <Text fontSize={"14px"} color={"gray-2"}>
-                      {t("dueToday")}: {data.down_payment?.toLocaleString()} ·{" "}
+                      {t("dueToday")}: {data.down_payment?.toLocaleString("en-US")} ·{" "}
                       {data.installment_months} ×{" "}
-                      {data.installment_amount?.toLocaleString()} /{" "}
+                      {data.installment_amount?.toLocaleString("en-US")} /{" "}
                       {t("monthly")}
                     </Text>
                   )}

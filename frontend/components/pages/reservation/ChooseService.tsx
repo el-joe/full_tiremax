@@ -125,7 +125,7 @@ const ServiceCard = ({ data }: { data: IService }) => {
               t("free")
             ) : (
               <>
-                {data?.price.toLocaleString()} <CurrencySymbol />
+                {data?.price.toLocaleString("en-US")} <CurrencySymbol />
               </>
             )}
           </Text>

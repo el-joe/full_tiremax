@@ -184,7 +184,7 @@ const Header = ({ settings, brands }: Props) => {
                     <Badge n={totalQuantity} />
                   </Box>
                   <Text display={{ base: "none", md: "block" }} fontSize="13px" fontWeight="bold" whiteSpace="nowrap">
-                    {(cart?.subtotal ?? 0).toLocaleString()} <CurrencySymbol />
+                    {(cart?.subtotal ?? 0).toLocaleString("en-US")} <CurrencySymbol />
                   </Text>
                 </HStack>
               </Link>

@@ -44,7 +44,7 @@ export default async function ProductSummary({ data }: Props) {
             {t("date")}
           </Text>
           <Text fontSize={"18px"} fontWeight={"bold"}>
-            {new Date(data.placed_at).toLocaleDateString()}
+            {new Date(data.placed_at).toLocaleDateString("en-GB")}
           </Text>
         </Box>
       </HStack>
@@ -78,7 +78,7 @@ export default async function ProductSummary({ data }: Props) {
                 textAlign={"end"}
                 color={"primary"}
               >
-                {item.unit_price.toLocaleString()}
+                {item.unit_price.toLocaleString("en-US")}
                 <CurrencySymbol />
               </Text>
             </VStack>

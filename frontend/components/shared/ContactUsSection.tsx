@@ -56,7 +56,7 @@ const ContactUsSection = async () => {
           <ContactCardInfo
             Icon={EmailFastIcon}
             heading={t("email")}
-            contactInfo={settings?.site_email || "info@iraqmaxtire.iq"}
+            contactInfo={settings?.site_email || "info@tiremaxiq.com"}
             contactAtt={{ dir: "ltr" }}
           />
           <ContactCardInfo

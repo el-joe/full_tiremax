@@ -78,7 +78,7 @@ const ReservationSummary = async ({ data }: props) => {
           color={"primary"}
           ps={"12px"}
         >
-          {data.service.price.toLocaleString()} <CurrencySymbol />
+          {data.service.price.toLocaleString("en-US")} <CurrencySymbol />
         </Text>
       </HStack>
     </VStack>

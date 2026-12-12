@@ -81,7 +81,7 @@ const Actions = ({ product }: Props) => {
             fontWeight="bold"
             letterSpacing="tight"
           >
-            {product.effective_price.toLocaleString()}
+            {product.effective_price.toLocaleString("en-US")}
             <CurrencySymbol />
           </Text>
         </Box>
@@ -179,7 +179,7 @@ const Actions = ({ product }: Props) => {
             </HStack>
           </NumberInput.Root>
           <Text fontWeight="bold" fontSize="lg">
-            {(product.effective_price * qty).toLocaleString()}
+            {(product.effective_price * qty).toLocaleString("en-US")}
             <CurrencySymbol />
           </Text>
         </HStack>

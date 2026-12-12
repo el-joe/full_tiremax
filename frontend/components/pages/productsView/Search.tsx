@@ -28,6 +28,15 @@ const Search = () => {
           onChange={(e) => {
             setValue(e.target.value);
           }}
+          type="search"
+          enterKeyHint="search"
+          // audit H-02: Enter must run the search, not only the button
+          onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              applyFilter({ targetEndpoint: "products", filterBy: "search", query: value.trim() });
+            }
+          }}
           fontSize={{ base: "12px", md: "14px", lg: "16px" }}
           endElement={
             value ? (
@@ -54,7 +63,7 @@ const Search = () => {
             applyFilter({
               targetEndpoint: "products",
               filterBy: "search",
-              query: value,
+              query: value.trim(),
             })
           }
           px={{ base: "4px", md: "7px", xl: "12px" }}

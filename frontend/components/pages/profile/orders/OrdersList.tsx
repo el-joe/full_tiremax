@@ -104,7 +104,7 @@ export default async function OrdersList({
                 fontWeight={"extrabold"}
                 ms={"auto"}
               >
-                {order.total.toLocaleString()} <CurrencySymbol />
+                {order.total.toLocaleString("en-US")} <CurrencySymbol />
               </Text>
               <Link href={`/profile/orders/${order.id}`}>
                 <Button

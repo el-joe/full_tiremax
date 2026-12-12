@@ -1,12 +1,10 @@
+import { pageMeta } from "@/helpers/seo";
 import ProductCardSkeleton from "@/components/skeletons/ProductCardSkeleton";
 import { Text } from "@chakra-ui/react";
-import { Metadata } from "next";
 
 import React, { Suspense } from "react";
 
-export const metadata: Metadata = {
-  title: "store",
-};
+export const generateMetadata = () => pageMeta("store", "/store");
 
 type props = {
   children: React.ReactNode;

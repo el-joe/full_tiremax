@@ -10,22 +10,20 @@ import { IoClose } from "react-icons/io5";
 
 export default function HeaderSearch() {
   const t = useTranslations("header");
-  const [searchHistory, setSearchHistory] = useState<string[]>(() => {
-    if (typeof window === "undefined") return [];
-    const storedSearchH = localStorage.getItem("searchHistory");
-    if (!!storedSearchH) {
-      return JSON.parse(storedSearchH);
-    }
-    return [];
-  });
+  const [searchHistory, setSearchHistory] = useState<string[]>([]);
+  // read on first open, not during render: server and client HTML must match (audit H-01)
+  const loadHistory = () => {
+    try {
+      setSearchHistory(JSON.parse(localStorage.getItem("searchHistory") || "[]"));
+    } catch {}
+  };
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const { getFiltersString } = useProductFilterContext();
   const router = useRouter();
   //   handle search
   const handleSearch = (q: string) => {
     if (!!q.trim()) {
-      console.log("q", q);
-      const updatedHistory = [...new Set([q, ...searchHistory])];
+      const updatedHistory = [...new Set([q.trim(), ...searchHistory])].slice(0, 8);
       setSearchHistory(updatedHistory);
       localStorage.setItem("searchHistory", JSON.stringify(updatedHistory));
     }
@@ -45,7 +43,10 @@ export default function HeaderSearch() {
     <Box
       position={"relative"}
       flex={1}
-      onMouseDown={() => setIsSearchFocused(true)}
+      onMouseDown={() => {
+        if (!isSearchFocused) loadHistory();
+        setIsSearchFocused(true);
+      }}
       onBlur={() => setIsSearchFocused(false)}
     >
       <Input
@@ -55,7 +56,8 @@ export default function HeaderSearch() {
           </Icon>
         }
         onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-          if (e.code === "Enter") {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+            e.preventDefault();
             handleSearch(e.currentTarget.value);
           }
         }}

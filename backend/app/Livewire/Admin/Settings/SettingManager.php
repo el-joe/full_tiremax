@@ -64,6 +64,27 @@ class SettingManager extends Component
                 : ['nullable', 'image', 'max:2048']])->all());
         }
 
+        // audit C-02/H-08: a wrong email or a TikTok button pointing at Facebook shipped to production
+        $hosts = ['facebook' => 'facebook.com', 'instagram' => 'instagram.com', 'tiktok' => 'tiktok.com', 'snapchat' => 'snapchat.com', 'youtube' => 'youtube.com'];
+        foreach ($settings as $setting) {
+            $value = trim((string) ($this->form[$setting->id]['value'] ?? ''));
+            if ($value === '') {
+                continue;
+            }
+            if ($setting->key === 'site_email' && !filter_var($value, FILTER_VALIDATE_EMAIL)) {
+                $this->addError("form.{$setting->id}.value", __('validation.email', ['attribute' => $setting->key]));
+            }
+            if ($group === 'social' && isset($hosts[$setting->key])) {
+                $host = strtolower((string) parse_url($value, PHP_URL_HOST));
+                if (!str_ends_with($host, $hosts[$setting->key])) {
+                    $this->addError("form.{$setting->id}.value", __('messages.admin.social_url_mismatch', ['site' => $hosts[$setting->key]]));
+                }
+            }
+        }
+        if ($this->getErrorBag()->isNotEmpty()) {
+            return;
+        }
+
         foreach ($settings as $setting) {
             $this->persist($setting);
         }

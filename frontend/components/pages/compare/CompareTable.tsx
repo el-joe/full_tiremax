@@ -1,4 +1,5 @@
 "use client";
+import { label } from "@/helpers/label";
 import { EmptyState } from "@/components/mobile/pages/ui";
 import { LuScale } from "react-icons/lu";
 import { Box, Button, Center, HStack, Image, Spinner, Text, VStack } from "@chakra-ui/react";
@@ -13,6 +14,7 @@ import { IProduct } from "@/types";
 
 export default function CompareTable() {
   const t = useTranslations("compare");
+  const tl = useTranslations("labels");
   const { ids, remove, clear } = useCompare();
   const { addItem, existsInCart } = useCartContext();
   const { data, isLoading } = useQuery({
@@ -60,14 +62,14 @@ export default function CompareTable() {
     { label: t("size"), value: (p) => p.tire_spec?.size_string ?? "-" },
     {
       label: t("price"),
-      value: (p) => (<b>{price(p).toLocaleString()} <CurrencySymbol /></b>),
+      value: (p) => (<b>{price(p).toLocaleString("en-US")} <CurrencySymbol /></b>),
       best: (p) => products.length > 1 && price(p) === lowest,
     },
     { label: t("loadIndex"), value: (p) => p.tire_spec?.load_index ?? "-" },
     { label: t("speedRating"), value: (p) => p.tire_spec?.speed_rating ?? "-" },
-    { label: t("usage"), value: (p) => p.tire_spec?.usage_type ?? "-" },
+    { label: t("usage"), value: (p) => label(tl, p.tire_spec?.usage_type) || "-" },
     { label: t("stock"), value: (p) => (p.in_stock ? t("inStock") : t("outOfStock")) },
-    { label: t("origin"), value: (p) => p.brand?.country || "-" },
+    { label: t("origin"), value: (p) => label(tl, p.brand?.country) || "-" },
     { label: t("productionYear"), value: (p) => p.manufacture_year ?? "-" },
     {
       label: t("warranty"),

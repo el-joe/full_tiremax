@@ -1,4 +1,5 @@
 "use client";
+import { label } from "@/helpers/label";
 import { Accordion, Box, Grid, HStack, Image, Text, VStack } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
 import React, { useState } from "react";
@@ -49,6 +50,7 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
   const tc = useTranslations("productCard");
   const th = useTranslations("header");
   const tcmp = useTranslations("compare");
+  const tl = useTranslations("labels");
   const settings = useSettings();
   const { addItem, buyNow, isAdding, isUpdating } = useCartContext();
   const { isFavorite, toggleFavorite } = useFavContext();
@@ -75,15 +77,15 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
   const specs: [string, string | number | undefined][] = isTire
     ? [
         [tv("size"), product.tire_spec?.size_string],
-        [tv("countryOfOrigin"), product.brand?.country],
+        [tv("countryOfOrigin"), label(tl, product.brand?.country)],
         [tv("manufactureYear"), product.manufacture_year],
-        [tv("usageType"), product.tire_spec?.usage_type],
+        [tv("usageType"), label(tl, product.tire_spec?.usage_type)],
         [tv("treadPattern"), product.pattern_name],
         [tv("loadAndSpeed"), product.tire_spec?.load_index ? `${product.tire_spec.load_index}${product.tire_spec.speed_rating ?? ""}` : undefined],
       ]
     : [
         [tv("cca"), product.battery_spec?.cca],
-        [tv("countryOfOrigin"), product.brand?.country],
+        [tv("countryOfOrigin"), label(tl, product.brand?.country)],
         [tv("sizeCode"), product.battery_spec?.size_code],
         [tv("manufactureYear"), product.manufacture_year],
         [tv("batteryType"), product.battery_spec?.battery_type],

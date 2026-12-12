@@ -1,3 +1,5 @@
+import { pageMeta } from "@/helpers/seo";
+export const generateMetadata = () => pageMeta("home", "/");
 import BannersGridSection from "@/components/pages/home/BannersGridSection";
 import ContactUsSection from "@/components/shared/ContactUsSection";
 import HeroSection from "@/components/pages/home/HeroSection";

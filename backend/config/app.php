@@ -15,6 +15,8 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'admin_allowed_ips' => env('ADMIN_ALLOWED_IPS', ''),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

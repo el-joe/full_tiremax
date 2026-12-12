@@ -124,7 +124,7 @@ export default async function page({ params }: props) {
                     </Icon>
                     <Text fontSize={"14px"} color={"gray-2"}>
                       {new Date(data.scheduled_at)
-                        .toLocaleTimeString()
+                        .toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
                         .split(" ")
                         .map((e) => e.split(":").slice(0, 2).join(":"))
                         .join(" ")}

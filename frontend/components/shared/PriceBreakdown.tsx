@@ -34,7 +34,7 @@ const Row = ({
       color={negative ? { base: "#16A34A", lg: "red" } : undefined}
     >
       {negative && "-"}
-      {value.toLocaleString()} <CurrencySymbol />
+      {value.toLocaleString("en-US")} <CurrencySymbol />
     </Text>
   </HStack>
 );
@@ -76,7 +76,7 @@ const PriceBreakdown = ({
           color={"primary"}
           ps={"12px"}
         >
-          {total.toLocaleString()} <CurrencySymbol />
+          {total.toLocaleString("en-US")} <CurrencySymbol />
         </Text>
       </HStack>
     </VStack>

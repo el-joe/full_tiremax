@@ -24,7 +24,7 @@ interface Props {
   error?: string;
 }
 
-const fmt = (n: number) => Math.round(n).toLocaleString();
+const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
 export default function InstallmentSection({
   config, total, downPayment, setDownPayment, months, setMonths, proof, setProof, bank, error,

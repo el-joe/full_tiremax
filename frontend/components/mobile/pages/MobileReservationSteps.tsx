@@ -112,7 +112,7 @@ export const MobileChooseService = () => {
                 <Text fontSize="15px" fontWeight="800" color="#18181B">{s.name}</Text>
                 <HStack gap="10px" fontSize="12px" color="#71717A" mt="2px">
                   <HStack gap="4px"><LuClock size={13} />{s.duration_minutes} {t("minute")}</HStack>
-                  <Text fontWeight="800" color="#18181B">{s.price < 1 ? t("free") : <>{s.price.toLocaleString()} <CurrencySymbol /></>}</Text>
+                  <Text fontWeight="800" color="#18181B">{s.price < 1 ? t("free") : <>{s.price.toLocaleString("en-US")} <CurrencySymbol /></>}</Text>
                 </HStack>
               </Box>
             </Choice>

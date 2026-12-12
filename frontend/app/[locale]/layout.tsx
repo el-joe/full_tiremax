@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Almarai } from "next/font/google";
 import "./globals.css";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { SITE_URL } from "@/helpers/seo";
 import { NextIntlClientProvider } from "next-intl";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import { Toaster } from "react-hot-toast";
@@ -46,18 +47,23 @@ import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import ExpertChatButton from "@/components/shared/ExpertChatButton";
 import TrackingScripts from "@/components/shared/TrackingScripts";
 
-export const metadata: Metadata = {
-  title: {
-    default: "TIREMAX",
-    template: "TIREMAX | %s",
-  },
-  description:
-    "TireMax Iraq – Iraq’s leading online store for tires, batteries, and car oils. Shop Bridgestone, Nexen, Kumho, Pirelli, and more at competitive prices with fast delivery across Iraq, genuine warranty, and trusted automotive products",
-  keywords: ["tires", "car tires", "tiremax", "iraq tires", "bridgestone"],
-  icons: {
-    icon: "/images/logo.svg",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations("seo.home");
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t("title"), template: locale === "ar" ? "%s | تاير ماكس العراق" : "%s | TireMax Iraq" },
+    description: t("description"),
+    icons: { icon: "/images/logo.svg" },
+    openGraph: {
+      type: "website",
+      siteName: locale === "ar" ? "تاير ماكس العراق" : "TireMax Iraq",
+      locale: locale === "ar" ? "ar_IQ" : "en_US",
+      images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 export default async function RootLayout({
   children,

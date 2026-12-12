@@ -9,7 +9,7 @@ import { Inner } from "./ui";
 const MobileContact = async ({ settings }: { settings: PublicSettings | null }) => {
   const t = await getTranslations("home");
   const phone = settings?.site_phone || "+964 770 000 0000";
-  const email = settings?.site_email || "info@iraqmaxtire.iq";
+  const email = settings?.site_email || "info@tiremaxiq.com";
   const rows = [
     { Icon: LuPhone, label: t("customerServiceNumber"), value: phone, href: `tel:${phone.replace(/\s/g, "")}`, ltr: true },
     { Icon: LuMail, label: t("email"), value: email, href: `mailto:${email}`, ltr: true },

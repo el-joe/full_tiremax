@@ -1,15 +1,13 @@
+import { pageMeta } from "@/helpers/seo";
 import CartSummary from "@/components/pages/cart/CartSummary";
 import ItemsList from "@/components/pages/cart/ItemsList";
 import MobileCart from "@/components/mobile/checkout/MobileCart";
 import Container from "@/components/ui/Container";
 import { Heading, HStack } from "@chakra-ui/react";
-import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import React from "react";
 
-export const metadata: Metadata = {
-  title: "cart",
-};
+export const generateMetadata = () => pageMeta("cart", "/cart");
 
 export default async function page() {
   const t = await getTranslations("cartAndPayment");

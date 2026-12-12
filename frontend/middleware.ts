@@ -57,6 +57,7 @@ export function middleware(request: NextRequest) {
       maxAge: 60 * 60 * 24 * 365,
       sameSite: "lax",
       path: "/",
+      secure: process.env.NODE_ENV === "production",
     });
   }
   response.headers.set("x-params", request.nextUrl.searchParams.toString());

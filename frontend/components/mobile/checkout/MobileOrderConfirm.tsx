@@ -31,7 +31,7 @@ export default async function MobileOrderConfirm({ data }: { data: IOrder }) {
       lines: [
         payment,
         data.payment_method === "installment"
-          ? `${t("dueToday")}: ${data.down_payment?.toLocaleString()} · ${data.installment_months} × ${data.installment_amount?.toLocaleString()}`
+          ? `${t("dueToday")}: ${data.down_payment?.toLocaleString("en-US")} · ${data.installment_months} × ${data.installment_amount?.toLocaleString("en-US")}`
           : null,
       ],
     },
@@ -95,11 +95,11 @@ export default async function MobileOrderConfirm({ data }: { data: IOrder }) {
                   {item.product_name}
                 </Text>
                 <Text fontSize="12px" color="#71717A">
-                  {item.quantity} × {item.unit_price.toLocaleString()}
+                  {item.quantity} × {item.unit_price.toLocaleString("en-US")}
                 </Text>
               </Box>
               <Text fontSize="13px" fontWeight="800" whiteSpace="nowrap">
-                {item.total.toLocaleString()} <CurrencySymbol />
+                {item.total.toLocaleString("en-US")} <CurrencySymbol />
               </Text>
             </HStack>
           ))}

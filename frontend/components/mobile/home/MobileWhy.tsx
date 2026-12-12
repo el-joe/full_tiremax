@@ -24,12 +24,11 @@ const MobileWhy = async ({ settings }: { settings: PublicSettings | null }) => {
   const reviews = await getSiteReviews();
   const features = [
     [settings?.why_us_image_1 || "/images/whyUsBg1.png", th("genuineWarranty"), th("genuineWarrantyDescription")],
-    [settings?.why_us_image_2 || "/images/whyUsBg2.jpg", th("routineMaintenance"), th("genuineWarrantyDescription")],
+    [settings?.why_us_image_2 || "/images/whyUsBg2.jpg", th("routineMaintenance"), th("routineMaintenanceDescription")],
     [settings?.why_us_image_3 || "/images/whyUsBg3.jpg", th("quickTurnaround"), th("fastServiceDescription")],
   ];
   const quotes = [
     ...(reviews?.items ?? []).slice(0, 6).map((r) => ({ key: `r${r.id}`, rating: r.rating, text: r.comment, name: r.name ?? "", city: "" })),
-    ...[1, 2, 3].map((n) => ({ key: `t${n}`, rating: 5, text: th(`testimonial${n}`), name: th(`testimonialName${n}`), city: th(`testimonialCity${n}`) })),
   ];
   const card = { bg: "#1C1C1E", border: "1px solid #2A2A2D", rounded: "16px" } as const;
 
@@ -63,6 +62,7 @@ const MobileWhy = async ({ settings }: { settings: PublicSettings | null }) => {
         </Grid>
       </Inner>
 
+      {quotes.length > 0 && (<>
       <Inner>
         <SectionHead title={th("whatOurCustomersSay")} rtl={rtl} dark />
         {!!reviews?.count && (
@@ -97,6 +97,7 @@ const MobileWhy = async ({ settings }: { settings: PublicSettings | null }) => {
           ))}
         />
       </Box>
+      </>)}
       {settings?.google_reviews_url && (
         <Inner mt="12px">
           <CLink href={settings.google_reviews_url} target="_blank" rel="noopener noreferrer" color="primary" fontWeight="800" fontSize="14px" minH="44px" gap="6px">

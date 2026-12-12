@@ -1,3 +1,4 @@
+import { pageMeta } from "@/helpers/seo";
 import NeedHelpCard from "@/components/shared/NeedHelpCard";
 import Container from "@/components/ui/Container";
 import { Link } from "@/i18n/navigation";
@@ -10,14 +11,11 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import React, { Suspense } from "react";
 
-export const metadata: Metadata = {
-  title: "notifications",
-};
+export const generateMetadata = () => pageMeta("notifications", "/notifications");
 
 type Props = { children: React.ReactNode };
 

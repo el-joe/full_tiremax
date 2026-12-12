@@ -1,3 +1,4 @@
+import { pageMeta } from "@/helpers/seo";
 import Container from "@/components/ui/Container";
 import { Link } from "@/i18n/navigation";
 import { getPublicSettings } from "@/helpers/getPublicSettings";
@@ -8,7 +9,7 @@ import { LuShieldCheck, LuTarget, LuWrench } from "react-icons/lu";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("aboutPage");
-  return { title: t("metaTitle") };
+  return { ...(await pageMeta("about", "/about-us")), title: t("metaTitle") };
 }
 
 /** /about-us — content (title, text, image) comes from admin → Settings → home; layout from Penpot "About Us" boards. */

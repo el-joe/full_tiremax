@@ -74,7 +74,7 @@ const OrderSummary = ({ data }: props) => {
                   fontWeight={"bold"}
                   textAlign={"end"}
                 >
-                  {item.quantity} × {item.unit_price.toLocaleString()} = {item.total.toLocaleString()}
+                  {item.quantity} × {item.unit_price.toLocaleString("en-US")} = {item.total.toLocaleString("en-US")}
                   <CurrencySymbol />
                 </Text>
               </VStack>

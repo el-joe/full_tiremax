@@ -17,7 +17,7 @@ import { useTranslations } from "next-intl";
 import { GoShieldCheck } from "react-icons/go";
 import { MdOutlineHandshake } from "react-icons/md";
 
-const CheckoutSummary = () => {
+const CheckoutSummary = ({ shippingFee = 0, total }: { shippingFee?: number; total: number }) => {
   const t = useTranslations("cartAndPayment");
   const { cart, appliedOffer } = useCartContext();
   return (
@@ -62,10 +62,10 @@ const CheckoutSummary = () => {
                 </Heading>
                 <HStack mt="auto" justify={"space-between"}>
                   <Text fontSize={"14px"} color={"gray-2"} data-testid="checkout-item-qty">
-                    {item.quantity} × {item.unit_price.toLocaleString()}
+                    {item.quantity} × {item.unit_price.toLocaleString("en-US")}
                   </Text>
                   <Text fontSize={"16px"} fontWeight={"bold"}>
-                    {item.total.toLocaleString()}
+                    {item.total.toLocaleString("en-US")}
                     <CurrencySymbol />
                   </Text>
                 </HStack>
@@ -78,7 +78,8 @@ const CheckoutSummary = () => {
         subtotal={cart.subtotal}
         discount={appliedOffer?.discount}
         discountPercent={appliedOffer?.discountPercent}
-        total={Math.max(0, cart.subtotal - (appliedOffer?.discount ?? 0))}
+        shippingFee={shippingFee}
+        total={total}
       />
       {/* processed button */}
       <Button

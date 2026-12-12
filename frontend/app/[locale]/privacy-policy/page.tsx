@@ -1,3 +1,5 @@
+import { pageMeta } from "@/helpers/seo";
+export const generateMetadata = () => pageMeta("privacy", "/privacy-policy");
 import Container from "@/components/ui/Container";
 import { MTitle, sheet } from "@/components/mobile/pages/ui";
 import { Link } from "@/i18n/navigation";

@@ -79,7 +79,7 @@ export default function MobileCart() {
               <Box flex="1" minW="0">
                 <Text fontSize="12px" color="#71717A">{tm("total")}</Text>
                 <Text fontSize="18px" fontWeight="800" lineHeight="1.2" whiteSpace="nowrap">
-                  {total.toLocaleString()} <CurrencySymbol fontSize="13px" />
+                  {total.toLocaleString("en-US")} <CurrencySymbol fontSize="13px" />
                 </Text>
               </Box>
               <Link href="/checkout" style={{ flex: 1.3 }}>
@@ -145,7 +145,7 @@ const CartItem = ({ data }: { data: ICartItem }) => {
             </IconButton>
           </HStack>
           <Text fontSize="16px" fontWeight="800" whiteSpace="nowrap">
-            {p.effective_price.toLocaleString()} <CurrencySymbol fontSize="12px" />
+            {p.effective_price.toLocaleString("en-US")} <CurrencySymbol fontSize="12px" />
           </Text>
         </HStack>
       </VStack>

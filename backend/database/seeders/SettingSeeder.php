@@ -35,7 +35,7 @@ class SettingSeeder extends Seeder
                 'key' => 'site_email',
                 'cast' => 'string',
                 'translatable' => false,
-                'value' => 'info@iraqmaxtire.iq'
+                'value' => 'info@tiremaxiq.com'
             ],
 
             [

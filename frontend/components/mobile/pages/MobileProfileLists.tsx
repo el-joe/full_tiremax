@@ -111,7 +111,7 @@ export const MobileOrderCards = ({ data }: { data: IOrder[] }) => {
               </HStack>
               <HStack justify="space-between" pt="10px" borderTop="1px solid #F0F0F2">
                 <Text fontSize="12px" color="#71717A">{fmtDate(o.placed_at, locale)}</Text>
-                <Text fontSize="15px" fontWeight="800" whiteSpace="nowrap">{o.total.toLocaleString()} <CurrencySymbol fontSize="12px" /></Text>
+                <Text fontSize="15px" fontWeight="800" whiteSpace="nowrap">{o.total.toLocaleString("en-US")} <CurrencySymbol fontSize="12px" /></Text>
               </HStack>
             </VStack>
           </Link>

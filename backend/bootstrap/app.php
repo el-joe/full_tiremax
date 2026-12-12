@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminAuthenticate::class,
+            'admin.ip' => \App\Http\Middleware\AdminIpAllowlist::class,
             'admin.guest' => \App\Http\Middleware\RedirectIfAuthenticatedAdmin::class,
             'jwt.auth' => \App\Http\Middleware\JwtAuthenticate::class,
             'jwt.optional' => \App\Http\Middleware\JwtOptional::class,
@@ -25,7 +26,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\SecurityHeaders::class,
         ]);
+        $middleware->appendToGroup('api', \App\Http\Middleware\SecurityHeaders::class);
 
         $middleware->api(prepend: [
             \App\Http\Middleware\SetLocale::class,

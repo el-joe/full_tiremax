@@ -167,7 +167,7 @@ export default function RecentOrders() {
                     fontWeight={"bold"}
                     fontSize={{ base: "9px", md: "12", lg: "16px" }}
                   >
-                    {item.total.toLocaleString()}
+                    {item.total.toLocaleString("en-US")}
                     <CurrencySymbol />
                   </Text>
                 </Table.Cell>

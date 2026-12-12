@@ -1,3 +1,5 @@
+import { pageMeta } from "@/helpers/seo";
+export const generateMetadata = () => pageMeta("trackOrder", "/track-order");
 import Container from "@/components/ui/Container";
 import TrackForm from "@/components/pages/trackOrder/TrackForm";
 import { Heading } from "@chakra-ui/react";
