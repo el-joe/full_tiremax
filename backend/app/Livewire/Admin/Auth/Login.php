@@ -22,7 +22,7 @@ class Login extends Component
         // H-05: brute-force guard — 5 tries per minute per email+IP
         $key = 'admin-login:' . mb_strtolower($data['email']) . '|' . request()->ip();
         if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($key, 5)) {
-            $this->addError('email', __('auth.throttle', ['seconds' => \Illuminate\Support\Facades\RateLimiter::availableIn($key)]));
+            $this->addError('email', __('messages.admin.login_throttled', ['seconds' => \Illuminate\Support\Facades\RateLimiter::availableIn($key)]));
             return null;
         }
         \Illuminate\Support\Facades\RateLimiter::hit($key, 60);

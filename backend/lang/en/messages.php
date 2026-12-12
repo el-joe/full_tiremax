@@ -43,6 +43,7 @@ return [
     'slot_full' => 'The selected time slot is fully booked.',
 
     'admin' => [
+        'login_throttled' => 'Too many login attempts. Try again in :seconds seconds.',
         'social_url_mismatch' => 'The link must point to :site',
         'deep_discount_blocked' => 'A discount above 50% of the price needs super-admin approval.',
         'login_title' => 'Admin Sign in',
