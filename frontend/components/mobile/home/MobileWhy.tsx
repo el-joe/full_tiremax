@@ -67,7 +67,7 @@ const MobileWhy = async ({ settings }: { settings: PublicSettings | null }) => {
         <SectionHead title={th("whatOurCustomersSay")} rtl={rtl} dark />
         {!!reviews?.count && (
           <Text fontSize="13px" fontWeight="700" color="#A1A1AA" mt="-6px" mb="12px">
-            ★ {reviews.average} · {tn("reviewsCount", { count: reviews.count })}
+            <bdi dir="ltr">★ {reviews.average}</bdi> · {tn("reviewsCount", { count: reviews.count })}
           </Text>
         )}
       </Inner>

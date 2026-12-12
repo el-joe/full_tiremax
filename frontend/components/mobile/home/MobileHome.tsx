@@ -53,7 +53,7 @@ const MobileHome = async ({ data, settings }: { data: IHomeResponse; settings: P
             <video src={settings.hero_video || settings.hero_video_url || undefined} poster={settings.hero_poster ?? undefined} autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           ) : settings?.hero_image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={settings.hero_image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+            <img src={settings.hero_image} alt={settings.site_name ?? "TireMax"} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           ) : null}
           <Box hideFrom="md" position="absolute" inset="0" bgGradient="to-b" gradientFrom="rgba(14,14,14,.15)" gradientVia="rgba(14,14,14,.55)" gradientTo="#0E0E0E" />
           <Box hideBelow="md" position="absolute" inset="0" bgGradient={rtl ? "to-l" : "to-r"} gradientFrom="rgba(14,14,14,.9)" gradientVia="rgba(14,14,14,.45)" gradientTo="rgba(14,14,14,.1)" />

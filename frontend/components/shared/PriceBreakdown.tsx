@@ -53,7 +53,7 @@ const PriceBreakdown = ({
       <Row label={t("subtotal")} value={subtotal} />
       {discount > 0 && (
         <Row
-          label={`${t("discount")}${discountPercent ? ` (${+discountPercent.toFixed(2)}%)` : ""}`}
+          label={`${t("discount")}${discountPercent ? ` (\u2066${+discountPercent.toFixed(2)}%\u2069)` : ""}`}
           value={discount}
           negative
         />

@@ -51,4 +51,13 @@ class AuditFixesTest extends TestCase
         $ids = collect($this->getJson('/api/v1/products?search=' . urlencode($brandName))->json('data'))->pluck('id');
         $this->assertTrue($ids->contains($tire->id));
     }
+
+    public function test_brand_only_names_get_pattern_and_size(): void // M-11
+    {
+        $p = Product::factory()->create(['ar' => ['name' => 'ماركة', 'pattern_name' => 'T005'], 'en' => ['name' => 'Brand', 'pattern_name' => 'T005']]);
+        $p->tireSpec()->create(['width' => 205, 'aspect_ratio' => 55, 'rim_diameter' => 16]);
+        $name = $this->getJson("/api/v1/products/{$p->id}", ['Accept-Language' => 'ar'])->assertOk()->json('data.name');
+        $this->assertStringContainsString('T005', $name);
+        $this->assertStringContainsString('205/55', $name);
+    }
 }

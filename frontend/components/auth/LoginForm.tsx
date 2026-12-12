@@ -8,10 +8,16 @@ import Input from "../ui/Input";
 import { LoginFormValues, loginSchema } from "@/Schemas/authSchemas";
 import { useTranslations } from "next-intl";
 import { useAuthContext } from "@/providers/AuthProvider";
+import { useSettings } from "@/providers/SettingsProvider";
 
 export default function LoginForm() {
   const t = useTranslations("auth");
   const { login, isLogging, loginIsError, loginError } = useAuthContext();
+  const settings = useSettings();
+  // shortcut: no self-service reset API yet — support resets it over WhatsApp; replace with an OTP flow when the API has one
+  const resetUrl = settings?.whatsapp_url
+    ? `${settings.whatsapp_url.split("?")[0]}?text=${encodeURIComponent(t("forgotPasswordMessage"))}`
+    : settings?.site_phone ? `tel:${settings.site_phone}` : null;
 
   const {
     register,
@@ -59,6 +65,14 @@ export default function LoginForm() {
             p={{ base: "14px", md: "16px" }}
             fontSize={{ base: "16px", md: "sm" }}
           />
+
+          {resetUrl && (
+            <Box asChild alignSelf="end" fontSize="14px" fontWeight="bold" color="#B7791F" mt="-6px" minH="32px">
+              <a href={resetUrl} target="_blank" rel="noopener noreferrer" data-testid="forgot-password">
+                {t("forgotPassword")}
+              </a>
+            </Box>
+          )}
 
           {loginIsError && (
             <Badge

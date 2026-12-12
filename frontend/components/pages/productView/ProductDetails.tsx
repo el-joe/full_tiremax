@@ -1,3 +1,4 @@
+import ProductDescription from "@/components/shared/ProductDescription";
 import { label } from "@/helpers/label";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { IProduct, IProductReviewMeta, IReview } from "@/types";
@@ -43,9 +44,7 @@ const ProductDetails = async ({ product, reviews }: Props) => {
         {product?.name}
       </Heading>
       {/* product description */}
-      <Text fontSize={{ base: "12px", md: "14px", lg: "16px", xl: "18px" }}>
-        {product?.description ?? product?.short_description}
-      </Text>
+      <ProductDescription text={product?.description || product?.short_description} fontSize={{ base: "12px", md: "14px", lg: "16px" }} />
       {/* price card */}
       <Box
         bg="gray-4"

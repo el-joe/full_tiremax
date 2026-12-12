@@ -124,7 +124,7 @@ const ReservationSection = async () => {
                 ? "/images/reservationSteps.png"
                 : "/images/reservationStepsEN.png"
             }
-            alt=""
+            alt={locale === "ar" ? "خطوات الحجز: اختر الخدمة، الفرع، الموعد ثم أكّد الحجز" : "Booking steps: choose the service, branch and time, then confirm"}
           />
         </Box>
       </HStack>

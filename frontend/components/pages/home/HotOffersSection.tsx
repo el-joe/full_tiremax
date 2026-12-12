@@ -38,7 +38,7 @@ const HotOffersSection = async ({ data }: { data?: IProduct[] }) => {
                   <Text fontWeight="800" color="secondary" fontSize={{ base: "14px", md: "18px" }}>{fmt(after)} <CurrencySymbol /></Text>
                   <Text as="s" color="gray.500" fontSize="12px">{fmt(before)}</Text>
                 </HStack>
-                {pct > 0 && <Text fontSize="12px" color="green.600" fontWeight="bold">{t("save")} {fmt(before - after)} <CurrencySymbol /> ({pct}%)</Text>}
+                {pct > 0 && <Text fontSize="12px" color="green.600" fontWeight="bold">{t("save")} {fmt(before - after)} <CurrencySymbol /> (<bdi dir="ltr">{pct}%</bdi>)</Text>}
                 {p.flash_sale && <Countdown endsAt={p.flash_sale.ends_at} />}
               </VStack>
             </Link>

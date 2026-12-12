@@ -27,7 +27,7 @@ const Footer = async ({ settings }: { settings?: PublicSettings | null }) => {
     <Container hideBelow="lg" px={"46px"} pt="80px" pb={"32px"} color={"white"}>
       <HStack justify={"space-between"} align={"start"} flexWrap="wrap">
         <Box>
-          <Image src="/images/logo.svg" mb={"16px"} alt="logo" />
+          <Image src="/images/logo.svg" mb={"16px"} alt="TireMax — تاير ماكس" />
           <Text fontSize={"14px"} maxW={"315px"}>
             {t("footerCompanyDescription")}
           </Text>

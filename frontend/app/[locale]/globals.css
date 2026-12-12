@@ -93,3 +93,6 @@ img {
     bottom: calc(172px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* audit M-02: on the mobile product page the WhatsApp action is in the sticky bar, so the floating bubble would only cover the content */
+@media (max-width: 1023.98px) { body:has([data-testid="m-product-bar"]) [data-testid="whatsapp-fab"] { display: none; } }

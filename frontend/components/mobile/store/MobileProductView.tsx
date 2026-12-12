@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper/types";
 import toast from "react-hot-toast";
+import { FaWhatsapp } from "react-icons/fa";
 import {
   LuCircleCheck,
   LuHeart,
@@ -27,6 +28,7 @@ import { useSettings } from "@/providers/SettingsProvider";
 import { useCompare } from "@/hooks/useCompare";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import MobileProductCard from "@/components/mobile/MobileProductCard";
+import ProductDescription from "@/components/shared/ProductDescription";
 import ProductReviews from "@/components/pages/productView/ProductReviews";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -303,9 +305,7 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
                   value: "description",
                   title: t("description"),
                   body: (
-                    <Text fontSize="13px" lineHeight="1.8" color="#3F3F46" whiteSpace="pre-line">
-                      {product.description || product.short_description}
-                    </Text>
+                    <ProductDescription text={product.description || product.short_description} fontSize="13px" />
                   ),
                 },
                 {
@@ -413,7 +413,21 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
           >
             <LuShoppingCart size={20} />
             {product.in_stock ? tm("addToCart") : tc("outOfStock")}
+            {/* audit M-02: the price stays visible while the bar covers the page */}
+            {product.in_stock && (
+              <Text as="span" fontSize="13px" fontWeight="700" opacity={0.85} data-testid="m-product-bar-price">
+                · {fmt(product.effective_price * qty)} <CurrencySymbol fontSize="11px" />
+              </Text>
+            )}
           </Box>
+          {/* WhatsApp lives in the bar on this page instead of a floating bubble over the content */}
+          {settings?.whatsapp_button_enabled && settings.whatsapp_url && (
+            <Box asChild flexShrink={0} w="52px" h="52px" rounded="14px" bg="#25D366" color="white" display="flex" alignItems="center" justifyContent="center">
+              <a href={settings.whatsapp_url} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-testid="m-product-bar-whatsapp">
+                <FaWhatsapp size={26} />
+              </a>
+            </Box>
+          )}
         </HStack>
       </Box>
     </Box>

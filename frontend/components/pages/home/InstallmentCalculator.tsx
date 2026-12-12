@@ -33,7 +33,7 @@ const InstallmentCalculator = ({ months, minDownPercent }: Props) => {
         </HStack>
       </Box>
       <HStack justify="space-between" fontSize="13px">
-        <Text>{t("installDown")} ({minDownPercent}%)</Text>
+        <Text>{t("installDown")} (<bdi dir="ltr">{minDownPercent}%</bdi>)</Text>
         <Text fontWeight="bold" data-testid="inst-down">{fmt(down)} <CurrencySymbol /></Text>
       </HStack>
       <HStack justify="space-between" bg="#F4F4F5" p="12px" rounded="12px">

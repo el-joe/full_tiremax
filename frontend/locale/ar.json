@@ -209,7 +209,9 @@
         "reviewSubmittedPendingApproval": "تم إرسال التقييم وهو بانتظار الموافقة",
         "ratingIsRequired": "الرجاء اختيار تقييم",
         "commentMustBeAtLeast10Characters": "يجب أن يتكون التعليق من 10 أحرف على الأقل",
-        "commentMustBeLessThan1000Characters": "يجب ألا يتجاوز التعليق 1000 حرف"
+        "commentMustBeLessThan1000Characters": "يجب ألا يتجاوز التعليق 1000 حرف",
+        "readMore": "اقرأ المزيد",
+        "readLess": "عرض أقل"
     },
     "cartAndPayment": {
         "shoppingCart": "سلة التسوق",
@@ -483,7 +485,9 @@
         "logoutConfirm": "تسجيل الخروج",
         "logoutCancel": "إلغاء",
         "linkedItems": "تم ربط {orders} طلبات سابقة و{bookings} حجوزات بحسابك",
-        "profileUpdated": "تم تحديث الملف الشخصي بنجاح"
+        "profileUpdated": "تم تحديث الملف الشخصي بنجاح",
+        "forgotPassword": "نسيت كلمة المرور؟",
+        "forgotPasswordMessage": "مرحباً، نسيت كلمة مرور حسابي في موقع تاير ماكس وأحتاج مساعدة لإعادة تعيينها."
     },
     "cart": {
         "cart": "السلة",
@@ -809,7 +813,8 @@
         "addFav": "أضف للمفضلة",
         "outOfStock": "غير متوفر",
         "addToCartLong": "إضافة إلى السلة",
-        "monthlyInstallments": "{n} أقساط شهريًا"
+        "monthlyInstallments": "{n} أقساط شهريًا",
+        "offerBanner": "عرض خاص على هذا المنتج"
     },
     "aboutPage": {
         "metaTitle": "من نحن",
@@ -1101,5 +1106,8 @@
         "bank_transfer": "تحويل بنكي",
         "paymob": "بطاقة فيزا / ماستركارد",
         "installment": "تقسيط"
+    },
+    "common": {
+        "clear": "مسح الاختيار"
     }
 }

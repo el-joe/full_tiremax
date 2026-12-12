@@ -37,7 +37,7 @@ const HeroSection = async ({ settings }: { settings?: PublicSettings | null }) =
           <video src={settings.hero_video || settings.hero_video_url || undefined} poster={settings.hero_poster ?? undefined} autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         ) : settings?.hero_image ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={settings.hero_image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <img src={settings.hero_image} alt={settings.site_name ?? "TireMax"} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         ) : null}
         <Box
           className={`inset-0 absolute ${local === "en" ? "bg-linear-to-r" : "bg-linear-to-l"} from-black via-black/40 to-black/0`}

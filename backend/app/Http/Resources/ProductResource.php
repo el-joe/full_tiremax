@@ -21,7 +21,7 @@ class ProductResource extends JsonResource
             'id' => $this->id,
             'sku' => $this->sku,
             'type' => $this->type,
-            'name' => $this->name,
+            'name' => $this->displayName(),
             'short_description' => $this->short_description,
             'description' => $this->description,
             'pattern_name' => $this->pattern_name,
@@ -77,5 +77,17 @@ class ProductResource extends JsonResource
                 'size_code' => $this->batterySpec->size_code,
             ] : null),
         ];
+    }
+
+    /** Audit M-11: a name that is only the brand ("بريدجستون") gets pattern + size appended. */
+    private function displayName(): string
+    {
+        $name = trim((string) $this->name);
+        $brand = $this->relationLoaded('brand') ? trim((string) $this->brand?->name) : '';
+        if ($name !== '' && $brand !== '' && mb_strtolower($name) !== mb_strtolower($brand)) {
+            return $name;
+        }
+        $size = $this->relationLoaded('tireSpec') ? $this->tireSpec?->size_string : null;
+        return trim(implode(' ', array_filter([$name ?: $brand, $this->pattern_name, $size]))) ?: $name;
     }
 }

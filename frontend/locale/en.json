@@ -209,7 +209,9 @@
         "reviewSubmittedPendingApproval": "Review submitted and pending approval",
         "ratingIsRequired": "Please select a rating",
         "commentMustBeAtLeast10Characters": "Comment must be at least 10 characters",
-        "commentMustBeLessThan1000Characters": "Comment must be less than 1000 characters"
+        "commentMustBeLessThan1000Characters": "Comment must be less than 1000 characters",
+        "readMore": "Read more",
+        "readLess": "Show less"
     },
     "cartAndPayment": {
         "shoppingCart": "Shopping cart",
@@ -483,7 +485,9 @@
         "logoutConfirm": "Log out",
         "logoutCancel": "Cancel",
         "linkedItems": "{orders} previous orders and {bookings} bookings were linked to your account",
-        "profileUpdated": "Profile updated successfully"
+        "profileUpdated": "Profile updated successfully",
+        "forgotPassword": "Forgot password?",
+        "forgotPasswordMessage": "Hello, I forgot my TireMax account password and need help resetting it."
     },
     "cart": {
         "cart": "Cart",
@@ -809,7 +813,8 @@
         "addFav": "Add to favorites",
         "outOfStock": "Out of stock",
         "addToCartLong": "Add to cart",
-        "monthlyInstallments": "{n} monthly installments"
+        "monthlyInstallments": "{n} monthly installments",
+        "offerBanner": "Special offer on this product"
     },
     "aboutPage": {
         "metaTitle": "About us",
@@ -1085,5 +1090,8 @@
         "bank_transfer": "Bank transfer",
         "paymob": "Visa / Mastercard",
         "installment": "Installments"
+    },
+    "common": {
+        "clear": "Clear selection"
     }
 }

@@ -91,9 +91,11 @@ export default async function RootLayout({
                   <FavProvider>
                     <CartProvider>
                       <ProductFilterProvider>
+                        {/* top-center: bottom corners hold the WhatsApp/expert buttons and the mobile tab bar (audit M-14) */}
                         <Toaster
-                          position="bottom-right"
-                          toastOptions={{ duration: 6000 }}
+                          position="top-center"
+                          containerStyle={{ top: 80 }}
+                          toastOptions={{ duration: 4000 }}
                         />
                         <AnnouncementBar settings={settings} />
                         <Header settings={settings} brands={brands} />

@@ -80,7 +80,7 @@ const ProductCard = ({ product }: Props) => {
       <Box position="absolute" top="0" insetX="0" h="40px" display="flex" justifyContent="space-between" alignItems="start" zIndex={1} dir="ltr">
         {discount > 0 ? (
           <Text bg="#FF0000" color="white" fontSize={{ base: "13px", md: "16px" }} fontWeight="bold" px="10px" lineHeight="30px">
-            {discount}%-
+            -{discount}%
           </Text>
         ) : (
           <span />
@@ -196,7 +196,7 @@ const ProductCard = ({ product }: Props) => {
 
         {/* gift / offer banners (brand banner from admin → Brands, the rest from admin → Settings) */}
         {banners.map((src) => (
-          <Image key={src} src={src} alt="" w="full" h="auto" mt="4px" loading="lazy" />
+          <Image key={src} src={src} alt={t("offerBanner")} w="full" h="auto" mt="4px" loading="lazy" />
         ))}
       </Box>
 

@@ -25,7 +25,7 @@ const ReviewsSection = async ({ settings }: { settings: PublicSettings | null })
     <Container roundedTop="0" data-testid="reviews-section">
       <HStack justify="space-between" mb={{ base: "16px", md: "32px" }} flexWrap="wrap" gap="8px">
         <Heading as="h2" fontWeight="700" fontSize={{ base: "18px", md: "36px" }}>{t("reviewsTitle")}</Heading>
-        {!!d?.count && <Text fontWeight="bold">★ {d.average} · {t("reviewsCount", { count: d.count })}</Text>}
+        {!!d?.count && <Text fontWeight="bold"><bdi dir="ltr">★ {d.average}</bdi> · {t("reviewsCount", { count: d.count })}</Text>}
       </HStack>
       <Box display="grid" gridTemplateColumns={{ base: "1fr", md: "repeat(2,1fr)", xl: "repeat(3,1fr)" }} gap="20px">
         {d?.items.slice(0, 6).map((r) => (
