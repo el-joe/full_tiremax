@@ -34,7 +34,7 @@ const HotOffersSection = async ({ data }: { data?: IProduct[] }) => {
                   <Image src={p.images[0]?.url || "/images/product-image.jpg"} alt={p.name} w="full" h="full" objectFit="cover" loading="lazy" />
                 </Box>
                 <Text fontWeight="bold" lineClamp={1}>{p.name}</Text>
-                <HStack gap="8px" flexWrap="wrap">
+                <HStack flexWrap="wrap" gap="8px">
                   <Text fontWeight="800" color="secondary" fontSize={{ base: "14px", md: "18px" }}>{fmt(after)} <CurrencySymbol /></Text>
                   <Text as="s" color="gray.500" fontSize="12px">{fmt(before)}</Text>
                 </HStack>

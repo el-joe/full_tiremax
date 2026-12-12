@@ -55,7 +55,7 @@ const MobileWhy = async ({ settings }: { settings: PublicSettings | null }) => {
               <Box w="40px" h="40px" rounded="12px" bg="primary" color="black" display="flex" alignItems="center" justifyContent="center" mb="10px">
                 <Icon size={20} />
               </Box>
-              <Text fontSize="15px" fontWeight="800" mb="2px">{tw(`${k}.title`)}</Text>
+              <Text fontWeight="800" fontSize="15px" mb="2px">{tw(`${k}.title`)}</Text>
               <Text fontSize="12px" color="#A1A1AA" lineClamp={3}>{tw(`${k}.text`)}</Text>
             </Box>
           ))}
@@ -88,7 +88,7 @@ const MobileWhy = async ({ settings }: { settings: PublicSettings | null }) => {
                     {q.name.charAt(0)}
                   </Box>
                   <Box>
-                    <Text fontSize="14px" fontWeight="800">{q.name}</Text>
+                    <Text fontWeight="800" fontSize="14px">{q.name}</Text>
                     {q.city && <Text fontSize="12px" color="#A1A1AA">{q.city}</Text>}
                   </Box>
                 </HStack>

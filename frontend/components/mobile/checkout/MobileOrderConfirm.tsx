@@ -76,7 +76,7 @@ export default async function MobileOrderConfirm({ data }: { data: IOrder }) {
         )}
 
         <VStack {...card} align="stretch" gap="12px">
-          <Text fontWeight="800" fontSize="16px">
+          <Text fontSize="16px" fontWeight="800">
             {t("orderSummary")}
           </Text>
           {data.items.map((item) => (

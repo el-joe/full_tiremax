@@ -112,7 +112,7 @@ const CartItem = ({ data }: { data: ICartItem }) => {
       <VStack flex="1" minW="0" align="stretch" gap="6px">
         <HStack align="start" gap="4px">
           <Link href={`/store/${p.id}`} style={{ flex: 1, minWidth: 0 }}>
-            <Text fontSize="14px" fontWeight="800" lineClamp={2} color="#18181B">{p.name}</Text>
+            <Text fontWeight="800" fontSize="14px" lineClamp={2} color="#18181B">{p.name}</Text>
           </Link>
           <IconButton
             aria-label={t("remove")}

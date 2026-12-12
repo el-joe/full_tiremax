@@ -161,7 +161,7 @@ const MobileBooking = async () => {
                   )}
                 </VStack>
                 <Box pb={i < steps.length - 1 ? "16px" : "0"} pt="2px">
-                  <Text fontSize="15px" fontWeight="800">
+                  <Text fontWeight="800" fontSize="15px">
                     {title}
                   </Text>
                   <Text fontSize="12px" color="#71717A">

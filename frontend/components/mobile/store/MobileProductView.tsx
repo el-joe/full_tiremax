@@ -179,7 +179,7 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
 
         {/* info */}
         <VStack align="stretch" gap="12px" bg="white" px="16px" pt="8px" pb="20px">
-          <HStack gap="8px" flexWrap="wrap">
+          <HStack flexWrap="wrap" gap="8px">
             <HStack
               gap="4px"
               px="10px"

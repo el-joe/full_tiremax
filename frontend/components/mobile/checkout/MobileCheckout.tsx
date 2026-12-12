@@ -84,7 +84,7 @@ export const MobileRadioVisual = ({
       </Center>
       <VStack display={{ base: "flex", lg: "contents" }} align="start" gap="2px" flex="1" minW="0">
         {children ?? (
-          <Text fontWeight="800" fontSize="15px" color="#18181B">
+          <Text fontSize="15px" fontWeight="800" color="#18181B">
             {title}
           </Text>
         )}

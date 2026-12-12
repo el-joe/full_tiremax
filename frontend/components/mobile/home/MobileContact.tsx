@@ -29,7 +29,7 @@ const MobileContact = async ({ settings }: { settings: PublicSettings | null }) 
                 </Box>
                 <Box minW="0">
                   <Text fontSize="12px" color="#71717A" fontWeight="700">{label}</Text>
-                  <Text fontSize="14px" fontWeight="800" truncate>
+                  <Text fontWeight="800" fontSize="14px" truncate>
                     {ltr ? <Span dir="ltr" unicodeBidi="isolate">{value}</Span> : value}
                   </Text>
                 </Box>

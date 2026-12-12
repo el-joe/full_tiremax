@@ -36,7 +36,7 @@ const MobileServices = async ({ settings }: { settings: PublicSettings | null })
                 <Image src={s.img} alt="" position="absolute" inset="0" w="full" h="full" objectFit="cover" loading="lazy" />
                 <Box position="absolute" inset="0" bgGradient="to-b" gradientFrom="transparent" gradientVia="transparent" gradientTo="rgba(0,0,0,.85)" />
                 <HStack position="absolute" bottom="12px" insetInline="12px" justify="space-between" color="white" gap="6px">
-                  <Text fontSize="14px" fontWeight="800" lineClamp={1}>{s.label}</Text>
+                  <Text fontWeight="800" fontSize="14px" lineClamp={1}>{s.label}</Text>
                   <Box color="primary" flexShrink={0}><Arrow size={18} /></Box>
                 </HStack>
               </Box>

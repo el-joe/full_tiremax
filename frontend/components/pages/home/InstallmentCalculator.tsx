@@ -26,7 +26,7 @@ const InstallmentCalculator = ({ months, minDownPercent }: Props) => {
       </Box>
       <Box>
         <Text fontSize="12px" fontWeight="bold" mb="4px">{t("installMonths")}</Text>
-        <HStack gap="8px" flexWrap="wrap">
+        <HStack flexWrap="wrap" gap="8px">
           {months.map((x) => (
             <Button key={x} size="sm" variant={x === m ? "solid" : "outline"} color="black" onClick={() => setM(x)}>{x}</Button>
           ))}

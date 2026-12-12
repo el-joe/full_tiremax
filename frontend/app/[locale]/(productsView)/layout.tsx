@@ -24,7 +24,7 @@ const layout = async ({ children }: Props) => {
         <Heading as="h1" color="white" fontSize="24px" fontWeight="800">
           {t(currentPageTitle)}
         </Heading>
-        <Text color="#A1A1AA" fontSize="13px" mt="4px">
+        <Text fontSize="13px" color="#A1A1AA" mt="4px">
           {t("productCatalogDescription")}
         </Text>
       </Box>

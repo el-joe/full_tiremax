@@ -87,7 +87,7 @@ export default function InstallmentSection({
 
       <VStack align="stretch" gap="16px" p={{ base: "16px", lg: "32px" }} rounded={{ base: "18px", lg: "16px" }} bg={{ base: "white", lg: "transparent" }} border={{ base: "1px solid #E7E7EA", lg: "1px solid #E5E7EB" }} data-testid="down-payment-proof">
         <Heading fontSize={{ base: "16px", lg: "24px" }} fontWeight="extrabold">{t("proofOfDownPayment")}</Heading>
-        <Text fontSize="14px" color="gray-2">{t("transferDownPaymentTo", { amount: fmt(downPayment) })}</Text>
+        <Text color="gray-2" fontSize="14px">{t("transferDownPaymentTo", { amount: fmt(downPayment) })}</Text>
         <VStack align="stretch" gap="0" bg="#FFF8E1" border="1px solid" borderColor="primary" rounded="12px" p="16px" data-testid="bank-details">
           {bankRows.filter(([, v]) => v).map(([l, v]) => (
             <HStack key={l} justify="space-between" py="4px">
