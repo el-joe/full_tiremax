@@ -30,6 +30,13 @@ class VehicleManager extends Component
     protected array $sortable = ['id', 'year_from', 'created_at'];
 
 
+    public function updatedForm($value, string $key): void
+    {
+        if ($key === 'vehicle_make_id') {
+            $this->form['vehicle_model_id'] = null; // a model from the previous make is never valid
+        }
+    }
+
     public function updatedMakeId(): void
     {
         $this->modelId = null;
@@ -150,11 +157,14 @@ class VehicleManager extends Component
             ->tap(fn ($q) => $this->applySort($q))
             ->paginate($this->pageSize());
         $makes = VehicleMake::with('translations')->orderBy('id')->get();
-        $models = VehicleModel::with('translations')->when($this->makeId ?: ($this->form['vehicle_make_id'] ?? null), fn($q, $mid) => $q->where('vehicle_make_id', $mid))->get();
+        $models = VehicleModel::with('translations')->when($this->makeId, fn($q, $mid) => $q->where('vehicle_make_id', $mid))->get();
+        // the form lists only its own make's models (empty until a make is picked)
+        $formMake = $this->form['vehicle_make_id'] ?? null;
+        $formModels = $formMake ? VehicleModel::with('translations')->where('vehicle_make_id', $formMake)->get() : collect();
         $tireSizeOptions = \App\Models\TireSize::where('is_active', true)->orWhereIn('id', $this->form['tire_size_ids'] ?? [])
             ->orderBy('width')->orderBy('aspect_ratio')->orderBy('rim_diameter')->get()
             ->map(fn ($t) => ['value' => (string) $t->id, 'label' => $t->label])->all();
 
-        return view('livewire.admin.vehicles.vehicle-manager', compact('items', 'makes', 'models', 'tireSizeOptions'));
+        return view('livewire.admin.vehicles.vehicle-manager', compact('items', 'makes', 'models', 'formModels', 'tireSizeOptions'));
     }
 }

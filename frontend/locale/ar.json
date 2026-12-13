@@ -27,7 +27,8 @@
         "menu": "القائمة",
         "close": "إغلاق",
         "tiresOf": "إطارات {name}",
-        "deliveryAll": "توصيل لجميع محافظات العراق"
+        "deliveryAll": "توصيل لجميع محافظات العراق",
+        "articles": "المقالات"
     },
     "footer": {
         "footerCompanyDescription": "نحن ملتزمون بتقديم أعلى مستويات الجودة في خدمات الإطارات وصيانة السيارات لعملائنا في العراق، مع ماركات عالمية وأداء مضمون.",
@@ -48,7 +49,8 @@
         "privacyPolicy": "سياسة الخصوصية",
         "allRightsReserved": "© 2026 تاير ماكس العراق. جميع الحقوق محفوظة",
         "termsAndConditions": "الشروط والأحكام",
-        "trackOrder": "تتبع طلبك"
+        "trackOrder": "تتبع طلبك",
+        "articles": "المقالات"
     },
     "home": {
         "controlStartsWith": "التحكم يبدأ من",
@@ -814,7 +816,9 @@
         "outOfStock": "غير متوفر",
         "addToCartLong": "إضافة إلى السلة",
         "monthlyInstallments": "{n} أقساط شهريًا",
-        "offerBanner": "عرض خاص على هذا المنتج"
+        "offerBanner": "عرض خاص على هذا المنتج",
+        "monthlyForSet": "شهرياً لـ {set} إطارات · {n} أقساط بدون فوائد",
+        "monthlyFor": "شهرياً · {n} أقساط بدون فوائد"
     },
     "aboutPage": {
         "metaTitle": "من نحن",

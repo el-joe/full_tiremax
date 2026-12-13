@@ -43,6 +43,16 @@ return [
     'slot_full' => 'The selected time slot is fully booked.',
 
     'admin' => [
+        'card_strips_help' => 'This product\'s card strips: red and yellow. Leave a field empty to hide it.',
+        'promo_red_ar' => 'Red strip (Arabic)',
+        'promo_red_en' => 'Red strip (English)',
+        'promo_yellow_ar' => 'Yellow strip (Arabic)',
+        'promo_yellow_en' => 'Yellow strip (English)',
+        'promo_red_placeholder_ar' => 'مثال: نصف السعر',
+        'promo_red_placeholder_en' => 'e.g. Half price',
+        'promo_yellow_placeholder_ar' => 'مثال: تركيب مجاني',
+        'promo_yellow_placeholder_en' => 'e.g. Free fitting',
+        'pick_make_first' => 'Pick the make first',
         'login_throttled' => 'Too many login attempts. Try again in :seconds seconds.',
         'social_url_mismatch' => 'The link must point to :site',
         'deep_discount_blocked' => 'A discount above 50% of the price needs super-admin approval.',

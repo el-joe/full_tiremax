@@ -60,4 +60,11 @@ class AuditFixesTest extends TestCase
         $this->assertStringContainsString('T005', $name);
         $this->assertStringContainsString('205/55', $name);
     }
+
+    public function test_per_product_card_strips_are_exposed(): void // chat 2026-12-13
+    {
+        $p = Product::factory()->create(['ar' => ['name' => 'إطار', 'promo_red' => 'نصف السعر'], 'en' => ['name' => 'Tire', 'promo_red' => 'Half price']]);
+        $this->getJson("/api/v1/products/{$p->id}", ['Accept-Language' => 'ar'])->assertOk()
+            ->assertJsonPath('data.promo_red', 'نصف السعر')->assertJsonPath('data.promo_yellow', null);
+    }
 }

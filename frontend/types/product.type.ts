@@ -7,6 +7,8 @@ export interface IProduct {
   description: string | null;
   pattern_name: string;
   usage_notes: string | null;
+  promo_red?: string | null;
+  promo_yellow?: string | null;
   price: number;
   sale_price: number | null;
   effective_price: number;

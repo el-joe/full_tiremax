@@ -27,7 +27,8 @@
         "menu": "Menu",
         "close": "Close",
         "tiresOf": "{name} tires",
-        "deliveryAll": "Delivery to all Iraqi governorates"
+        "deliveryAll": "Delivery to all Iraqi governorates",
+        "articles": "Articles"
     },
     "footer": {
         "footerCompanyDescription": "We are committed to delivering the highest standards of quality in tire and vehicle maintenance services to our customers across Iraq, offering world-class brands and guaranteed performance.",
@@ -48,7 +49,8 @@
         "privacyPolicy": "Privacy policy",
         "allRightsReserved": "© 2026 TireMax Iraq. All rights reserved",
         "termsAndConditions": "Terms and conditions",
-        "trackOrder": "Track your order"
+        "trackOrder": "Track your order",
+        "articles": "Articles"
     },
     "home": {
         "controlStartsWith": "Control starts with",
@@ -814,7 +816,9 @@
         "outOfStock": "Out of stock",
         "addToCartLong": "Add to cart",
         "monthlyInstallments": "{n} monthly installments",
-        "offerBanner": "Special offer on this product"
+        "offerBanner": "Special offer on this product",
+        "monthlyForSet": "/month for {set} tires · {n} interest-free installments",
+        "monthlyFor": "/month · {n} interest-free installments"
     },
     "aboutPage": {
         "metaTitle": "About us",

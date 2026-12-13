@@ -53,6 +53,7 @@ const NAV = [
   { href: "/services", key: "services" },
   { href: "/services/reservation", key: "installCenters" },
   { href: "/compare", key: "compare" },
+  { href: "/articles", key: "articles" }, // chat 2026-12-13: articles had no entry point on desktop
   { href: "/about-us", key: "aboutUs" },
   { href: "/contact", key: "contactUs" },
 ] as const;

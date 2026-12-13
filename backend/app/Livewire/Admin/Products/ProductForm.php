@@ -43,8 +43,8 @@ class ProductForm extends Component
         'is_active' => true,
         'is_featured' => false,
         'translations' => [
-            'ar' => ['name' => '', 'short_description' => '', 'description' => '', 'pattern_name' => '', 'usage_notes' => ''],
-            'en' => ['name' => '', 'short_description' => '', 'description' => '', 'pattern_name' => '', 'usage_notes' => ''],
+            'ar' => ['name' => '', 'short_description' => '', 'description' => '', 'pattern_name' => '', 'usage_notes' => '', 'promo_red' => '', 'promo_yellow' => ''],
+            'en' => ['name' => '', 'short_description' => '', 'description' => '', 'pattern_name' => '', 'usage_notes' => '', 'promo_red' => '', 'promo_yellow' => ''],
         ],
         'tire' => ['width' => null, 'aspect_ratio' => null, 'rim_diameter' => null, 'load_index' => null, 'speed_rating' => null, 'usage_type' => 'summer', 'runflat' => false],
         'battery' => ['voltage' => 12, 'ampere_hour' => null, 'cca' => null, 'battery_type' => '', 'terminal_position' => '', 'size_code' => ''],
@@ -86,6 +86,8 @@ class ProductForm extends Component
                     'description' => $t->description ?? '',
                     'pattern_name' => $t->pattern_name ?? '',
                     'usage_notes' => $t->usage_notes ?? '',
+                    'promo_red' => $t->promo_red ?? '',
+                    'promo_yellow' => $t->promo_yellow ?? '',
                 ];
             }
             if ($p->tireSpec) {
@@ -139,6 +141,8 @@ class ProductForm extends Component
             'newImages.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'form.translations.ar.name' => ['required', 'string'],
             'form.translations.en.name' => ['required', 'string'],
+            'form.translations.*.promo_red' => ['nullable', 'string', 'max:80'],
+            'form.translations.*.promo_yellow' => ['nullable', 'string', 'max:80'],
         ];
     }
 
@@ -169,6 +173,9 @@ class ProductForm extends Component
                 'is_featured' => (bool) $this->form['is_featured'],
             ])->save();
             foreach ($this->form['translations'] as $loc => $tr) {
+                foreach (['promo_red', 'promo_yellow'] as $k) {
+                    $tr[$k] = trim((string) ($tr[$k] ?? '')) ?: null;
+                }
                 $p->translateOrNew($loc)->fill($tr);
             }
             $p->save();

@@ -68,7 +68,7 @@
                         @error('form.vehicle_make_id') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.model') }}</label>
-                        <x-admin.select wire:model="form.vehicle_model_id" :options="$models->map(fn($md) => ['value' => $md->id, 'label' => $md->name])->all()" placeholder="—" />
+                        <x-admin.select wire:model="form.vehicle_model_id" :options="$formModels->map(fn($md) => ['value' => $md->id, 'label' => $md->name])->all()" placeholder="{{ empty($form['vehicle_make_id']) ? __('messages.admin.pick_make_first') : '—' }}" />
                         @error('form.vehicle_model_id') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.year_from') }}</label><input type="number"

@@ -27,6 +27,8 @@ class ProductResource extends JsonResource
             'description' => $this->when(!$request->is('api/v1/home'), $this->description),
             'pattern_name' => $this->pattern_name,
             'usage_notes' => $this->usage_notes,
+            'promo_red' => $this->promo_red,
+            'promo_yellow' => $this->promo_yellow,
             'price' => (float) $this->price,
             'sale_price' => $this->sale_price ? (float) $this->sale_price : null,
             'effective_price' => $effectivePrice,

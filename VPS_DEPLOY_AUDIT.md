@@ -24,6 +24,21 @@ Arabic per-finding details for the owner: `summary.md`.
 - New `robots.txt`, `sitemap.xml`, localized SEO metadata, Open Graph image, product JSON-LD, branded 404, security headers, `next/image` for product cards (needs the remote pattern `https://api.tiremaxiq.com/storage/**`, already in `next.config.ts`).
 - New env var (optional): `NEXT_PUBLIC_SITE_URL` (defaults to `https://tiremaxiq.com`, which is correct).
 
+## Update 2026-12-13 (group chat fixes)
+
+Deploy the same way (`./deploy.sh all`). This adds **one more migration**, `2026_12_13_100000_add_card_strips_to_product_translations`: two nullable columns (`promo_red`, `promo_yellow`) on `product_translations`. Additive only; no data changes. Take the DB backup in step 1 first as usual.
+
+After deploying, product cards no longer show the global "half price / free install" banner images. Tell the owner the red/yellow strips are now set **per product** (admin → Products → edit → "شريطا البطاقة"); products show no strip until one is filled in.
+
+Extra checks:
+
+```bash
+cd /var/www/tiremax/backend && php artisan migrate:status | grep add_card_strips
+curl -s "https://api.tiremaxiq.com/api/v1/products?per_page=1" | python3 -c "import json,sys;p=json.load(sys.stdin)['data'][0];print('promo_red' in p, 'promo_yellow' in p)"
+```
+
+Expected: migration `Ran`; `True True`.
+
 ## Step 0 — Find the project and check state
 
 ```bash

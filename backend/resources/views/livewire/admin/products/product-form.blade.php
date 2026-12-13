@@ -53,6 +53,19 @@
             <div><label class="text-xs text-stone-400">{{ __('messages.admin.name_en') }}</label><input wire:model="form.translations.en.name"
                     class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">@error('form.translations.en.name')
                     <p class="text-red-400 text-xs">{{ $message }}</p>@enderror</div>
+            {{-- per-product card strips: red + yellow, empty = hidden --}}
+            <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-lg border border-stone-700 p-3">
+                <p class="sm:col-span-2 text-xs text-stone-400">{{ __('messages.admin.card_strips_help') }}</p>
+                @foreach (['promo_red' => '#D32F2F', 'promo_yellow' => '#FFB300'] as $k => $dot)
+                    @foreach (['ar', 'en'] as $loc)
+                        <div><label class="text-xs text-stone-400 flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-full" style="background: {{ $dot }}"></span>{{ __("messages.admin.{$k}_{$loc}") }}</label>
+                            <input wire:model="form.translations.{{ $loc }}.{{ $k }}" maxlength="80" dir="{{ $loc === 'ar' ? 'rtl' : 'ltr' }}"
+                                placeholder="{{ __("messages.admin.{$k}_placeholder_{$loc}") }}"
+                                class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
+                            @error("form.translations.{$loc}.{$k}")<p class="text-red-400 text-xs">{{ $message }}</p>@enderror</div>
+                    @endforeach
+                @endforeach
+            </div>
             <div><label class="text-xs text-stone-400">{{ __('messages.admin.short_desc_ar') }}</label><textarea
                     wire:model="form.translations.ar.short_description" rows="2"
                     class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></textarea></div>

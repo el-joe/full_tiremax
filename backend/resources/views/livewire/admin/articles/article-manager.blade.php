@@ -19,7 +19,7 @@
                     <tr class="hover:bg-stone-800/40">
                         <td class="px-4 py-3 text-stone-400">{{ $a->id }}</td>
                         <td class="px-4 py-3 font-bold text-stone-100">{{ $a->title }}</td>
-                        <td class="px-4 py-3 text-stone-400">{{ $a->category }}</td>
+                        <td class="px-4 py-3 text-stone-400">{{ __('messages.admin.article_cat.'.$a->category) }}</td>
                         <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $a->is_published ? 'bg-emerald-500/20 text-emerald-400' : 'bg-stone-700 text-stone-300' }}">{{ $a->is_published ? __('messages.admin.published') : __('messages.admin.inactive') }}</span></td>
                         <td class="px-4 py-3 text-end">
                             @can('articles.update')<button wire:click="edit({{ $a->id }})" class="text-yellow-500 hover:underline text-xs me-3">{{ __('messages.admin.edit') }}</button>@endcan

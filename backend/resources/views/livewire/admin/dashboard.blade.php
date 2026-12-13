@@ -35,7 +35,7 @@
                         </div>
                         <div class="text-end">
                             <div class="font-bold text-stone-100">{{ number_format($o->total) }} {{ __('messages.admin.currency') }}</div>
-                            <div class="text-xs text-stone-400">{{ $o->status }}</div>
+                            <div class="text-xs text-stone-400">{{ __('notifications.order_statuses.'.$o->status) }}</div>
                         </div>
                     </div>
                 @empty
@@ -59,7 +59,7 @@
                         </div>
                         <div class="text-end">
                             <div class="text-stone-100">{{ optional($b->scheduled_at)->format('Y-m-d H:i') }}</div>
-                            <div class="text-xs text-stone-400">{{ $b->status }}</div>
+                            <div class="text-xs text-stone-400">{{ __('notifications.booking_statuses.'.$b->status) }}</div>
                         </div>
                     </div>
                 @empty

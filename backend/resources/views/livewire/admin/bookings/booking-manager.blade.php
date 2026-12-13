@@ -48,7 +48,7 @@
                                 x-on:select-change="$wire.changeStatus({{ $b->id }}, $event.detail.value)"
                             />
                             @else
-                            <span class="text-xs">{{ $b->status }}</span>
+                            <span class="text-xs">{{ __('notifications.booking_statuses.'.$b->status) }}</span>
                             @endcan
                         </td>
                         <td class="px-4 py-3">
