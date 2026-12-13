@@ -37,10 +37,10 @@
                         <td class="px-4 py-3">{{ $o->customer_name }} @if ($o->is_guest || !$o->customer_id) <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[10px] align-middle">{{ __('messages.admin.guest') }}</span> @endif
                             <div class="text-xs text-stone-400">{{ $o->customer_phone }}</div>
                         </td>
-                        <td class="px-4 py-3 text-stone-400">{{ $o->type }}</td>
+                        <td class="px-4 py-3 text-stone-400">{{ __('messages.admin.'.$o->type) }}</td>
                         <td class="px-4 py-3 font-bold">{{ number_format($o->total) }} {{ __('messages.admin.currency') }}</td>
                         <td class="px-4 py-3"><span
-                                class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ $o->status }}</span></td>
+                                class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ __('notifications.order_statuses.'.$o->status) }}</span></td>
                         <td class="px-4 py-3 text-stone-400 text-xs">{{ $o->created_at->format('Y-m-d H:i') }}</td>
                         <td class="px-4 py-3">
                             @if ($o->daftra_invoice_id)
@@ -184,7 +184,7 @@
                             @can('orders.change_status')
 <button wire:click="changeStatus({{ $viewing->id }}, '{{ $st }}')"
                                 class="px-3 py-1 rounded-full text-xs {{ $viewing->status === $st ? 'bg-yellow-500 text-stone-950 font-bold' : 'bg-stone-800 hover:bg-stone-700' }}">
-                                {{ $st }}
+                                {{ __('notifications.order_statuses.'.$st) }}
                             </button>
 @endcan
                         @endforeach

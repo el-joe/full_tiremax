@@ -43,6 +43,16 @@ return [
     'slot_full' => 'الموعد المحدد مكتمل، يرجى اختيار موعد آخر.',
 
     'admin' => [
+        'card_strips_help' => 'شريطا البطاقة لهذا المنتج: الأحمر والأصفر. اترك الحقل فارغاً لإخفائه.',
+        'promo_red_ar' => 'الشريط الأحمر (عربي)',
+        'promo_red_en' => 'الشريط الأحمر (إنجليزي)',
+        'promo_yellow_ar' => 'الشريط الأصفر (عربي)',
+        'promo_yellow_en' => 'الشريط الأصفر (إنجليزي)',
+        'promo_red_placeholder_ar' => 'مثال: نصف السعر',
+        'promo_red_placeholder_en' => 'e.g. Half price',
+        'promo_yellow_placeholder_ar' => 'مثال: تركيب مجاني',
+        'promo_yellow_placeholder_en' => 'e.g. Free fitting',
+        'pick_make_first' => 'اختر الشركة المصنعة أولاً',
         'login_throttled' => 'محاولات دخول كثيرة. حاول مرة أخرى بعد :seconds ثانية.',
         'social_url_mismatch' => 'الرابط يجب أن يكون من :site',
         'deep_discount_blocked' => 'لا يمكن أن يتجاوز الخصم 50% من السعر إلا بموافقة المدير العام.',

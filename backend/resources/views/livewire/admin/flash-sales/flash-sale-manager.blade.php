@@ -48,7 +48,7 @@
                             → {{ $sale->ends_at->format('Y-m-d H:i') }}
                         </td>
                         <td class="px-4 py-3">
-                            <span class="px-2 py-0.5 rounded-full text-xs {{ $badgeClass }}">{{ $status }}</span>
+                            <span class="px-2 py-0.5 rounded-full text-xs {{ $badgeClass }}">{{ match($status) { 'active' => __('messages.admin.live'), 'upcoming' => __('messages.admin.upcoming'), 'expired' => __('messages.admin.expired'), default => __('messages.admin.inactive') } }}</span>
                         </td>
                         <td class="px-4 py-3 text-stone-400">{{ $sale->products_count }}</td>
                         <td class="px-4 py-3 text-end">
@@ -108,13 +108,13 @@
                     </div>
                     <div>
                         <label class="text-xs text-stone-400">{{ __('messages.admin.starts_at') }}</label>
-                        <input type="datetime-local" wire:model="form.starts_at"
+                        <input type="datetime-local" dir="ltr" wire:model="form.starts_at"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
                         @error('form.starts_at') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                     <div>
                         <label class="text-xs text-stone-400">{{ __('messages.admin.ends_at') }}</label>
-                        <input type="datetime-local" wire:model="form.ends_at"
+                        <input type="datetime-local" dir="ltr" wire:model="form.ends_at"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
                         @error('form.ends_at') <p class="text-red-400 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>

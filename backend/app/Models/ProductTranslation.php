@@ -13,6 +13,8 @@ class ProductTranslation extends Model
         'description',
         'pattern_name',
         'usage_notes',
+        'promo_red',
+        'promo_yellow',
         'meta_title',
         'meta_description',
         'product_id',

@@ -80,6 +80,9 @@ const Footer = async ({ settings }: { settings?: PublicSettings | null }) => {
             <Link href={"/about-us"}>
               <Text _hover={{ color: "white" }}> {t("aboutUs")}</Text>
             </Link>
+            <Link href={"/articles"}>
+              <Text _hover={{ color: "white" }}> {t("articles")}</Text>
+            </Link>
             <Link href={"/store"}>
               <Text _hover={{ color: "white" }}> {t("store")}</Text>
             </Link>

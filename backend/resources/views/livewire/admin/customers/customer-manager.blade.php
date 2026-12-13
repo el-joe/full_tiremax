@@ -114,7 +114,7 @@
                                 </div>
                                 <div class="text-end">
                                     <div class="font-bold">{{ number_format($o->total) }} {{ __('messages.admin.currency') }}</div>
-                                    <span class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ $o->status }}</span>
+                                    <span class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ __('notifications.order_statuses.'.$o->status) }}</span>
                                 </div>
                             </a>
                         @empty
@@ -134,7 +134,7 @@
                                 </div>
                                 <div class="text-end">
                                     <div class="text-xs text-stone-400">{{ optional($b->scheduled_at)->format('Y-m-d H:i') }}</div>
-                                    <span class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ $b->status }}</span>
+                                    <span class="px-2 py-0.5 bg-stone-800 rounded-full text-xs">{{ __('notifications.booking_statuses.'.$b->status) }}</span>
                                 </div>
                             </div>
                         @empty

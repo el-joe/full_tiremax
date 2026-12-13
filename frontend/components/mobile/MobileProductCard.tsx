@@ -4,10 +4,11 @@ import { Box, HStack, Text } from "@chakra-ui/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import NextImage from "next/image";
+import CardStrips from "@/components/shared/CardStrips";
 import { useCartContext } from "@/providers/CartProvider";
 import { useFavContext } from "@/providers/FavProvider";
 import CurrencySymbol from "../ui/CurrencySymbol";
-import { LuHeart, LuPlus, LuWrench } from "react-icons/lu";
+import { LuHeart, LuPlus } from "react-icons/lu";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -118,12 +119,8 @@ const MobileProductCard = ({ product, ...rest }: { product: IProduct } & React.C
             </Text>
           ))}
         </HStack>
-        {isTire && (
-          <HStack alignSelf="start" gap="3px" bg="#FFF6DB" color="#8A6100" fontSize="10px" fontWeight="700" px="6px" h="20px" rounded="6px">
-            <LuWrench size={11} />
-            <Text>{tm("freeInstall")}</Text>
-          </HStack>
-        )}
+        {/* red/yellow strips are set per product in admin (was a fixed "free install" badge on every tire) */}
+        <CardStrips product={product} size="sm" />
         <HStack justify="space-between" align="end" mt="auto" pt="2px">
           <Box minW="0">
             {product?.has_discount && (

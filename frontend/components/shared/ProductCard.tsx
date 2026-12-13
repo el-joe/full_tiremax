@@ -13,6 +13,7 @@ import { useCompare } from "@/hooks/useCompare";
 import toast from "react-hot-toast";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import MobileProductCard from "../mobile/MobileProductCard";
+import CardStrips from "./CardStrips";
 
 type Props = { product: IProduct };
 
@@ -49,7 +50,8 @@ const ProductCard = ({ product }: Props) => {
       ? t("years", { n: warrantyMonths / 12 })
       : t("months", { n: warrantyMonths })
     : null;
-  const banners = [product?.brand?.card_banner, settings?.card_banner_1, settings?.card_banner_2].filter(Boolean) as string[];
+  // brand banner (admin → Brands); the red/yellow strips are set per product (admin → Products)
+  const banners = [product?.brand?.card_banner].filter(Boolean) as string[];
 
   return (
     <>
@@ -191,13 +193,16 @@ const ProductCard = ({ product }: Props) => {
           </Text>
         )}
         <Text fontSize="12px" color="#3DAB25" lineHeight="1.6">
-          {fmt(price / installments)} <CurrencySymbol /> / {t("monthlyInstallments", { n: installments })}
+          {/* chat 2026-12-13: a tire card's installment is for the set of 4, like the set price above it */}
+          {fmt((price * (isTire ? setSize : 1)) / installments)} <CurrencySymbol />{" "}
+          {isTire ? t("monthlyForSet", { n: installments, set: setSize }) : t("monthlyFor", { n: installments })}
         </Text>
 
         {/* gift / offer banners (brand banner from admin → Brands, the rest from admin → Settings) */}
         {banners.map((src) => (
           <Image key={src} src={src} alt={t("offerBanner")} w="full" h="auto" mt="4px" loading="lazy" />
         ))}
+        <CardStrips product={product} />
       </Box>
 
       {/* actions: quantity + add to cart (fade in on desktop hover, always visible on touch screens) */}

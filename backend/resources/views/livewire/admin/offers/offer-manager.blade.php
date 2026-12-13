@@ -89,10 +89,10 @@
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.title_en') }}</label><input
                             wire:model="form.translations.en.title"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.starts_at') }}</label><input type="datetime-local"
+                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.starts_at') }}</label><input type="datetime-local" dir="ltr"
                             wire:model="form.starts_at"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.ends_at') }}</label><input type="datetime-local"
+                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.ends_at') }}</label><input type="datetime-local" dir="ltr"
                             wire:model="form.ends_at"
                             class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
                     <div><label class="text-xs text-stone-400">{{ __('messages.admin.usage_limit') }}</label><input type="number"

@@ -27,6 +27,11 @@
         'wire:model.live',
         'wire:model.lazy',
     ]);
+    // Alpine copies `options` once; a key that changes with them makes Livewire rebuild the
+    // dropdown when they change (e.g. models after picking a make) instead of showing stale ones.
+    if (! $rootAttrs->has('wire:key')) {
+        $rootAttrs = $rootAttrs->merge(['wire:key' => 'sel-'.md5(($wireModel ?? '').json_encode($options))]);
+    }
 @endphp
 
 <div
