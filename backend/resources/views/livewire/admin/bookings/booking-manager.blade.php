@@ -3,7 +3,7 @@
         <h2 class="text-xl font-bold">{{ __('messages.admin.bookings') }}</h2>
         <div class="flex gap-2 flex-wrap items-center">
             <x-admin.filter-bar :active="$this->hasActiveFilters()" :total="$items->total()">
-                <x-admin.select wire:model.live="statusFilter" :options="collect($statuses)->map(fn($st) => ['value' => $st, 'label' => $st])->all()" :searchable="false" placeholder="{{ __('messages.admin.all_statuses') }}" class="w-40" />
+                <x-admin.select wire:model.live="statusFilter" :options="collect($statuses)->map(fn($st) => ['value' => $st, 'label' => __('notifications.booking_statuses.'.$st)])->all()" :searchable="false" placeholder="{{ __('messages.admin.all_statuses') }}" class="w-40" />
                 <x-admin.select wire:model.live="branchFilter" :options="$branches->map(fn($x) => ['value' => $x->id, 'label' => $x->name])->all()" :searchable="true" placeholder="{{ __('messages.admin.all_branches') }}" class="w-44" />
                 <x-admin.select wire:model.live="serviceFilter" :options="$services->map(fn($x) => ['value' => $x->id, 'label' => $x->name])->all()" :searchable="true" placeholder="{{ __('messages.admin.all_services') }}" class="w-44" />
                 <x-admin.select wire:model.live="quick" :options="[['value' => 'today', 'label' => __('messages.admin.today')], ['value' => 'tomorrow', 'label' => __('messages.admin.tomorrow')], ['value' => 'week', 'label' => __('messages.admin.this_week')]]" :searchable="false" placeholder="{{ __('messages.admin.any_day') }}" class="w-36" />
@@ -40,7 +40,7 @@
                         <td class="px-4 py-3">
                             @can('bookings.change_status')
                             <x-admin.select
-                                :options="collect($statuses)->map(fn($st) => ['value' => $st, 'label' => $st])->all()"
+                                :options="collect($statuses)->map(fn($st) => ['value' => $st, 'label' => __('notifications.booking_statuses.'.$st)])->all()"
                                 :value="$b->status"
                                 :searchable="false"
                                 :nullable="false"
@@ -101,7 +101,7 @@
                     <div class="bg-stone-800/50 rounded-lg p-3">
                         <div class="text-xs text-stone-400">{{ __('messages.admin.booking') }}</div>
                         <div>{{ optional($viewing->service)->name }} · {{ optional($viewing->branch)->name }}</div>
-                        <div class="text-xs text-stone-400">{{ optional($viewing->scheduled_at)->format('Y-m-d H:i') }} · {{ $viewing->status }}</div>
+                        <div class="text-xs text-stone-400">{{ optional($viewing->scheduled_at)->format('Y-m-d H:i') }} · {{ __('notifications.booking_statuses.'.$viewing->status) }}</div>
                     </div>
                 </div>
                 @endif
