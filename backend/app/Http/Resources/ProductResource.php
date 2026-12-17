@@ -12,10 +12,6 @@ class ProductResource extends JsonResource
         // Flash sale awareness
         $activeFlashSale = $this->relationLoaded('activeFlashSale') ? $this->activeFlashSale->first() : null;
         $isFlashSale = $activeFlashSale !== null;
-        $basePrice = (float) ($this->sale_price ?? $this->price);
-        $effectivePrice = $isFlashSale
-            ? (float) round($basePrice * (1 - $activeFlashSale->discount_percent / 100))
-            : $basePrice;
 
         return [
             'id' => $this->id,
@@ -31,8 +27,8 @@ class ProductResource extends JsonResource
             'promo_yellow' => $this->promo_yellow,
             'price' => (float) $this->price,
             'sale_price' => $this->sale_price ? (float) $this->sale_price : null,
-            'effective_price' => $effectivePrice,
-            'has_discount' => $this->sale_price !== null && $this->sale_price < $this->price,
+            'effective_price' => $this->effective_price,
+            'has_discount' => $this->effective_price < (float) $this->price, // sale price or a running flash sale
             'is_flash_sale' => $isFlashSale,
             'flash_sale' => $isFlashSale ? [
                 'id' => $activeFlashSale->id,
@@ -46,19 +42,20 @@ class ProductResource extends JsonResource
             'manufacture_year' => $this->manufacture_year,
             'manufacturer_warranty_months' => $this->manufacturer_warranty_months,
             'agency_warranty_months' => $this->agency_warranty_months,
-            'expert_rating' => $this->expert_rating ? (float) $this->expert_rating : null,
-            'sales_count' => $this->display_sales_count,
-            'views_count' => $this->display_views_count,
+            'expert_rating' => $this->show_expert_rating && $this->expert_rating > 0 ? (float) $this->expert_rating : null,
+            // 0 hides the line in the web and app storefronts
+            'sales_count' => $this->show_sales_count ? $this->display_sales_count : 0,
+            'views_count' => $this->show_views_count ? $this->display_views_count : 0,
+            'installation_minutes' => $this->installation_minutes,
+            'rating_avg' => $this->when($this->reviews_avg_rating !== null, fn () => round((float) $this->reviews_avg_rating, 1)),
+            'reviews_count' => $this->whenCounted('reviews'),
             'is_featured' => $this->is_featured,
             'badges' => $this->whenLoaded('badges', fn() => $this->badges->pluck('badge')),
             'images' => $this->whenLoaded('images', fn() => $this->images->map(fn($i) => [
                 'url' => asset('storage/' . $i->path),
                 'is_primary' => $i->is_primary,
             ])),
-            'primary_image' => $this->whenLoaded('images', fn() => optional(
-                $this->images->firstWhere('is_primary', true) ?? $this->images->first(),
-                fn($i) => asset('storage/' . $i->path)
-            )),
+            'primary_image' => $this->whenLoaded('images', fn() => $this->primaryImageUrl()),
             'brand' => new BrandResource($this->whenLoaded('brand')),
             'category' => new CategoryResource($this->whenLoaded('category')),
             'tire_spec' => $this->whenLoaded('tireSpec', fn() => $this->tireSpec ? [
@@ -69,6 +66,8 @@ class ProductResource extends JsonResource
                 'speed_rating' => $this->tireSpec->speed_rating,
                 'usage_type' => $this->tireSpec->usage_type,
                 'runflat' => $this->tireSpec->runflat,
+                'noise_db' => $this->tireSpec->noise_db,
+                'weight_kg' => $this->tireSpec->weight_kg !== null ? (float) $this->tireSpec->weight_kg : null,
                 'size_string' => $this->tireSpec->size_string,
             ] : null),
             'battery_spec' => $this->whenLoaded('batterySpec', fn() => $this->batterySpec ? [

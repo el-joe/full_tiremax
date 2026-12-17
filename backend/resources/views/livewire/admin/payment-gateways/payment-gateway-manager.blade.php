@@ -1,52 +1,52 @@
 <div class="space-y-4">
     <div class="flex items-center justify-between gap-3 flex-wrap">
-        <h2 class="text-xl font-bold">{{ __('messages.admin.payment_gateways') }}</h2>
+        <h2 class="text-2xl font-bold">{{ __('messages.admin.payment_gateways') }}</h2>
     </div>
-    <div class="bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-stone-800/60">
+    <div class="adm-card overflow-hidden">
+        <div class="adm-table-wrap"><table class="adm-table">
+            <thead>
                 <tr>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.driver') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.name') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.status') }}</th>
-                    <th class="px-4 py-3 text-end">{{ __('messages.admin.actions') }}</th>
+                    <th>{{ __('messages.admin.driver') }}</th>
+                    <th>{{ __('messages.admin.name') }}</th>
+                    <th>{{ __('messages.admin.status') }}</th>
+                    <th class="text-end">{{ __('messages.admin.actions') }}</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-stone-800">
+            <tbody>
                 @forelse ($items as $gateway)
-                    <tr class="hover:bg-stone-800/40" wire:key="gateway-{{ $gateway->id }}">
-                        <td class="px-4 py-3 font-mono text-xs text-stone-400">{{ $gateway->name }}</td>
-                        <td class="px-4 py-3">
+                    <tr wire:key="gateway-{{ $gateway->id }}">
+                        <td class="font-mono text-xs text-muted">{{ $gateway->name }}</td>
+                        <td>
                             <input type="text" wire:key="name-{{ $gateway->id }}" @cannot('payment_gateways.update') disabled @endcannot
                                 x-data="{ value: @js($gateway->display_name) }" x-model="value"
                                 x-on:keydown.enter="$wire.updateDisplayName({{ $gateway->id }}, value)"
-                                class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">
+                                class="adm-input w-full">
                         </td>
-                        <td class="px-4 py-3">
+                        <td>
                             @can('payment_gateways.update')
 <button wire:click="toggleActive({{ $gateway->id }})"
-                                class="px-2 py-0.5 rounded-full text-xs {{ $gateway->is_active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-stone-700 text-stone-400' }}">
+                                class="adm-badge {{ $gateway->is_active ? 'adm-badge-green' : 'adm-badge-gray' }}">
                                 {{ $gateway->is_active ? __('messages.admin.active') : __('messages.admin.inactive') }}
                             </button>
 @endcan
                         </td>
-                        <td class="px-4 py-3 text-end">
+                        <td class="text-end"><div class="adm-actions">
                             @can('payment_gateways.update')
                             <button
                                 x-data
                                 x-on:click="$wire.updateDisplayName({{ $gateway->id }}, $el.closest('tr').querySelector('input').value)"
-                                class="bg-yellow-500 text-stone-950 font-bold px-3 py-1.5 rounded-lg text-xs">
+                                class="adm-btn adm-btn-primary adm-btn-sm">
                                 {{ __('messages.admin.save') }}
                             </button>
                             @endcan
-                        </td>
+                        </div></td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="px-4 py-8 text-center text-stone-500">{{ __('messages.admin.no_data') }}</td>
+                        <td colspan="4"><x-admin.empty /></td>
                     </tr>
                 @endforelse
             </tbody>
-        </table>
+        </table></div>
     </div>
 </div>

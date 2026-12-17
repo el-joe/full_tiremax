@@ -49,6 +49,7 @@ class RbacTest extends TestCase
             'admin.flash-sales.index' => 'flash_sales.view',
             'admin.reviews.index' => 'reviews.view',
             'admin.daftra-logs.index' => 'daftra_logs.view',
+            'admin.reports.index' => 'reports.view',
             'admin.payment-gateways.index' => 'payment_gateways.view',
             'admin.settings.index' => 'settings.view',
             'admin.whatsapp-templates.index' => 'whatsapp.view',

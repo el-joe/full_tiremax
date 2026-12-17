@@ -13,7 +13,7 @@ abstract class Brand with _$Brand {
     String? description,
     String? logo,
     String? card_banner,
-    required String country,
+    @Default('') String country,
     required bool is_active,
   }) = _Brand;
 

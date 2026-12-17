@@ -135,6 +135,7 @@ class ReservationFlowNotifier extends Notifier<ReservationFlowState> {
       final slots = await repository.fetchAvailableSlots(
         branchId: branch.id,
         date: date,
+        serviceId: state.service?.id,
       );
       state = state.copyWith(slots: slots, isSlotsLoading: false);
     } catch (_) {
@@ -204,7 +205,7 @@ class ReservationFlowNotifier extends Notifier<ReservationFlowState> {
       state = state.copyWith(isSubmitting: false, submitError: message);
       return null;
     } catch (e) {
-      state = state.copyWith(isSubmitting: false, submitError: e.toString());
+      state = state.copyWith(isSubmitting: false, submitError: errorMessage(e));
       return null;
     }
   }

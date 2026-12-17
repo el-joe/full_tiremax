@@ -7,14 +7,16 @@ part 'tire_spec.g.dart';
 @freezed
 abstract class TireSpec with _$TireSpec {
   const factory TireSpec({
-    required num width,
-    required num aspect_ratio,
-    required num rim_diameter,
-    required String load_index,
-    required String speed_rating,
-    required String usage_type,
-    required bool runflat,
-    required String size_string,
+    @Default(0) num width,
+    @Default(0) num aspect_ratio,
+    @Default(0) num rim_diameter,
+    @Default('') String load_index,
+    @Default('') String speed_rating,
+    @Default('') String usage_type,
+    @Default(false) bool runflat,
+    @Default('') String size_string,
+    int? noise_db,
+    num? weight_kg,
   }) = _TireSpec;
 
   factory TireSpec.fromJson(Map<String, dynamic> json) =>

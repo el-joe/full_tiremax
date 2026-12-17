@@ -1,3 +1,4 @@
+import { fmtDate } from "@/helpers/fmtDate";
 import { MobileConfirmBar } from "@/components/mobile/pages/MobileReservationSteps";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import formatTimeRange from "@/helpers/formatTimeRange";
@@ -27,7 +28,6 @@ import {
   FaArrowRight,
   FaCheck,
   FaRegClock,
-  FaStar,
 } from "react-icons/fa";
 import { FiPhone } from "react-icons/fi";
 import { IoLocationOutline } from "react-icons/io5";
@@ -52,7 +52,7 @@ export default function ConfirmBooking() {
           </Icon>
         </Center>
         <Heading fontSize={{ base: "24px", lg: "32px" }} fontWeight={"extrabold"}>
-          {t("bookingSuccess")}
+          {t(bookingResult.status === "confirmed" ? "bookingSuccess" : "bookingReceived")}
         </Heading>
         <Text color={"gray-2"}>
           {t("bookingReference")}:{" "}
@@ -143,6 +143,7 @@ export default function ConfirmBooking() {
 
 const ReservationDetailsCard = () => {
   const t = useTranslations("reservation");
+  const locale = useLocale();
   const { reservationData } = useReservationContext();
   return (
     <VStack
@@ -209,7 +210,7 @@ const ReservationDetailsCard = () => {
             {reservationData.branch?.name}
           </Text>
           <Text fontSize={{ base: "12px", lg: "14px" }}>
-            {reservationData.branch?.address} {t("minute")}
+            {reservationData.branch?.address}
           </Text>
         </Box>
         {/* date detail box */}
@@ -230,7 +231,7 @@ const ReservationDetailsCard = () => {
             fontWeight={"bold"}
             my={"8px 4px"}
           >
-            {new Date(reservationData.date ?? "").toDateString()}
+            {reservationData.date && fmtDate(reservationData.date, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
           </Text>
         </Box>
         {/* time detail box */}
@@ -262,7 +263,7 @@ const ReservationDetailsCard = () => {
       >
         <Text fontSize={"18px"}>{t("estimatedCost")}</Text>
         <Text fontSize={"24px"} fontWeight={"bold"}>
-          {reservationData.service?.price}
+          {reservationData.service?.price.toLocaleString("en-US")}{" "}
           <CurrencySymbol />
         </Text>
       </HStack>
@@ -302,7 +303,7 @@ const BranchInfoCard = () => {
           <FiPhone />
         </Icon>
         <Text fontSize={"14px"} color={"gray-2"}>
-          {reservationData.branch?.phone}
+          <bdi dir="ltr">{reservationData.branch?.phone}</bdi>
         </Text>
       </HStack>
       {/* opens & closes time */}
@@ -317,13 +318,6 @@ const BranchInfoCard = () => {
             locale,
           )}
         </Text>
-      </HStack>
-      <HStack pt={"12px"} borderTop={"1px solid #F3F4F6"}>
-        <Icon color={"primary"}>
-          <FaStar />
-        </Icon>
-        <Text fontWeight={"bold"}>4.8</Text>
-        <Text color={"gray-2"}>(288{t("rate")})</Text>
       </HStack>
     </VStack>
   );

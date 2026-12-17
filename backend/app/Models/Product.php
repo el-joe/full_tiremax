@@ -47,6 +47,10 @@ class Product extends Model implements TranslatableContract
         'sort_order',
         'is_active',
         'is_featured',
+        'show_expert_rating',
+        'show_sales_count',
+        'show_views_count',
+        'installation_minutes',
     ];
 
     protected $casts = [
@@ -56,6 +60,9 @@ class Product extends Model implements TranslatableContract
         'expert_rating' => 'decimal:1',
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
+        'show_expert_rating' => 'boolean',
+        'show_sales_count' => 'boolean',
+        'show_views_count' => 'boolean',
     ];
 
     protected $with = ['translations'];
@@ -123,7 +130,8 @@ class Product extends Model implements TranslatableContract
         return $this->belongsToMany(FlashSale::class, 'flash_sale_products')
             ->where('is_active', true)
             ->where('starts_at', '<=', $now)
-            ->where('ends_at', '>=', $now);
+            ->where('ends_at', '>=', $now)
+            ->orderByDesc('discount_percent');
     }
 
     /** Lowest believable price in IQD; placeholder prices (0, 0.01, 70) are below it (audit C-01/C-03). */
@@ -139,7 +147,30 @@ class Product extends Model implements TranslatableContract
 
     public function getIsSellableAttribute(): bool
     {
-        return $this->is_active && $this->effective_price >= self::MIN_PRICE;
+        return $this->is_active && (float) ($this->sale_price ?? $this->price) >= self::MIN_PRICE;
+    }
+
+    /**
+     * Products that fit a vehicle: an explicit fitment row for its years, or a tyre size registered on the vehicle,
+     * minus anything the admin excluded for those years.
+     */
+    public function scopeFitsVehicle(Builder $q, int $vehicleId): Builder
+    {
+        $row = fn (bool $excluded) => fn ($f) => $f->where('vehicle_id', $vehicleId)->where('is_excluded', $excluded)
+            ->whereExists(fn ($v) => $v->selectRaw('1')->from('vehicles')->where('vehicles.id', $vehicleId)
+                // the two year ranges must overlap; an empty bound is open-ended
+                ->whereRaw('(fitments.year_from IS NULL OR vehicles.year_to IS NULL OR fitments.year_from <= vehicles.year_to)')
+                ->whereRaw('(fitments.year_to IS NULL OR vehicles.year_from IS NULL OR fitments.year_to >= vehicles.year_from)'));
+
+        return $q->where(fn ($w) => $w
+            ->whereHas('fitments', $row(false))
+            ->orWhereHas('tireSpec', fn ($ts) => $ts->whereExists(fn ($e) => $e->selectRaw('1')
+                ->from('vehicle_tire_sizes as vts')
+                ->where('vts.vehicle_id', $vehicleId)
+                ->whereColumn('vts.width', 'tire_specs.width')
+                ->whereColumn('vts.aspect_ratio', 'tire_specs.aspect_ratio')
+                ->whereColumn('vts.rim_diameter', 'tire_specs.rim_diameter'))))
+            ->whereDoesntHave('fitments', $row(true));
     }
 
     public function scopeOfType(Builder $q, string $type): Builder
@@ -147,9 +178,21 @@ class Product extends Model implements TranslatableContract
         return $q->where('type', $type);
     }
 
+    /** Null unless the images were loaded with the product. */
+    public function primaryImageUrl(): ?string
+    {
+        $image = $this->relationLoaded('images') ? ($this->images->firstWhere('is_primary', true) ?? $this->images->first()) : null;
+
+        return $image ? asset('storage/' . $image->path) : null;
+    }
+
     public function getEffectivePriceAttribute(): float
     {
-        return (float) ($this->sale_price ?? $this->price);
+        $base = (float) ($this->sale_price ?? $this->price);
+        // what the storefront shows must be what the cart and checkout charge, so the flash sale counts here
+        $flash = $this->relationLoaded('activeFlashSale') ? $this->activeFlashSale->first() : $this->activeFlashSale()->first();
+
+        return $flash ? (float) round($base * (1 - $flash->discount_percent / 100)) : $base;
     }
 
     public function getDisplaySalesCountAttribute(): int

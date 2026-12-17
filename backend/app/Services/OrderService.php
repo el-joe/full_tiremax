@@ -38,7 +38,7 @@ class OrderService
     public function paginateForCustomer(Customer $customer, array $filters = []): LengthAwarePaginator
     {
         $query = $customer->orders()
-            ->with(['items.product', 'governorate', 'governorate.translations', 'branch', 'branch.translations']);
+            ->with(['items.product.images', 'governorate', 'governorate.translations', 'branch', 'branch.translations']);
 
         if (!empty($filters['status'])) {
             $statuses = self::STATUS_GROUPS[$filters['status']] ?? (array) $filters['status'];
@@ -107,7 +107,13 @@ class OrderService
             $discount = 0.0;
             $offerId = null;
             if (!empty($data['offer_code'])) {
-                $applied = $this->cartService->computeOfferForSubtotal($data['offer_code'], (float) $subtotal);
+                $applied = $this->cartService->computeOffer(
+                    $data['offer_code'],
+                    array_column($itemsData, 'total', 'product_id'),
+                    $customer?->id,
+                    // pickup in Basra has no governorate on the order, but Basra-only offers must still match it
+                    $governorate?->id ?? Governorate::where('is_basra', true)->value('id'),
+                );
                 $discount = (float) $applied['discount'];
                 $offerId = $applied['offer']->id;
                 // atomic usage count (guarded by usage_limit so concurrent checkouts can't oversell a coupon)
@@ -170,7 +176,7 @@ class OrderService
 
             if ($installment) {
                 $months = (int) $data['installment_months'];
-                $each = round(($total - $down) / $months, 2);
+                $each = round(($total - $down) / $months); // whole dinars, as the checkout shows
                 $rows = [['sequence' => 0, 'amount' => $down, 'due_date' => now()->toDateString()]];
                 for ($i = 1; $i <= $months; $i++) {
                     $rows[] = [
@@ -199,7 +205,7 @@ class OrderService
 
             OrderPlaced::dispatch($order);
 
-            return $order->load('items.product', 'governorate', 'governorate.translations', 'branch', 'branch.translations', 'payments.gateway');
+            return $order->load('items.product.images', 'governorate', 'governorate.translations', 'branch', 'branch.translations', 'payments.gateway');
         });
     }
 
@@ -211,14 +217,30 @@ class OrderService
         return $this->changeStatus($order, Order::STATUS_CANCELLED, 'Cancelled', $by);
     }
 
+    /** A cancelled order already gave its stock back, so it can only be refunded, never reopened. */
+    public function allowedStatuses(string $from): array
+    {
+        return match ($from) {
+            Order::STATUS_CANCELLED => [Order::STATUS_CANCELLED, Order::STATUS_REFUNDED],
+            Order::STATUS_REFUNDED => [Order::STATUS_REFUNDED],
+            default => Order::STATUSES,
+        };
+    }
+
     public function changeStatus(Order $order, string $status, ?string $note = null, mixed $actor = null): Order
     {
         return DB::transaction(function () use ($order, $status, $note, $actor) {
-            $from = $order->status;
-            $order->update(['status' => $status]);
+            // Locked read: two cancellations at once must not restore the stock twice.
+            $from = Order::whereKey($order->id)->lockForUpdate()->value('status');
+            if (!in_array($status, $this->allowedStatuses($from), true)) {
+                throw ApiException::badRequest(__('messages.order_closed'));
+            }
+            $order->update(['status' => $status] + (
+                !$order->delivered_at && in_array($status, [Order::STATUS_DELIVERED, Order::STATUS_COMPLETED], true) ? ['delivered_at' => now()] : []
+            ));
 
             // Restore stock (and release the coupon use) if cancelled
-            if ($status === Order::STATUS_CANCELLED && in_array($from, [Order::STATUS_PENDING, Order::STATUS_CONFIRMED], true)) {
+            if ($status === Order::STATUS_CANCELLED && in_array($from, [Order::STATUS_PENDING, Order::STATUS_CONFIRMED, Order::STATUS_PROCESSING], true)) {
                 if ($order->offer_id) {
                     Offer::whereKey($order->offer_id)->where('used_count', '>', 0)->decrement('used_count');
                 }
@@ -243,7 +265,7 @@ class OrderService
                 \App\Events\OrderStatusChanged::dispatch($order, $from);
             }
 
-            return $order->fresh('items.product');
+            return $order->fresh('items.product.images');
         });
     }
 

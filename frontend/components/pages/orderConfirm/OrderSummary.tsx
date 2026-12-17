@@ -53,7 +53,7 @@ const OrderSummary = ({ data }: props) => {
           <Link key={item.id} href={`/store/${item.product_id}`}>
             <HStack gap="16px" align={"stretch"} justify={"stretch"}>
               <Image
-                src={"/images/product-image.jpg"}
+                src={item.image ?? "/images/product-image.jpg"}
                 alt={item.product_name}
                 w={{ base: "44px", md: "56px", lg: "62px", xl: "74px" }}
                 h={{ base: "44px", md: "56px", lg: "62px", xl: "74px" }}

@@ -50,7 +50,7 @@ async function start() {
 }
 
 // Messages are sent one at a time with a human-like typing pause and random gap (anti-ban).
-function enqueueSend(to, text, minGap, maxGap) {
+function enqueueSend(to, text, minGap, maxGap, documentUrl) {
   const job = sendChain.then(async () => {
     if (state.status !== 'connected' || !sock) throw new Error('not_connected');
     const jid = `${String(to).replace(/\D/g, '')}@s.whatsapp.net`;
@@ -60,7 +60,9 @@ function enqueueSend(to, text, minGap, maxGap) {
     await sock.sendPresenceUpdate('composing', jid);
     await sleep(Math.min(6000, 800 + text.length * 25));
     await sock.sendPresenceUpdate('paused', jid);
-    const res = await sock.sendMessage(jid, { text });
+    const res = await sock.sendMessage(jid, documentUrl
+      ? { document: { url: documentUrl }, mimetype: 'application/pdf', fileName: 'invoice.pdf', caption: text }
+      : { text });
     await sleep(rand(minGap, maxGap));
     return { id: res?.key?.id ?? null };
   });
@@ -91,9 +93,9 @@ http.createServer(async (req, res) => {
       return json(res, 200, { ok: true });
     }
     if (req.method === 'POST' && req.url === '/send') {
-      const { to, message, min_gap_ms = 3000, max_gap_ms = 8000 } = await body(req);
+      const { to, message, min_gap_ms = 3000, max_gap_ms = 8000, document_url = null } = await body(req);
       if (!to || !message) return json(res, 422, { error: 'to and message required' });
-      try { return json(res, 200, await enqueueSend(to, String(message), min_gap_ms, max_gap_ms)); }
+      try { return json(res, 200, await enqueueSend(to, String(message), min_gap_ms, max_gap_ms, document_url)); }
       catch (e) { return json(res, e.message === 'not_connected' ? 409 : 422, { error: e.message }); }
     }
     json(res, 404, { error: 'not_found' });

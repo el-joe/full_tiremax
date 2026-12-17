@@ -12,6 +12,9 @@ class FlushQueuedWhatsapp extends Command
 
     public function handle(WhatsappService $whatsapp): int
     {
+        if (!app(\App\Services\WhatsappGateway::class)->isConnected() && \App\Models\WhatsappLog::where('status', 'queued')->exists()) {
+            \App\Support\AdminAlert::send('whatsapp_down', 'whatsapp.view', url: route('admin.whatsapp-connection.index'), everyMinutes: 720);
+        }
         $this->info($whatsapp->flushQueued() . ' queued message(s) sent.');
 
         return self::SUCCESS;

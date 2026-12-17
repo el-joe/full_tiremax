@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -66,7 +67,7 @@ class ProductDetailScreen extends ConsumerWidget {
       ),
       error: (error, _) => AppScaffold(
         body: ErrorState(
-          message: error.toString(),
+          message: errorMessage(error),
           onRetry: () => ref.invalidate(productDetailProvider(productId)),
         ),
       ),
@@ -525,11 +526,33 @@ class _PriceBlock extends StatelessWidget {
                 color: AppColors.primary,
               ),
               const SizedBox(width: AppSpacing.xs),
-              Text(
-                product.expert_rating!.toStringAsFixed(1),
-                style: AppTextStyles.bodyStrong,
+              Flexible(
+                child: Text(
+                  '${l10n.expertOpinion}: ${product.expert_rating!.toStringAsFixed(1)}',
+                  style: AppTextStyles.bodyStrong,
+                ),
               ),
             ],
+          ),
+        ],
+        if ((product.usage_notes ?? '').isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(product.usage_notes!, style: AppTextStyles.body),
+        ],
+        if (product.sales_count > 0 ||
+            product.views_count > 0 ||
+            product.installation_minutes != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            [
+              if (product.sales_count > 0)
+                l10n.soldCount(formatNumber(product.sales_count)),
+              if (product.views_count > 0)
+                l10n.viewsCount(formatNumber(product.views_count)),
+              if (product.installation_minutes != null)
+                l10n.fittingTime(product.installation_minutes!),
+            ].join('  ·  '),
+            style: AppTextStyles.caption,
           ),
         ],
         const SizedBox(height: AppSpacing.md),
@@ -732,15 +755,21 @@ class _SpecGrid extends StatelessWidget {
     final isBattery = product.type == 'battery';
     final specs = isBattery
         ? <(String, String, bool)>[
-            (l10n.cca, '${battery?.cca ?? ''}', false),
+            (l10n.cca, (battery?.cca ?? 0) > 0 ? '${battery!.cca}' : '', false),
             (l10n.countryOfOrigin, product.brand.country, false),
             (l10n.make, product.brand.name, false),
             (l10n.sizeCode, battery?.size_code ?? '', false),
-            (l10n.manufactureYear, '${product.manufacture_year}', false),
+            (
+              l10n.manufactureYear,
+              product.manufacture_year > 0 ? '${product.manufacture_year}' : '',
+              false,
+            ),
             (l10n.batteryType, battery?.battery_type ?? '', false),
             (
               l10n.voltageAndCapacity,
-              '${battery?.voltage} V (${battery?.ampere_hour} A/H)',
+              (battery?.voltage ?? 0) > 0
+                  ? '${battery!.voltage} V (${battery.ampere_hour} A/H)'
+                  : '',
               true,
             ),
           ]
@@ -749,13 +778,21 @@ class _SpecGrid extends StatelessWidget {
             (l10n.countryOfOrigin, product.brand.country, false),
             (l10n.make, product.brand.name, false),
             (l10n.treadPattern, product.pattern_name ?? '', false),
-            (l10n.manufactureYear, '${product.manufacture_year}', false),
+            (
+              l10n.manufactureYear,
+              product.manufacture_year > 0 ? '${product.manufacture_year}' : '',
+              false,
+            ),
             (l10n.usageType, tire?.usage_type ?? '', false),
             (
               l10n.loadAndSpeed,
-              '${tire?.load_index}(${tire?.speed_rating})',
+              '${tire?.load_index ?? ''}${tire?.speed_rating ?? ''}',
               true,
             ),
+            if (tire?.noise_db != null)
+              (l10n.noiseLevel, '${tire!.noise_db} dB', true),
+            if (tire?.weight_kg != null)
+              (l10n.tireWeight, '${tire!.weight_kg} kg', true),
           ];
 
     return LayoutBuilder(
@@ -766,32 +803,30 @@ class _SpecGrid extends StatelessWidget {
           runSpacing: AppSpacing.sm,
           children: [
             for (final (title, body, ltr) in specs)
-              SizedBox(
-                width: w,
-                child: Container(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  decoration: BoxDecoration(
-                    color: AppColors.gray4,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: AppTextStyles.caption),
-                      const SizedBox(height: AppSpacing.xs),
-                      Directionality(
-                        textDirection: ltr
-                            ? TextDirection.ltr
-                            : Directionality.of(context),
-                        child: Text(
-                          body.isEmpty ? '-' : body,
-                          style: AppTextStyles.bodyStrong,
+              if (body.isNotEmpty)
+                SizedBox(
+                  width: w,
+                  child: Container(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    decoration: BoxDecoration(
+                      color: AppColors.gray4,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: AppTextStyles.caption),
+                        const SizedBox(height: AppSpacing.xs),
+                        Directionality(
+                          textDirection: ltr
+                              ? TextDirection.ltr
+                              : Directionality.of(context),
+                          child: Text(body, style: AppTextStyles.bodyStrong),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
           ],
         );
       },
@@ -1017,7 +1052,8 @@ Future<int?> showQuantitySheet(
   required String confirmLabel,
 }) {
   final max = product.stock < 1 ? 1 : product.stock;
-  var qty = 1;
+  // tires are sold as a set of 4, like the web
+  var qty = product.type == 'tire' ? (max < 4 ? max : 4) : 1;
   return showAppBottomSheet<int>(
     context,
     (ctx) => StatefulBuilder(

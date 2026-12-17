@@ -15,12 +15,13 @@ class AdminPermissions
 
         return [
             'dashboard' => ['view'],
-            'products' => [...$crud, 'import'],
+            'products' => [...$crud, 'import', 'view_cost', 'update_stock'],
             'brands' => $crud,
             'categories' => $crud,
             'fitments' => $crud,
             'vehicles' => $crud,
             'tire_specs' => $crud,
+            'reports' => ['view', 'financial'],
             'orders' => [...$crud, 'change_status', 'export'],
             'bookings' => [...$crud, 'change_status'],
             'customers' => [...$crud, 'ban'],

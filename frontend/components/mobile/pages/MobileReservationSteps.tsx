@@ -165,6 +165,7 @@ export const MobileChooseAppointment = () => {
   const locale = useLocale();
   const { reservationData, setDate, setTime, availableTimeSlots, isAvailableTimeSlotsLoading, useSteps } = useReservationContext();
   const schedules = reservationData.branch?.schedules;
+  const closedDates = reservationData.branch?.closed_dates;
   // next 30 days, same window and closed-day rule as the desktop date picker
   const days = useMemo(() => {
     const out: { value: string; date: Date; closed: boolean }[] = [];
@@ -172,10 +173,11 @@ export const MobileChooseAppointment = () => {
     for (let i = 0; i <= 30; i++) {
       const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
       const sch = schedules?.find((x) => x.day_of_week == day.getDay());
-      out.push({ value: `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`, date: day, closed: !sch || sch.is_closed });
+      const value = `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`;
+      out.push({ value, date: day, closed: !sch || sch.is_closed || !!closedDates?.includes(value) });
     }
     return out;
-  }, [schedules]);
+  }, [schedules, closedDates]);
   const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale === "ar" ? "ar-IQ-u-nu-latn" : "en-GB", o).format(d);
 
   return (

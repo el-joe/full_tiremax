@@ -223,8 +223,9 @@ void main() {
     final slots = await repo.fetchAvailableSlots(
       branchId: 1,
       date: '2026-12-01',
+      serviceId: 3,
     );
-    expect(h.last.queryParameters, {'date': '2026-12-01'});
+    expect(h.last.queryParameters, {'date': '2026-12-01', 'service_id': 3});
     expect(slots.map((s) => s.available), [true, false]);
   });
 }

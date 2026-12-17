@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Branch {
 
- int get id; String get code; String get name; String get address; String? get description; String get phone; String? get email; num get latitude; num get longitude; bool get is_main; bool get is_active; List<Schedule> get schedules;
+ int get id; String get code; String get name; String get address; String? get description; String get phone; String? get email; num get latitude; num get longitude; bool get is_main; bool get is_active; List<Schedule> get schedules; List<String> get closed_dates;
 /// Create a copy of Branch
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $BranchCopyWith<Branch> get copyWith => _$BranchCopyWithImpl<Branch>(this as Bra
 @override
 bool operator ==(Object other) {
   final _this = this as Branch;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Branch&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.is_main, _this.is_main) || other.is_main == _this.is_main)&&(identical(other.is_active, _this.is_active) || other.is_active == _this.is_active)&&const DeepCollectionEquality().equals(other.schedules, _this.schedules));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Branch&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.is_main, _this.is_main) || other.is_main == _this.is_main)&&(identical(other.is_active, _this.is_active) || other.is_active == _this.is_active)&&const DeepCollectionEquality().equals(other.schedules, _this.schedules)&&const DeepCollectionEquality().equals(other.closed_dates, _this.closed_dates));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Branch;
-  return Object.hash(runtimeType,_this.id,_this.code,_this.name,_this.address,_this.description,_this.phone,_this.email,_this.latitude,_this.longitude,_this.is_main,_this.is_active,const DeepCollectionEquality().hash(_this.schedules));
+  return Object.hash(runtimeType,_this.id,_this.code,_this.name,_this.address,_this.description,_this.phone,_this.email,_this.latitude,_this.longitude,_this.is_main,_this.is_active,const DeepCollectionEquality().hash(_this.schedules),const DeepCollectionEquality().hash(_this.closed_dates));
 }
 
 @override
 String toString() {
   final _this = this as Branch;
-  return 'Branch(id: ${_this.id}, code: ${_this.code}, name: ${_this.name}, address: ${_this.address}, description: ${_this.description}, phone: ${_this.phone}, email: ${_this.email}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, is_main: ${_this.is_main}, is_active: ${_this.is_active}, schedules: ${_this.schedules})';
+  return 'Branch(id: ${_this.id}, code: ${_this.code}, name: ${_this.name}, address: ${_this.address}, description: ${_this.description}, phone: ${_this.phone}, email: ${_this.email}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, is_main: ${_this.is_main}, is_active: ${_this.is_active}, schedules: ${_this.schedules}, closed_dates: ${_this.closed_dates})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $BranchCopyWith<$Res>  {
   factory $BranchCopyWith(Branch value, $Res Function(Branch) _then) = _$BranchCopyWithImpl;
 @useResult
 $Res call({
- int id, String code, String name, String address, String? description, String phone, String? email, num latitude, num longitude, bool is_main, bool is_active, List<Schedule> schedules
+ int id, String code, String name, String address, String? description, String phone, String? email, num latitude, num longitude, bool is_main, bool is_active, List<Schedule> schedules, List<String> closed_dates
 });
 
 
@@ -71,7 +71,7 @@ class _$BranchCopyWithImpl<$Res>
 
 /// Create a copy of Branch
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? name = null,Object? address = null,Object? description = freezed,Object? phone = null,Object? email = freezed,Object? latitude = null,Object? longitude = null,Object? is_main = null,Object? is_active = null,Object? schedules = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? name = null,Object? address = null,Object? description = freezed,Object? phone = null,Object? email = freezed,Object? latitude = null,Object? longitude = null,Object? is_main = null,Object? is_active = null,Object? schedules = null,Object? closed_dates = null,}) {
   return _then(Branch(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -85,7 +85,8 @@ as num,longitude: null == longitude ? _self.longitude : longitude // ignore: cas
 as num,is_main: null == is_main ? _self.is_main : is_main // ignore: cast_nullable_to_non_nullable
 as bool,is_active: null == is_active ? _self.is_active : is_active // ignore: cast_nullable_to_non_nullable
 as bool,schedules: null == schedules ? _self.schedules : schedules // ignore: cast_nullable_to_non_nullable
-as List<Schedule>,
+as List<Schedule>,closed_dates: null == closed_dates ? _self.closed_dates : closed_dates // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -170,10 +171,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String code,  String name,  String address,  String? description,  String phone,  String? email,  num latitude,  num longitude,  bool is_main,  bool is_active,  List<Schedule> schedules)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String code,  String name,  String address,  String? description,  String phone,  String? email,  num latitude,  num longitude,  bool is_main,  bool is_active,  List<Schedule> schedules,  List<String> closed_dates)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Branch() when $default != null:
-return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_that.phone,_that.email,_that.latitude,_that.longitude,_that.is_main,_that.is_active,_that.schedules);case _:
+return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_that.phone,_that.email,_that.latitude,_that.longitude,_that.is_main,_that.is_active,_that.schedules,_that.closed_dates);case _:
   return orElse();
 
 }
@@ -191,10 +192,10 @@ return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String code,  String name,  String address,  String? description,  String phone,  String? email,  num latitude,  num longitude,  bool is_main,  bool is_active,  List<Schedule> schedules)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String code,  String name,  String address,  String? description,  String phone,  String? email,  num latitude,  num longitude,  bool is_main,  bool is_active,  List<Schedule> schedules,  List<String> closed_dates)  $default,) {final _that = this;
 switch (_that) {
 case _Branch():
-return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_that.phone,_that.email,_that.latitude,_that.longitude,_that.is_main,_that.is_active,_that.schedules);case _:
+return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_that.phone,_that.email,_that.latitude,_that.longitude,_that.is_main,_that.is_active,_that.schedules,_that.closed_dates);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +212,10 @@ return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String code,  String name,  String address,  String? description,  String phone,  String? email,  num latitude,  num longitude,  bool is_main,  bool is_active,  List<Schedule> schedules)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String code,  String name,  String address,  String? description,  String phone,  String? email,  num latitude,  num longitude,  bool is_main,  bool is_active,  List<Schedule> schedules,  List<String> closed_dates)?  $default,) {final _that = this;
 switch (_that) {
 case _Branch() when $default != null:
-return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_that.phone,_that.email,_that.latitude,_that.longitude,_that.is_main,_that.is_active,_that.schedules);case _:
+return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_that.phone,_that.email,_that.latitude,_that.longitude,_that.is_main,_that.is_active,_that.schedules,_that.closed_dates);case _:
   return null;
 
 }
@@ -226,18 +227,18 @@ return $default(_that.id,_that.code,_that.name,_that.address,_that.description,_
 @JsonSerializable()
 
 class _Branch implements Branch {
-  const _Branch({required this.id, required this.code, required this.name, required this.address, this.description, required this.phone, this.email, required this.latitude, required this.longitude, required this.is_main, required this.is_active,  List<Schedule> schedules = const <Schedule>[]}): _schedules = schedules;
+  const _Branch({required this.id, required this.code, required this.name, this.address = '', this.description, this.phone = '', this.email, this.latitude = 0, this.longitude = 0, required this.is_main, required this.is_active,  List<Schedule> schedules = const <Schedule>[],  List<String> closed_dates = const <String>[]}): _schedules = schedules,_closed_dates = closed_dates;
   factory _Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);
 
 @override final  int id;
 @override final  String code;
 @override final  String name;
-@override final  String address;
+@override@JsonKey() final  String address;
 @override final  String? description;
-@override final  String phone;
+@override@JsonKey() final  String phone;
 @override final  String? email;
-@override final  num latitude;
-@override final  num longitude;
+@override@JsonKey() final  num latitude;
+@override@JsonKey() final  num longitude;
 @override final  bool is_main;
 @override final  bool is_active;
  final  List<Schedule> _schedules;
@@ -245,6 +246,13 @@ class _Branch implements Branch {
   if (_schedules is EqualUnmodifiableListView) return _schedules;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_schedules);
+}
+
+ final  List<String> _closed_dates;
+@override@JsonKey() List<String> get closed_dates {
+  if (_closed_dates is EqualUnmodifiableListView) return _closed_dates;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_closed_dates);
 }
 
 
@@ -261,18 +269,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Branch&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.description, description) || other.description == description)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.is_main, is_main) || other.is_main == is_main)&&(identical(other.is_active, is_active) || other.is_active == is_active)&&const DeepCollectionEquality().equals(other.schedules, _schedules));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Branch&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.description, description) || other.description == description)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.email, email) || other.email == email)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.is_main, is_main) || other.is_main == is_main)&&(identical(other.is_active, is_active) || other.is_active == is_active)&&const DeepCollectionEquality().equals(other.schedules, _schedules)&&const DeepCollectionEquality().equals(other.closed_dates, _closed_dates));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,code,name,address,description,phone,email,latitude,longitude,is_main,is_active,const DeepCollectionEquality().hash(_schedules));
+    return Object.hash(runtimeType,id,code,name,address,description,phone,email,latitude,longitude,is_main,is_active,const DeepCollectionEquality().hash(_schedules),const DeepCollectionEquality().hash(_closed_dates));
 }
 
 @override
 String toString() {
-    return 'Branch(id: $id, code: $code, name: $name, address: $address, description: $description, phone: $phone, email: $email, latitude: $latitude, longitude: $longitude, is_main: $is_main, is_active: $is_active, schedules: $schedules)';
+    return 'Branch(id: $id, code: $code, name: $name, address: $address, description: $description, phone: $phone, email: $email, latitude: $latitude, longitude: $longitude, is_main: $is_main, is_active: $is_active, schedules: $schedules, closed_dates: $closed_dates)';
 }
 
 
@@ -283,7 +291,7 @@ abstract mixin class _$BranchCopyWith<$Res> implements $BranchCopyWith<$Res> {
   factory _$BranchCopyWith(_Branch value, $Res Function(_Branch) _then) = __$BranchCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String code, String name, String address, String? description, String phone, String? email, num latitude, num longitude, bool is_main, bool is_active, List<Schedule> schedules
+ int id, String code, String name, String address, String? description, String phone, String? email, num latitude, num longitude, bool is_main, bool is_active, List<Schedule> schedules, List<String> closed_dates
 });
 
 
@@ -300,7 +308,7 @@ class __$BranchCopyWithImpl<$Res>
 
 /// Create a copy of Branch
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? code = null,Object? name = null,Object? address = null,Object? description = freezed,Object? phone = null,Object? email = freezed,Object? latitude = null,Object? longitude = null,Object? is_main = null,Object? is_active = null,Object? schedules = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? code = null,Object? name = null,Object? address = null,Object? description = freezed,Object? phone = null,Object? email = freezed,Object? latitude = null,Object? longitude = null,Object? is_main = null,Object? is_active = null,Object? schedules = null,Object? closed_dates = null,}) {
   return _then(_Branch(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
@@ -314,7 +322,8 @@ as num,longitude: null == longitude ? _self.longitude : longitude // ignore: cas
 as num,is_main: null == is_main ? _self.is_main : is_main // ignore: cast_nullable_to_non_nullable
 as bool,is_active: null == is_active ? _self.is_active : is_active // ignore: cast_nullable_to_non_nullable
 as bool,schedules: null == schedules ? _self._schedules : schedules // ignore: cast_nullable_to_non_nullable
-as List<Schedule>,
+as List<Schedule>,closed_dates: null == closed_dates ? _self._closed_dates : closed_dates // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

@@ -1,5 +1,6 @@
 import { MobileChooseAppointment } from "@/components/mobile/pages/MobileReservationSteps";
 import DatePicker from "@/components/ui/DatePicker";
+import { fmtDate } from "@/helpers/fmtDate";
 import { useReservationContext } from "@/providers/ReservationProvider";
 import {
   Box,
@@ -96,7 +97,8 @@ export default function ChooseAppointment() {
                 : undefined
             }
             isDateUnavailable={(date) =>
-              isClosedDay(date, reservationData.branch?.schedules ?? [])
+              isClosedDay(date, reservationData.branch?.schedules ?? []) ||
+              !!reservationData.branch?.closed_dates?.includes(date.toString())
             }
             min={parseDate(new Date())}
             max={parseDate(maxReservationDate())}
@@ -124,7 +126,7 @@ export default function ChooseAppointment() {
               </Icon>
               <Text fontSize={"14px"}>
                 {t("dateSelected")}:{" "}
-                {new Date(reservationData.date).toDateString()}
+                {fmtDate(reservationData.date, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
               </Text>
             </HStack>
           )}

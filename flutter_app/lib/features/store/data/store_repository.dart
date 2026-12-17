@@ -26,6 +26,7 @@ class ProductFilters {
     this.rimDiameter,
     this.origin,
     this.productionYear,
+    this.extra = const {},
   });
 
   final String? search;
@@ -57,6 +58,9 @@ class ProductFilters {
   /// Manufacture year (web `filter_products_production_year`).
   final int? productionYear;
 
+  /// usage_type / speed_rating / max_noise / min_rating / in_stock, sent as is.
+  final Map<String, String> extra;
+
   ProductFilters copyWith({
     String? search,
     bool clearSearch = false,
@@ -87,6 +91,7 @@ class ProductFilters {
     bool clearOrigin = false,
     int? productionYear,
     bool clearProductionYear = false,
+    Map<String, String>? extra,
   }) {
     return ProductFilters(
       search: clearSearch ? null : (search ?? this.search),
@@ -108,6 +113,7 @@ class ProductFilters {
       productionYear: clearProductionYear
           ? null
           : (productionYear ?? this.productionYear),
+      extra: extra ?? this.extra,
     );
   }
 
@@ -128,6 +134,7 @@ class ProductFilters {
       if (rimDiameter != null) 'rim_diameter': rimDiameter,
       if (origin != null && origin!.isNotEmpty) 'origin': origin,
       if (productionYear != null) 'production_year': productionYear,
+      ...extra,
     };
   }
 }

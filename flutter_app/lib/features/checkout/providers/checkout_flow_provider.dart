@@ -82,8 +82,7 @@ class CheckoutFormState {
         e['email'] = 'emailMaxLength';
       }
     }
-    if (notes.length > 500)
-      e['notes'] = 'notesMax500';
+    if (notes.length > 500) e['notes'] = 'notesMax500';
     if (paymentMethod == null || paymentMethod!.isEmpty)
       e['payment'] = 'paymentMethodRequired';
     if (type == OrderType.basra) {
@@ -232,7 +231,7 @@ class CheckoutFlowNotifier extends Notifier<CheckoutFormState> {
       state = state.copyWith(isSubmitting: false, submitError: message);
       return null;
     } catch (e) {
-      state = state.copyWith(isSubmitting: false, submitError: e.toString());
+      state = state.copyWith(isSubmitting: false, submitError: errorMessage(e));
       return null;
     }
   }

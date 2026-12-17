@@ -28,7 +28,16 @@ class CartService
     public function show(Actor|Customer $customer): Cart
     {
         $cart = $this->getOrCreate($customer);
-        return $cart->load(['items.product.brand', 'items.product.brand.translations', 'items.product.images', 'items.product.translations', 'governorate', 'governorate.translations']);
+        $cart->load(['items.product.brand.translations', 'items.product.images', 'items.product.activeFlashSale', 'governorate.translations']);
+
+        // prices move after an item is added (flash sale starts/ends, admin edits): show what checkout will charge
+        foreach ($cart->items as $item) {
+            if ($item->product && (float) $item->unit_price !== $item->product->effective_price) {
+                $item->update(['unit_price' => $item->product->effective_price]);
+            }
+        }
+
+        return $cart;
     }
 
     public function addItem(Actor|Customer $customer, int $productId, int $quantity = 1): Cart
@@ -51,7 +60,7 @@ class CartService
             $item->unit_price = $product->effective_price;
             $item->save();
 
-            return $cart->load(['items.product', 'items.product.brand', 'items.product.brand.translations', 'items.product.translations']);
+            return $this->show($customer);
         });
     }
 
@@ -70,7 +79,7 @@ class CartService
                 $item->update(['quantity' => $quantity]);
             }
 
-            return $cart->fresh('items.product');
+            return $this->show($customer);
         });
     }
 
@@ -78,7 +87,7 @@ class CartService
     {
         $cart = $this->getOrCreate($customer);
         $cart->items()->where('id', $itemId)->delete();
-        return $cart->fresh('items.product');
+        return $this->show($customer);
     }
 
     public function clear(Actor|Customer $customer): void
@@ -87,24 +96,42 @@ class CartService
         $cart->items()->delete();
     }
 
-    public function applyOffer(Actor|Customer $customer, string $code): array
+    /** Cart preview of a coupon. The governorate is optional here; checkout always enforces it. */
+    public function applyOffer(Actor|Customer $customer, string $code, ?int $governorateId = null): array
     {
         $cart = $this->show($customer);
-        return $this->computeOffer($cart, $code);
+        $lines = $cart->items->mapWithKeys(fn ($i) => [$i->product_id => $i->unit_price * $i->quantity])->all();
+
+        return $this->computeOffer($code, $lines, $cart->customer_id, $governorateId ?? $cart->governorate_id, strictGovernorate: false);
     }
 
-    /** Server-side offer/discount computation for a cart (never trust client amounts). */
-    public function computeOffer(Cart $cart, string $code): array
+    /**
+     * Server-side discount computation (never trust client amounts).
+     *
+     * @param array<int, float> $lines product id => line total
+     */
+    public function computeOffer(string $code, array $lines, ?int $customerId, ?int $governorateId, bool $strictGovernorate = true): array
     {
-        $cart->loadMissing('items');
-        return $this->computeOfferForSubtotal($code, $this->subtotal($cart));
-    }
-
-    public function computeOfferForSubtotal(string $code, float $subtotal): array
-    {
-        $offer = Offer::where('code', $code)->firstOrFail();
+        $offer = Offer::with(['products:id', 'governorates:id', 'customers:id'])->where('code', $code)->firstOrFail();
         if (!$offer->isLive()) {
             throw ApiException::badRequest(__('messages.offer_invalid'));
+        }
+
+        // an empty target list means "everyone / everything"
+        if ($offer->customers->isNotEmpty() && !$offer->customers->contains('id', $customerId)) {
+            throw ApiException::badRequest(__('messages.offer_not_for_you'));
+        }
+        if ($offer->governorates->isNotEmpty() && ($governorateId || $strictGovernorate)
+            && !$offer->governorates->contains('id', $governorateId)) {
+            throw ApiException::badRequest(__('messages.offer_not_in_governorate'));
+        }
+
+        $subtotal = (float) array_sum($lines);
+        $eligible = $offer->products->isEmpty()
+            ? $subtotal
+            : (float) array_sum(array_intersect_key($lines, $offer->products->keyBy('id')->all()));
+        if ($eligible <= 0) {
+            throw ApiException::badRequest(__('messages.offer_not_for_products'));
         }
 
         if ($subtotal < (float) $offer->min_subtotal) {
@@ -112,9 +139,9 @@ class CartService
         }
 
         $discount = $offer->discount_type === 'percent'
-            ? round($subtotal * ($offer->discount_value / 100), 2)
+            ? round($eligible * ($offer->discount_value / 100), 2)
             : (float) $offer->discount_value;
-        $discount = min($discount, $subtotal);
+        $discount = min($discount, $eligible);
 
         return [
             'offer' => $offer,
@@ -122,10 +149,5 @@ class CartService
             'subtotal' => $subtotal,
             'total' => max(0, $subtotal - $discount),
         ];
-    }
-
-    public function subtotal(Cart $cart): float
-    {
-        return (float) $cart->items->sum(fn($i) => $i->unit_price * $i->quantity);
     }
 }

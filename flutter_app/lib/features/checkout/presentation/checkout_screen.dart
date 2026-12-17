@@ -439,7 +439,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                               onTap: () =>
                                   notifier.setPaymentMethod(method.driver),
                               child: Text(
-                                method.display_name,
+                                paymentMethodLabel(method.driver),
                                 style: AppTextStyles.bodyStrong,
                               ),
                             ),
@@ -519,11 +519,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
                                 child: AppNetworkImage(
-                                  url:
-                                      item.product.primary_image ??
-                                      (item.product.images.isNotEmpty
-                                          ? item.product.images.first
-                                          : null),
+                                  url: item.product.primary_image,
                                   width: 48,
                                   height: 48,
                                 ),

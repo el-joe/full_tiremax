@@ -21,7 +21,7 @@ class SiteReviewController extends Controller
                 'id' => $r->id,
                 'rating' => $r->rating,
                 'comment' => $r->comment,
-                'name' => $r->customer?->name,
+                'name' => $r->customer?->name ?? $r->author_name,
                 'created_at' => $r->created_at?->toIso8601String(),
             ]),
         ]);

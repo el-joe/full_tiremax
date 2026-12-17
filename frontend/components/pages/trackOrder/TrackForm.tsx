@@ -2,11 +2,13 @@
 import Input from "@/components/ui/Input";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { IOrder, IReservation } from "@/types";
+import ShipmentInfo from "@/components/shared/ShipmentInfo";
 import axiosInstance from "@/utils/axiosInstance";
 import { Badge, Box, Button, HStack, Text, VStack } from "@chakra-ui/react";
 import { AxiosError } from "axios";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { fmtDate, fmtTime } from "@/helpers/fmtDate";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 type TResult =
@@ -15,6 +17,8 @@ type TResult =
 
 export default function TrackForm() {
   const t = useTranslations("trackOrder");
+  const locale = useLocale();
+  const tStatus = useTranslations("mobilePages.status");
   const params = useSearchParams();
   const [reference, setReference] = useState(params.get("reference") ?? "");
   const [phone, setPhone] = useState(params.get("phone") ?? "");
@@ -119,22 +123,23 @@ export default function TrackForm() {
         <Box p={{ base: "16px", lg: "20px" }} border={"1px solid #E5E7EB"} rounded={"16px"} bg={{ base: "white", lg: "transparent" }}>
           <HStack justify={"space-between"} mb={"12px"}>
             <Text fontWeight={"bold"}>{result.data.reference}</Text>
-            <Badge>{result.data.status}</Badge>
+            <Badge>{tStatus.has(result.data.status) ? tStatus(result.data.status) : result.data.status}</Badge>
           </HStack>
           {result.kind === "order" ? (
             <VStack align={"stretch"} gap={"6px"}>
+              <ShipmentInfo order={result.data} />
               {result.data.items?.map((i) => (
                 <HStack key={i.id} justify={"space-between"}>
                   <Text>
                     {i.product_name} x{i.quantity}
                   </Text>
-                  <Text>{i.total}</Text>
+                  <Text>{i.total.toLocaleString("en-US")}</Text>
                 </HStack>
               ))}
               <HStack justify={"space-between"} fontWeight={"bold"}>
                 <Text>{t("total")}</Text>
                 <Text>
-                  {result.data.total} <CurrencySymbol />
+                  {result.data.total.toLocaleString("en-US")} <CurrencySymbol />
                 </Text>
               </HStack>
             </VStack>
@@ -142,7 +147,7 @@ export default function TrackForm() {
             <VStack align={"stretch"} gap={"6px"}>
               <Text>{result.data.service?.name}</Text>
               <Text>{result.data.branch?.name}</Text>
-              <Text>{new Date(result.data.scheduled_at).toLocaleString("en-US")}</Text>
+              <Text>{fmtDate(result.data.scheduled_at, locale)} · {fmtTime(result.data.scheduled_at, locale)}</Text>
             </VStack>
           )}
         </Box>

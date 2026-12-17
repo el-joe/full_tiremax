@@ -10,7 +10,7 @@ class WhatsappTemplate extends Model implements TranslatableContract
 {
     use Translatable;
 
-    protected $fillable = ['key', 'trigger_after_days', 'is_active', 'variables'];
+    protected $fillable = ['key', 'trigger_after_days', 'is_active', 'variables', 'order_type', 'product_type'];
 
     protected $casts = [
         'is_active' => 'boolean',
@@ -20,4 +20,14 @@ class WhatsappTemplate extends Model implements TranslatableContract
     protected $with = ['translations'];
 
     public array $translatedAttributes = ['subject', 'body'];
+
+    public const CART_ABANDONMENT = 'cart_abandonment';
+    /** Keys created by the admin (extra offers); only these can be deleted. */
+    public const CUSTOM_PREFIX = 'custom_';
+
+    /** Delayed messages that count from the delivery date of an order. */
+    public function scopeFollowUps(\Illuminate\Database\Eloquent\Builder $q): \Illuminate\Database\Eloquent\Builder
+    {
+        return $q->where('trigger_after_days', '>=', 1)->where('key', '!=', self::CART_ABANDONMENT);
+    }
 }

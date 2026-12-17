@@ -93,28 +93,27 @@ class BookingService
         return $this->changeStatus($booking, Booking::STATUS_CANCELLED);
     }
 
-    public function availableSlots(Branch $branch, Carbon $day): array
+    public function availableSlots(Branch $branch, Carbon $day, int $durationMinutes = 30): array
     {
-        $dow = (int) $day->dayOfWeek;
-        $schedule = $branch->schedules()->where('day_of_week', $dow)->first();
-
-        if (!$schedule || $schedule->is_closed || !$schedule->opens_at || !$schedule->closes_at) {
+        $schedule = $this->openSchedule($branch, $day);
+        if (!$schedule) {
             return [];
         }
 
         $opens = $day->copy()->setTimeFromTimeString($schedule->opens_at);
         $closes = $day->copy()->setTimeFromTimeString($schedule->closes_at);
-        $step = 30; // minutes
+        $bookings = $this->overlapping($branch, $opens, $closes)->get(['scheduled_at', 'duration_minutes']);
+        $now = now()->format('Y-m-d H:i');
 
         $slots = [];
-        for ($t = $opens->copy(); $t->lt($closes); $t->addMinutes($step)) {
-            $count = Booking::where('branch_id', $branch->id)
-                ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED, Booking::STATUS_IN_PROGRESS])
-                ->whereBetween('scheduled_at', [$t->copy(), $t->copy()->addMinutes($step)->subSecond()])
-                ->count();
+        // the whole service must fit before closing time
+        for ($t = $opens->copy(); $t->copy()->addMinutes($durationMinutes)->lte($closes); $t->addMinutes(30)) {
+            $end = $t->copy()->addMinutes($durationMinutes);
+            $count = $bookings->filter(fn ($b) => $b->scheduled_at->lt($end)
+                && $b->scheduled_at->copy()->addMinutes($b->duration_minutes)->gt($t))->count();
             $slots[] = [
                 'time' => $t->format('H:i'),
-                'available' => $count < $schedule->capacity,
+                'available' => $count < $schedule->capacity && $t->format('Y-m-d H:i') > $now,
                 'capacity' => $schedule->capacity,
                 'booked' => $count,
             ];
@@ -124,28 +123,37 @@ class BookingService
 
     protected function ensureCapacity(Branch $branch, Carbon $at, int $durationMinutes): void
     {
-        $dow = (int) $at->dayOfWeek;
-        $schedule = $branch->schedules()->where('day_of_week', $dow)->first();
+        $end = $at->copy()->addMinutes($durationMinutes);
+        // the row lock makes two customers racing for the last place wait for each other
+        $schedule = $this->openSchedule($branch, $at, lock: true);
 
-        if (!$schedule || $schedule->is_closed) {
+        if (!$schedule
+            || $at->lt($at->copy()->setTimeFromTimeString($schedule->opens_at))
+            || $end->gt($at->copy()->setTimeFromTimeString($schedule->closes_at))) {
             throw ApiException::badRequest(__('messages.branch_closed'));
         }
 
-        $end = $at->copy()->addMinutes($durationMinutes);
-
-        $count = Booking::where('branch_id', $branch->id)
-            ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED, Booking::STATUS_IN_PROGRESS])
-            ->where(function ($q) use ($at, $end) {
-                $q->whereBetween('scheduled_at', [$at, $end->copy()->subSecond()])
-                    ->orWhereRaw(
-                        'DATE_ADD(scheduled_at, INTERVAL duration_minutes MINUTE) > ? AND scheduled_at < ?',
-                        [$at, $end]
-                    );
-            })
-            ->count();
-
-        if ($count >= $schedule->capacity) {
+        if ($this->overlapping($branch, $at, $end)->count() >= $schedule->capacity) {
             throw ApiException::badRequest(__('messages.slot_full'));
         }
+    }
+
+    /** Working hours for that day, or null when the branch is closed (weekly day off or a holiday date). */
+    private function openSchedule(Branch $branch, Carbon $day, bool $lock = false): ?\App\Models\BranchSchedule
+    {
+        if (in_array($day->toDateString(), $branch->closed_dates ?? [], true)) {
+            return null;
+        }
+        $schedule = $branch->schedules()->where('day_of_week', (int) $day->dayOfWeek)
+            ->when($lock, fn ($q) => $q->lockForUpdate())->first();
+
+        return $schedule && !$schedule->is_closed && $schedule->opens_at && $schedule->closes_at ? $schedule : null;
+    }
+
+    private function overlapping(Branch $branch, Carbon $from, Carbon $to): \Illuminate\Database\Eloquent\Builder
+    {
+        return Booking::where('branch_id', $branch->id)
+            ->whereIn('status', [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED, Booking::STATUS_IN_PROGRESS])
+            ->whereRaw('DATE_ADD(scheduled_at, INTERVAL duration_minutes MINUTE) > ? AND scheduled_at < ?', [$from, $to]);
     }
 }

@@ -29,6 +29,9 @@ export interface IProduct {
   expert_rating: number | null;
   sales_count: number;
   views_count: number;
+  installation_minutes?: number | null;
+  rating_avg?: number | null;
+  reviews_count?: number;
   is_featured: boolean;
   badges: string[];
   images: { url: string; is_primary: boolean }[];
@@ -58,6 +61,8 @@ export interface TireSpec {
   speed_rating: string;
   usage_type: string;
   runflat: boolean;
+  noise_db?: number | null;
+  weight_kg?: number | null;
   size_string: string;
 }
 

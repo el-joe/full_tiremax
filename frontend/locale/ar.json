@@ -273,7 +273,7 @@
         "exclusiveInstallmentPlan": "خطة تقسيط ميسرة حصرياً.",
         "card": "البطاقة",
         "paymentViaCreditCard": "الدفع عن طريق بطاقة ائتمانية",
-        "confirmOrder": "تأكيد الطلب و التوصيل",
+        "confirmOrder": "تأكيد الطلب",
         "selectGovernorateIsRequired": "اختيار المحافظة مطلوب",
         "selectCityIsRequired": "اختيار المدينة مطلوب",
         "theAddressIsRequired": "العنوان مطلوب",
@@ -325,6 +325,7 @@
         "monthly": "شهرياً",
         "dueToday": "المستحق اليوم (الدفعة المقدمة)",
         "proofOfDownPayment": "إثبات الدفعة المقدمة",
+        "transferTotalTo": "حوّل مبلغ {amount} د.ع إلى هذا الحساب ثم أرسل الإيصال عبر واتساب.",
         "transferDownPaymentTo": "حوّل مبلغ {amount} إلى الحساب أدناه ثم ارفع الإيصال.",
         "bankName": "البنك",
         "accountName": "اسم الحساب",
@@ -442,6 +443,7 @@
         "phoneInvalid": "أدخل رقم هاتف عراقي صحيح (مثال 07701234567)",
         "invalidEmail": "بريد إلكتروني غير صالح",
         "bookingDateInPast": "يرجى اختيار تاريخ ووقت في المستقبل",
+        "bookingReceived": "استلمنا حجزك! سنؤكده لك قريباً.",
         "bookingSuccess": "تم تأكيد الحجز!",
         "bookingReference": "رقم الحجز",
         "viewBooking": "عرض الحجز",
@@ -1112,5 +1114,48 @@
     },
     "common": {
         "clear": "مسح الاختيار"
+    },
+    "productInsights": {
+        "sold": "بيع منه {n, number}",
+        "views": "{n, number} مشاهدة",
+        "installTime": "مدة التركيب: نحو {n} دقيقة",
+        "expertOpinion": "رأي خبير تاير ماكس",
+        "expertRating": "تقييم الخبير {n} من 5",
+        "whatsapp": "اسأل عبر واتساب",
+        "call": "اتصل الآن",
+        "askAbout": "مرحباً، أريد الاستفسار عن: {name} ({sku})",
+        "noise": "مستوى الضوضاء",
+        "weight": "الوزن",
+        "db": "{n} ديسيبل",
+        "kg": "{n} كغم",
+        "customerRating": "تقييم العملاء",
+        "installRow": "مدة التركيب",
+        "minutes": "{n} دقيقة"
+    },
+    "filtersExtra": {
+        "usage": "نوع الاستخدام",
+        "speed": "تصنيف السرعة",
+        "noise": "الضوضاء",
+        "rating": "تقييم العملاء",
+        "availability": "التوفر",
+        "upToDb": "حتى {n} ديسيبل",
+        "starsUp": "{n} نجوم فأكثر",
+        "inStock": "المتوفر فقط"
+    },
+    "shipment": {
+        "title": "بيانات الشحن",
+        "company": "شركة الشحن",
+        "number": "رقم التتبع",
+        "invoice": "عرض الفاتورة"
+    },
+    "orderReview": {
+        "title": "قيّم مشترياتك",
+        "intro": "طلبك رقم {ref}. تقييمك يساعد زبائن آخرين على الاختيار.",
+        "comment": "تعليقك (اختياري)",
+        "send": "إرسال التقييم",
+        "done": "وصلنا تقييمك، شكراً لك",
+        "notYet": "يمكنك التقييم بعد استلام الطلب.",
+        "invalid": "هذا الرابط غير صالح. افتح آخر رابط وصلك عبر واتساب.",
+        "rate": "تقييم {name}"
     }
 }

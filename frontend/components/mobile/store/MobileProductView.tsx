@@ -29,6 +29,7 @@ import { useCompare } from "@/hooks/useCompare";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import MobileProductCard from "@/components/mobile/MobileProductCard";
 import ProductDescription from "@/components/shared/ProductDescription";
+import ProductInsights from "@/components/shared/ProductInsights";
 import ProductReviews from "@/components/pages/productView/ProductReviews";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -57,6 +58,7 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
   const { addItem, buyNow, isAdding, isUpdating } = useCartContext();
   const { isFavorite, toggleFavorite } = useFavContext();
   const { protectedWithAuth } = useAuthContext();
+  const ti = useTranslations("productInsights");
   const compare = useCompare();
   const inCompare = compare.has(product.id);
 
@@ -84,6 +86,8 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
         [tv("usageType"), label(tl, product.tire_spec?.usage_type)],
         [tv("treadPattern"), product.pattern_name],
         [tv("loadAndSpeed"), product.tire_spec?.load_index ? `${product.tire_spec.load_index}${product.tire_spec.speed_rating ?? ""}` : undefined],
+        [ti("noise"), product.tire_spec?.noise_db ? ti("db", { n: product.tire_spec.noise_db }) : undefined],
+        [ti("weight"), product.tire_spec?.weight_kg ? ti("kg", { n: product.tire_spec.weight_kg }) : undefined],
       ]
     : [
         [tv("cca"), product.battery_spec?.cca],
@@ -280,6 +284,10 @@ const MobileProductView = ({ product, reviews, related, ...rest }: Props) => {
         </VStack>
 
         <VStack align="stretch" gap="14px" px="16px" py="16px">
+          <Card p="16px">
+            <ProductInsights product={product} settings={settings} />
+          </Card>
+
           {/* specs */}
           <Card px="16px" py="8px">
             <Text fontSize="16px" fontWeight="800" py="10px">

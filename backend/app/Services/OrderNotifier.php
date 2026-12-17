@@ -32,6 +32,9 @@ class OrderNotifier extends BaseNotifier
         $this->email($order, 'order_status', new OrderStatusChangedMail($order, $from), $order->customer_email, $loc, ['from' => $from]);
         if ($tpl = self::STATUS_TEMPLATES[$order->status] ?? null) {
             $this->whatsapp($order, $tpl, $order->customer_phone, $loc, $force);
+            if ($order->status === Order::STATUS_CONFIRMED) {
+                $this->whatsapp($order, 'invoice', $order->customer_phone, $loc, $force);
+            }
         } elseif ($order->status === Order::STATUS_CANCELLED) {
             $this->whatsapp($order, 'order_cancelled', $order->customer_phone, $loc, $force);
         }

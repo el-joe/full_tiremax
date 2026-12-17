@@ -15,10 +15,10 @@ use RuntimeException;
 #[Description('Sync products, brands and categories from Daftra into the local database')]
 class SyncDaftraProducts extends Command
 {
-    public function handle(DaftraProductSyncService $service): int
+    public function handle(): int
     {
         try {
-            $daftra = app(Daftra::class); // triggers config validation early
+            $service = app(DaftraProductSyncService::class); // throws when Daftra is off or not configured
         } catch (RuntimeException $e) {
             $this->error($e->getMessage());
             return Command::FAILURE;

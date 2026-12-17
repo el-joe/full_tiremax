@@ -6,7 +6,6 @@ use App\Livewire\Concerns\WithCrudList;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
-use App\Traits\LogsAdminActions;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
@@ -16,7 +15,7 @@ class ProductManager extends Component
 {
     use \App\Livewire\Concerns\AuthorizesAdmin;
 
-    use WithCrudList, LogsAdminActions;
+    use WithCrudList;
 
     #[Url(as: 'type', keep: false)]
     public string $type = '';
@@ -53,7 +52,6 @@ class ProductManager extends Component
     {
         $this->authorizePermission('products.delete');
         $product = Product::with('translations')->findOrFail($id);
-        $this->logAction('product.deleted', $product, ['name' => $product->name, 'sku' => $product->sku]);
         $product->delete();
         $this->dispatch('toast', icon: 'success', title: __('messages.deleted'));
     }
@@ -62,10 +60,8 @@ class ProductManager extends Component
     {
         $this->authorizePermission('products.update');
         $p = Product::findOrFail($id);
-        $wasActive = $p->is_active;
         $p->is_active = !$p->is_active;
         $p->save();
-        $this->logAction('product.toggled', $p, ['is_active' => $wasActive], ['is_active' => $p->is_active]);
         $this->dispatch('toast', icon: 'success', title: __('messages.success'));
     }
 

@@ -1,5 +1,6 @@
 import { IBranch } from "./branch.type";
 import { IGovernorate } from "./governorate.type";
+import { IBankDetails } from "./paymentMethod.type";
 
 export interface IOrder {
     id: number;
@@ -19,12 +20,14 @@ export interface IOrder {
     installment_months?: number | null;
     installment_amount?: number | null;
     payment_proof_url?: string | null;
+    bank_details?: IBankDetails | null;
     customer_name: string;
     customer_phone: string;
     customer_email: string;
     shipping_address: string;
     cancellation_reason: string | null;
-    tracking_number: string;
+    tracking_number: string | null;
+    shipping_company?: string | null;
     placed_at: Date | string;
     governorate: IGovernorate | null;
     branch: IBranch | null;

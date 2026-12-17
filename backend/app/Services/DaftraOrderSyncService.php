@@ -21,6 +21,9 @@ use Throwable;
  */
 class DaftraOrderSyncService
 {
+    /** What is kept of a Daftra invoice on our side. */
+    public const META = ['id', 'no', 'client_id', 'date', 'payment_status', 'summary_total', 'summary_paid', 'summary_unpaid', 'invoice_html_url', 'invoice_pdf_url'];
+
     public function __construct(private readonly Daftra $daftra) {}
 
     // ──────────────────────────────────────────────────────────────────────────
@@ -50,23 +53,13 @@ class DaftraOrderSyncService
         ]);
 
         try {
-            // 1. Resolve Daftra client
-            $daftraClientId = $this->resolveClient($order);
-
-            // 2. Build & push invoice
-            $payload  = $this->buildInvoicePayload($order, $daftraClientId);
-            $response = $this->daftra->pushOrder($payload);
-
-            $invoiceData = $response['Invoice'] ?? $response['data']['Invoice'] ?? null;
-
-            $daftraInvoiceId  = $invoiceData['id']          ?? ($response['id']          ?? null);
-            $daftraInvoiceUrl = $invoiceData['invoice_url'] ?? ($response['invoice_url'] ?? null);
-
-            // 3. Persist result on the order
+            $payload = $this->buildInvoicePayload($order, $this->resolveClient($order));
+            $log->update(['payload' => $payload]);
+            $invoice = $this->daftra->pushOrder($payload['Invoice'], $payload['InvoiceItem'],
+                fn (string $id) => $order->update(['daftra_invoice_id' => $id]));
             $order->update([
-                'daftra_invoice_id'  => (string) $daftraInvoiceId,
-                'daftra_invoice_url' => $daftraInvoiceUrl,
-                'daftra_meta'        => $invoiceData ?? $response,
+                'daftra_invoice_url' => $invoice['invoice_html_url'] ?? null,
+                'daftra_meta' => \Illuminate\Support\Arr::only($invoice, self::META),
             ]);
 
             // 4. Handle bookings
@@ -74,7 +67,7 @@ class DaftraOrderSyncService
 
             $log->update([
                 'status'   => 'success',
-                'response' => $invoiceData ?? $response,
+                'response' => \Illuminate\Support\Arr::only($invoice, self::META),
                 'attempts' => $log->attempts + 1,
             ]);
         } catch (Throwable $e) {
@@ -88,6 +81,9 @@ class DaftraOrderSyncService
                 'order_id' => $order->id,
                 'error'    => $e->getMessage(),
             ]);
+
+            \App\Support\AdminAlert::send('daftra_failed', 'daftra_logs.view', ['reference' => $order->reference, 'once' => $order->reference],
+                route('admin.daftra-logs.index', ['status' => 'failed']), everyMinutes: 1440);
 
             throw $e;
         }
@@ -133,70 +129,139 @@ class DaftraOrderSyncService
     // Helpers
     // ──────────────────────────────────────────────────────────────────────────
 
-    /**
-     * Find or create a Daftra client for the order's customer.
-     * Returns the Daftra client id.
-     */
-    private function resolveClient(Order $order): int|string
+    private function resolveClient(Order $order): int
     {
         $customer = $order->customer;
-
-        $clientData = $this->daftra->findOrCreateClient([
-            'name'    => $order->customer_name,
-            'email'   => $order->customer_email ?? ($customer?->email ?? ''),
-            'phone'   => $order->customer_phone,
-            'address' => $order->shipping_address ?? ($customer?->address ?? ''),
+        // the id we already know for this account or this phone, before searching
+        $known = $customer?->daftra_id ?: Order::where('phone_normalized', $order->phone_normalized)->whereNotNull('phone_normalized')
+            ->whereNotNull('daftra_meta->client_id')->latest('id')->first()?->daftra_meta['client_id'] ?? null;
+        $id = $known ? (int) $known : $this->daftra->findOrCreateClient([
+            'name' => $order->customer_name,
+            'email' => $order->customer_email ?? $customer?->email,
+            'phone' => $order->customer_phone,
+            'address' => $order->shipping_address ?? $customer?->address,
         ]);
-
-        $daftraId = $clientData['id'] ?? $clientData['Client']['id'] ?? 0;
-
-        // Persist daftra_id on the customer so future orders skip the search
-        if ($daftraId && $customer && !$customer->daftra_id) {
-            $customer->update(['daftra_id' => (string) $daftraId]);
+        if ($customer && !$customer->daftra_id) {
+            $customer->update(['daftra_id' => (string) $id]);
         }
 
-        return $daftraId;
+        return $id;
     }
 
-    /**
-     * Build the Daftra invoice payload from a TireMax order.
-     */
-    private function buildInvoicePayload(Order $order, int|string|null $clientId = null): array
+    /** Field names follow Daftra's "Add New Invoice" API: `discount` there is a percentage, so the amount goes in discount_amount. */
+    private function buildInvoicePayload(Order $order, ?int $clientId = null): array
     {
-        $lines = [];
-
-        foreach ($order->items as $item) {
-            $lines[] = [
-                'product_id'  => $item->product?->daftra_id ?? null,
-                'description' => $item->product_name,
-                'unit_price'  => (float) $item->unit_price,
-                'quantity'    => $item->quantity,
-                'total'       => (float) $item->total,
-            ];
-        }
-
-        // Add booking / installation service lines
-        foreach ($order->bookings ?? [] as $booking) {
-            if (!$booking->service) {
-                continue;
+        $items = $order->items->map(fn ($i) => array_filter([
+            'product_id' => $i->product?->daftra_id,
+            'item' => $i->product_name,
+            'description' => $i->product_sku,
+            'unit_price' => (float) $i->unit_price,
+            'quantity' => $i->quantity,
+        ], fn ($v) => $v !== null))->all();
+        foreach ($order->bookings as $booking) {
+            if ($booking->service) {
+                $items[] = ['item' => $booking->service->name, 'description' => $booking->reference, 'unit_price' => 0, 'quantity' => 1];
             }
-            $lines[] = [
-                'product_id'  => null,
-                'description' => 'Installation: ' . ($booking->service->name ?? 'Service'),
-                'unit_price'  => 0,
-                'quantity'    => 1,
-                'total'       => 0,
-            ];
+        }
+        if ($order->installation_fee > 0) {
+            $items[] = ['item' => __('messages.admin.installation_fee', [], 'ar'), 'unit_price' => (float) $order->installation_fee, 'quantity' => 1];
         }
 
         return [
-            'client_id'      => $clientId,
-            'date'           => $order->placed_at?->format('Y-m-d') ?? now()->format('Y-m-d'),
-            'reference_no'   => $order->reference,
-            'notes'          => $order->notes,
-            'discount'       => (float) $order->discount,
-            'invoice_lines'  => $lines,
+            'Invoice' => [
+                'client_id' => $clientId,
+                'date' => ($order->placed_at ?? now())->format('Y-m-d'),
+                'po_number' => $order->reference,
+                'notes' => trim($order->reference . "\n" . $order->notes),
+                'discount_amount' => (float) $order->discount,
+                'shipping_amount' => (float) $order->shipping_fee,
+            ],
+            'InvoiceItem' => array_values($items),
         ];
+    }
+
+    /**
+     * Pull recent invoices from Daftra: payment status of the ones we know, and a completed order for each one created
+     * directly in Daftra, so shop-floor sales reach the reports and the WhatsApp follow-ups too.
+     *
+     * @return array{imported: int, updated: int}
+     */
+    public function pullInvoices(int $days = 7): array
+    {
+        $done = ['imported' => 0, 'updated' => 0];
+        $page = 1;
+        do {
+            $res = $this->daftra->listInvoices($page, 50, ['recursive' => 1, 'date_from' => now()->subDays($days)->toDateString()]);
+            foreach ($res['data'] ?? [] as $row) {
+                $invoice = $row['Invoice'] ?? $row;
+                $id = (string) ($invoice['id'] ?? '');
+                if ($id === '' || ($invoice['draft'] ?? false) || Booking::where('daftra_invoice_id', $id)->exists()) {
+                    continue;
+                }
+                $paid = (float) ($invoice['summary_total'] ?? 0) > 0 && (float) ($invoice['summary_unpaid'] ?? 1) <= 0;
+                $order = Order::withTrashed()->where('daftra_invoice_id', $id)->first();
+                if ($order) {
+                    $order->update(['daftra_meta' => \Illuminate\Support\Arr::only($invoice, self::META) + ($order->daftra_meta ?? [])]
+                        + (isset($invoice['invoice_html_url']) ? ['daftra_invoice_url' => $invoice['invoice_html_url']] : [])
+                        + ($paid ? ['payment_status' => 'paid'] : []));
+                    $done['updated']++;
+                } elseif ($this->importInvoice($id, $invoice, $row, $paid)) {
+                    $done['imported']++;
+                }
+            }
+        } while ($page++ < (int) ($res['pagination']['page_count'] ?? 1));
+
+        return $done;
+    }
+
+    private function importInvoice(string $id, array $invoice, array $row, bool $paid): bool
+    {
+        $client = $invoice['Client'] ?? $row['Client'] ?? [];
+        $phone = ($client['phone1'] ?? null) ?: ($client['phone2'] ?? null);
+        if (!\App\Support\Phone::isValidIraqi($phone)) {
+            return false; // nobody to follow up with
+        }
+        $total = (float) ($invoice['summary_total'] ?? 0);
+        $date = \Carbon\Carbon::parse($invoice['date'] ?? now());
+        $lines = $invoice['InvoiceItem'] ?? $row['InvoiceItem'] ?? [];
+        $products = \App\Models\Product::whereIn('daftra_id', array_filter(array_column($lines, 'product_id')))->get()->keyBy('daftra_id');
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($id, $invoice, $client, $phone, $total, $date, $lines, $products, $paid) {
+            $order = Order::create([
+                'reference' => 'DF-' . $id,
+                'source' => 'daftra',
+                'type' => Order::TYPE_BASRA,
+                'status' => Order::STATUS_COMPLETED, // sold and handed over at the branch; no stock change, Daftra already did it
+                'payment_method' => 'cod',
+                'payment_status' => $paid ? 'paid' : 'pending',
+                'subtotal' => $total,
+                'total' => $total,
+                'customer_name' => ($invoice['client_business_name'] ?? null) ?: trim(($invoice['client_first_name'] ?? '') . ' ' . ($invoice['client_last_name'] ?? '')) ?: ($client['business_name'] ?? $phone),
+                'customer_phone' => $phone,
+                'customer_email' => ($invoice['client_email'] ?? null) ?: null,
+                'customer_locale' => 'ar',
+                'is_guest' => true,
+                'daftra_invoice_id' => $id,
+                'daftra_invoice_url' => $invoice['invoice_html_url'] ?? null,
+                'daftra_meta' => \Illuminate\Support\Arr::only($invoice, self::META),
+                'placed_at' => $date,
+                'delivered_at' => $date,
+            ]);
+            foreach ($lines as $line) {
+                $product = $products->get($line['product_id'] ?? null);
+                $quantity = max(1, (int) round((float) ($line['quantity'] ?? 1)));
+                $order->items()->create([
+                    'product_id' => $product?->id,
+                    'product_name' => ($line['item'] ?? null) ?: ($product?->name ?? '—'),
+                    'product_sku' => $product?->sku ?? '',
+                    'quantity' => $quantity,
+                    'unit_price' => (float) ($line['unit_price'] ?? 0),
+                    'total' => (float) ($line['subtotal'] ?? ($line['unit_price'] ?? 0) * $quantity),
+                ]);
+            }
+        });
+
+        return true;
     }
 
     /**

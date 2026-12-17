@@ -1,4 +1,5 @@
 "use client";
+import { fmtDate } from "@/helpers/fmtDate";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { Link } from "@/i18n/navigation";
 import { IOrder } from "@/types";
@@ -16,7 +17,8 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useStatusLabel } from "@/components/mobile/pages/MobileProfileLists";
+import { useLocale, useTranslations } from "next-intl";
 import { FaEye } from "react-icons/fa6";
 
 // const recentOrdersList = [
@@ -61,7 +63,9 @@ import { FaEye } from "react-icons/fa6";
 // ];
 
 export default function RecentOrders() {
+  const locale = useLocale();
   const t = useTranslations("profile");
+  const statusLabel = useStatusLabel();
   const { data: recentOrdersList, isLoading } = useQuery({
     queryKey: ["orders"],
     queryFn: async () => {
@@ -149,7 +153,7 @@ export default function RecentOrders() {
                     color={"#514532"}
                     fontSize={{ base: "9px", md: "12", lg: "16px" }}
                   >
-                    {new Date(item.placed_at).toDateString()}
+                    {fmtDate(item.placed_at, locale)}
                   </Text>
                 </Table.Cell>
                 <Table.Cell>
@@ -159,7 +163,7 @@ export default function RecentOrders() {
                     rounded={"12px"}
                     p={{ lg: "4px 12px" }}
                   >
-                    {item.status}
+                    {statusLabel(item.status)}
                   </Badge>
                 </Table.Cell>
                 <Table.Cell>

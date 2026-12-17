@@ -15,6 +15,7 @@ import { IProduct } from "@/types";
 export default function CompareTable() {
   const t = useTranslations("compare");
   const tl = useTranslations("labels");
+  const ti = useTranslations("productInsights");
   const { ids, remove, clear } = useCompare();
   const { addItem, existsInCart } = useCartContext();
   const { data, isLoading } = useQuery({
@@ -68,6 +69,10 @@ export default function CompareTable() {
     { label: t("loadIndex"), value: (p) => p.tire_spec?.load_index ?? "-" },
     { label: t("speedRating"), value: (p) => p.tire_spec?.speed_rating ?? "-" },
     { label: t("usage"), value: (p) => label(tl, p.tire_spec?.usage_type) || "-" },
+    { label: ti("noise"), value: (p) => (p.tire_spec?.noise_db ? ti("db", { n: p.tire_spec.noise_db }) : "-") },
+    { label: ti("weight"), value: (p) => (p.tire_spec?.weight_kg ? ti("kg", { n: p.tire_spec.weight_kg }) : "-") },
+    { label: ti("customerRating"), value: (p) => (p.rating_avg ? <bdi dir="ltr">★ {Number(p.rating_avg).toFixed(1)} ({p.reviews_count})</bdi> : "-") },
+    { label: ti("installRow"), value: (p) => (p.installation_minutes ? ti("minutes", { n: p.installation_minutes }) : "-") },
     { label: t("stock"), value: (p) => (p.in_stock ? t("inStock") : t("outOfStock")) },
     { label: t("origin"), value: (p) => label(tl, p.brand?.country) || "-" },
     { label: t("productionYear"), value: (p) => p.manufacture_year ?? "-" },

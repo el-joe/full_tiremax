@@ -21,6 +21,7 @@ int activeFilterCount(ProductFilters f, {bool ignoreBadge = false}) {
   if (f.vehicleId != null || f.makeId != null) n++;
   if (f.width != null || f.aspectRatio != null || f.rimDiameter != null) n++;
   if (f.origin != null) n++;
+  n += f.extra.length;
   if (f.productionYear != null) n++;
   if (!ignoreBadge && f.badge != null) n++;
   return n;
@@ -178,6 +179,52 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
               ? _draft.copyWith(clearProductionYear: true)
               : _draft.copyWith(productionYear: v),
         ),
+        for (final (key, title, options) in [
+          (
+            'usage_type',
+            l10n.usageType,
+            {
+              'summer': l10n.usageSummer,
+              'winter': l10n.usageWinter,
+              'all-season': l10n.usageAllSeason,
+              'all-terrain': l10n.usageAllTerrain,
+            },
+          ),
+          (
+            'speed_rating',
+            l10n.compareSpeedRating,
+            {
+              for (final s in const ['T', 'H', 'V', 'W', 'Y']) s: s,
+            },
+          ),
+          (
+            'max_noise',
+            l10n.noiseLevel,
+            {
+              for (final n in const ['68', '70', '72']) n: l10n.upToDb(n),
+            },
+          ),
+          (
+            'min_rating',
+            l10n.customerRating,
+            {
+              for (final n in const ['4', '3']) n: l10n.starsUp(n),
+            },
+          ),
+          ('in_stock', l10n.availability, {'1': l10n.inStockOnly}),
+        ])
+          chips<String>(
+            title,
+            options.values.toList(),
+            options[_draft.extra[key]],
+            (v) {
+              final next = {..._draft.extra}..remove(key);
+              if (v != null) {
+                next[key] = options.entries.firstWhere((e) => e.value == v).key;
+              }
+              return _draft.copyWith(extra: next);
+            },
+          ),
       ],
     );
   }

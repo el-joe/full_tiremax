@@ -21,6 +21,7 @@ class BranchResource extends JsonResource
             'longitude' => $this->longitude ? (float) $this->longitude : null,
             'is_main' => $this->is_main,
             'is_active' => $this->is_active,
+            'closed_dates' => $this->closed_dates ?? [],
             'schedules' => $this->whenLoaded('schedules', fn() => $this->schedules->map(fn($s) => [
                 'day_of_week' => $s->day_of_week,
                 'opens_at' => $s->opens_at,

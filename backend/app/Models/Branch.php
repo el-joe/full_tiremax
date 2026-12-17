@@ -25,12 +25,14 @@ class Branch extends Model implements TranslatableContract
         'is_active',
         'default_capacity',
         'auto_confirm_bookings',
+        'closed_dates',
     ];
 
     protected $casts = [
         'is_main' => 'boolean',
         'is_active' => 'boolean',
         'auto_confirm_bookings' => 'boolean',
+        'closed_dates' => 'array',
         'latitude' => 'decimal:7',
         'longitude' => 'decimal:7',
     ];

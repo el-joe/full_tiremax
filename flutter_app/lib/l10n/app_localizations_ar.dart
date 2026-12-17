@@ -786,7 +786,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get delivery => 'توصيل';
 
   @override
-  String get personalInformation => 'البيانات الشخصيه';
+  String get personalInformation => 'البيانات الشخصية';
 
   @override
   String get fullName => 'الاسم الكامل';
@@ -850,7 +850,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noPaymentMethodsAvailable => 'لا توجد طرق دفع متاحة';
 
   @override
-  String get confirmOrder => 'تأكيد الطلب و التوصيل';
+  String get confirmOrder => 'تأكيد الطلب';
 
   @override
   String get confirmOrderDisclaimer =>
@@ -1095,7 +1095,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get edit => 'تعديل';
 
   @override
-  String get profilePersonalInformation => 'البيانات الشخصيه';
+  String get profilePersonalInformation => 'البيانات الشخصية';
 
   @override
   String get recentOrders => 'آخر الطلبات';
@@ -1949,6 +1949,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'حوّل الدفعة المقدمة إلى الحساب أدناه ثم ارفع الإيصال.';
 
   @override
+  String transferTotalTo(String amount) {
+    return 'حوّل مبلغ $amount إلى هذا الحساب ثم أرسل الإيصال عبر واتساب.';
+  }
+
+  @override
   String get bankName => 'اسم البنك';
 
   @override
@@ -2072,6 +2077,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get testimonialCity3 => 'بغداد';
+
+  @override
+  String get payCod => 'الدفع عند الاستلام';
+
+  @override
+  String get payBankTransfer => 'تحويل بنكي';
+
+  @override
+  String get payOnline => 'الدفع الإلكتروني';
 
   @override
   String get writeAReview => 'أضف تقييمك';
@@ -2378,4 +2392,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get productFastDelivery => 'توصيل سريع';
+
+  @override
+  String get noiseLevel => 'مستوى الضوضاء';
+
+  @override
+  String get tireWeight => 'الوزن';
+
+  @override
+  String get customerRating => 'تقييم العملاء';
+
+  @override
+  String get inStockOnly => 'المتوفر فقط';
+
+  @override
+  String get usageSummer => 'صيفي';
+
+  @override
+  String get usageWinter => 'شتوي';
+
+  @override
+  String get usageAllSeason => 'لجميع الفصول';
+
+  @override
+  String get usageAllTerrain => 'لجميع التضاريس';
+
+  @override
+  String get expertOpinion => 'رأي الخبير';
+
+  @override
+  String upToDb(String n) {
+    return 'حتى $n ديسيبل';
+  }
+
+  @override
+  String starsUp(String n) {
+    return '$n نجوم فأكثر';
+  }
+
+  @override
+  String soldCount(String n) {
+    return 'بيع منه $n';
+  }
+
+  @override
+  String viewsCount(String n) {
+    return '$n مشاهدة';
+  }
+
+  @override
+  String fittingTime(int n) {
+    return 'التركيب نحو $n دقيقة';
+  }
 }

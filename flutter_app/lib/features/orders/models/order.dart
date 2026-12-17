@@ -26,6 +26,7 @@ abstract class Order with _$Order {
     String? customer_email,
     String? shipping_address,
     String? tracking_number,
+    String? shipping_company,
     required String placed_at,
     @Default(false) bool is_guest,
     Governorate? governorate,
@@ -35,6 +36,7 @@ abstract class Order with _$Order {
     int? installment_months,
     num? installment_amount,
     String? payment_proof_url,
+    Map<String, String?>? bank_details, // transfer orders until they are paid
   }) = _Order;
 
   factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
@@ -45,9 +47,9 @@ abstract class Order with _$Order {
 abstract class OrderItem with _$OrderItem {
   const factory OrderItem({
     required int id,
-    required int product_id,
+    @Default(0) int product_id,
     required String product_name,
-    required String product_sku,
+    @Default('') String product_sku,
     required int quantity,
     required num unit_price,
     required num total,

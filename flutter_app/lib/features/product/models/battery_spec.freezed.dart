@@ -220,15 +220,15 @@ return $default(_that.voltage,_that.ampere_hour,_that.cca,_that.battery_type,_th
 @JsonSerializable()
 
 class _BatterySpec implements BatterySpec {
-  const _BatterySpec({required this.voltage, required this.ampere_hour, required this.cca, required this.battery_type, required this.terminal_position, required this.size_code});
+  const _BatterySpec({this.voltage = 0, this.ampere_hour = 0, this.cca = 0, this.battery_type = '', this.terminal_position = '', this.size_code = ''});
   factory _BatterySpec.fromJson(Map<String, dynamic> json) => _$BatterySpecFromJson(json);
 
-@override final  num voltage;
-@override final  num ampere_hour;
-@override final  num cca;
-@override final  String battery_type;
-@override final  String terminal_position;
-@override final  String size_code;
+@override@JsonKey() final  num voltage;
+@override@JsonKey() final  num ampere_hour;
+@override@JsonKey() final  num cca;
+@override@JsonKey() final  String battery_type;
+@override@JsonKey() final  String terminal_position;
+@override@JsonKey() final  String size_code;
 
 /// Create a copy of BatterySpec
 /// with the given fields replaced by the non-null parameter values.

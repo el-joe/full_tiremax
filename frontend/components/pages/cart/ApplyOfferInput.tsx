@@ -15,7 +15,7 @@ const ApplyOfferInput = ({ mobile }: { mobile?: boolean }) => {
 
   const handleApply = () => {
     if (!code.trim()) return;
-    applyOffer(code.trim());
+    applyOffer({ code: code.trim() });
   };
 
   const handleRemove = () => {

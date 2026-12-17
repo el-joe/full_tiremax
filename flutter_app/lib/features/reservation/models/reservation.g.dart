@@ -34,8 +34,8 @@ _ReservationBranch _$ReservationBranchFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       code: json['code'] as String,
       name: json['name'] as String,
-      address: json['address'] as String,
-      phone: json['phone'] as String,
+      address: json['address'] as String? ?? '',
+      phone: json['phone'] as String? ?? '',
       latitude: json['latitude'] as num?,
       longitude: json['longitude'] as num?,
     );

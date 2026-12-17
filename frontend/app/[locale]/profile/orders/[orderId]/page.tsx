@@ -19,9 +19,11 @@ import NeedHelpCard from "@/components/shared/NeedHelpCard";
 import axiosInstance from "@/utils/axiosInstance";
 import { IOrder } from "@/types";
 import { redirect } from "next/navigation";
+import BankDetailsCard from "@/components/shared/BankDetailsCard";
 import OrderSummary from "@/components/pages/profile/orders/OrderSummary";
 import RateOrderItems from "@/components/pages/profile/orders/RateOrderItems";
 import CancelOrderButton from "@/components/pages/profile/orders/CancelOrderButton";
+import ShipmentInfo from "@/components/shared/ShipmentInfo";
 import { Link } from "@/i18n/navigation";
 import { BiArrowBack, BiArrowToRight } from "react-icons/bi";
 import { BsArrowRight } from "react-icons/bs";
@@ -35,6 +37,7 @@ export default async function page({ params }: props) {
   const t = await getTranslations("profile");
   const tStatus = await getTranslations("mobilePages.status");
   const tPay = await getTranslations("mobileCheckout");
+  const tl = await getTranslations("labels");
   const locale = await getLocale();
   try {
     const {
@@ -106,17 +109,14 @@ export default async function page({ params }: props) {
                       {data.branch?.address}
                     </Text>
                     <Text fontSize={"14px"} color={"gray-2"}>
-                      {data.branch?.phone}
-                    </Text>
-                    <Text fontSize={"14px"} color={"gray-2"}>
-                      {t("readyForPickup")}
+                      <bdi dir="ltr">{data.branch?.phone}</bdi>
                     </Text>
                   </>
                 ) : (
-                  <Text fontSize={"14px"} color={"gray-2"}>
-                    <Box as="span" hideBelow="lg">{data.status}</Box>
-                    <Box as="span" hideFrom="lg">{tStatus.has(data.status) ? tStatus(data.status) : data.status}</Box>
-                  </Text>
+                  <>
+                  <Text fontSize={"14px"} color={"gray-2"}>{tStatus.has(data.status) ? tStatus(data.status) : data.status}</Text>
+                  <ShipmentInfo order={data} />
+                  </>
                 )}
               </Box>
             </HStack>
@@ -140,7 +140,7 @@ export default async function page({ params }: props) {
                   {t("paymentMethod")}
                 </Text>
                 <Text fontSize={"14px"} color={"gray-2"}>
-                  <Box as="span" hideBelow="lg">{data.payment_method}</Box>
+                  <Box as="span" hideBelow="lg">{tl.has(data.payment_method) ? tl(data.payment_method) : data.payment_method}</Box>
                   <Box as="span" hideFrom="lg">{tPay.has(`pm_${data.payment_method}`) ? tPay(`pm_${data.payment_method}`) : data.payment_method}</Box>
                 </Text>
               </Box>
@@ -198,6 +198,7 @@ export default async function page({ params }: props) {
           </VStack>
           {/* order summary */}
           <VStack gap={{ base: "12px", lg: "32px" }} maxW={{ base: "none", lg: "392px" }} w={{ base: "full", lg: "auto" }}>
+            <Box w="full"><BankDetailsCard data={data} /></Box>
             <OrderSummary data={data} />
             {(data.status === "pending" || data.status === "confirmed") && (
               <CancelOrderButton orderId={data.id} />

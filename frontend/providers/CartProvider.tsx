@@ -13,7 +13,7 @@ interface ICartContext {
   removeItem: (productId: number) => void;
   clearCart: () => void;
   refetchCart: () => void;
-  applyOffer: (code: string) => void;
+  applyOffer: (offer: { code: string; governorateId?: number }) => void;
   removeOffer: () => void;
   appliedOffer: IAppliedOffer | null;
   applyOfferError: string | null;

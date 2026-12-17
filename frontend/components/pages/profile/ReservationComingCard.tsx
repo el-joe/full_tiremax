@@ -14,7 +14,8 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { fmtDate, fmtTime } from "@/helpers/fmtDate";
+import { useLocale, useTranslations } from "next-intl";
 import React from "react";
 import { FaPen, FaRegClock } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
@@ -47,6 +48,7 @@ import { IoMdClose } from "react-icons/io";
 
 export default function ReservationComingCard() {
   const t = useTranslations("profile");
+  const locale = useLocale();
   const { data: upcomingReservation, isLoading } = useQuery({
     queryKey: ["reservation"],
     queryFn: async () => {
@@ -112,14 +114,10 @@ export default function ReservationComingCard() {
                 fontSize={{ base: "14px", md: "20px" }}
                 fontWeight={"black"}
               >
-                {new Date(upcomingReservation.scheduled_at).getDay()}
+                {fmtDate(upcomingReservation.scheduled_at, "en", { day: "numeric" })}
               </Text>
               <Text fontSize={"10px"} fontWeight={"bold"}>
-                {new Date(upcomingReservation.scheduled_at)
-                  .toUTCString()
-                  .split(" ")
-                  .map((e) => e.split(":").slice(0, 2).join(":"))
-                  .join(" ")}
+                {fmtDate(upcomingReservation.scheduled_at, locale, { month: "short" })}
               </Text>
             </VStack>
             <HStack justify={"space-between"} flex="1">
@@ -134,11 +132,7 @@ export default function ReservationComingCard() {
                 <Icon size={"sm"} me={"2px"}>
                   <FaRegClock />
                 </Icon>
-                {new Date(upcomingReservation?.scheduled_at)
-                  .toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
-                  .split(":")
-                  .slice(0, 2)
-                  .join(":")}{" "}
+                {fmtTime(upcomingReservation.scheduled_at, locale)}{" "}
                 •{upcomingReservation?.branch.name}{" "}
               </Text>
             </HStack>

@@ -22,12 +22,16 @@ class Offer extends Model implements TranslatableContract
         'starts_at',
         'ends_at',
         'is_active',
+        'notify_customers',
+        'announced_at',
     ];
 
     protected $casts = [
         'starts_at' => 'datetime',
         'ends_at' => 'datetime',
         'is_active' => 'boolean',
+        'notify_customers' => 'boolean',
+        'announced_at' => 'datetime',
         'discount_value' => 'decimal:2',
         'min_subtotal' => 'decimal:2',
     ];

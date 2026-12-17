@@ -325,6 +325,7 @@
         "monthly": "monthly",
         "dueToday": "Due today (down payment)",
         "proofOfDownPayment": "Proof of down payment",
+        "transferTotalTo": "Transfer {amount} IQD to this account, then send us the receipt on WhatsApp.",
         "transferDownPaymentTo": "Transfer {amount} to the account below, then upload the receipt.",
         "bankName": "Bank",
         "accountName": "Account name",
@@ -442,6 +443,7 @@
         "phoneInvalid": "Enter a valid Iraqi phone number (e.g. 07701234567)",
         "invalidEmail": "Invalid email address",
         "bookingDateInPast": "Please choose a date and time in the future",
+        "bookingReceived": "Booking received! We will confirm it shortly.",
         "bookingSuccess": "Booking confirmed!",
         "bookingReference": "Booking reference",
         "viewBooking": "View booking",
@@ -1096,5 +1098,48 @@
     },
     "common": {
         "clear": "Clear selection"
+    },
+    "productInsights": {
+        "sold": "{n, number} sold",
+        "views": "{n, number} views",
+        "installTime": "Fitting takes about {n} min",
+        "expertOpinion": "Tire Max expert opinion",
+        "expertRating": "Expert rating {n} out of 5",
+        "whatsapp": "Ask on WhatsApp",
+        "call": "Call now",
+        "askAbout": "Hello, I have a question about: {name} ({sku})",
+        "noise": "Noise level",
+        "weight": "Weight",
+        "db": "{n} dB",
+        "kg": "{n} kg",
+        "customerRating": "Customer rating",
+        "installRow": "Fitting time",
+        "minutes": "{n} min"
+    },
+    "filtersExtra": {
+        "usage": "Usage",
+        "speed": "Speed rating",
+        "noise": "Noise",
+        "rating": "Customer rating",
+        "availability": "Availability",
+        "upToDb": "Up to {n} dB",
+        "starsUp": "{n} stars and up",
+        "inStock": "In stock only"
+    },
+    "shipment": {
+        "title": "Shipment",
+        "company": "Carrier",
+        "number": "Tracking number",
+        "invoice": "View invoice"
+    },
+    "orderReview": {
+        "title": "Rate your purchase",
+        "intro": "Order {ref}. Your rating helps other customers choose.",
+        "comment": "Your comment (optional)",
+        "send": "Send rating",
+        "done": "Thank you, we received your rating",
+        "notYet": "You can rate this order once it is delivered.",
+        "invalid": "This link is not valid. Open the latest link we sent you on WhatsApp.",
+        "rate": "Rating for {name}"
     }
 }

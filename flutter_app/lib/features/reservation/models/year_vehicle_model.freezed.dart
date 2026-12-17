@@ -222,13 +222,13 @@ return $default(_that.id,_that.vehicle_model_id,_that.year_from,_that.year_to,_t
 @JsonSerializable()
 
 class _YearVehicleModel implements YearVehicleModel {
-  const _YearVehicleModel({required this.id, required this.vehicle_model_id, required this.year_from, required this.year_to, this.trim_code, this.trim_name, this.engine, this.notes});
+  const _YearVehicleModel({required this.id, required this.vehicle_model_id, required this.year_from, this.year_to = 0, this.trim_code, this.trim_name, this.engine, this.notes});
   factory _YearVehicleModel.fromJson(Map<String, dynamic> json) => _$YearVehicleModelFromJson(json);
 
 @override final  int id;
 @override final  int vehicle_model_id;
 @override final  int year_from;
-@override final  int year_to;
+@override@JsonKey() final  int year_to;
 @override final  String? trim_code;
 @override final  String? trim_name;
 @override final  String? engine;

@@ -671,6 +671,8 @@
   "dueToday": "Due today",
   "proofOfDownPayment": "Proof of down payment",
   "transferDownPaymentTo": "Transfer the down payment to the account below, then upload the receipt.",
+  "transferTotalTo": "Transfer {amount} to this account, then send us the receipt on WhatsApp.",
+  "@transferTotalTo": {"placeholders": {"amount": {"type": "String"}}},
   "bankName": "Bank name",
   "accountName": "Account name",
   "accountNumber": "Account number",
@@ -737,6 +739,9 @@
   "testimonialCity1": "Baghdad",
   "testimonialCity2": "Baghdad",
   "testimonialCity3": "Baghdad",
+  "payCod": "Cash on delivery",
+  "payBankTransfer": "Bank transfer",
+  "payOnline": "Online payment",
   "writeAReview": "Write a Review",
   "yourRating": "Your rating",
   "yourComment": "Your comment",
@@ -860,5 +865,54 @@
       }
     }
   },
-  "productFastDelivery": "Fast delivery"
+  "productFastDelivery": "Fast delivery",
+  "noiseLevel": "Noise level",
+  "tireWeight": "Weight",
+  "customerRating": "Customer rating",
+  "inStockOnly": "In stock only",
+  "usageSummer": "Summer",
+  "usageWinter": "Winter",
+  "usageAllSeason": "All season",
+  "usageAllTerrain": "All terrain",
+  "expertOpinion": "Expert opinion",
+  "upToDb": "Up to {n} dB",
+  "@upToDb": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "starsUp": "{n} stars and up",
+  "@starsUp": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "soldCount": "{n} sold",
+  "@soldCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "viewsCount": "{n} views",
+  "@viewsCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fittingTime": "Fitting about {n} min",
+  "@fittingTime": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

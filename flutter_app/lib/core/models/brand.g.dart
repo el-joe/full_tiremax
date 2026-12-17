@@ -13,7 +13,7 @@ _Brand _$BrandFromJson(Map<String, dynamic> json) => _Brand(
   description: json['description'] as String?,
   logo: json['logo'] as String?,
   card_banner: json['card_banner'] as String?,
-  country: json['country'] as String,
+  country: json['country'] as String? ?? '',
   is_active: json['is_active'] as bool,
 );
 

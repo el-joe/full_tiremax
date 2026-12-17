@@ -12,6 +12,7 @@ import '../data/product_repository.dart';
 /// Web `WriteReviewForm` as a bottom sheet (Figma "29 Product — reviews").
 Future<void> showWriteReviewSheet(BuildContext context, int productId) =>
     showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: AppColors.card,

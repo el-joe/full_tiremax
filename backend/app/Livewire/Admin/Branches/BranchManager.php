@@ -39,7 +39,10 @@ class BranchManager extends Component
         'translations' => ['ar' => ['name' => '', 'address' => '', 'description' => ''], 'en' => ['name' => '', 'address' => '', 'description' => '']],
         // weekly working hours, indexed by day_of_week (0 = Sunday .. 6 = Saturday)
         'schedule' => [],
+        // dates the branch takes no bookings (holidays)
+        'closed_dates' => [],
     ];
+    public string $newClosedDate = '';
 
     protected function rules(): array
     {
@@ -47,8 +50,23 @@ class BranchManager extends Component
             'form.code' => ['required', 'string', 'max:30'],
             'form.translations.ar.name' => ['required', 'string'],
             'form.translations.en.name' => ['required', 'string'],
+            'form.closed_dates.*' => ['date_format:Y-m-d'],
             'form.schedule.*.capacity' => ['required', 'integer', 'min:1', 'max:500'],
         ];
+    }
+
+    public function addClosedDate(): void
+    {
+        $this->validate(['newClosedDate' => ['required', 'date_format:Y-m-d', 'after_or_equal:today']]);
+        $dates = array_unique([...($this->form['closed_dates'] ?? []), $this->newClosedDate]);
+        sort($dates);
+        $this->form['closed_dates'] = $dates;
+        $this->newClosedDate = '';
+    }
+
+    public function removeClosedDate(string $date): void
+    {
+        $this->form['closed_dates'] = array_values(array_diff($this->form['closed_dates'] ?? [], [$date]));
     }
 
     public function openCreate(): void
@@ -77,6 +95,7 @@ class BranchManager extends Component
             'is_active' => $b->is_active,
             'default_capacity' => $b->default_capacity,
             'auto_confirm_bookings' => $b->auto_confirm_bookings,
+            'closed_dates' => $b->closed_dates ?? [],
             'translations' => [
                 'ar' => ['name' => optional($b->translate('ar'))->name ?? '', 'address' => optional($b->translate('ar'))->address ?? '', 'description' => optional($b->translate('ar'))->description ?? ''],
                 'en' => ['name' => optional($b->translate('en'))->name ?? '', 'address' => optional($b->translate('en'))->address ?? '', 'description' => optional($b->translate('en'))->description ?? ''],
@@ -113,6 +132,7 @@ class BranchManager extends Component
             'is_active' => (bool) $this->form['is_active'],
             'default_capacity' => (int) $this->form['default_capacity'],
             'auto_confirm_bookings' => (bool) $this->form['auto_confirm_bookings'],
+            'closed_dates' => array_values($this->form['closed_dates'] ?? []),
         ])->save();
         foreach ($this->form['translations'] as $locale => $tr) {
             $b->translateOrNew($locale)->fill($tr);

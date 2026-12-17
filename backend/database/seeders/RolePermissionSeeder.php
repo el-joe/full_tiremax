@@ -24,11 +24,11 @@ class RolePermissionSeeder extends Seeder
         $role('super-admin')->syncPermissions(Permission::where('guard_name', 'admin')->get());
 
         $role('branch-manager')->syncPermissions(array_merge(
-            ['dashboard.view', 'orders.view', 'orders.update', 'orders.change_status', 'bookings.view', 'bookings.update', 'bookings.change_status', 'customers.view'],
+            ['dashboard.view', 'reports.view', 'orders.view', 'orders.update', 'orders.change_status', 'bookings.view', 'bookings.update', 'bookings.change_status', 'customers.view'],
         ));
 
         $role('content-manager')->syncPermissions(array_merge(
-            ['dashboard.view'],
+            ['dashboard.view', 'reports.view'],
             $mod('products', 'brands', 'categories', 'fitments', 'vehicles', 'offers', 'flash_sales', 'articles'),
             ['reviews.view', 'reviews.moderate'],
         ));
@@ -42,6 +42,22 @@ class RolePermissionSeeder extends Seeder
             'contact_messages.view', 'contact_messages.manage', 'contact_messages.delete',
         ]);
 
+        foreach (self::staffRoles() as $name => $permissions) {
+            $role($name)->syncPermissions($permissions);
+        }
+
         app(PermissionRegistrar::class)->forgetCachedPermissions();
+    }
+
+    /** Staff roles agreed with the client; the general manager is super-admin and customer service is support. */
+    public static function staffRoles(): array
+    {
+        return [
+            'sales' => ['dashboard.view', 'reports.view', 'products.view', 'offers.view', 'flash_sales.view', 'customers.view', 'customers.update',
+                'orders.view', 'orders.create', 'orders.update', 'orders.change_status', 'orders.export', 'bookings.view', 'bookings.create', 'bookings.update'],
+            'warehouse' => ['dashboard.view', 'products.view', 'products.update', 'products.update_stock', 'products.import',
+                'orders.view', 'orders.update', 'orders.change_status', 'brands.view', 'categories.view'],
+            'maintenance' => ['dashboard.view', 'bookings.view', 'bookings.update', 'bookings.change_status', 'services.view', 'fitments.view', 'vehicles.view'],
+        ];
     }
 }

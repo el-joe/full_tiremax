@@ -1,3 +1,4 @@
+import { fmtDate } from "@/helpers/fmtDate";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import Pagination from "@/components/ui/Pagination";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +14,7 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import React from "react";
 import { MobileOrderCards } from "@/components/mobile/pages/MobileProfileLists";
 
@@ -24,7 +25,9 @@ export default async function OrdersList({
   data: IOrder[];
   paginationInfo?: IApiMetaRes;
 }) {
+  const locale = await getLocale();
   const t = await getTranslations("profile");
+  const tStatus = await getTranslations("mobilePages.status");
   if (!data.length)
     return (
       <>
@@ -89,7 +92,7 @@ export default async function OrdersList({
                 bg="#DBEAFE"
                 fontSize={{ base: "7px", md: "14px" }}
               >
-                {order.status}
+                {tStatus.has(order.status) ? tStatus(order.status) : order.status}
               </Badge>
             </HStack>
             <HStack justify={"space-between"}>
@@ -97,7 +100,7 @@ export default async function OrdersList({
                 color={"gray-2"}
                 fontSize={{ base: "8px", md: "12px", lg: "14px" }}
               >
-                {new Date(order.placed_at).toDateString()}
+                {fmtDate(order.placed_at, locale)}
               </Text>
               <Text
                 fontSize={{ base: "10px", md: "14px", lg: "18px" }}

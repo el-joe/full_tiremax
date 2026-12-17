@@ -36,6 +36,18 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn() => redirect()->route('admin.dashboard'));
 
+// signed invoice link sent to the customer by WhatsApp
+Route::get('invoice/{reference}/{token}', function (string $reference, string $token) {
+    $order = \App\Models\Order::findByPublicToken($reference, $token);
+    app()->setLocale($order->customer_locale ?: 'ar');
+
+    return view('public.invoice', [
+        'order' => $order->load(['items', 'branch.translations', 'governorate.translations']),
+        'store' => \App\Models\Setting::where('key', 'site_name')->first()?->value ?: config('app.name'),
+        'phone' => \App\Models\Setting::where('key', 'site_phone')->first()?->value,
+    ]);
+})->middleware('throttle:60,1')->name('order.invoice');
+
 Route::prefix('admin')->name('admin.')->middleware('admin.ip')->group(function () {
     Route::middleware('admin.guest')->group(function () {
         Route::get('login', Login::class)->name('login');
@@ -72,7 +84,7 @@ Route::prefix('admin')->name('admin.')->middleware('admin.ip')->group(function (
         Route::get('offers', OfferManager::class)->name('offers.index')->middleware('can:offers.view');
         Route::get('flash-sales', FlashSaleManager::class)->name('flash-sales.index')->middleware('can:flash_sales.view');
         Route::get('articles', ArticleManager::class)->name('articles.index')->middleware('can:articles.view');
-        Route::get('reports', ReportManager::class)->name('reports.index')->middleware('can:dashboard.view');
+        Route::get('reports', ReportManager::class)->name('reports.index')->middleware('can:reports.view');
         Route::get('reviews', ReviewManager::class)->name('reviews.index')->middleware('can:reviews.view');
         Route::get('contact-messages', ContactMessageManager::class)->name('contact-messages.index')->middleware('can:contact_messages.view');
         Route::get('daftra-logs', DaftraLogManager::class)->name('daftra-logs.index')->middleware('can:daftra_logs.view');

@@ -1980,6 +1980,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Transfer the down payment to the account below, then upload the receipt.';
 
   @override
+  String transferTotalTo(String amount) {
+    return 'Transfer $amount to this account, then send us the receipt on WhatsApp.';
+  }
+
+  @override
   String get bankName => 'Bank name';
 
   @override
@@ -2112,6 +2117,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testimonialCity3 => 'Baghdad';
+
+  @override
+  String get payCod => 'Cash on delivery';
+
+  @override
+  String get payBankTransfer => 'Bank transfer';
+
+  @override
+  String get payOnline => 'Online payment';
 
   @override
   String get writeAReview => 'Write a Review';
@@ -2422,4 +2436,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get productFastDelivery => 'Fast delivery';
+
+  @override
+  String get noiseLevel => 'Noise level';
+
+  @override
+  String get tireWeight => 'Weight';
+
+  @override
+  String get customerRating => 'Customer rating';
+
+  @override
+  String get inStockOnly => 'In stock only';
+
+  @override
+  String get usageSummer => 'Summer';
+
+  @override
+  String get usageWinter => 'Winter';
+
+  @override
+  String get usageAllSeason => 'All season';
+
+  @override
+  String get usageAllTerrain => 'All terrain';
+
+  @override
+  String get expertOpinion => 'Expert opinion';
+
+  @override
+  String upToDb(String n) {
+    return 'Up to $n dB';
+  }
+
+  @override
+  String starsUp(String n) {
+    return '$n stars and up';
+  }
+
+  @override
+  String soldCount(String n) {
+    return '$n sold';
+  }
+
+  @override
+  String viewsCount(String n) {
+    return '$n views';
+  }
+
+  @override
+  String fittingTime(int n) {
+    return 'Fitting about $n min';
+  }
 }

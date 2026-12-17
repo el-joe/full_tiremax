@@ -7,6 +7,7 @@ import Actions from "@/components/pages/productView/Actions";
 import ProductDetails from "@/components/pages/productView/ProductDetails";
 import ProductImagesPreview from "@/components/pages/productView/ProductImagesPreview";
 import { IProduct, IProductReviewMeta, IReview } from "@/types";
+import { getPublicSettings } from "@/helpers/getPublicSettings";
 import axiosInstance from "@/utils/axiosInstance";
 import { Box, HStack } from "@chakra-ui/react";
 import MobileProductView from "@/components/mobile/store/MobileProductView";
@@ -82,7 +83,7 @@ const page = async ({ params }: props) => {
         pb={{ base: "66px", "2xl": "36px" }}
       >
         <ProductImagesPreview product={data.data} />
-        <ProductDetails product={data.data} reviews={reviewsData} />
+        <ProductDetails product={data.data} reviews={reviewsData} settings={await getPublicSettings()} />
       </HStack>
       <Actions product={data.data} />
       </Box>

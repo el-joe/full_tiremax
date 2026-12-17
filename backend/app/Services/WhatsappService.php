@@ -90,7 +90,8 @@ class WhatsappService
             if ($this->overLimit()) {
                 return $this->park($log, 'Sending limit reached, will retry automatically');
             }
-            $response = $gateway->send($log->phone, $log->body, WhatsappSettings::get('wa_min_gap'), WhatsappSettings::get('wa_max_gap'));
+            $response = $gateway->send($log->phone, $log->body, WhatsappSettings::get('wa_min_gap'), WhatsappSettings::get('wa_max_gap'),
+                $log->template_key === 'invoice' ? ($log->order?->daftra_meta['invoice_pdf_url'] ?? null) : null);
             $log->update(['status' => 'sent', 'provider_message_id' => $response['id'] ?? null, 'response' => $response, 'sent_at' => now()]);
         } catch (\Throwable $e) {
             $log->update(['status' => 'failed', 'response' => ['error' => $e->getMessage()]]);
@@ -136,7 +137,7 @@ class WhatsappService
     public function variablesFor(?Model $subject, string $locale): array
     {
         if ($subject instanceof Order) {
-            return $this->orderVariables($subject);
+            return $this->orderVariables($subject, $locale);
         }
         if ($subject instanceof Booking) {
             return $this->bookingVariables($subject, $locale);
@@ -144,9 +145,10 @@ class WhatsappService
         return [];
     }
 
-    private function orderVariables(Order $order): array
+    private function orderVariables(Order $order, string $locale): array
     {
-        $order->loadMissing('items');
+        $order->loadMissing('items.product.translations');
+        $item = $order->items->first();
 
         return [
             'customer_name' => $order->customer_name,
@@ -154,8 +156,16 @@ class WhatsappService
             'total' => number_format((float) $order->total, 0),
             'items_count' => $order->items->sum('quantity'),
             'tracking_number' => $order->tracking_number ?? '—',
+            'shipping_company' => $order->shipping_company ?? '—',
+            'order_total' => number_format((float) $order->total, 0),
+            'order_date' => $order->placed_at?->format('Y-m-d') ?? $order->created_at?->format('Y-m-d'),
+            'purchase_date' => $order->placed_at?->format('Y-m-d') ?? $order->created_at?->format('Y-m-d'),
+            'product_name' => $item?->product?->translate($locale)?->name ?? $item?->product_name ?? '',
+            'product_type' => $item?->product ? __('messages.admin.' . $item->product->type, [], $locale) : '',
+            'invoice_url' => $order->invoiceUrl(),
+            'booking_url' => config('app.frontend_url') . '/services/reservation',
             'cancellation_reason' => $order->cancellation_reason ?? '',
-            'review_url' => config('app.frontend_url') . '/review',
+            'review_url' => $order->reviewUrl(),
             'shop_url' => config('app.frontend_url'),
             'track_url' => config('app.frontend_url') . '/profile/orders/' . $order->reference,
         ];

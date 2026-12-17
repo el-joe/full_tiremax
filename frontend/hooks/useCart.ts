@@ -124,14 +124,14 @@ export const useCart = () => {
   const [applyOfferError, setApplyOfferError] = useState<string | null>(null);
 
   const { mutate: applyOffer, isPending: isApplyingOffer } = useMutation({
-    mutationFn: async (code: string) => {
+    mutationFn: async ({ code, governorateId }: { code: string; governorateId?: number }) => {
       const { data } = await axiosInstance.post<{ data: IApplyOfferResult }>(
         "cart/apply-offer",
-        { code },
+        { code, governorate_id: governorateId },
       );
       return data.data;
     },
-    onSuccess: (res) => {
+    onSuccess: (res, { governorateId }) => {
       setCart((prev) => ({
         ...prev,
         subtotal: res.subtotal,
@@ -143,10 +143,15 @@ export const useCart = () => {
         offer: res.offer,
       });
       setApplyOfferError(null);
-      toast.success(res.offer.title);
+      if (!governorateId) toast.success(res.offer.title);
     },
-    onError: (err: AxiosError<{ message: string }>) => {
+    onError: (err: AxiosError<{ message: string }>, { governorateId }) => {
       if (err.status === 401) return;
+      // the code does not cover the governorate picked at checkout: drop it now, not when the order is sent
+      if (governorateId) {
+        setAppliedOffer(null);
+        toast.error(err?.response?.data?.message ?? t("somethingWentWrong"));
+      }
       setApplyOfferError(
         err?.response?.data?.message ?? t("somethingWentWrong"),
       );

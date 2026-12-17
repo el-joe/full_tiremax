@@ -66,6 +66,7 @@ export interface IBookingContact {
   email: string;
 }
 export interface IBookingResult {
+  status?: string;
   id: number;
   reference: string;
   is_guest?: boolean;
@@ -206,13 +207,15 @@ export const ReservationProvider = ({
     isFetching: isAvailableTimeSlotsLoading,
   } = useQuery({
     // keyed by branch + date so a new pick always fetches that day's slots
-    queryKey: ["availableTimes", reservationData.branch?.id, reservationData.date],
+    queryKey: ["availableTimes", reservationData.branch?.id, reservationData.date, selection.serviceId],
     queryFn: async () => {
       const { data } = await axiosInstance<{ data: TAvailableTimeSlot[] }>(
         `bookings/branch/${reservationData.branch?.id}/slots`,
         {
           params: {
             date: reservationData.date,
+            // long services need more than one free slot in a row
+            service_id: selection.serviceId,
           },
         },
       );

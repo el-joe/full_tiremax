@@ -40,4 +40,3 @@ void main() {
     expect(find.text('الرئيسية'), findsNothing);
   });
 }
-

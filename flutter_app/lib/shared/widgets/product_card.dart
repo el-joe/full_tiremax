@@ -16,6 +16,8 @@ import '../../l10n/l10n.dart';
 import 'app_feedback.dart';
 import 'shimmer_box.dart';
 
+const double _promoHeight = 24;
+
 /// Default Hero tag for a product's main image (card -> detail gallery).
 Object productHeroTag(int id) => 'product-image-$id';
 
@@ -84,9 +86,12 @@ class ProductCard extends ConsumerWidget {
     Widget img = AppNetworkImage(url: image, fit: BoxFit.cover);
     img = Hero(tag: heroTag ?? productHeroTag(product.id), child: img);
 
+    // admin → Products: per-product strips, empty = hidden
+    final promoRed = product.promo_red?.trim() ?? '';
+    final promoYellow = product.promo_yellow?.trim() ?? '';
     final isTire = product.tire_spec != null || product.type == 'tire';
     final chips = [
-      ?spec,
+      if ((spec ?? '').isNotEmpty) spec!,
       if (product.manufacture_year > 0) '${product.manufacture_year}',
     ];
 
@@ -169,8 +174,33 @@ class ProductCard extends ConsumerWidget {
                               child: _BrandTag(name: product.brand.name),
                             ),
                           ),
+                          if (promoRed.isNotEmpty)
+                            Positioned(
+                              bottom: 0,
+                              left: 0,
+                              right: 0,
+                              child: Container(
+                                height: _promoHeight,
+                                alignment: Alignment.center,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                                color: const Color(0xFFD32F2F),
+                                child: Text(
+                                  promoRed,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    height: 1.2,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ),
                           PositionedDirectional(
-                            bottom: 8,
+                            bottom: promoRed.isEmpty ? 8 : _promoHeight + 6,
                             start: 8,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,7 +241,10 @@ class ProductCard extends ConsumerWidget {
                                 Flexible(child: _SpecChip(label: c)),
                             ],
                           ),
-                        if (isTire) ...[
+                        if (promoYellow.isNotEmpty) ...[
+                          const SizedBox(height: 6),
+                          _FreeInstallTag(label: promoYellow, promo: true),
+                        ] else if (isTire) ...[
                           const SizedBox(height: 6),
                           _FreeInstallTag(label: l10n.freeInstallation),
                         ],
@@ -234,10 +267,15 @@ class ProductCard extends ConsumerWidget {
                             ),
                             Semantics(
                               button: true,
-                              label: l10n.commonAddToCart,
+                              enabled: product.in_stock,
+                              label: product.in_stock
+                                  ? l10n.commonAddToCart
+                                  : l10n.compareOutOfStock,
                               child: InkResponse(
                                 radius: 22,
-                                onTap: () => _addToCart(context, ref),
+                                onTap: product.in_stock
+                                    ? () => _addToCart(context, ref)
+                                    : null,
                                 child: SizedBox(
                                   width: 44,
                                   height: 44,
@@ -245,14 +283,21 @@ class ProductCard extends ConsumerWidget {
                                     child: Container(
                                       width: 36,
                                       height: 36,
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.primary,
+                                      decoration: BoxDecoration(
+                                        color: product.in_stock
+                                            ? AppColors.primary
+                                            : AppColors.gray,
                                         shape: BoxShape.circle,
                                       ),
-                                      child: const Icon(
-                                        Icons.add_rounded,
-                                        size: 22,
-                                        color: AppColors.onPrimary,
+                                      child: Icon(
+                                        product.in_stock
+                                            ? Icons.add_rounded
+                                            : Icons
+                                                  .remove_shopping_cart_outlined,
+                                        size: product.in_stock ? 22 : 18,
+                                        color: product.in_stock
+                                            ? AppColors.onPrimary
+                                            : AppColors.gray2,
                                       ),
                                     ),
                                   ),
@@ -338,8 +383,9 @@ class _SpecChip extends StatelessWidget {
 
 /// Soft-yellow "Free installation" tag shown on tire cards.
 class _FreeInstallTag extends StatelessWidget {
-  const _FreeInstallTag({required this.label});
+  const _FreeInstallTag({required this.label, this.promo = false});
   final String label;
+  final bool promo;
 
   @override
   Widget build(BuildContext context) {
@@ -347,21 +393,27 @@ class _FreeInstallTag extends StatelessWidget {
       height: 20,
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(
-        color: AppColors.primarySubtle,
+        color: promo ? AppColors.primary : AppColors.primarySubtle,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.build_outlined, size: 11, color: Color(0xFF8A6100)),
-          const SizedBox(width: 3),
+          if (!promo) ...[
+            const Icon(
+              Icons.build_outlined,
+              size: 11,
+              color: Color(0xFF8A6100),
+            ),
+            const SizedBox(width: 3),
+          ],
           Flexible(
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Color(0xFF8A6100),
+              style: TextStyle(
+                color: promo ? AppColors.onPrimary : const Color(0xFF8A6100),
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
               ),

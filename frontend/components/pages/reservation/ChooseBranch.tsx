@@ -20,9 +20,7 @@ import {
   FaArrowRight,
   FaChevronLeft,
   FaChevronRight,
-  FaStar,
 } from "react-icons/fa";
-import { TiLocationArrowOutline } from "react-icons/ti";
 import { SlClock, SlLocationPin } from "react-icons/sl";
 import { FiPhone } from "react-icons/fi";
 import formatTimeRange from "@/helpers/formatTimeRange";
@@ -118,24 +116,7 @@ const BranchCard = ({ data }: { data: IBranch }) => {
             >
               {data.name}
             </Heading>
-            <HStack>
-              <Icon color={"primary"} size={{ base: "xs", lg: "sm" }}>
-                <FaStar />
-              </Icon>
-              <Text fontWeight={"bold"} fontSize={{ base: "12px", lg: "16px" }}>
-                4.8
-              </Text>
-              <Text color={"gray-2"} fontSize={{ base: "12px", lg: "16px" }}>
-                (288{t("rate")})
-              </Text>
-            </HStack>
           </Box>
-          <HStack>
-            <Icon color={"primary"} size={{ base: "sm", lg: "xl" }}>
-              <TiLocationArrowOutline />
-            </Icon>
-            <Text fontSize={{ base: "12px", lg: "16px" }}>2.5 {t("km")}</Text>
-          </HStack>
         </HStack>
         <VStack gap={{ base: "8px", lg: "12px" }} align={"start"}>
           <HStack gap={"12px"}>

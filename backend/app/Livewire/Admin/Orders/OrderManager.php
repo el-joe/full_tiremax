@@ -4,6 +4,7 @@ namespace App\Livewire\Admin\Orders;
 
 use App\Livewire\Concerns\WithCrudList;
 use App\Models\Order;
+use App\Models\Payment;
 use App\Services\DaftraOrderSyncService;
 use App\Services\OrderService;
 use App\Traits\LogsAdminActions;
@@ -23,6 +24,8 @@ class OrderManager extends Component
     public string $statusFilter = '';
     #[Url(as: 'type', keep: false)]
     public string $typeFilter = '';
+    #[Url(as: 'source', keep: false)]
+    public string $sourceFilter = '';
     #[Url(as: 'payment_method', keep: false)]
     public string $paymentMethod = '';
     #[Url(as: 'payment_status', keep: false)]
@@ -42,13 +45,15 @@ class OrderManager extends Component
     #[Url(as: 'total_max', keep: false)]
     public string $totalMax = '';
 
-    protected array $filterKeys = ['statusFilter', 'typeFilter', 'paymentMethod', 'paymentStatus', 'branchFilter', 'governorateFilter', 'customerKind', 'from', 'to', 'totalMin', 'totalMax'];
+    protected array $filterKeys = ['statusFilter', 'typeFilter', 'sourceFilter', 'paymentMethod', 'paymentStatus', 'branchFilter', 'governorateFilter', 'customerKind', 'from', 'to', 'totalMin', 'totalMax'];
     protected array $sortable = ['id', 'total', 'status', 'created_at'];
 
 
 
     public ?int $viewingId = null;
     public string $tab = 'details';
+    public string $shippingCompany = '';
+    public string $trackingNumber = '';
 
     public bool $showCancelModal = false;
     public string $cancellationReason = '';
@@ -59,6 +64,31 @@ class OrderManager extends Component
         $this->authorizePermission('orders.view');
         $this->viewingId = $id;
         $this->tab = 'details';
+        $order = Order::findOrFail($id);
+        $this->shippingCompany = (string) $order->shipping_company;
+        $this->trackingNumber = (string) $order->tracking_number;
+    }
+
+    public function saveTracking(): void
+    {
+        $this->authorizePermission('orders.update');
+        $this->validate(['shippingCompany' => ['nullable', 'string', 'max:120'], 'trackingNumber' => ['nullable', 'string', 'max:120']]);
+        $order = Order::findOrFail($this->viewingId);
+        $old = $order->only(['shipping_company', 'tracking_number']);
+        $order->update(['shipping_company' => trim($this->shippingCompany) ?: null, 'tracking_number' => trim($this->trackingNumber) ?: null]);
+        $this->logAction('order.tracking_updated', $order, $old, $order->only(['shipping_company', 'tracking_number']));
+        $this->dispatch('toast', icon: 'success', title: __('messages.admin.saved'));
+    }
+
+    /** Cash and bank transfers have no callback, so staff confirm them here. Installments have their own page. */
+    public function markPaid(int $id): void
+    {
+        $this->authorizePermission('orders.update');
+        $order = Order::where('payment_method', '!=', 'installment')->where('payment_status', 'pending')->findOrFail($id);
+        $order->update(['payment_status' => 'paid']);
+        $order->payments()->update(['status' => Payment::STATUS_PAID, 'paid_at' => now()]);
+        $this->logAction('order.marked_paid', $order, ['payment_status' => 'pending'], ['payment_status' => 'paid']);
+        $this->dispatch('toast', icon: 'success', title: __('messages.admin.saved'));
     }
 
     public function close(): void
@@ -79,6 +109,10 @@ class OrderManager extends Component
 
         $order = Order::findOrFail($id);
         $oldStatus = $order->status;
+        if (!in_array($status, $service->allowedStatuses($oldStatus), true)) {
+            $this->dispatch('toast', icon: 'error', title: __('messages.order_closed'));
+            return;
+        }
         $service->changeStatus($order, $status);
         $this->logAction('order.status_changed', $order, ['status' => $oldStatus], ['status' => $status]);
         $this->dispatch('toast', icon: 'success', title: __('messages.success'));
@@ -155,7 +189,9 @@ class OrderManager extends Component
     public function delete(int $id): void
     {
         $this->authorizePermission('orders.delete');
-        Order::findOrFail($id)->delete();
+        $order = Order::findOrFail($id);
+        $order->delete();
+        $this->logAction('order.deleted', $order, $order->only(['reference', 'total', 'status']));
         $this->dispatch('toast', icon: 'success', title: __('messages.deleted'));
     }
 
@@ -166,6 +202,7 @@ class OrderManager extends Component
         $items = Order::query()
             ->with(['customer', 'governorate.translations', 'branch.translations'])
             ->when($this->statusFilter !== '', fn ($q) => $q->where('status', $this->statusFilter))
+            ->when($this->sourceFilter !== '', fn ($q) => $q->where('source', $this->sourceFilter))
             ->when($this->typeFilter !== '', fn ($q) => $q->where('type', $this->typeFilter))
             ->when($this->paymentMethod !== '', fn ($q) => $q->where('payment_method', $this->paymentMethod))
             ->when($this->paymentStatus !== '', fn ($q) => $q->where('payment_status', $this->paymentStatus))
@@ -187,16 +224,7 @@ class OrderManager extends Component
 
         $viewing = $this->viewingId ? Order::with(['items.product.translations', 'statusLogs', 'customer', 'governorate.translations', 'branch.translations'])->find($this->viewingId) : null;
 
-        $statuses = [
-            Order::STATUS_PENDING,
-            Order::STATUS_CONFIRMED,
-            Order::STATUS_PROCESSING,
-            Order::STATUS_SHIPPED,
-            Order::STATUS_DELIVERED,
-            Order::STATUS_COMPLETED,
-            Order::STATUS_CANCELLED,
-            Order::STATUS_REFUNDED,
-        ];
+        $statuses = Order::STATUSES;
 
         $emailLogs = $viewing && $this->tab === 'notifications'
             ? \App\Models\NotificationLog::where('subject_type', Order::class)->where('subject_id', $viewing->id)->latest()->get() : collect();
@@ -204,6 +232,7 @@ class OrderManager extends Component
             ? \App\Models\WhatsappLog::with('template')->where('order_id', $viewing->id)->latest()->get() : collect();
 
         return view('livewire.admin.orders.order-manager', compact('items', 'viewing', 'statuses', 'emailLogs', 'waLogs') + [
+            'nextStatuses' => $viewing ? app(OrderService::class)->allowedStatuses($viewing->status) : [],
             'branches' => \App\Models\Branch::with('translations')->get(),
             'governorates' => \App\Models\Governorate::with('translations')->orderBy('sort_order')->get(),
         ]);

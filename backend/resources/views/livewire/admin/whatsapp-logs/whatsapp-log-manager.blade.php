@@ -1,39 +1,39 @@
 <div class="space-y-4">
     <div class="flex items-center justify-between gap-3 flex-wrap">
-        <h2 class="text-xl font-bold">{{ __('messages.admin.whatsapp_logs') }}</h2>
-        <x-admin.filter-bar :active="$this->hasActiveFilters()" :total="$items->total()">
+        <h2 class="text-2xl font-bold">{{ __('messages.admin.whatsapp_logs') }}</h2>
+    </div>
+    <x-admin.filter-bar :active="$this->hasActiveFilters()" :total="$items->total()">
             <x-admin.select wire:model.live="statusFilter" :options="collect(['pending', 'queued', 'sent', 'delivered', 'read', 'failed'])->map(fn($s) => ['value' => $s, 'label' => __('messages.admin.' . $s)])->all()" :searchable="false" placeholder="{{ __('messages.admin.all_statuses') }}" class="w-40" />
             <x-admin.select wire:model.live="templateFilter" :options="$templates->map(fn($t) => ['value' => $t->id, 'label' => $t->key])->all()" placeholder="{{ __('messages.admin.all_templates') }}" class="w-48" />
             <x-admin.date-range />
         </x-admin.filter-bar>
-    </div>
-    <div class="bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-stone-800/60">
+    <div class="adm-card overflow-hidden">
+        <div class="adm-table-wrap"><table class="adm-table">
+            <thead>
                 <tr>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.phone') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.customer') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.template') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.status') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.date') }}</th>
+                    <th>{{ __('messages.admin.phone') }}</th>
+                    <th>{{ __('messages.admin.customer') }}</th>
+                    <th>{{ __('messages.admin.template') }}</th>
+                    <th>{{ __('messages.admin.status') }}</th>
+                    <th>{{ __('messages.admin.date') }}</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-stone-800">
+            <tbody>
                 @forelse ($items as $log)
-                    <tr class="hover:bg-stone-800/40">
-                        <td class="px-4 py-3 font-mono text-xs">{{ $log->phone }}</td>
-                        <td class="px-4 py-3">{{ $log->customer?->name ?? '—' }}</td>
-                        <td class="px-4 py-3 text-stone-400">{{ $log->template?->key ?? '—' }}</td>
-                        <td class="px-4 py-3">
-                            <span class="px-2 py-0.5 rounded-full text-xs {{ $log->status === 'failed' ? 'bg-red-500/20 text-red-400' : ($log->status === 'pending' ? 'bg-stone-800 text-stone-300' : 'bg-emerald-500/20 text-emerald-400') }}">{{ $log->status }}</span>
+                    <tr>
+                        <td class="font-mono text-xs"><bdi dir="ltr">{{ $log->phone }}</bdi></td>
+                        <td>{{ $log->customer?->name ?? '—' }}</td>
+                        <td class="text-muted">{{ $log->template?->key ?? '—' }}</td>
+                        <td>
+                            <span class="adm-badge {{ $log->status === 'failed' ? 'adm-badge-red' : ($log->status === 'pending' ? 'adm-badge-gray' : 'adm-badge-green') }}">{{ $log->status }}</span>
                         </td>
-                        <td class="px-4 py-3 text-stone-400 text-xs">{{ $log->created_at->format('Y-m-d H:i') }}</td>
+                        <td class="text-muted text-xs"><bdi dir="ltr">{{ $log->created_at->format('Y-m-d H:i') }}</bdi></td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-stone-500">{{ __('messages.admin.no_data') }}</td></tr>
+                    <tr><td colspan="5"><x-admin.empty /></td></tr>
                 @endforelse
             </tbody>
-        </table>
+        </table></div>
         <div class="p-3">{{ $items->links() }}</div>
     </div>
 </div>

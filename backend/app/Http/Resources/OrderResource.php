@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources;
 
+use App\Models\Order;
+use App\Models\PaymentGateway;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -28,8 +30,11 @@ class OrderResource extends JsonResource
             'total' => (float) $this->total,
             'down_payment' => $this->down_payment !== null ? (float) $this->down_payment : null,
             'installment_months' => $this->installment_months,
-            'installment_amount' => $this->installment_months ? round(((float) $this->total - (float) $this->down_payment) / $this->installment_months, 2) : null,
+            'installment_amount' => $this->installment_months ? round(((float) $this->total - (float) $this->down_payment) / $this->installment_months) : null,
             'payment_proof_url' => $this->payment_proof ? asset('storage/' . $this->payment_proof) : null,
+            'bank_details' => $this->payment_method === 'bank_transfer' && $this->payment_status === 'pending'
+                && !in_array($this->status, [Order::STATUS_CANCELLED, Order::STATUS_REFUNDED], true)
+                ? (PaymentGateway::bankDetails() ?: null) : null,
             'is_guest' => (bool) $this->is_guest,
             'customer_id' => $this->customer_id,
             'customer_name' => $this->customer_name,
@@ -38,6 +43,7 @@ class OrderResource extends JsonResource
             'shipping_address' => $this->shipping_address,
             'cancellation_reason' => $this->cancellation_reason,
             'tracking_number' => $this->tracking_number,
+            'shipping_company' => $this->shipping_company,
             'placed_at' => optional($this->placed_at)->toIso8601String(),
             'governorate' => new GovernorateResource($this->whenLoaded('governorate')),
             'branch' => new BranchResource($this->whenLoaded('branch')),
@@ -49,6 +55,7 @@ class OrderResource extends JsonResource
                 'quantity' => $i->quantity,
                 'unit_price' => (float) $i->unit_price,
                 'total' => (float) $i->total,
+                'image' => $i->relationLoaded('product') ? $i->product?->primaryImageUrl() : null,
                 'reviewed' => in_array($i->product_id, $reviewed, true),
             ])),
         ];

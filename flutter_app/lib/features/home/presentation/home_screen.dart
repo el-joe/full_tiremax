@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -78,7 +79,7 @@ class HomeScreen extends ConsumerWidget {
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: ErrorState(
-                      message: error.toString(),
+                      message: errorMessage(error),
                       onRetry: () => ref.invalidate(homeProvider),
                     ),
                   ),
@@ -536,7 +537,8 @@ class _CategoryTiles extends StatelessWidget {
           tile(
             Icons.tire_repair_rounded,
             l10n.tires,
-            () => context.go('/store', extra: const ProductFilters(type: 'tire')),
+            () =>
+                context.go('/store', extra: const ProductFilters(type: 'tire')),
           ),
           const SizedBox(width: AppSpacing.md),
           tile(
@@ -785,7 +787,10 @@ class _BookServiceCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        icon: const Icon(Icons.event_available_rounded, size: 20),
+                        icon: const Icon(
+                          Icons.event_available_rounded,
+                          size: 20,
+                        ),
                         label: Text(l10n.bookServiceNow),
                       ),
                     ),
@@ -847,10 +852,7 @@ class _TrackOrderTile extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(
-              Icons.chevron_right_rounded,
-              color: AppColors.gray2,
-            ),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.gray2),
           ],
         ),
       ),

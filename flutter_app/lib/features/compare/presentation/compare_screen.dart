@@ -71,6 +71,19 @@ class _Table extends ConsumerWidget {
       ),
       (l.compareLoadIndex, (p) => p.tire_spec?.load_index ?? '-', null),
       (l.compareSpeedRating, (p) => p.tire_spec?.speed_rating ?? '-', null),
+      (
+        l.noiseLevel,
+        (p) =>
+            p.tire_spec?.noise_db == null ? '-' : '${p.tire_spec!.noise_db} dB',
+        null,
+      ),
+      (
+        l.customerRating,
+        (p) => p.rating_avg == null
+            ? '-'
+            : '★ ${p.rating_avg!.toStringAsFixed(1)}',
+        null,
+      ),
       (l.compareUsage, (p) => p.tire_spec?.usage_type ?? '-', null),
       (
         l.compareStock,

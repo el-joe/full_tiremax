@@ -18,6 +18,8 @@ class TireSpec extends Model
         'speed_rating',
         'usage_type',
         'runflat',
+        'noise_db',
+        'weight_kg',
     ];
 
     protected $casts = ['runflat' => 'boolean'];

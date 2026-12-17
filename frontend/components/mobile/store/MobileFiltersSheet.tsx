@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import { LuX } from "react-icons/lu";
+import { useSpecFilters } from "@/helpers/productFilters";
 import axiosInstance from "@/utils/axiosInstance";
 import { IBrand } from "@/types";
 import { useProductFilterContext } from "@/providers/ProductFilterProvider";
@@ -56,6 +57,7 @@ const MobileFiltersSheet = ({ open, onOpenChange }: { open: boolean; onOpenChang
   const rtl = useLocale() === "ar";
   const sp = useSearchParams();
   const { filters, setFilter, applyFilter, removeAllFilters } = useProductFilterContext();
+  const specFilters = useSpecFilters();
   const val = (k: string) => filters.find((f) => f.filterBy === k)?.query ?? "";
   const toggle = (k: string, v: string) => setFilter({ targetEndpoint: "products", filterBy: k, query: val(k) === v ? "" : v });
 
@@ -186,6 +188,18 @@ const MobileFiltersSheet = ({ open, onOpenChange }: { open: boolean; onOpenChang
                     </HStack>
                   </Section>
                 )}
+
+                {specFilters.map((f) => (
+                  <Section key={f.key} title={f.title}>
+                    <HStack flexWrap="wrap" gap="8px">
+                      {f.options.map((o) => (
+                        <Chip key={o.value} active={val(f.key) === o.value} onClick={() => toggle(f.key, o.value)}>
+                          {o.label}
+                        </Chip>
+                      ))}
+                    </HStack>
+                  </Section>
+                ))}
 
                 <Section title={ts("filterBy")}>
                   <HStack flexWrap="wrap" gap="8px">

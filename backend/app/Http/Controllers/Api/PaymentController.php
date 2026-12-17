@@ -18,7 +18,7 @@ class PaymentController extends Controller
         $data = $this->paymentService->activeGateways()->map(function ($g) {
             $row = $g->toArray();
             if ($g->driver === 'bank_transfer') {
-                $row['bank_details'] = collect(\App\Models\PaymentGateway::find($g->id)?->credentials ?? [])->only(['bank_name', 'account_name', 'account_number', 'iban', 'swift'])->all();
+                $row['bank_details'] = \App\Models\PaymentGateway::bankDetails();
             }
             return $row;
         });
@@ -36,7 +36,8 @@ class PaymentController extends Controller
             return response()->json(['message' => 'No payment found for this order.'], 404);
         }
 
-        return response()->json(['data' => $payment->load('gateway:id,name,display_name,driver')]);
+        // a decimal cast is sent as a string, which the app cannot read as a number
+        return response()->json(['data' => ['amount' => (float) $payment->amount] + $payment->load('gateway:id,name,display_name,driver')->toArray()]);
     }
 
     public function paymobCallback(Request $request): JsonResponse

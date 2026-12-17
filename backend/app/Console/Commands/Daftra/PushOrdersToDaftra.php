@@ -17,10 +17,10 @@ use Throwable;
 #[Description('Push confirmed TireMax orders to Daftra as sales invoices')]
 class PushOrdersToDaftra extends Command
 {
-    public function handle(DaftraOrderSyncService $service): int
+    public function handle(): int
     {
         try {
-            app(Daftra::class); // Validate Daftra config early
+            $service = app(DaftraOrderSyncService::class); // throws when Daftra is off or not configured
         } catch (RuntimeException $e) {
             $this->error($e->getMessage());
             return Command::FAILURE;

@@ -6,6 +6,7 @@ import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
+import '../../product/presentation/write_review_sheet.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../data/orders_repository.dart';
@@ -94,7 +95,10 @@ class OrderDetailScreen extends ConsumerWidget {
                         InfoLine(
                           icon: Icons.local_shipping_outlined,
                           label: l.deliveryStatus,
-                          value: order.tracking_number!,
+                          value: [
+                            order.shipping_company ?? '',
+                            order.tracking_number ?? '',
+                          ].where((s) => s.isNotEmpty).join(' · '),
                         ),
                     ],
                   ),
@@ -113,7 +117,14 @@ class OrderDetailScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
-                      for (final item in order.items) _ItemRow(item: item),
+                      for (final item in order.items)
+                        _ItemRow(
+                          item: item,
+                          canRate: const {
+                            'delivered',
+                            'completed',
+                          }.contains(order.status),
+                        ),
                       const Divider(color: AppColors.gray),
                       PriceSummary(
                         subtotal: order.subtotal,
@@ -129,6 +140,7 @@ class OrderDetailScreen extends ConsumerWidget {
                   ),
                 ),
                 InstallmentInfoCard(order: order),
+                BankDetailsCard(order: order),
                 const SizedBox(height: AppSpacing.md),
                 AppCard(
                   child: Column(
@@ -167,7 +179,7 @@ class OrderDetailScreen extends ConsumerWidget {
                       InfoLine(
                         icon: Icons.payments_outlined,
                         label: l.paymentMethod,
-                        value: order.payment_method,
+                        value: paymentMethodLabel(order.payment_method),
                       ),
                     ],
                   ),
@@ -234,16 +246,20 @@ class OrderDetailScreen extends ConsumerWidget {
 }
 
 class _ItemRow extends StatelessWidget {
-  const _ItemRow({required this.item});
+  const _ItemRow({required this.item, required this.canRate});
 
   final OrderItem item;
+  final bool canRate;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: InkWell(
-        onTap: () => context.push('/product/${item.product_id}'),
+        // 0: the product was deleted after the order
+        onTap: item.product_id == 0
+            ? null
+            : () => context.push('/product/${item.product_id}'),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -278,6 +294,22 @@ class _ItemRow extends StatelessWidget {
                       color: AppColors.gray2,
                     ),
                   ),
+                  if (canRate && item.product_id != 0)
+                    TextButton.icon(
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(0, 44),
+                        foregroundColor: AppColors.foregroundLight,
+                      ),
+                      onPressed: () =>
+                          showWriteReviewSheet(context, item.product_id),
+                      icon: const Icon(
+                        Icons.star_rounded,
+                        size: 20,
+                        color: AppColors.primary,
+                      ),
+                      label: Text(context.l10n.writeAReview),
+                    ),
                 ],
               ),
             ),

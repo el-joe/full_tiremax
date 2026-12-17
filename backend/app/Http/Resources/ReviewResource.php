@@ -18,7 +18,7 @@ class ReviewResource extends JsonResource
             'customer' => $this->whenLoaded('customer', fn() => $this->customer ? [
                 'id' => $this->customer->id,
                 'name' => $this->customer->name,
-            ] : null),
+            ] : ($this->author_name ? ['id' => null, 'name' => $this->author_name] : null)),
         ];
     }
 }

@@ -54,6 +54,23 @@ String statusLabel(String status) {
   }
 }
 
+/// Localized payment method for a raw API driver (falls back to the raw value).
+String paymentMethodLabel(String driver) {
+  final l = currentL10n;
+  switch (driver) {
+    case 'cod':
+      return l.payCod;
+    case 'bank_transfer':
+      return l.payBankTransfer;
+    case 'installment':
+      return l.installmentPlan;
+    case 'paymob':
+      return l.payOnline;
+    default:
+      return driver;
+  }
+}
+
 /// Web `normalizeIraqiPhone` (mirrors backend `App\Support\Phone`).
 String normalizeIraqiPhone(String phone) {
   var digits = phone.replaceAll(RegExp(r'\D+'), '');

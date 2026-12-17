@@ -30,8 +30,9 @@ class Daftra
             throw new RuntimeException('Daftra integration is disabled.');
         }
 
-        $this->baseUrl = rtrim($baseUrl ?? Setting::where('group', 'daftra')->where('key', 'api_url')->value('value') ?? '', '/');
-        $this->apiKey = $apiKey ?? Setting::where('group', 'daftra')->where('key', 'api_key')->value('value') ?? '';
+        // getValue, not ->value('value'): the panel saves settings as translations and the raw column keeps the old credentials
+        $this->baseUrl = rtrim($baseUrl ?? Setting::getValue('daftra', 'api_url') ?? '', '/');
+        $this->apiKey = $apiKey ?? Setting::getValue('daftra', 'api_key') ?? '';
 
         if (empty($this->baseUrl) || empty($this->apiKey)) {
             throw new RuntimeException('Daftra integration is not configured (missing api_url or api_key).');
@@ -143,9 +144,9 @@ class Daftra
     }
 
     /** Create a sales invoice. */
-    public function createInvoice(array $data): array
+    public function createInvoice(array $invoice, array $items = []): array
     {
-        return $this->unwrap($this->http()->post('/invoices', ['Invoice' => $data]));
+        return $this->unwrap($this->http()->post('/invoices', ['Invoice' => $invoice, 'InvoiceItem' => $items]));
     }
 
     /** Update an invoice. */
@@ -170,7 +171,7 @@ class Daftra
     public function getInvoiceUrl(int $id): string
     {
         $data = $this->getInvoice($id);
-        return $data['Invoice']['invoice_url'] ?? "{$this->baseUrl}/invoices/{$id}";
+        return $data['data']['Invoice']['invoice_html_url'] ?? "{$this->baseUrl}/invoices/{$id}";
     }
 
     // ──────────────────────────────────────────────────────────────────────────
@@ -772,37 +773,56 @@ class Daftra
     // ──────────────────────────────────────────────────────────────────────────
 
     /**
-     * Push a TireMax order to Daftra as a sales invoice.
+     * Create a sales invoice and return it as Daftra stored it (number, PDF and web links).
+     * Creating only answers {code, result, id}, the rest comes from reading it back.
      *
-     * Returns the created invoice array on success.
-     * The caller is responsible for persisting daftra_invoice_id / daftra_invoice_url.
-     *
-     * @param  array  $order  Associative array with keys:
-     *                        client_id, date, currency_id, invoice_lines[],
-     *                        discount, notes, reference_no, etc.
+     * @param  callable(string): void  $onCreated  receives the id before the read-back, so nothing after it can cause a second invoice
      */
-    public function pushOrder(array $order): array
+    public function pushOrder(array $invoice, array $items, callable $onCreated): array
     {
-        return $this->createInvoice($order);
+        $created = $this->createInvoice($invoice, $items);
+        $id = $created['id'] ?? throw new RuntimeException('Daftra did not return an invoice id.');
+        $onCreated((string) $id);
+        try {
+            $read = $this->getInvoice((int) $id);
+        } catch (\Throwable) {
+            $read = []; // the invoice exists; daftra:pull-invoices fills in the links later
+        }
+
+        return $read['data']['Invoice'] ?? $read['Invoice'] ?? ['id' => $id];
     }
 
     /**
-     * Find or create a Daftra client for the given customer data.
-     * Searches by email first; creates if not found.
+     * Daftra client id for a customer. The list search is fuzzy (and returns everyone when it is empty), so a client is
+     * only reused when the phone or the email is exactly the same; otherwise the invoice would land on a stranger.
      *
-     * @param  array  $customer  Keys: name, email, phone, address, …
+     * @param  array{name: ?string, email: ?string, phone: ?string, address?: ?string}  $customer
      */
-    public function findOrCreateClient(array $customer): array
+    public function findOrCreateClient(array $customer): int
     {
-        $results = $this->searchClients($customer['email'] ?? $customer['name']);
-        $list = $results['Client'] ?? $results['data'] ?? [];
+        $phone = \App\Support\Phone::normalize($customer['phone'] ?? null);
+        $email = mb_strtolower(trim((string) ($customer['email'] ?? '')));
 
-        if (!empty($list)) {
-            return \is_array($list[0]) ? $list[0] : $list;
+        foreach (array_filter([$customer['phone'] ?? null, $email]) as $term) {
+            $found = $this->searchClients($term);
+            foreach ($found['data'] ?? $found['Client'] ?? [] as $row) {
+                $client = $row['Client'] ?? $row;
+                $phones = array_map(fn ($k) => \App\Support\Phone::normalize($client[$k] ?? null), ['phone1', 'phone2']);
+                if (($phone && in_array($phone, $phones, true)) || ($email && $email === mb_strtolower(trim((string) ($client['email'] ?? ''))))) {
+                    return (int) $client['id'];
+                }
+            }
         }
 
-        $created = $this->createClient($customer);
-        return $created['Client'] ?? $created;
+        $created = $this->createClient(array_filter([
+            'business_name' => $customer['name'] ?? null,
+            'first_name' => $customer['name'] ?? null,
+            'email' => $customer['email'] ?? null,
+            'phone1' => $customer['phone'] ?? null,
+            'address1' => $customer['address'] ?? null,
+        ]));
+
+        return (int) ($created['id'] ?? $created['Client']['id'] ?? throw new RuntimeException('Daftra did not return a client id.'));
     }
 
     /**

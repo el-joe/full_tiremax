@@ -19,7 +19,7 @@ class NotificationSettings
     private static function flag(string $key): bool
     {
         try {
-            $v = Setting::where('group', 'notifications')->where('key', $key)->value('value');
+            $v = Setting::where('group', 'notifications')->where('key', $key)->first()?->value;
         } catch (\Throwable) {
             return true;
         }
@@ -36,7 +36,7 @@ class NotificationSettings
         }
 
         try {
-            $email = Setting::where('group', 'general')->where('key', 'site_email')->value('value');
+            $email = Setting::where('group', 'general')->where('key', 'site_email')->first()?->value;
             $name = Setting::where('group', 'general')->where('key', 'site_name')->first()?->translate('en')?->value
                 ?? Setting::where('group', 'general')->where('key', 'site_name')->value('value');
         } catch (\Throwable) {

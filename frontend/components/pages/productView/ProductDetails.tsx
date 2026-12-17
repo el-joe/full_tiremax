@@ -20,12 +20,15 @@ import { MdOutlineLocalShipping } from "react-icons/md";
 import { RiShieldCheckLine } from "react-icons/ri";
 import { FaStoreAlt } from "react-icons/fa";
 import ProductReviews from "./ProductReviews";
+import ProductInsights from "@/components/shared/ProductInsights";
+import type { PublicSettings } from "@/helpers/getPublicSettings";
 type Props = {
   product: IProduct;
   reviews: { data: IReview[]; meta: IProductReviewMeta };
+  settings: PublicSettings | null;
 };
 
-const ProductDetails = async ({ product, reviews }: Props) => {
+const ProductDetails = async ({ product, reviews, settings }: Props) => {
   const t = await getTranslations("productView");
   const locale = await getLocale();
   return (
@@ -65,6 +68,17 @@ const ProductDetails = async ({ product, reviews }: Props) => {
             color={"black"}
             type="long"
           />
+          {product.has_discount && (
+            <Text
+              as="s"
+              ms={"12px"}
+              fontSize={{ base: "14px", xl: "20px" }}
+              fontWeight={"medium"}
+              color={"gray-2"}
+            >
+              {product.price.toLocaleString("en-US")}
+            </Text>
+          )}
         </Text>
         <HStack mb={"8px"}>
           <FaRegCheckCircle className="text-primary" />
@@ -79,6 +93,7 @@ const ProductDetails = async ({ product, reviews }: Props) => {
           </Text>
         </HStack>
       </Box>
+      <ProductInsights product={product} settings={settings} />
       {/* details cards  */}
       <HStack
         flexWrap={"wrap"}
@@ -184,6 +199,7 @@ export default ProductDetails;
 const DetailsByType = async ({ product }: { product: IProduct }) => {
   const tl = await getTranslations("labels");
   const t = await getTranslations("productView");
+  const ti = await getTranslations("productInsights");
   if (product?.type === "battery") {
     return (
       <>
@@ -242,6 +258,12 @@ const DetailsByType = async ({ product }: { product: IProduct }) => {
           title={t("loadAndSpeed")}
           body={`${product?.tire_spec?.load_index}(${product?.tire_spec?.speed_rating})`}
         />
+        {!!product?.tire_spec?.noise_db && (
+          <DetailCard title={ti("noise")} body={ti("db", { n: product.tire_spec.noise_db })} />
+        )}
+        {!!product?.tire_spec?.weight_kg && (
+          <DetailCard title={ti("weight")} body={ti("kg", { n: product.tire_spec.weight_kg })} />
+        )}
         <DetailCard
           title={t("availability")}
           body={product?.in_stock ? t("availableNow") : t("notAvailable")}

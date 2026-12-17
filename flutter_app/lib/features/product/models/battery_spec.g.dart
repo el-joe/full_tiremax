@@ -7,12 +7,12 @@ part of 'battery_spec.dart';
 // **************************************************************************
 
 _BatterySpec _$BatterySpecFromJson(Map<String, dynamic> json) => _BatterySpec(
-  voltage: json['voltage'] as num,
-  ampere_hour: json['ampere_hour'] as num,
-  cca: json['cca'] as num,
-  battery_type: json['battery_type'] as String,
-  terminal_position: json['terminal_position'] as String,
-  size_code: json['size_code'] as String,
+  voltage: json['voltage'] as num? ?? 0,
+  ampere_hour: json['ampere_hour'] as num? ?? 0,
+  cca: json['cca'] as num? ?? 0,
+  battery_type: json['battery_type'] as String? ?? '',
+  terminal_position: json['terminal_position'] as String? ?? '',
+  size_code: json['size_code'] as String? ?? '',
 );
 
 Map<String, dynamic> _$BatterySpecToJson(_BatterySpec instance) =>

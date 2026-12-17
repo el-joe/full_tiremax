@@ -34,18 +34,13 @@ class DaftraBookingSyncService
         ]);
 
         try {
-            $daftraClientId = $this->resolveClient($booking);
-            $payload        = $this->buildPayload($booking, $daftraClientId);
-            $response       = $this->daftra->pushOrder($payload);
-
-            $invoiceData = $response['Invoice'] ?? $response['data']['Invoice'] ?? null;
-            $invoiceId   = $invoiceData['id'] ?? ($response['id'] ?? null);
-
-            $booking->update(['daftra_invoice_id' => (string) $invoiceId]);
+            $payload = $this->buildPayload($booking, $this->resolveClient($booking));
+            $invoice = $this->daftra->pushOrder($payload['Invoice'], $payload['InvoiceItem'],
+                fn (string $id) => $booking->update(['daftra_invoice_id' => $id]));
 
             $log->update([
                 'status'   => 'success',
-                'response' => $invoiceData ?? $response,
+                'response' => \Illuminate\Support\Arr::only($invoice, DaftraOrderSyncService::META),
                 'attempts' => $log->attempts + 1,
             ]);
         } catch (Throwable $e) {
@@ -60,53 +55,42 @@ class DaftraBookingSyncService
                 'error'      => $e->getMessage(),
             ]);
 
+            \App\Support\AdminAlert::send('daftra_failed', 'daftra_logs.view', ['reference' => $booking->reference, 'once' => $booking->reference],
+                route('admin.daftra-logs.index', ['status' => 'failed']), everyMinutes: 1440);
+
             throw $e;
         }
     }
 
-    private function resolveClient(Booking $booking): int|string
+    private function resolveClient(Booking $booking): int
     {
         $customer = $booking->customer;
-        $snapshot = (object) [
+        $id = (int) ($customer?->daftra_id ?: $this->daftra->findOrCreateClient([
             'name' => $booking->customer_name ?? $customer?->name,
             'email' => $booking->customer_email ?? $customer?->email,
             'phone' => $booking->customer_phone ?? $customer?->phone,
-        ];
-
-        $clientData = $this->daftra->findOrCreateClient([
-            'name'  => $snapshot->name,
-            'email' => $snapshot->email ?? '',
-            'phone' => $snapshot->phone,
-        ]);
-
-        $daftraId = $clientData['id'] ?? $clientData['Client']['id'] ?? 0;
-
-        if ($daftraId && $customer && !$customer->daftra_id) {
-            $customer->update(['daftra_id' => (string) $daftraId]);
+        ]));
+        if ($customer && !$customer->daftra_id) {
+            $customer->update(['daftra_id' => (string) $id]);
         }
 
-        return $daftraId;
+        return $id;
     }
 
-    private function buildPayload(Booking $booking, int|string|null $clientId = null): array
+    private function buildPayload(Booking $booking, ?int $clientId = null): array
     {
-        $service  = $booking->service;
-        $price    = (float) ($service?->price ?? 0);
-
         return [
-            'client_id'     => $clientId,
-            'date'          => $booking->scheduled_at?->format('Y-m-d') ?? now()->format('Y-m-d'),
-            'reference_no'  => $booking->reference,
-            'notes'         => $booking->customer_notes,
-            'invoice_lines' => [
-                [
-                    'product_id'  => null,
-                    'description' => $service?->name ?? 'Service Booking',
-                    'unit_price'  => $price,
-                    'quantity'    => 1,
-                    'total'       => $price,
-                ],
+            'Invoice' => [
+                'client_id' => $clientId,
+                'date' => ($booking->scheduled_at ?? now())->format('Y-m-d'),
+                'po_number' => $booking->reference,
+                'notes' => trim($booking->reference . "\n" . $booking->customer_notes),
             ],
+            'InvoiceItem' => [[
+                'item' => $booking->service?->name ?? 'Service',
+                'unit_price' => (float) ($booking->service?->price ?? 0),
+                'quantity' => 1,
+            ]],
         ];
     }
 }

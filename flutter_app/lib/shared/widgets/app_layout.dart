@@ -416,6 +416,7 @@ class BottomSheetScaffold extends StatelessWidget {
 /// (light theme surface) and returns its result.
 Future<T?> showAppBottomSheet<T>(BuildContext context, WidgetBuilder builder) {
   return showModalBottomSheet<T>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     useSafeArea: true,

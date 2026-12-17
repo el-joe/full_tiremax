@@ -108,35 +108,30 @@
     <button
         type="button"
         @click="open ? (open = false) : onOpen()"
-        class="w-full bg-stone-800 border border-stone-700 hover:border-stone-600 rounded-lg px-3 py-2 text-sm text-left flex items-center justify-between gap-2 focus:outline-none focus:ring-1 focus:ring-yellow-500/50 transition-colors"
-        :class="{ 'border-yellow-500/50 ring-1 ring-yellow-500/30': open }"
+        aria-haspopup="listbox" :aria-expanded="open.toString()" aria-label="{{ $placeholder }}"
+        class="adm-input flex w-full items-center justify-between gap-2 text-start"
+        :class="{ 'is-open': open }"
     >
         <span
             x-text="displayLabel"
             class="truncate"
-            :class="{ 'text-stone-400': !selectedValues.length }"
+            :class="{ 'text-muted': !selectedValues.length }"
         ></span>
 
         <div class="flex items-center gap-1 shrink-0">
             {{-- Clear button --}}
+            @if ($nullable || $multiple)
             <span
                 x-show="selectedValues.length > 0"
                 @click.stop="clear()"
-                role="button"
-                class="text-stone-500 hover:text-stone-300 p-0.5 rounded transition-colors"
+                role="button" aria-label="{{ __('messages.admin.reset') }}"
+                class="rounded p-0.5 text-muted hover:text-ink"
             >
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
+                <x-admin.icon name="x" :size="14" />
             </span>
+            @endif
             {{-- Chevron --}}
-            <svg
-                class="w-4 h-4 text-stone-400 transition-transform duration-150"
-                :class="{ 'rotate-180': open }"
-                fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-            >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
+            <x-admin.icon name="chevron" :size="16" class="text-muted transition-transform duration-150" x-bind:class="open && 'rotate-180'" />
         </div>
     </button>
 
@@ -150,11 +145,11 @@
         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
         x-transition:leave-end="opacity-0 -translate-y-1 scale-[.98]"
         style="display:none"
-        class="absolute top-full left-0 right-0 z-50 mt-1 bg-stone-800 border border-stone-700 rounded-lg shadow-2xl overflow-hidden"
+        @keydown.escape.stop="open = false" class="adm-pop inset-x-0 top-full !mt-1 min-w-44"
     >
         @if ($searchable)
         {{-- Search input --}}
-        <div class="p-2 border-b border-stone-700/60">
+        <div class="p-2 border-b border-line">
             <input
                 type="text"
                 x-ref="searchInput"
@@ -162,56 +157,52 @@
                 @click.stop
                 @keydown.escape.stop="open = false; search = ''"
                 placeholder="{{ $searchPlaceholder }}"
-                class="w-full bg-stone-900 border border-stone-700 rounded-md px-3 py-1.5 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-yellow-500/50"
+                aria-label="{{ $searchPlaceholder }}" class="adm-input !min-h-9 w-full"
             >
         </div>
         @endif
 
         {{-- Options list --}}
-        <div class="max-h-56 overflow-y-auto py-1">
+        <div class="max-h-60 overflow-y-auto py-1" role="listbox">
 
             {{-- Nullable blank option --}}
             @if ($nullable)
             <button
                 type="button"
-                @click="select('')"
-                class="w-full flex items-center px-3 py-2 text-sm hover:bg-stone-700/60 transition-colors"
-                :class="isSelected('') || !selectedValues.length ? 'text-yellow-400' : 'text-stone-400'"
+                @click="clear(); open = false"
+                class="w-full flex items-center px-3 py-2 text-sm text-start hover:bg-subtle"
+                :class="isSelected('') || !selectedValues.length ? 'font-semibold' : 'text-muted'"
             >
-                <span class="italic">{{ $placeholder }}</span>
+                <span>{{ $placeholder }}</span>
             </button>
             @endif
 
             <template x-for="opt in filtered" :key="opt.value">
                 <button
                     type="button"
+                    role="option" :aria-selected="isSelected(opt.value).toString()"
                     @click="select(opt.value)"
-                    class="w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-stone-700/60 transition-colors"
-                    :class="isSelected(opt.value) ? 'text-yellow-400' : 'text-stone-200'"
+                    class="w-full flex items-center gap-2 px-3 py-2 text-sm text-start hover:bg-subtle"
+                    :class="isSelected(opt.value) ? 'bg-gold/15 font-semibold' : ''"
                 >
                     {{-- Checkbox (multiple mode) --}}
                     <span
                         x-show="multiple"
                         class="w-4 h-4 border rounded flex items-center justify-center shrink-0 transition-colors"
-                        :class="isSelected(opt.value) ? 'bg-yellow-500 border-yellow-500' : 'border-stone-600 bg-stone-700'"
+                        :class="isSelected(opt.value) ? 'border-gold bg-gold text-nav' : 'border-muted'"
                     >
-                        <svg
-                            x-show="isSelected(opt.value)"
-                            class="w-2.5 h-2.5 text-stone-900"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"
-                        >
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                        </svg>
+                        <x-admin.icon name="check" :size="12" stroke-width="3" x-show="isSelected(opt.value)" />
                     </span>
 
-                    <span x-text="opt.label" class="text-left truncate"></span>
+                    <span x-text="opt.label" class="flex-1 truncate"></span>
+                    <x-admin.icon name="check" :size="16" class="text-gold-ink" x-show="!multiple && isSelected(opt.value)" />
                 </button>
             </template>
 
             {{-- Empty state --}}
             <div
                 x-show="filtered.length === 0"
-                class="px-3 py-5 text-sm text-stone-500 text-center"
+                class="px-3 py-5 text-sm text-muted text-center"
             >
                 {{ __('messages.admin.no_results') }}
             </div>
@@ -219,12 +210,12 @@
 
         @if ($multiple)
         {{-- Multiple footer --}}
-        <div class="px-3 py-2 border-t border-stone-700/60 flex items-center justify-between">
-            <span x-text="selectedValues.length + ' ' + @js(__('messages.admin.selected'))" class="text-xs text-stone-400"></span>
+        <div class="px-3 py-2 border-t border-line flex items-center justify-between">
+            <span x-text="selectedValues.length + ' ' + @js(__('messages.admin.selected'))" class="text-xs text-muted"></span>
             <button
                 type="button"
                 @click="open = false"
-                class="text-xs font-semibold text-yellow-500 hover:text-yellow-400 transition-colors"
+                class="adm-link text-xs"
             >{{ __('messages.admin.done') }}</button>
         </div>
         @endif

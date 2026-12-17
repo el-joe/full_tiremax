@@ -21,7 +21,8 @@ class ProductService
         $q = Product::query()
             ->active()
             ->with(['brand', 'brand.translations', 'category', 'category.translations', 'images', 'badges', 'tireSpec', 'batterySpec', 'activeFlashSale', 'translations'])
-            ->withCount(['reviews as reviews_count' => fn($q) => $q->where('is_approved', true)]);
+            ->withCount(['reviews as reviews_count' => fn($q) => $q->where('is_approved', true)])
+            ->withAvg(['reviews as reviews_avg_rating' => fn($q) => $q->where('is_approved', true)], 'rating');
 
         if (!empty($filters['type'])) {
             $q->ofType($filters['type']);
@@ -52,12 +53,13 @@ class ProductService
             }
         }
 
+        // filter on the price shown on the card, not the crossed-out one
         if (!empty($filters['min_price'])) {
-            $q->where('price', '>=', $filters['min_price']);
+            $q->where(DB::raw('COALESCE(sale_price, price)'), '>=', $filters['min_price']);
         }
 
         if (!empty($filters['max_price'])) {
-            $q->where('price', '<=', $filters['max_price']);
+            $q->where(DB::raw('COALESCE(sale_price, price)'), '<=', $filters['max_price']);
         }
 
         if (!empty($filters['search'])) {
@@ -95,17 +97,23 @@ class ProductService
         }
 
         if (!empty($filters['vehicle_id'])) {
-            $vehicleId = (int) $filters['vehicle_id'];
-            // explicit fitment rows OR any product whose tire size is registered on the vehicle
-            $q->where(fn($w) => $w
-                ->whereHas('fitments', fn($qb) => $qb->where('vehicle_id', $vehicleId)->where('is_excluded', false))
-                ->orWhereHas('tireSpec', fn($ts) => $ts->whereExists(fn($e) => $e->select(DB::raw(1))
-                    ->from('vehicle_tire_sizes as vts')
-                    ->where('vts.vehicle_id', $vehicleId)
-                    ->whereColumn('vts.width', 'tire_specs.width')
-                    ->whereColumn('vts.aspect_ratio', 'tire_specs.aspect_ratio')
-                    ->whereColumn('vts.rim_diameter', 'tire_specs.rim_diameter'))))
-                ->whereDoesntHave('fitments', fn($qb) => $qb->where('vehicle_id', $vehicleId)->where('is_excluded', true));
+            $q->fitsVehicle((int) $filters['vehicle_id']);
+        }
+
+        if (!empty($filters['usage_type'])) {
+            $q->whereHas('tireSpec', fn($qb) => $qb->whereIn('usage_type', (array) $filters['usage_type']));
+        }
+        if (!empty($filters['speed_rating'])) {
+            $q->whereHas('tireSpec', fn($qb) => $qb->where('speed_rating', $filters['speed_rating']));
+        }
+        if (!empty($filters['max_noise'])) {
+            $q->whereHas('tireSpec', fn($qb) => $qb->where('noise_db', '<=', (int) $filters['max_noise']));
+        }
+        if (!empty($filters['min_rating'])) {
+            $q->whereRaw('(SELECT AVG(r.rating) FROM reviews r WHERE r.product_id = products.id AND r.is_approved = 1) >= ?', [(float) $filters['min_rating']]);
+        }
+        if (filter_var($filters['in_stock'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+            $q->where('stock', '>', 0);
         }
 
         $sort = $filters['sort'] ?? 'sort_order';

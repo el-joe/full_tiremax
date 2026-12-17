@@ -74,6 +74,7 @@ class BookingManager extends Component
     public function changeStatus(int $id, string $status, BookingService $service): void
     {
         $this->authorizePermission('bookings.change_status');
+        abort_unless(in_array($status, Booking::STATUSES, true), 422);
         $booking = Booking::findOrFail($id);
         $oldStatus = $booking->status;
         $service->changeStatus($booking, $status);
@@ -121,14 +122,7 @@ class BookingManager extends Component
             ->tap(fn ($q) => $this->applySort($q, 'scheduled_at'))
             ->paginate($this->pageSize());
 
-        $statuses = [
-            Booking::STATUS_PENDING,
-            Booking::STATUS_CONFIRMED,
-            Booking::STATUS_IN_PROGRESS,
-            Booking::STATUS_COMPLETED,
-            Booking::STATUS_CANCELLED,
-            Booking::STATUS_NO_SHOW,
-        ];
+        $statuses = Booking::STATUSES;
         $branches = \App\Models\Branch::with("translations")->get();
 
         $viewing = $this->viewingId ? Booking::with(['service.translations', 'branch.translations', 'customer'])->find($this->viewingId) : null;

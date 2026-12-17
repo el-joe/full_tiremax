@@ -21,6 +21,8 @@ return [
         'title' => 'تذكير بالحجز',
         'body' => 'تذكير: حجزك :reference غدًا في الساعة :time.',
     ],
+    'price_drop' => ['title' => 'انخفض سعر منتج في مفضلتك', 'body' => '‏:product صار بـ :price د.ع بدلاً من :old د.ع.'],
+    'offer_available' => ['title' => 'عرض جديد متاح لك', 'body' => ':title — استخدم الكود :code'],
     'order_statuses' => [
         'pending' => 'قيد الانتظار',
         'confirmed' => 'مؤكد',

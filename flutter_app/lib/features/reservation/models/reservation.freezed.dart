@@ -548,14 +548,14 @@ return $default(_that.id,_that.code,_that.name,_that.address,_that.phone,_that.l
 @JsonSerializable()
 
 class _ReservationBranch implements ReservationBranch {
-  const _ReservationBranch({required this.id, required this.code, required this.name, required this.address, required this.phone, this.latitude, this.longitude});
+  const _ReservationBranch({required this.id, required this.code, required this.name, this.address = '', this.phone = '', this.latitude, this.longitude});
   factory _ReservationBranch.fromJson(Map<String, dynamic> json) => _$ReservationBranchFromJson(json);
 
 @override final  int id;
 @override final  String code;
 @override final  String name;
-@override final  String address;
-@override final  String phone;
+@override@JsonKey() final  String address;
+@override@JsonKey() final  String phone;
 @override final  num? latitude;
 @override final  num? longitude;
 

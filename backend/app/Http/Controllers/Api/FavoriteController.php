@@ -14,7 +14,7 @@ class FavoriteController extends Controller
     public function index(Request $request)
     {
         $items = $request->user()->favorites()
-            ->with(['product.brand', 'product.brand.translations', 'product.images', 'product.badges', 'product.translations'])
+            ->with(['product.brand', 'product.brand.translations', 'product.images', 'product.badges', 'product.translations', 'product.activeFlashSale'])
             ->latest()
             ->get()
             ->map(fn($f) => $f->product)
@@ -37,6 +37,7 @@ class FavoriteController extends Controller
         Favorite::create([
             'customer_id' => $request->user()->id,
             'product_id' => $product->id,
+            'last_price' => $product->effective_price,
         ]);
         return ApiResponse::created(['favorited' => true], __('messages.added'));
     }

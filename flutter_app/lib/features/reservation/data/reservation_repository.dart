@@ -80,10 +80,12 @@ class ReservationRepository {
   Future<List<TimeSlot>> fetchAvailableSlots({
     required int branchId,
     required String date,
+    int? serviceId,
   }) async {
     final response = await _dio.get(
       'bookings/branch/$branchId/slots',
-      queryParameters: {'date': date},
+      // long services need more than one free slot in a row
+      queryParameters: {'date': date, 'service_id': ?serviceId},
     );
     final data =
         (response.data as Map<String, dynamic>)['data'] as List<dynamic>;

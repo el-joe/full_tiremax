@@ -75,6 +75,7 @@ function DropSelectList<T extends FieldValues>({
               }}
               onInteractOutside={() => field.onBlur()}
               collection={collection}
+              dir={dir}
             >
               <Select.HiddenSelect />
               <Select.Control>
@@ -111,7 +112,7 @@ function DropSelectList<T extends FieldValues>({
                           </Select.ItemGroup>
                         ))
                       : collection.items.map((item) => (
-                          <Select.Item item={item} key={item.value}>
+                          <Select.Item item={item} key={item.value} dir={dir}>
                             {item.label}
                             <Select.ItemIndicator />
                           </Select.Item>
@@ -123,7 +124,7 @@ function DropSelectList<T extends FieldValues>({
           )}
         />
       ) : (
-        <Select.Root {...rest} collection={collection}>
+        <Select.Root dir={dir} {...rest} collection={collection}>
           <Select.HiddenSelect />
           <Select.Control>
             <Select.Trigger bg={"gray-4"} {...triggerProps}>

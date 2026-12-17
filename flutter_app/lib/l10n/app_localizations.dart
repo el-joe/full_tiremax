@@ -3794,6 +3794,12 @@ abstract class AppLocalizations {
   /// **'Transfer the down payment to the account below, then upload the receipt.'**
   String get transferDownPaymentTo;
 
+  /// No description provided for @transferTotalTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer {amount} to this account, then send us the receipt on WhatsApp.'**
+  String transferTotalTo(String amount);
+
   /// No description provided for @bankName.
   ///
   /// In en, this message translates to:
@@ -4021,6 +4027,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Baghdad'**
   String get testimonialCity3;
+
+  /// No description provided for @payCod.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery'**
+  String get payCod;
+
+  /// No description provided for @payBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get payBankTransfer;
+
+  /// No description provided for @payOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online payment'**
+  String get payOnline;
 
   /// No description provided for @writeAReview.
   ///
@@ -4597,6 +4621,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fast delivery'**
   String get productFastDelivery;
+
+  /// No description provided for @noiseLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise level'**
+  String get noiseLevel;
+
+  /// No description provided for @tireWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get tireWeight;
+
+  /// No description provided for @customerRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer rating'**
+  String get customerRating;
+
+  /// No description provided for @inStockOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock only'**
+  String get inStockOnly;
+
+  /// No description provided for @usageSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get usageSummer;
+
+  /// No description provided for @usageWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get usageWinter;
+
+  /// No description provided for @usageAllSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'All season'**
+  String get usageAllSeason;
+
+  /// No description provided for @usageAllTerrain.
+  ///
+  /// In en, this message translates to:
+  /// **'All terrain'**
+  String get usageAllTerrain;
+
+  /// No description provided for @expertOpinion.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert opinion'**
+  String get expertOpinion;
+
+  /// No description provided for @upToDb.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {n} dB'**
+  String upToDb(String n);
+
+  /// No description provided for @starsUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} stars and up'**
+  String starsUp(String n);
+
+  /// No description provided for @soldCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} sold'**
+  String soldCount(String n);
+
+  /// No description provided for @viewsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} views'**
+  String viewsCount(String n);
+
+  /// No description provided for @fittingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitting about {n} min'**
+  String fittingTime(int n);
 }
 
 class _AppLocalizationsDelegate

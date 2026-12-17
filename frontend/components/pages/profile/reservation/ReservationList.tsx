@@ -2,7 +2,7 @@
 import CancelReservationDialog from "@/components/dialogs/CancelReservationDialog";
 import RescheduleReservationDialog from "@/components/dialogs/RescheduleReservationDialog";
 import Pagination from "@/components/ui/Pagination";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { IApiMetaRes, IReservation } from "@/types";
 import {
   Badge,
@@ -15,9 +15,10 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { useTranslations } from "next-intl";
+import { fmtDate, fmtTime } from "@/helpers/fmtDate";
+import { useLocale, useTranslations } from "next-intl";
 import React from "react";
-import { MobileReservationCards } from "@/components/mobile/pages/MobileProfileLists";
+import { MobileReservationCards, useStatusLabel } from "@/components/mobile/pages/MobileProfileLists";
 import { AiOutlineTool } from "react-icons/ai";
 import { FaRegCalendarAlt, FaRegClock } from "react-icons/fa";
 import { FaClockRotateLeft } from "react-icons/fa6";
@@ -32,6 +33,9 @@ export default function ReservationList({
   paginationInfo?: IApiMetaRes;
 }) {
   const t = useTranslations("profile");
+  const locale = useLocale();
+  const router = useRouter();
+  const statusLabel = useStatusLabel();
   if (!data.length)
     return (
       <>
@@ -65,18 +69,18 @@ export default function ReservationList({
           rounded={"16px"}
           shadow={"0 1px 2px -1px #0000001A, 0 1px 3px 0px #0000001A"}
           align={"stretch"}
-          borderColor={reserve.status !== "complete" ? "primary" : "#E5E7EB"}
+          borderColor={reserve.status !== "completed" ? "primary" : "#E5E7EB"}
           borderWidth={
-            reserve.status === "complete" ? "1px" : "6px 1px 1px 1px"
+            reserve.status === "completed" ? "1px" : "6px 1px 1px 1px"
           }
         >
           <Center
             minW={{ base: "32px", md: "44px", lg: "64px" }}
             h={{ base: "32px", md: "44px", lg: "64px" }}
-            bg={reserve.status === "complete" ? "gray-4" : "primary"}
+            bg={reserve.status === "completed" ? "gray-4" : "primary"}
             rounded={"12px"}
             boxShadow={
-              reserve.status !== "complete"
+              reserve.status !== "completed"
                 ? "0 2px 4px -2px #FDB6044D, 0 4px 6px -1px #FDB6044D"
                 : "unset"
             }
@@ -98,11 +102,11 @@ export default function ReservationList({
               <Badge
                 p={{ md: "6px 12px" }}
                 rounded={"10px"}
-                color={reserve.status === "complete" ? "gray-2" : "#1447E6"}
-                bg={reserve.status === "complete" ? "gray-4" : "#DBEAFE"}
+                color={reserve.status === "completed" ? "gray-2" : "#1447E6"}
+                bg={reserve.status === "completed" ? "gray-4" : "#DBEAFE"}
                 fontSize={"12px"}
               >
-                {reserve.status}
+                {statusLabel(reserve.status)}
               </Badge>
             </HStack>
             <HStack flexWrap={"wrap"}>
@@ -114,7 +118,7 @@ export default function ReservationList({
                   fontSize={{ base: "8px", md: "12px", lg: "14px" }}
                   color="gray-2"
                 >
-                  {new Date(reserve.scheduled_at).toDateString()}
+                  {fmtDate(reserve.scheduled_at, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                 </Text>
               </HStack>
               <HStack ps={{ lg: "80px" }}>
@@ -125,11 +129,7 @@ export default function ReservationList({
                   fontSize={{ base: "8px", md: "12px", lg: "14px" }}
                   color="gray-2"
                 >
-                  {new Date(reserve.scheduled_at)
-                    .toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
-                    .split(" ")
-                    .map((e) => e.split(":").slice(0, 2).join(":"))
-                    .join(" ")}
+                  {fmtTime(reserve.scheduled_at, locale)}
                 </Text>
               </HStack>
               <HStack
@@ -149,7 +149,7 @@ export default function ReservationList({
                 </Text>
               </HStack>
             </HStack>
-            {reserve.status !== "complete" && reserve.status !== "cancelled" && (
+            {reserve.status !== "completed" && reserve.status !== "cancelled" && (
               <HStack pt="16px" borderTop={"1px solid #F3F4F6"}>
                 <RescheduleReservationDialog
                   reservation={reserve}
@@ -174,6 +174,7 @@ export default function ReservationList({
                 />
                 <CancelReservationDialog
                   reservationId={reserve?.id}
+                  onSuccess={() => router.refresh()}
                   trigger={
                     <Button
                       border="1px solid #FFC9C9"

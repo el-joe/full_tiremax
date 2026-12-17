@@ -39,6 +39,10 @@ class ProductForm extends Component
         'expert_rating' => 0,
         'virtual_sales_count' => 0,
         'virtual_views_count' => 0,
+        'show_expert_rating' => true,
+        'show_sales_count' => true,
+        'show_views_count' => true,
+        'installation_minutes' => null,
         'sort_order' => 0,
         'is_active' => true,
         'is_featured' => false,
@@ -46,7 +50,7 @@ class ProductForm extends Component
             'ar' => ['name' => '', 'short_description' => '', 'description' => '', 'pattern_name' => '', 'usage_notes' => '', 'promo_red' => '', 'promo_yellow' => ''],
             'en' => ['name' => '', 'short_description' => '', 'description' => '', 'pattern_name' => '', 'usage_notes' => '', 'promo_red' => '', 'promo_yellow' => ''],
         ],
-        'tire' => ['width' => null, 'aspect_ratio' => null, 'rim_diameter' => null, 'load_index' => null, 'speed_rating' => null, 'usage_type' => 'summer', 'runflat' => false],
+        'tire' => ['width' => null, 'aspect_ratio' => null, 'rim_diameter' => null, 'load_index' => null, 'speed_rating' => null, 'usage_type' => 'summer', 'runflat' => false, 'noise_db' => null, 'weight_kg' => null],
         'battery' => ['voltage' => 12, 'ampere_hour' => null, 'cca' => null, 'battery_type' => '', 'terminal_position' => '', 'size_code' => ''],
     ];
 
@@ -65,7 +69,8 @@ class ProductForm extends Component
                 'category_id' => $p->category_id,
                 'price' => (float) $p->price,
                 'sale_price' => $p->sale_price ? (float) $p->sale_price : null,
-                'cost' => $p->cost ? (float) $p->cost : null,
+                // the form state travels to the browser, so the cost only goes in for those allowed to see it
+                'cost' => $p->cost && $this->can('products.view_cost') ? (float) $p->cost : null,
                 'stock' => $p->stock,
                 'low_stock_threshold' => $p->low_stock_threshold,
                 'manufacture_year' => $p->manufacture_year,
@@ -74,6 +79,10 @@ class ProductForm extends Component
                 'expert_rating' => (float) $p->expert_rating,
                 'virtual_sales_count' => $p->virtual_sales_count,
                 'virtual_views_count' => $p->virtual_views_count,
+                'show_expert_rating' => $p->show_expert_rating,
+                'show_sales_count' => $p->show_sales_count,
+                'show_views_count' => $p->show_views_count,
+                'installation_minutes' => $p->installation_minutes,
                 'sort_order' => $p->sort_order,
                 'is_active' => $p->is_active,
                 'is_featured' => $p->is_featured,
@@ -91,7 +100,7 @@ class ProductForm extends Component
                 ];
             }
             if ($p->tireSpec) {
-                $this->form['tire'] = $p->tireSpec->only(['width', 'aspect_ratio', 'rim_diameter', 'load_index', 'speed_rating', 'usage_type', 'runflat']);
+                $this->form['tire'] = $p->tireSpec->only(['width', 'aspect_ratio', 'rim_diameter', 'load_index', 'speed_rating', 'usage_type', 'runflat', 'noise_db', 'weight_kg']);
                 // selects work on strings; older rows stored the load index with the speed letter ("91H")
                 foreach (['width', 'aspect_ratio', 'rim_diameter'] as $k) {
                     $this->form['tire'][$k] = (string) $this->form['tire'][$k];
@@ -102,6 +111,11 @@ class ProductForm extends Component
                 $this->form['battery'] = $p->batterySpec->only(['voltage', 'ampere_hour', 'cca', 'battery_type', 'terminal_position', 'size_code']);
             $this->badges = $p->badges->pluck('badge')->toArray();
         }
+    }
+
+    private function can(string $permission): bool
+    {
+        return (bool) auth('admin')->user()?->can($permission);
     }
 
     /** Allowed values for a tire spec select: active options plus the value the product already has. */
@@ -118,8 +132,16 @@ class ProductForm extends Component
             foreach (['width', 'aspect_ratio', 'rim_diameter'] as $k) {
                 $tire["form.tire.$k"] = ['required', \Illuminate\Validation\Rule::in($this->specAllowed($k, $existing ? (string) $existing->$k : null))];
             }
+            $tire['form.tire.noise_db'] = ['nullable', 'integer', 'between:40,100'];
+            $tire['form.tire.weight_kg'] = ['nullable', 'numeric', 'between:0.1,200'];
             $tire['form.tire.load_index'] = ['nullable', \Illuminate\Validation\Rule::in($this->specAllowed('load_index', preg_replace('/\D/', '', (string) $existing?->load_index)))];
             $tire['form.tire.speed_rating'] = ['nullable', \Illuminate\Validation\Rule::in($this->specAllowed('speed_rating', $existing?->speed_rating))];
+        }
+
+        if (($this->form['type'] ?? '') === 'battery') {
+            $tire['form.battery.voltage'] = ['required', 'integer', 'between:6,48'];
+            $tire['form.battery.ampere_hour'] = ['required', 'integer', 'between:1,1000']; // NOT NULL in the table: saving without it was a 500
+            $tire['form.battery.cca'] = ['nullable', 'integer', 'between:1,5000'];
         }
 
         return $tire + [
@@ -138,6 +160,10 @@ class ProductForm extends Component
                 }
             }],
             'form.stock' => ['integer', 'min:0'],
+            'form.expert_rating' => ['nullable', 'numeric', 'between:0,5'],
+            'form.virtual_sales_count' => ['nullable', 'integer', 'min:0'],
+            'form.virtual_views_count' => ['nullable', 'integer', 'min:0'],
+            'form.installation_minutes' => ['nullable', 'integer', 'between:1,600'],
             'newImages.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'form.translations.ar.name' => ['required', 'string'],
             'form.translations.en.name' => ['required', 'string'],
@@ -159,8 +185,6 @@ class ProductForm extends Component
                 'category_id' => $this->form['category_id'] ?: null,
                 'price' => (float) $this->form['price'],
                 'sale_price' => $this->form['sale_price'] !== null && $this->form['sale_price'] !== '' ? (float) $this->form['sale_price'] : null,
-                'cost' => $this->form['cost'] !== null && $this->form['cost'] !== '' ? (float) $this->form['cost'] : null,
-                'stock' => (int) $this->form['stock'],
                 'low_stock_threshold' => (int) $this->form['low_stock_threshold'],
                 'manufacture_year' => $this->form['manufacture_year'] ?: null,
                 'manufacturer_warranty_months' => (int) $this->form['manufacturer_warranty_months'],
@@ -168,10 +192,21 @@ class ProductForm extends Component
                 'expert_rating' => (float) $this->form['expert_rating'],
                 'virtual_sales_count' => (int) $this->form['virtual_sales_count'],
                 'virtual_views_count' => (int) $this->form['virtual_views_count'],
+                'show_expert_rating' => (bool) $this->form['show_expert_rating'],
+                'show_sales_count' => (bool) $this->form['show_sales_count'],
+                'show_views_count' => (bool) $this->form['show_views_count'],
+                'installation_minutes' => $this->form['installation_minutes'] ?: null,
                 'sort_order' => (int) $this->form['sort_order'],
                 'is_active' => (bool) $this->form['is_active'],
                 'is_featured' => (bool) $this->form['is_featured'],
-            ])->save();
+            ]);
+            if ($this->can('products.view_cost')) {
+                $p->cost = $this->form['cost'] !== null && $this->form['cost'] !== '' ? (float) $this->form['cost'] : null;
+            }
+            if ($this->can('products.update_stock')) {
+                $p->stock = (int) $this->form['stock'];
+            }
+            $p->save();
             foreach ($this->form['translations'] as $loc => $tr) {
                 foreach (['promo_red', 'promo_yellow'] as $k) {
                     $tr[$k] = trim((string) ($tr[$k] ?? '')) ?: null;
@@ -181,10 +216,10 @@ class ProductForm extends Component
             $p->save();
 
             if ($this->form['type'] === 'tire') {
-                $p->tireSpec()->updateOrCreate([], $this->form['tire']);
+                $p->tireSpec()->updateOrCreate([], array_map(fn ($v) => $v === '' ? null : $v, $this->form['tire']));
                 $p->batterySpec()->delete();
             } else {
-                $p->batterySpec()->updateOrCreate([], $this->form['battery']);
+                $p->batterySpec()->updateOrCreate([], array_map(fn ($v) => $v === '' ? null : $v, $this->form['battery']));
                 $p->tireSpec()->delete();
             }
 

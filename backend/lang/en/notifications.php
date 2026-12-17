@@ -21,6 +21,8 @@ return [
         'title' => 'Booking reminder',
         'body' => 'Reminder: your booking :reference is tomorrow at :time.',
     ],
+    'price_drop' => ['title' => 'A favourite got cheaper', 'body' => ':product is now :price IQD instead of :old IQD.'],
+    'offer_available' => ['title' => 'A new offer is available', 'body' => ':title — use code :code'],
     'order_statuses' => [
         'pending' => 'Pending',
         'confirmed' => 'Confirmed',

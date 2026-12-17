@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Favorite extends Model
 {
-    protected $fillable = ['customer_id', 'product_id'];
+    protected $fillable = ['customer_id', 'product_id', 'last_price'];
 
     public function customer(): BelongsTo
     {

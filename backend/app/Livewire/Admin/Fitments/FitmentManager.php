@@ -2,12 +2,15 @@
 
 namespace App\Livewire\Admin\Fitments;
 
+use App\Listeners\AuditAdminChanges;
 use App\Livewire\Concerns\WithCrudList;
 use App\Models\Fitment;
 use App\Models\Product;
 use App\Models\Vehicle;
 use App\Models\VehicleMake;
 use App\Models\VehicleModel;
+use App\Services\FitmentImporter;
+use App\Services\ProductImport\ImportFileException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
@@ -18,6 +21,12 @@ class FitmentManager extends Component
     use \App\Livewire\Concerns\AuthorizesAdmin;
 
     use WithCrudList;
+    use \Livewire\WithFileUploads;
+
+    public bool $showImport = false;
+    public $importFile = null;
+    /** @var array{rows: int, errors: array<int, string>}|null result of checking the file, nothing saved yet */
+    public ?array $importCheck = null;
 
     #[Url(as: 'make', keep: false)]
     public ?int $makeId = null;
@@ -120,6 +129,44 @@ class FitmentManager extends Component
         $this->showForm = false;
         $this->editingId = null;
         $this->dispatch('toast', icon: 'success', title: __('messages.success'));
+    }
+
+    public function updatedImportFile(FitmentImporter $importer): void
+    {
+        $this->authorizePermission('fitments.create');
+        $this->importCheck = null;
+        $this->validate(['importFile' => ['required', 'file', 'mimes:xlsx,xls,csv,txt', 'max:10240']]);
+        try {
+            $plan = $importer->plan($this->importFile->getRealPath());
+            $this->importCheck = ['rows' => count($plan['rows']), 'errors' => array_slice($plan['errors'], 0, 100, true)];
+        } catch (ImportFileException $e) {
+            $this->addError('importFile', $e->getMessage());
+        }
+    }
+
+    public function import(FitmentImporter $importer): void
+    {
+        $this->authorizePermission('fitments.create');
+        $this->authorizePermission('fitments.update');
+        $this->validate(['importFile' => ['required', 'file', 'mimes:xlsx,xls,csv,txt', 'max:10240']]);
+        $plan = $importer->plan($this->importFile->getRealPath());
+        AuditAdminChanges::$paused = true; // one summary entry instead of one per row
+        try {
+            $done = $importer->apply($plan['rows']);
+        } finally {
+            AuditAdminChanges::$paused = false;
+        }
+        \App\Models\AuditLog::create(['admin_id' => auth('admin')->id(), 'action' => 'fitments.imported', 'changes' => ['new' => $done + ['errors' => count($plan['errors'])]], 'ip' => request()->ip(), 'user_agent' => request()->userAgent()]);
+        $this->reset('showImport', 'importFile', 'importCheck');
+        $this->dispatch('toast', icon: 'success', title: __('messages.admin.fitment_import.done', $done));
+    }
+
+    public function downloadImportTemplate(FitmentImporter $importer)
+    {
+        $this->authorizePermission('fitments.view');
+        $book = $importer->template();
+
+        return response()->streamDownload(fn () => (new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($book))->save('php://output'), 'fitments-template.xlsx');
     }
 
     public function confirmDelete(int $id): void

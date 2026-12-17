@@ -48,8 +48,7 @@ const ReservationSummary = async ({ data }: props) => {
           rounded={"12px"}
           fontSize={"12px"}
         >
-          <Box as="span" hideBelow="lg">{data.status}</Box>
-          <Box as="span" hideFrom="lg">{tStatus.has(data.status) ? tStatus(data.status) : data.status}</Box>
+          {tStatus.has(data.status) ? tStatus(data.status) : data.status}
         </Badge>
       </HStack>
 

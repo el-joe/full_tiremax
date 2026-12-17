@@ -44,11 +44,12 @@ class WhatsappGateway
     }
 
     /** @return array{id:?string} @throws \RuntimeException */
-    public function send(string $phone, string $message, int $minGapSec, int $maxGapSec): array
+    public function send(string $phone, string $message, int $minGapSec, int $maxGapSec, ?string $documentUrl = null): array
     {
         $r = $this->http()->timeout(60)->post('/send', [
             'to' => ltrim($phone, '+'),
             'message' => $message,
+            'document_url' => $documentUrl,
             'min_gap_ms' => $minGapSec * 1000,
             'max_gap_ms' => max($minGapSec, $maxGapSec) * 1000,
         ]);

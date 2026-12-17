@@ -144,10 +144,14 @@ class SettingManager extends Component
     public function render()
     {
         $this->authorizePermission('settings.view');
+        // sending limits and the follow-up switch are edited (and read) through WhatsappSettings on their own screens
         $groups = Setting::with('translations')
+            ->where('key', 'not like', 'wa\_%')->where('key', 'not like', 'followups\_%')
             ->orderBy('group')
             ->orderBy('key')
             ->get()
+            // the on/off switch of an integration comes before its credentials
+            ->sortBy(fn ($s) => [$s->group, in_array($s->key, ['daftra_enabled', 'webhook_enabled'], true) ? 0 : 1, $s->key])
             ->groupBy('group');
 
         // hero fields follow the media type select

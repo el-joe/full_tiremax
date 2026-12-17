@@ -10,15 +10,16 @@ abstract class Branch with _$Branch {
     required int id,
     required String code,
     required String name,
-    required String address,
+    @Default('') String address,
     String? description,
-    required String phone,
+    @Default('') String phone,
     String? email,
-    required num latitude,
-    required num longitude,
+    @Default(0) num latitude,
+    @Default(0) num longitude,
     required bool is_main,
     required bool is_active,
     @Default(<Schedule>[]) List<Schedule> schedules,
+    @Default(<String>[]) List<String> closed_dates, // holidays, yyyy-MM-dd
   }) = _Branch;
 
   factory Branch.fromJson(Map<String, dynamic> json) => _$BranchFromJson(json);

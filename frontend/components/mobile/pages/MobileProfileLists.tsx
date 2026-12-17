@@ -9,6 +9,7 @@ import { Box, Button, Center, HStack, Image, Text, VStack } from "@chakra-ui/rea
 import { useLocale, useTranslations } from "next-intl";
 import React, { useState } from "react";
 import { LuCalendar, LuCalendarClock, LuClock, LuMapPin, LuPackage, LuWrench, LuX } from "react-icons/lu";
+import { fmtDate } from "@/helpers/fmtDate";
 import { card, EmptyState, Pill, statusTone } from "./ui";
 
 const hideScrollbar = { scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } } as const;
@@ -49,8 +50,6 @@ export const Chips = ({ items, value, onChange }: { items: { value: string; labe
   </HStack>
 );
 
-const fmtDate = (d: Date | string, locale: string, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>
-  new Intl.DateTimeFormat(locale === "ar" ? "ar-IQ-u-nu-latn" : "en-GB", o).format(new Date(d));
 
 /** Order status chips; same filter mechanism as the desktop OrdersHeader. */
 export const MobileOrderChips = () => {
@@ -175,8 +174,8 @@ export const MobileReservationCards = ({ data }: { data: IReservation[] }) => {
                   <VStack align="stretch" gap="6px" mt="12px" fontSize="13px" color="#71717A">
                     <HStack gap="16px" flexWrap="wrap">
                       {/* slots are branch wall-clock times stored as UTC by the API, so show them in UTC */}
-                      <HStack gap="6px"><LuCalendar size={15} />{fmtDate(r.scheduled_at, locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}</HStack>
-                      <HStack gap="6px" dir="ltr"><LuClock size={15} />{fmtDate(r.scheduled_at, locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" })}</HStack>
+                      <HStack gap="6px"><LuCalendar size={15} />{fmtDate(r.scheduled_at, locale, { weekday: "short", day: "numeric", month: "short" })}</HStack>
+                      <HStack gap="6px" dir="ltr"><LuClock size={15} />{fmtDate(r.scheduled_at, locale, { hour: "2-digit", minute: "2-digit", hour12: false })}</HStack>
                     </HStack>
                     <HStack gap="6px" align="start"><Box pt="2px"><LuMapPin size={15} /></Box><Text>{r.branch.name} · {r.branch.address}</Text></HStack>
                   </VStack>

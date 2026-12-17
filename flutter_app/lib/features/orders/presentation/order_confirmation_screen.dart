@@ -196,6 +196,7 @@ class _OrderConfirmationBody extends StatelessWidget {
           ),
         ),
         InstallmentInfoCard(order: order),
+        BankDetailsCard(order: order),
         const SizedBox(height: AppSpacing.md),
         AppCard(
           child: Column(
@@ -228,7 +229,7 @@ class _OrderConfirmationBody extends StatelessWidget {
               InfoLine(
                 icon: Icons.payments_outlined,
                 label: l.paymentMethod,
-                value: order.payment_method,
+                value: paymentMethodLabel(order.payment_method),
               ),
             ],
           ),

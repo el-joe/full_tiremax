@@ -1,99 +1,96 @@
 <div class="space-y-4">
     <div class="flex items-center justify-between gap-3 flex-wrap">
-        <h2 class="text-xl font-bold">{{ __('messages.admin.governorates') }}</h2>
+        <h2 class="text-2xl font-bold">{{ __('messages.admin.governorates') }}</h2>
         <div class="flex gap-2 flex-wrap items-center">
-            <x-admin.filter-bar :active="$this->hasActiveFilters()" :total="$items->total()">
-                <x-admin.select wire:model.live="activeFilter" :options="[['value' => '1', 'label' => __('messages.admin.active')], ['value' => '0', 'label' => __('messages.admin.inactive')]]" :searchable="false" placeholder="{{ __('messages.admin.all') }}" class="w-36" />
-                <x-admin.select wire:model.live="basraFilter" :options="[['value' => '1', 'label' => __('messages.admin.yes')], ['value' => '0', 'label' => __('messages.admin.no')]]" :searchable="false" placeholder="{{ __('messages.admin.basra') }}?" class="w-36" />
-            </x-admin.filter-bar>
             @can('governorates.create')
 <button wire:click="openCreate"
-                class="bg-yellow-500 text-stone-950 font-bold px-4 py-2 rounded-lg text-sm">+
-                {{ __('messages.admin.add_new') }}</button>
+                class="adm-btn adm-btn-primary"><x-admin.icon name="plus" :size="17" /> {{ __('messages.admin.add_new') }}</button>
 @endcan
         </div>
     </div>
-    <div class="bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-stone-800/60">
+    <x-admin.filter-bar :active="$this->hasActiveFilters()" :total="$items->total()">
+                <x-admin.select wire:model.live="activeFilter" :options="[['value' => '1', 'label' => __('messages.admin.active')], ['value' => '0', 'label' => __('messages.admin.inactive')]]" :searchable="false" placeholder="{{ __('messages.admin.all') }}" class="w-36" />
+                <x-admin.select wire:model.live="basraFilter" :options="[['value' => '1', 'label' => __('messages.admin.yes')], ['value' => '0', 'label' => __('messages.admin.no')]]" :searchable="false" placeholder="{{ __('messages.admin.basra') }}?" class="w-36" />
+            </x-admin.filter-bar>
+    <div class="adm-card overflow-hidden">
+        <div class="adm-table-wrap"><table class="adm-table">
+            <thead>
                 <tr>
-                    <th class="px-4 py-3 text-start">#</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.name') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.code') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.shipping') }}</th>
-                    <th class="px-4 py-3 text-start">{{ __('messages.admin.basra') }}</th>
-                    <th class="px-4 py-3 text-end">{{ __('messages.admin.actions') }}</th>
+                    <th>#</th>
+                    <th>{{ __('messages.admin.name') }}</th>
+                    <th>{{ __('messages.admin.code') }}</th>
+                    <th>{{ __('messages.admin.shipping') }}</th>
+                    <th>{{ __('messages.admin.basra') }}</th>
+                    <th class="text-end">{{ __('messages.admin.actions') }}</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-stone-800">
+            <tbody>
                 @forelse ($items as $g)
-                    <tr class="hover:bg-stone-800/40">
-                        <td class="px-4 py-3 text-stone-400">{{ $g->id }}</td>
-                        <td class="px-4 py-3 font-bold">{{ $g->name }}</td>
-                        <td class="px-4 py-3 text-stone-400">{{ $g->code }}</td>
-                        <td class="px-4 py-3">{{ number_format($g->shipping_fee) }} {{ __('messages.admin.currency') }}</td>
-                        <td class="px-4 py-3">
-                            {!! $g->is_basra ? '<span class="text-emerald-400">✓</span>' : '<span class="text-stone-500">—</span>' !!}
+                    <tr>
+                        <td class="text-muted">{{ $g->id }}</td>
+                        <td class="font-bold">{{ $g->name }}</td>
+                        <td class="text-muted">{{ $g->code }}</td>
+                        <td>{{ number_format($g->shipping_fee) }} {{ __('messages.admin.currency') }}</td>
+                        <td>
+                            {!! $g->is_basra ? '<span class="text-success">✓</span>' : '<span class="text-muted">—</span>' !!}
                         </td>
-                        <td class="px-4 py-3 text-end">
+                        <td class="text-end"><div class="adm-actions">
                             @can('governorates.update')
-<button wire:click="edit({{ $g->id }})"
-                                class="text-yellow-500 text-xs me-3">{{ __('messages.admin.edit') }}</button>
+<button wire:click="edit({{ $g->id }})" class="adm-icon-btn" title="{{ __('messages.admin.edit') }}" aria-label="{{ __('messages.admin.edit') }}"><x-admin.icon name="edit" /></button>
 @endcan
                             @can('governorates.delete')
-<button wire:click="confirmDelete({{ $g->id }})"
-                                class="text-red-400 text-xs">{{ __('messages.admin.delete') }}</button>
+<button wire:click="confirmDelete({{ $g->id }})" class="adm-icon-btn is-danger" title="{{ __('messages.admin.delete') }}" aria-label="{{ __('messages.admin.delete') }}"><x-admin.icon name="trash" /></button>
 @endcan
-                        </td>
+                        </div></td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-8 text-center text-stone-500">{{ __('messages.admin.no_data') }}</td>
+                        <td colspan="6"><x-admin.empty /></td>
                     </tr>
                 @endforelse
             </tbody>
-        </table>
+        </table></div>
         <div class="p-3">{{ $items->links() }}</div>
     </div>
 
     @if ($showForm)
-        <div class="fixed inset-0 bg-black/60 flex items-center justify-center z-40 p-4"
+        <div class="adm-overlay"
             wire:click.self="$set('showForm', false)">
-            <div class="bg-stone-900 border border-stone-800 rounded-2xl w-full max-w-2xl p-6 space-y-4">
+            <div class="adm-modal max-w-2xl space-y-4">
                 <h3 class="text-lg font-bold">{{ $editingId ? __('messages.admin.edit') : __('messages.admin.add_new') }}
                 </h3>
                 <div class="grid sm:grid-cols-2 gap-3">
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.name_ar') }}</label><input
+                    <div><label class="adm-label" for="f-form.translations.ar.name">{{ __('messages.admin.name_ar') }}</label><input id="f-form.translations.ar.name"
                             wire:model="form.translations.ar.name"
-                            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">@error('form.translations.ar.name')
-                            <p class="text-red-400 text-xs">{{ $message }}</p>@enderror</div>
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.name_en') }}</label><input
+                            class="adm-input w-full">@error('form.translations.ar.name')
+                            <p class="adm-error">{{ $message }}</p>@enderror</div>
+                    <div><label class="adm-label" for="f-form.translations.en.name">{{ __('messages.admin.name_en') }}</label><input id="f-form.translations.en.name"
                             wire:model="form.translations.en.name"
-                            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">@error('form.translations.en.name')
-                            <p class="text-red-400 text-xs">{{ $message }}</p>@enderror</div>
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.code') }}</label><input wire:model="form.code"
-                            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm">@error('form.code')
-                            <p class="text-red-400 text-xs">{{ $message }}</p>@enderror</div>
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.shipping_fee') }} ({{ __('messages.admin.currency') }})</label><input type="number"
+                            class="adm-input w-full">@error('form.translations.en.name')
+                            <p class="adm-error">{{ $message }}</p>@enderror</div>
+                    <div><label class="adm-label" for="f-form.code">{{ __('messages.admin.code') }}</label><input dir="ltr" id="f-form.code" wire:model="form.code"
+                            class="adm-input w-full">@error('form.code')
+                            <p class="adm-error">{{ $message }}</p>@enderror</div>
+                    <div><label class="adm-label" for="f-form.shipping_fee">{{ __('messages.admin.shipping_fee') }} ({{ __('messages.admin.currency') }})</label><input id="f-form.shipping_fee" type="number"
                             wire:model="form.shipping_fee"
-                            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
-                    <div><label class="text-xs text-stone-400">{{ __('messages.admin.sort_order') }}</label><input type="number"
+                            class="adm-input w-full"></div>
+                    <div><label class="adm-label" for="f-form.sort_order">{{ __('messages.admin.sort_order') }}</label><input id="f-form.sort_order" type="number"
                             wire:model="form.sort_order"
-                            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-3 py-2 text-sm"></div>
+                            class="adm-input w-full"></div>
                     <div class="flex flex-col gap-2 mt-6">
                         <label class="flex items-center gap-2"><input type="checkbox" wire:model="form.is_basra"
-                                class="rounded bg-stone-800 border-stone-700 text-yellow-500"> {{ __('messages.admin.is_basra') }}</label>
+                                class="adm-check"> {{ __('messages.admin.is_basra') }}</label>
                         <label class="flex items-center gap-2"><input type="checkbox" wire:model="form.is_active"
-                                class="rounded bg-stone-800 border-stone-700 text-yellow-500">
+                                class="adm-check">
                             {{ __('messages.admin.active') }}</label>
                     </div>
                 </div>
-                <div class="flex justify-end gap-2 pt-2 border-t border-stone-800">
+                <div class="adm-modal-foot">
                     <button wire:click="$set('showForm', false)"
-                        class="px-4 py-2 rounded-lg bg-stone-800 text-sm">{{ __('messages.admin.cancel') }}</button>
+                        class="adm-btn adm-btn-ghost">{{ __('messages.admin.cancel') }}</button>
                     @canany(['governorates.create', 'governorates.update'])
 <button wire:click="save"
-                        class="px-4 py-2 rounded-lg bg-yellow-500 text-stone-950 font-bold text-sm">{{ __('messages.admin.save') }}</button>
+                        class="adm-btn adm-btn-primary">{{ __('messages.admin.save') }}</button>
 @endcanany
                 </div>
             </div>

@@ -72,8 +72,9 @@ class BookingController extends Controller
 
     public function availableSlots(Request $request, Branch $branch)
     {
-        $request->validate(['date' => ['required', 'date']]);
-        $slots = $this->service->availableSlots($branch, Carbon::parse($request->date));
+        $request->validate(['date' => ['required', 'date'], 'service_id' => ['nullable', 'integer', 'exists:services,id']]);
+        $duration = (int) \App\Models\Service::whereKey($request->service_id)->value('duration_minutes') ?: 30;
+        $slots = $this->service->availableSlots($branch, Carbon::parse($request->date)->startOfDay(), $duration);
         return ApiResponse::success($slots);
     }
 }

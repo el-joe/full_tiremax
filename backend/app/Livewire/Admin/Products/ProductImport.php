@@ -171,7 +171,12 @@ class ProductImport extends Component
             return;
         }
 
-        $applied = $importer->apply($plan);
+        \App\Listeners\AuditAdminChanges::$paused = true; // one summary entry below instead of one per row
+        try {
+            $applied = $importer->apply($plan);
+        } finally {
+            \App\Listeners\AuditAdminChanges::$paused = false;
+        }
 
         $problems = [];
         foreach ($plan['rows'] as $n => $r) {

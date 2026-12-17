@@ -17,6 +17,7 @@ import { RiBankLine } from "react-icons/ri";
 import { FiMapPin } from "react-icons/fi";
 import { FaStoreAlt } from "react-icons/fa";
 import OrderSummary from "@/components/pages/orderConfirm/OrderSummary";
+import BankDetailsCard from "@/components/shared/BankDetailsCard";
 import NeedHelpCard from "@/components/shared/NeedHelpCard";
 import axiosInstance from "@/utils/axiosInstance";
 import { IOrder } from "@/types";
@@ -31,6 +32,8 @@ type props = {
 export default async function page({ params }: props) {
   const { orderId } = await params;
   const t = await getTranslations("cartAndPayment");
+  const tl = await getTranslations("labels");
+  const tStatus = await getTranslations("mobilePages.status");
   const locale = await getLocale();
   try {
     const {
@@ -142,7 +145,7 @@ export default async function page({ params }: props) {
                         {data.branch?.address}
                       </Text>
                       <Text fontSize={"14px"} color={"gray-2"}>
-                        {data.branch?.phone}
+                        <bdi dir="ltr">{data.branch?.phone}</bdi>
                       </Text>
                     </>
                   ) : (
@@ -159,7 +162,7 @@ export default async function page({ params }: props) {
                   rounded={"12px"}
                   fontSize={"12px"}
                 >
-                  {data.type === "basra" ? t("readyForPickup") : data.status}
+                  {tStatus.has(data.status) ? tStatus(data.status) : data.status}
                 </Badge>
               </HStack>
               {/*  */}
@@ -184,7 +187,9 @@ export default async function page({ params }: props) {
                   <Text fontSize={"14px"} color={"gray-2"}>
                     {data.payment_method === "installment"
                       ? t("payInInstallments")
-                      : data.payment_method}
+                      : tl.has(data.payment_method)
+                        ? tl(data.payment_method)
+                        : data.payment_method}
                   </Text>
                   {data.payment_method === "installment" && (
                     <Text fontSize={"14px"} color={"gray-2"}>
@@ -196,7 +201,7 @@ export default async function page({ params }: props) {
                   )}
                 </Box>
               </HStack>
-              {/*  */}
+              <BankDetailsCard data={data} />
               {data.type === "delivery" && (
                 <HStack
                   gap={"16px"}

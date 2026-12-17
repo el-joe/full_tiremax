@@ -13,19 +13,8 @@ class FitmentService
 {
     public function productsForVehicle(Vehicle $vehicle, array $filters = []): Collection
     {
-        $excluded = $vehicle->fitments()->where('is_excluded', true)->pluck('product_id');
-
-        $q = Product::active()
-            ->where(fn($w) => $w
-                ->whereHas('fitments', fn($qb) => $qb->where('vehicle_id', $vehicle->id)->where('is_excluded', false))
-                ->orWhereHas('tireSpec', fn($ts) => $ts->whereExists(fn($e) => $e->select(DB::raw(1))
-                    ->from('vehicle_tire_sizes as vts')
-                    ->where('vts.vehicle_id', $vehicle->id)
-                    ->whereColumn('vts.width', 'tire_specs.width')
-                    ->whereColumn('vts.aspect_ratio', 'tire_specs.aspect_ratio')
-                    ->whereColumn('vts.rim_diameter', 'tire_specs.rim_diameter'))))
-            ->whereNotIn('id', $excluded)
-            ->with(['brand', 'brand.translations', 'images', 'badges', 'tireSpec', 'batterySpec', 'translations']);
+        $q = Product::active()->fitsVehicle($vehicle->id)
+            ->with(['brand', 'brand.translations', 'images', 'badges', 'tireSpec', 'batterySpec', 'translations', 'activeFlashSale']);
 
         if (!empty($filters['type'])) {
             $q->ofType($filters['type']);
@@ -53,7 +42,7 @@ class FitmentService
                     ->where('aspect_ratio', $size['aspect_ratio'])
                     ->where('rim_diameter', $size['rim_diameter']);
             })
-            ->with(['brand', 'brand.translations', 'images', 'badges', 'tireSpec', 'translations'])
+            ->with(['brand', 'brand.translations', 'images', 'badges', 'tireSpec', 'translations', 'activeFlashSale'])
             ->get();
     }
 

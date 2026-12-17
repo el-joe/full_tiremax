@@ -250,7 +250,7 @@
   "checkout": "إتمام الشراء",
   "orderType": "نوع الطلب",
   "delivery": "توصيل",
-  "personalInformation": "البيانات الشخصيه",
+  "personalInformation": "البيانات الشخصية",
   "fullName": "الاسم الكامل",
   "enterYourFullName": "أدخل اسمك الثلاثي",
   "phoneNumber": "رقم الهاتف",
@@ -271,7 +271,7 @@
   "notes": "الملاحظات",
   "notesPlaceholder": "ادخل الملاحظات",
   "noPaymentMethodsAvailable": "لا توجد طرق دفع متاحة",
-  "confirmOrder": "تأكيد الطلب و التوصيل",
+  "confirmOrder": "تأكيد الطلب",
   "confirmOrderDisclaimer": "بالنقر على 'تأكيد الطلب'، فإنك توافق على الشروط والأحكام.",
   "accountNotCreated": "تم تسجيل طلبك، لكن تعذّر إنشاء الحساب.",
   "somethingWentWrong": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
@@ -350,7 +350,7 @@
   "profileFullName": "الاسم الكامل",
   "profilePhoneNumber": "رقم الهاتف",
   "edit": "تعديل",
-  "profilePersonalInformation": "البيانات الشخصيه",
+  "profilePersonalInformation": "البيانات الشخصية",
   "recentOrders": "آخر الطلبات",
   "noReservationYet": "لا توجد حجوزات بعد",
   "noAddressYet": "لم تقم بإضافة عنوان بعد",
@@ -633,6 +633,8 @@
   "dueToday": "المستحق اليوم",
   "proofOfDownPayment": "إثبات الدفعة المقدمة",
   "transferDownPaymentTo": "حوّل الدفعة المقدمة إلى الحساب أدناه ثم ارفع الإيصال.",
+  "transferTotalTo": "حوّل مبلغ {amount} إلى هذا الحساب ثم أرسل الإيصال عبر واتساب.",
+  "@transferTotalTo": {"placeholders": {"amount": {"type": "String"}}},
   "bankName": "اسم البنك",
   "accountName": "اسم الحساب",
   "accountNumber": "رقم الحساب",
@@ -699,6 +701,9 @@
   "testimonialCity1": "بغداد",
   "testimonialCity2": "بغداد",
   "testimonialCity3": "بغداد",
+  "payCod": "الدفع عند الاستلام",
+  "payBankTransfer": "تحويل بنكي",
+  "payOnline": "الدفع الإلكتروني",
   "writeAReview": "أضف تقييمك",
   "yourRating": "تقييمك",
   "yourComment": "تعليقك",
@@ -808,5 +813,54 @@
       }
     }
   },
-  "productFastDelivery": "توصيل سريع"
+  "productFastDelivery": "توصيل سريع",
+  "noiseLevel": "مستوى الضوضاء",
+  "tireWeight": "الوزن",
+  "customerRating": "تقييم العملاء",
+  "inStockOnly": "المتوفر فقط",
+  "usageSummer": "صيفي",
+  "usageWinter": "شتوي",
+  "usageAllSeason": "لجميع الفصول",
+  "usageAllTerrain": "لجميع التضاريس",
+  "expertOpinion": "رأي الخبير",
+  "upToDb": "حتى {n} ديسيبل",
+  "@upToDb": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "starsUp": "{n} نجوم فأكثر",
+  "@starsUp": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "soldCount": "بيع منه {n}",
+  "@soldCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "viewsCount": "{n} مشاهدة",
+  "@viewsCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "fittingTime": "التركيب نحو {n} دقيقة",
+  "@fittingTime": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

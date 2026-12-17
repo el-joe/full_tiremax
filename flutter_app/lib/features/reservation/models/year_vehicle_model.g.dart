@@ -11,7 +11,7 @@ _YearVehicleModel _$YearVehicleModelFromJson(Map<String, dynamic> json) =>
       id: (json['id'] as num).toInt(),
       vehicle_model_id: (json['vehicle_model_id'] as num).toInt(),
       year_from: (json['year_from'] as num).toInt(),
-      year_to: (json['year_to'] as num).toInt(),
+      year_to: (json['year_to'] as num?)?.toInt() ?? 0,
       trim_code: json['trim_code'] as String?,
       trim_name: json['trim_name'] as String?,
       engine: json['engine'] as String?,

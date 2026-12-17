@@ -30,8 +30,8 @@ abstract class ReservationBranch with _$ReservationBranch {
     required int id,
     required String code,
     required String name,
-    required String address,
-    required String phone,
+    @Default('') String address,
+    @Default('') String phone,
     num? latitude,
     num? longitude,
   }) = _ReservationBranch;

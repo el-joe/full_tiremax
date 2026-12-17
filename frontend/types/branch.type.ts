@@ -11,6 +11,8 @@ export interface IBranch {
     is_main: boolean;
     is_active: boolean;
     schedules: Schedule[];
+    /** holidays, YYYY-MM-DD */
+    closed_dates?: string[];
 }
 
 export interface Schedule {

@@ -51,6 +51,7 @@ class CustomerManager extends Component
         $c = Customer::findOrFail($id);
         $c->is_active = !$c->is_active;
         $c->save();
+        $this->logAction('customer.toggled', $c, ['is_active' => !$c->is_active], ['is_active' => $c->is_active]);
         $this->dispatch('toast', icon: 'success', title: __('messages.success'));
     }
 
@@ -66,6 +67,16 @@ class CustomerManager extends Component
         } else {
             $this->logAction('customer.unbanned', $c, ['is_banned' => $wasBanned], ['is_banned' => $c->is_banned]);
         }
+        $this->dispatch('toast', icon: 'success', title: __('messages.success'));
+    }
+
+    /** Per-customer switch for the automatic follow-up messages. */
+    public function toggleFollowUps(int $id): void
+    {
+        $this->authorizePermission('customers.update');
+        $c = Customer::findOrFail($id);
+        $disabled = \App\Models\AutomationSetting::toggleFor($c->phone, $c->id);
+        $this->logAction($disabled ? 'customer.followups_off' : 'customer.followups_on', $c);
         $this->dispatch('toast', icon: 'success', title: __('messages.success'));
     }
 
@@ -87,7 +98,9 @@ class CustomerManager extends Component
     public function delete(int $id): void
     {
         $this->authorizePermission('customers.delete');
-        Customer::findOrFail($id)->delete();
+        $c = Customer::findOrFail($id);
+        $c->delete();
+        $this->logAction('customer.deleted', $c, $c->only(['name', 'phone']));
         $this->dispatch('toast', icon: 'success', title: __('messages.deleted'));
     }
 
@@ -139,6 +152,10 @@ class CustomerManager extends Component
                 ->get();
         }
 
-        return view('livewire.admin.customers.customer-manager', compact('items', 'viewing', 'auditLogs'));
+        $waLogs = $viewing ? \App\Models\WhatsappLog::where('customer_id', $viewing->id)
+            ->orWhere('phone', \App\Support\Phone::normalize($viewing->phone))->latest()->limit(30)->get() : collect();
+        $followUpsOff = $viewing && \App\Models\AutomationSetting::isDisabledFor($viewing->phone);
+
+        return view('livewire.admin.customers.customer-manager', compact('items', 'viewing', 'auditLogs', 'waLogs', 'followUpsOff'));
     }
 }

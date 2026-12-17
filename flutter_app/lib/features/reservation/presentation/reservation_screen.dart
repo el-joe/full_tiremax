@@ -449,11 +449,14 @@ class _ChooseAppointmentStep extends ConsumerWidget {
     final start = DateTime(today.year, today.month, today.day);
     final schedules = flow.branch?.schedules ?? const [];
 
+    final holidays = flow.branch?.closed_dates ?? const <String>[];
+
     bool closed(DateTime d) =>
-        schedules.isNotEmpty &&
-        schedules
-            .where((s) => s.day_of_week == d.weekday % 7)
-            .any((s) => s.is_closed);
+        holidays.contains(DateFormat('yyyy-MM-dd', 'en').format(d)) ||
+        (schedules.isNotEmpty &&
+            schedules
+                .where((s) => s.day_of_week == d.weekday % 7)
+                .any((s) => s.is_closed));
 
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),

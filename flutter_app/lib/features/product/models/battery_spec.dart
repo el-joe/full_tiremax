@@ -7,12 +7,12 @@ part 'battery_spec.g.dart';
 @freezed
 abstract class BatterySpec with _$BatterySpec {
   const factory BatterySpec({
-    required num voltage,
-    required num ampere_hour,
-    required num cca,
-    required String battery_type,
-    required String terminal_position,
-    required String size_code,
+    @Default(0) num voltage,
+    @Default(0) num ampere_hour,
+    @Default(0) num cca,
+    @Default('') String battery_type,
+    @Default('') String terminal_position,
+    @Default('') String size_code,
   }) = _BatterySpec;
 
   factory BatterySpec.fromJson(Map<String, dynamic> json) =>

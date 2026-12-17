@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\DB;
 
 class WhatsappSettings
 {
-    private const DEFAULTS = ['wa_daily_limit' => 200, 'wa_hourly_limit' => 40, 'wa_min_gap' => 4, 'wa_max_gap' => 10];
+    private const DEFAULTS = ['wa_daily_limit' => 200, 'wa_hourly_limit' => 40, 'wa_min_gap' => 4, 'wa_max_gap' => 10,
+        // follow-ups stay off until the admin switches them on; only deliveries after 'since' count, so old customers are never flooded
+        'followups_enabled' => 0, 'followups_since' => ''];
 
     public static function get(string $key): mixed
     {

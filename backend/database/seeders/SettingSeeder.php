@@ -18,7 +18,7 @@ class SettingSeeder extends Seeder
                 'cast' => 'string',
                 'translatable' => true,
                 'en' => 'Iraq Max Tire',
-                'ar' => 'إيراق ماكس تاير'
+                'ar' => 'تاير ماكس العراق'
             ],
 
             [
@@ -60,7 +60,7 @@ class SettingSeeder extends Seeder
                 'cast' => 'string',
                 'translatable' => true,
                 'en' => 'Hello Iraq Max Tire, I would like to ask about your products and services.',
-                'ar' => 'مرحباً إيراق ماكس تاير، أود الاستفسار عن منتجاتكم وخدماتكم.'
+                'ar' => 'مرحباً تاير ماكس العراق، أود الاستفسار عن منتجاتكم وخدماتكم.'
             ],
 
             [
@@ -86,7 +86,7 @@ class SettingSeeder extends Seeder
                 'cast' => 'string',
                 'translatable' => true,
                 'en' => 'Iraq Max Tire is Basra\'s leading tyre and battery specialist, serving customers across all of Iraq with premium brands and expert installation.',
-                'ar' => 'إيراق ماكس تاير هو المتخصص الرائد في الإطارات والبطاريات في البصرة، يخدم العملاء في جميع أنحاء العراق بعلامات تجارية مميزة وتركيب احترافي.'
+                'ar' => 'تاير ماكس العراق هو المتخصص الرائد في الإطارات والبطاريات في البصرة، يخدم العملاء في جميع أنحاء العراق بعلامات تجارية مميزة وتركيب احترافي.'
             ],
 
             [
@@ -186,7 +186,7 @@ class SettingSeeder extends Seeder
                 'cast' => 'string',
                 'translatable' => true,
                 'en' => 'Iraq Max Tire — Premium Tyres & Batteries | Basra Iraq',
-                'ar' => 'إيراق ماكس تاير — إطارات وبطاريات ممتازة | البصرة العراق'
+                'ar' => 'تاير ماكس العراق — إطارات وبطاريات ممتازة | البصرة العراق'
             ],
 
             [

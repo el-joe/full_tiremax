@@ -300,22 +300,38 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Screens with their own action bar: the contact buttons sit above it on
+    // the product page and stay out of the way in cart, checkout and forms.
+    final path = GoRouterState.of(context).matchedLocation;
+    final onProduct = path.startsWith('/product/');
+    final showContact =
+        onProduct ||
+        const {
+          '/',
+          '/store',
+          '/offers',
+          '/services',
+          '/profile',
+        }.contains(path);
+    final contactBottom = onProduct ? 92.0 : 12.0;
     return Scaffold(
       body: Stack(
         children: [
           child,
           // Bottom-end, above the bottom bar.
-          const PositionedDirectional(
-            end: 16,
-            bottom: 12,
-            child: WhatsappFab(),
-          ),
+          if (showContact)
+            PositionedDirectional(
+              end: 16,
+              bottom: contactBottom,
+              child: const WhatsappFab(),
+            ),
           // Talk to a tire expert: bottom-start, opposite WhatsApp (web).
-          const PositionedDirectional(
-            start: 16,
-            bottom: 12,
-            child: ExpertFab(),
-          ),
+          if (showContact)
+            PositionedDirectional(
+              start: 16,
+              bottom: contactBottom,
+              child: const ExpertFab(),
+            ),
         ],
       ),
       bottomNavigationBar: const BottomNavBar(),

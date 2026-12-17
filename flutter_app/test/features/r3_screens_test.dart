@@ -300,6 +300,7 @@ class _FakeRepo implements ReservationRepository {
   Future<List<TimeSlot>> fetchAvailableSlots({
     required int branchId,
     required String date,
+    int? serviceId,
   }) async => [
     for (final t in [
       '09:00',

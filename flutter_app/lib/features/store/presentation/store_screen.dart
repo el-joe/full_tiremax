@@ -6,6 +6,7 @@ import '../../compare/providers/compare_provider.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_radii.dart';
@@ -183,7 +184,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: ErrorState(
-                      message: error.toString(),
+                      message: errorMessage(error),
                       onRetry: () => ref.invalidate(storeListProvider),
                     ),
                   ),

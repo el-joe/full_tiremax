@@ -7,6 +7,7 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
+import { fmtDate, fmtTime } from "@/helpers/fmtDate";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AiOutlineTool } from "react-icons/ai";
 import { FaRegCalendarAlt, FaRegClock } from "react-icons/fa";
@@ -115,7 +116,7 @@ export default async function page({ params }: props) {
                       <FaRegCalendarAlt />
                     </Icon>
                     <Text fontSize={"14px"} color={"gray-2"}>
-                      {new Date(data.scheduled_at).toDateString()}
+                      {fmtDate(data.scheduled_at, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                     </Text>
                   </HStack>
                   <HStack>
@@ -123,11 +124,7 @@ export default async function page({ params }: props) {
                       <FaRegClock />
                     </Icon>
                     <Text fontSize={"14px"} color={"gray-2"}>
-                      {new Date(data.scheduled_at)
-                        .toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
-                        .split(" ")
-                        .map((e) => e.split(":").slice(0, 2).join(":"))
-                        .join(" ")}
+                      {fmtTime(data.scheduled_at, locale)}
                     </Text>
                   </HStack>
                 </HStack>
@@ -160,7 +157,7 @@ export default async function page({ params }: props) {
                     <FiPhone />
                   </Icon>
                   <Text fontSize={"14px"} color={"gray-2"}>
-                    {data.branch.phone}
+                    <bdi dir="ltr">{data.branch.phone}</bdi>
                   </Text>
                 </HStack>
               </Box>

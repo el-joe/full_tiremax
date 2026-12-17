@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -36,7 +37,7 @@ class ServicesScreen extends ConsumerWidget {
           ),
           error: (error, _) => _Scrollable(
             child: ErrorState(
-              message: error.toString(),
+              message: errorMessage(error),
               onRetry: () => ref.invalidate(servicesProvider),
             ),
           ),
@@ -273,7 +274,9 @@ class _ServiceCard extends StatelessWidget {
                               const SizedBox(width: AppSpacing.xs),
                               Flexible(
                                 child: Text(
-                                  l10n.durationMinutes(service.duration_minutes),
+                                  l10n.durationMinutes(
+                                    service.duration_minutes,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -291,7 +294,9 @@ class _ServiceCard extends StatelessWidget {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        service.price > 0 ? formatIqd(service.price) : l10n.free,
+                        service.price > 0
+                            ? formatIqd(service.price)
+                            : l10n.free,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

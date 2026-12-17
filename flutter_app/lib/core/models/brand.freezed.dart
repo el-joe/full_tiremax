@@ -222,7 +222,7 @@ return $default(_that.id,_that.slug,_that.name,_that.description,_that.logo,_tha
 @JsonSerializable()
 
 class _Brand implements Brand {
-  const _Brand({required this.id, required this.slug, required this.name, this.description, this.logo, this.card_banner, required this.country, required this.is_active});
+  const _Brand({required this.id, required this.slug, required this.name, this.description, this.logo, this.card_banner, this.country = '', required this.is_active});
   factory _Brand.fromJson(Map<String, dynamic> json) => _$BrandFromJson(json);
 
 @override final  int id;
@@ -231,7 +231,7 @@ class _Brand implements Brand {
 @override final  String? description;
 @override final  String? logo;
 @override final  String? card_banner;
-@override final  String country;
+@override@JsonKey() final  String country;
 @override final  bool is_active;
 
 /// Create a copy of Brand

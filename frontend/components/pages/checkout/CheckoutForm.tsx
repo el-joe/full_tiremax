@@ -74,7 +74,7 @@ export default function CheckoutForm() {
     register: registerUser,
     authDialog,
   } = useAuthContext();
-  const { appliedOffer, refetchCart, cart } = useCartContext();
+  const { appliedOffer, applyOffer, refetchCart, cart } = useCartContext();
   const [downPayment, setDownPayment] = useState(0);
   const [monthsState, setMonths] = useState(0);
   const [proof, setProof] = useState<File | null>(null);
@@ -157,6 +157,11 @@ export default function CheckoutForm() {
   useEffect(() => {
     if (isInstallment && downPayment === 0 && minDown > 0) setDownPayment(minDown);
   }, [isInstallment, minDown, downPayment]);
+
+  const offerCode = appliedOffer?.offer.code;
+  useEffect(() => {
+    if (offerCode && orderType === "delivery" && governorateId) applyOffer({ code: offerCode, governorateId: +governorateId });
+  }, [offerCode, orderType, governorateId, applyOffer]);
 
   // prefill contact details for logged-in customers
   useEffect(() => {
@@ -660,8 +665,8 @@ export default function CheckoutForm() {
                             {
                               governorateData?.find(
                                 (e) => e.id === +(watch("governorate_id") ?? 0),
-                              )?.shipping_fee
-                            }
+                              )?.shipping_fee?.toLocaleString("en-US")
+                            }{" "}
                             <CurrencySymbol />
                           </>
                         )}

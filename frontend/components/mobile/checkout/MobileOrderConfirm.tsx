@@ -1,4 +1,5 @@
 // Mobile/tablet order confirmation (same language as M05/M06). Server component; hidden from lg up.
+import BankDetailsCard from "@/components/shared/BankDetailsCard";
 import PriceBreakdown from "@/components/shared/PriceBreakdown";
 import CurrencySymbol from "@/components/ui/CurrencySymbol";
 import { Link } from "@/i18n/navigation";
@@ -108,6 +109,8 @@ export default async function MobileOrderConfirm({ data }: { data: IOrder }) {
           </Box>
         </VStack>
 
+        <BankDetailsCard data={data} />
+
         {rows.map((r) => (
           <HStack key={r.title} {...card} align="start" gap="12px">
             <Center w="44px" h="44px" flexShrink={0} rounded="12px" bg="#FFF6DB" fontSize="20px">
@@ -118,7 +121,7 @@ export default async function MobileOrderConfirm({ data }: { data: IOrder }) {
                 {r.title}
               </Text>
               {r.lines.filter(Boolean).map((l) => (
-                <Text key={l}>{l}</Text>
+                <Text key={l}><bdi>{l?.startsWith("+") ? `\u200E${l}` : l}</bdi></Text>
               ))}
             </Box>
           </HStack>

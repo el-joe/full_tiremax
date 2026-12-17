@@ -18,9 +18,10 @@ class WhatsappTemplatePageTest extends TestCase
         $this->actingAsAdmin(['whatsapp.view', 'whatsapp.update']);
 
         Livewire::test(WhatsappTemplateManager::class)
-            ->assertSee('Booking Reminder')
-            ->assertSee('Review Request')
+            ->assertSee('Review request')
             ->assertSee('customer_name')
-            ->assertSee(__('messages.admin.trigger_after_days'));
+            ->assertSee(__('messages.admin.trigger_after_days'))
+            ->set('tab', 'events')
+            ->assertSee('Booking Reminder');
     }
 }

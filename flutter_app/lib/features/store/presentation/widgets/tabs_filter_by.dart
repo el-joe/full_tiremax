@@ -110,8 +110,12 @@ class _TabsFilterByState extends ConsumerState<TabsFilterBy> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              color: AppColors.primary,
-              padding: const EdgeInsets.only(top: 3),
+              margin: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: AppColors.gray4,
+                borderRadius: BorderRadius.circular(14),
+              ),
               child: Row(
                 children: [
                   _TabButton(
@@ -251,31 +255,42 @@ class _TabsFilterByState extends ConsumerState<TabsFilterBy> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        WebDropdown<num>(
-          label: context.l10n.width,
-          placeholder: context.l10n.selectWidth,
-          isLoading: specs.isLoading,
-          value: f.width,
-          items: opts('width'),
-          onChanged: (v) => widget.onChanged(f.copyWith(width: v)),
-        ),
-        const SizedBox(height: 12),
-        WebDropdown<num>(
-          label: context.l10n.aspectRatio,
-          placeholder: context.l10n.selectAspectRatio,
-          isLoading: specs.isLoading,
-          value: f.aspectRatio,
-          items: opts('aspect_ratio'),
-          onChanged: (v) => widget.onChanged(f.copyWith(aspectRatio: v)),
-        ),
-        const SizedBox(height: 12),
-        WebDropdown<num>(
-          label: context.l10n.rimDiameter,
-          placeholder: context.l10n.selectRimDiameter,
-          isLoading: specs.isLoading,
-          value: f.rimDiameter,
-          items: opts('rim_diameter', 'R'),
-          onChanged: (v) => widget.onChanged(f.copyWith(rimDiameter: v)),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: WebDropdown<num>(
+                label: context.l10n.width,
+                placeholder: '—',
+                isLoading: specs.isLoading,
+                value: f.width,
+                items: opts('width'),
+                onChanged: (v) => widget.onChanged(f.copyWith(width: v)),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: WebDropdown<num>(
+                label: context.l10n.aspectRatio,
+                placeholder: '—',
+                isLoading: specs.isLoading,
+                value: f.aspectRatio,
+                items: opts('aspect_ratio'),
+                onChanged: (v) => widget.onChanged(f.copyWith(aspectRatio: v)),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: WebDropdown<num>(
+                label: context.l10n.rimDiameter,
+                placeholder: '—',
+                isLoading: specs.isLoading,
+                value: f.rimDiameter,
+                items: opts('rim_diameter', 'R'),
+                onChanged: (v) => widget.onChanged(f.copyWith(rimDiameter: v)),
+              ),
+            ),
+          ],
         ),
         ..._submit(),
         if (widget.sizeTabExtra != null) widget.sizeTabExtra!,
@@ -296,7 +311,10 @@ class _TabsFilterByState extends ConsumerState<TabsFilterBy> {
         ),
         onPressed: widget.onSubmit,
         icon: const Icon(Icons.search, size: 18),
-        label: Text(widget.submitLabel!, style: const TextStyle(fontSize: 12)),
+        label: Text(
+          widget.submitLabel!,
+          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+        ),
       ),
     ];
   }
@@ -316,18 +334,27 @@ class _TabButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          color: selected ? AppColors.primary : Colors.white,
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: selected ? Colors.white : AppColors.foregroundLight,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(11),
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            constraints: const BoxConstraints(minHeight: 44),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: selected ? AppColors.primary : Colors.transparent,
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                color: selected ? AppColors.onPrimary : AppColors.gray2,
+              ),
             ),
           ),
         ),

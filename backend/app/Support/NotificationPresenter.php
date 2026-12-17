@@ -32,7 +32,7 @@ class NotificationPresenter
             'status' => $status ? self::statusLabel($statusGroup, $status, $locale) : '',
             'date' => $scheduledAt?->format('Y-m-d H:i') ?? '',
             'time' => $scheduledAt?->format('H:i') ?? '',
-        ];
+        ] + array_filter($data['params'][$locale] ?? [], 'is_scalar');
 
         return [
             'title' => trans("notifications.$type.title", $params, $locale),

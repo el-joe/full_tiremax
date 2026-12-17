@@ -322,9 +322,7 @@ class _CartItemTileState extends ConsumerState<_CartItemTile> {
   Widget build(BuildContext context) {
     final item = widget.item;
     final product = item.product;
-    final image =
-        product.primary_image ??
-        (product.images.isNotEmpty ? product.images.first : null);
+    final image = product.primary_image;
 
     return Dismissible(
       key: ValueKey('dismiss_${item.id}'),

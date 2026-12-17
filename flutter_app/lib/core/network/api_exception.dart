@@ -2,6 +2,10 @@ import 'package:dio/dio.dart';
 
 import '../utils/format.dart';
 
+/// What the customer reads for any failure; parsing errors never reach the screen.
+String errorMessage(Object error) =>
+    error is ApiException ? error.message : currentL10n.errUnexpected;
+
 /// A typed exception wrapping a [DioException] with a human-readable
 /// message, mirroring Laravel's standard validation error shape:
 /// `{ "message": "...", "errors": { "field": ["..."] } }`.
@@ -79,9 +83,9 @@ class ApiException implements Exception {
       case DioExceptionType.badResponse:
         return currentL10n.errSomethingWrongTryAgain;
       case DioExceptionType.unknown:
-        return error.message ?? currentL10n.errUnexpected;
+        return currentL10n.errUnexpected;
       default:
-        return error.message ?? currentL10n.errUnexpected;
+        return currentL10n.errUnexpected;
     }
   }
 

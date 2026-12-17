@@ -18,6 +18,7 @@ class Review extends Model
         'rating',
         'comment',
         'is_approved',
+        'author_name',
     ];
 
     protected $casts = [

@@ -11,7 +11,7 @@ abstract class Vehicle with _$Vehicle {
     required int id,
     required int vehicle_model_id,
     required int year_from,
-    required int year_to,
+    @Default(0) int year_to,
     String? trim_code,
     String? trim_name,
     String? engine,

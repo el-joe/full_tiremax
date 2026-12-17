@@ -20,7 +20,6 @@ use App\Http\Controllers\Api\ContactMessageController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\VehicleController;
-use App\Integrations\Daftra;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -91,6 +90,10 @@ Route::prefix('v1')->group(function () {
         Route::post('orders/{order}/cancel', [OrderController::class, 'cancel']);
         Route::get('orders/{order}/payment', [PaymentController::class, 'show']);
 
+        // Review links sent by WhatsApp (signed token, no account needed)
+        Route::get('order-reviews/{reference}', [\App\Http\Controllers\Api\OrderReviewController::class, 'show'])->middleware('throttle:60,1');
+        Route::post('order-reviews/{reference}', [\App\Http\Controllers\Api\OrderReviewController::class, 'store'])->middleware('throttle:10,1');
+
         // Contact form
         Route::post('contact-messages', [ContactMessageController::class, 'store'])->middleware('throttle:5,1');
 
@@ -126,12 +129,4 @@ Route::prefix('v1')->group(function () {
         Route::post('notifications/{id}/read', [NotificationController::class, 'markAsRead']);
         Route::post('notifications/read-all', [NotificationController::class, 'markAllAsRead']);
     });
-});
-
-Route::get('/daftra-test', function () {
-    if (!Daftra::isEnabled()) {
-        return response()->json(['error' => 'Daftra integration is disabled.'], 503);
-    }
-    $daftra = new Daftra();
-    return response()->json(['data' => $daftra->listProducts()]);
 });

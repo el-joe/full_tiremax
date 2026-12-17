@@ -23,6 +23,7 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
   customer_email: json['customer_email'] as String?,
   shipping_address: json['shipping_address'] as String?,
   tracking_number: json['tracking_number'] as String?,
+  shipping_company: json['shipping_company'] as String?,
   placed_at: json['placed_at'] as String,
   is_guest: json['is_guest'] as bool? ?? false,
   governorate: json['governorate'] == null
@@ -40,6 +41,9 @@ _Order _$OrderFromJson(Map<String, dynamic> json) => _Order(
   installment_months: (json['installment_months'] as num?)?.toInt(),
   installment_amount: json['installment_amount'] as num?,
   payment_proof_url: json['payment_proof_url'] as String?,
+  bank_details: (json['bank_details'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, e as String?),
+  ),
 );
 
 Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
@@ -59,6 +63,7 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'customer_email': instance.customer_email,
   'shipping_address': instance.shipping_address,
   'tracking_number': instance.tracking_number,
+  'shipping_company': instance.shipping_company,
   'placed_at': instance.placed_at,
   'is_guest': instance.is_guest,
   'governorate': instance.governorate,
@@ -68,13 +73,14 @@ Map<String, dynamic> _$OrderToJson(_Order instance) => <String, dynamic>{
   'installment_months': instance.installment_months,
   'installment_amount': instance.installment_amount,
   'payment_proof_url': instance.payment_proof_url,
+  'bank_details': instance.bank_details,
 };
 
 _OrderItem _$OrderItemFromJson(Map<String, dynamic> json) => _OrderItem(
   id: (json['id'] as num).toInt(),
-  product_id: (json['product_id'] as num).toInt(),
+  product_id: (json['product_id'] as num?)?.toInt() ?? 0,
   product_name: json['product_name'] as String,
-  product_sku: json['product_sku'] as String,
+  product_sku: json['product_sku'] as String? ?? '',
   quantity: (json['quantity'] as num).toInt(),
   unit_price: json['unit_price'] as num,
   total: json['total'] as num,
