@@ -6,9 +6,11 @@ use App\Models\AutomationSetting;
 use App\Models\Cart;
 use App\Models\CartAbandonment;
 use App\Models\Order;
+use App\Models\ProductAlert;
 use App\Models\WhatsappLog;
 use App\Models\WhatsappTemplate;
 use App\Support\NotificationSettings;
+use App\Support\Phone;
 use App\Support\WhatsappSettings;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
@@ -63,7 +65,7 @@ class FollowUpService
         return $sent;
     }
 
-    /** shortcut: only signed-in customers are reminded, a guest cart has no phone number until checkout */
+    /** Customers' carts, and guest carts that agreed to a reminder and left a phone (PUT cart/reminder). */
     public function sendAbandonedCarts(): int
     {
         $template = WhatsappTemplate::where('key', WhatsappTemplate::CART_ABANDONMENT)->where('is_active', true)->first();
@@ -73,23 +75,27 @@ class FollowUpService
         $days = max(1, (int) $template->trigger_after_days);
 
         $sent = 0;
-        Cart::whereNotNull('customer_id')
+        Cart::where(fn ($q) => $q->whereNotNull('customer_id')
+            ->orWhere(fn ($g) => $g->where('reminder_consent', true)->whereNotNull('reminder_phone')))
             ->whereHas('items')
             ->whereDoesntHave('items', fn ($q) => $q->where('updated_at', '>', now()->subDays($days)))
             ->whereHas('items', fn ($q) => $q->where('updated_at', '>=', now()->subDays($days + self::GRACE_DAYS)))
             ->with(['customer', 'items'])
             ->chunkById(100, function ($carts) use ($template, &$sent) {
                 foreach ($carts as $cart) {
-                    $phone = $cart->customer?->phone;
-                    $reminded = CartAbandonment::where('cart_id', $cart->id)->where('reminder_sent_at', '>=', $cart->items->max('updated_at'))->exists();
-                    if (!$phone || $reminded || $this->blocked($phone, $template)) {
+                    $phone = $cart->reminder_phone ?: $cart->customer?->phone;
+                    $since = $cart->items->max('updated_at');
+                    $reminded = CartAbandonment::where('cart_id', $cart->id)->where('reminder_sent_at', '>=', $since)->exists();
+                    if (!$phone || $reminded || $this->orderedSince($cart, $phone, $since) || $this->blocked($phone, $template)) {
                         continue;
                     }
+                    $locale = $cart->reminder_locale ?: $cart->customer?->locale ?: 'ar';
                     $log = $this->whatsapp->send($phone, $template->key, [
-                        'customer_name' => $cart->customer->name,
+                        'customer_name' => $cart->customer?->name ?? __('messages.dear_customer', [], $locale),
                         'cart_total' => number_format((float) $cart->items->sum(fn ($i) => $i->unit_price * $i->quantity)),
-                        'cart_url' => config('app.frontend_url') . '/cart',
-                    ], $cart->customer->locale ?: 'ar', $cart);
+                        // a guest may open the link on another device: the signed link copies the same items there
+                        'cart_url' => config('app.frontend_url') . '/cart' . ($cart->customer_id ? '' : "?restore={$cart->id}&t={$cart->restoreToken()}"),
+                    ], $locale, $cart);
                     if ($log) {
                         CartAbandonment::create(['cart_id' => $cart->id, 'reminder_sent_at' => now()]);
                         $sent++;
@@ -100,12 +106,58 @@ class FollowUpService
         return $sent;
     }
 
+    /** Bought in the meantime (any status, even pending or from another device): a pending order is not an abandoned cart. */
+    private function orderedSince(Cart $cart, string $phone, mixed $since): bool
+    {
+        return Order::where('created_at', '>=', $since)
+            ->where(fn ($q) => $q->where('phone_normalized', Phone::normalize($phone))
+                ->when($cart->customer_id, fn ($w, $id) => $w->orWhere('customer_id', $id))
+                ->when($cart->guest_token, fn ($w, $t) => $w->orWhere('guest_token', $t)))
+            ->exists();
+    }
+
+    /** Stock / price alerts: one message when the product is back or cheaper than at subscription, then closed. */
+    public function sendProductAlerts(): int
+    {
+        if (!NotificationSettings::whatsappEnabled()) {
+            return 0;
+        }
+
+        $sent = 0;
+        ProductAlert::open()->with(['product.translations', 'product.activeFlashSale'])->chunkById(100, function ($alerts) use (&$sent) {
+            foreach ($alerts as $alert) {
+                $product = $alert->product;
+                if (!$product?->is_sellable || $product->stock < 1) {
+                    continue; // an alert only fires for something that can be bought now
+                }
+                $price = (float) $product->effective_price; // the selling price; a new crossed-out price alone changes nothing
+                if ($alert->type === ProductAlert::TYPE_PRICE && $price >= (float) $alert->price_at_subscription) {
+                    continue;
+                }
+                $alert->update(['closed_at' => now()]); // before sending: a crash half way must not message twice
+                if (AutomationSetting::isDisabledFor($alert->phone)) {
+                    continue;
+                }
+                $log = $this->whatsapp->send($alert->phone, $alert->type === ProductAlert::TYPE_PRICE ? WhatsappTemplate::PRODUCT_PRICE_DROP : WhatsappTemplate::PRODUCT_BACK_IN_STOCK, [
+                    'customer_name' => $alert->name ?: __('messages.dear_customer', [], $alert->locale),
+                    'product_name' => $product->translate($alert->locale)?->name ?? $product->name,
+                    'price' => number_format($price),
+                    'old_price' => number_format((float) $alert->price_at_subscription),
+                    'product_url' => config('app.frontend_url') . '/store/' . $product->id,
+                ], $alert->locale, $alert, force: true); // sent, queued and failed are all in the WhatsApp log with the reason
+                $sent += $log ? 1 : 0;
+            }
+        });
+
+        return $sent;
+    }
+
     /** Opted out, or the same phone already got this message this week (two orders delivered together). */
     private function blocked(string $phone, WhatsappTemplate $template): bool
     {
         return AutomationSetting::isDisabledFor($phone)
             || WhatsappLog::where('whatsapp_template_id', $template->id)
-                ->where('phone', \App\Support\Phone::normalize($phone) ?: $phone)
+                ->where('phone', Phone::normalize($phone) ?: $phone)
                 ->where('created_at', '>=', now()->subDays(self::GRACE_DAYS))->exists();
     }
 }

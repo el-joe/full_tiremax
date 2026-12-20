@@ -3,7 +3,7 @@ import { LOCALES, SITE_URL } from "@/helpers/seo";
 
 export const revalidate = 3600;
 
-const STATIC = ["", "/store", "/offers", "/services", "/services/reservation", "/articles", "/about-us", "/contact", "/compare", "/privacy-policy", "/termsAndConditions"];
+const STATIC = ["", "/store", "/offers", "/services", "/articles", "/about-us", "/contact", "/compare", "/privacy-policy", "/termsAndConditions"];
 
 async function api<T>(path: string): Promise<T | null> {
   try {

@@ -6,7 +6,6 @@ import {
   useAuth,
 } from "@/hooks/useAuth";
 import { ICustomerProfile } from "@/types";
-import { UseDialogReturn } from "@chakra-ui/react";
 import { createContext, useContext } from "react";
 
 interface IAuthContext {
@@ -17,7 +16,7 @@ interface IAuthContext {
   loginError: Error | null;
   login: (credential: TLoginCredential) => void;
   logout: () => void;
-  authDialog: UseDialogReturn;
+  authDialog: { open: boolean; setOpen: (open: boolean) => void };
   isRegistering: boolean;
   register: (credential: TRegisterCredential, options?: { onError?: (err: unknown) => void }) => void;
   registerError: Error | null;
@@ -37,7 +36,7 @@ const initialState: IAuthContext = {
   loginError: null,
   login: () => {},
   logout: () => {},
-  authDialog: {} as UseDialogReturn,
+  authDialog: { open: false, setOpen: () => {} },
   isRegistering: false,
   register: () => {},
   registerError: null,

@@ -16,7 +16,13 @@ class AppRadii {
   static const double full = 9999;
 
   /// Buttons (Figma radius/button).
-  static const double button = 14;
+  static const double button = 10;
+
+  /// Inputs and selects.
+  static const double input = 10;
+
+  /// White panels/cards and sheet tops (web `.panel`).
+  static const double panel = 17;
 
   static BorderRadius radiusNone = BorderRadius.circular(none);
   static BorderRadius radiusXs = BorderRadius.circular(xs);

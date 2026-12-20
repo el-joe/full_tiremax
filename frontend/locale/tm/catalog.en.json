@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "eyebrow": "TireMax Iraq",
+    "title": "Tyres for your car, <em>in your size</em>",
+    "body": "Delivered to your door or fitted at our Basra branch"
+  },
+  "adv": {
+    "deliveryTitle": "Delivery across Iraq",
+    "deliveryBody": "Cost shown when you pick the governorate",
+    "fitTitle": "Free fitting",
+    "fitBody": "When you buy 4 tyres at the branch",
+    "warrantyTitle": "Tyre warranty",
+    "warrantyBody": "Duration listed on every product"
+  },
+  "home": {
+    "available": "Tyres in stock",
+    "viewAll": "View all",
+    "promoFit": "Fit your tyres at the branch",
+    "promoFitCta": "Book with your order",
+    "promoBattery": "Your car battery",
+    "promoBatteryCta": "Browse batteries",
+    "guide": "TireMax guide",
+    "allArticles": "All articles",
+    "articleTag": "Tyre guide",
+    "talkTitle": "Need help choosing?",
+    "talkBody": "Send us a photo of your tyre size and your car model.",
+    "talkCta": "Talk to a tyre expert"
+  },
+  "finder": {
+    "bySize": "By size",
+    "byVehicle": "By vehicle",
+    "where": "Where do I find the size?",
+    "width": "Width",
+    "ratio": "Profile",
+    "rim": "Rim",
+    "search": "Find tyres",
+    "make": "Make",
+    "model": "Model",
+    "year": "Year",
+    "confirmed": "Confirmed size",
+    "choose": "Choose",
+    "save": "Save and search",
+    "note": "Pick the size from your car's manual. The model alone is not enough to confirm fitment.",
+    "guideTitle": "On the tyre sidewall",
+    "guideBody": "Width 205 mm, profile 55% of the width and a 16-inch rim. Match the size, load and speed rating with your car's manual."
+  },
+  "card": {
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "favorite": "Favourite",
+    "perUnit": "per tyre",
+    "priceLater": "Price when available",
+    "chooseQty": "Choose quantity",
+    "addToCart": "Add to cart",
+    "details": "Details"
+  },
+  "store": {
+    "title": "Store",
+    "offers": "Offers",
+    "tiresOf": "Tyres <size></size>",
+    "changeSize": "Change size",
+    "all": "All",
+    "tires": "Tyres",
+    "batteries": "Batteries",
+    "sortLabel": "Sort results",
+    "sortDefault": "All results",
+    "sortPrice": "Lowest price",
+    "sortStock": "In stock only",
+    "filters": "Filters",
+    "brand": "Brand",
+    "year": "Production year",
+    "minPrice": "Min price",
+    "maxPrice": "Max price",
+    "any": "Any",
+    "apply": "Apply",
+    "clear": "Clear filters",
+    "empty": "No product available in this size.",
+    "showAll": "Show stock alerts",
+    "browse": "Browse the store",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {n} of {total}",
+    "results": "Results"
+  },
+  "favorites": {
+    "title": "Favourites",
+    "empty": "You haven't saved any product yet. Tap the heart to find it here later.",
+    "browse": "Browse the store",
+    "added": "Added to favourites",
+    "removed": "Removed from favourites"
+  }
+}

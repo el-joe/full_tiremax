@@ -119,6 +119,31 @@
                         </div>
                     </div>
 
+                    @foreach (['ar', 'en'] as $loc)
+                        <div><label class="adm-label" for="f-long-{{ $loc }}">{{ __('messages.admin.service_page.long_description') }} ({{ __('messages.admin.' . ($loc === 'ar' ? 'arabic' : 'english')) }})</label>
+                            <textarea id="f-long-{{ $loc }}" wire:model="form.translations.{{ $loc }}.long_description" class="adm-input w-full" rows="4" @if ($loc === 'en') dir="ltr" @endif></textarea>
+                            @error("form.translations.$loc.long_description")<p class="adm-error">{{ $message }}</p>@enderror</div>
+                    @endforeach
+
+                    <x-admin.media-field :label="__('messages.admin.media.video')" model="videoFile" :file="$videoFile" :existing="$existingVideo" :video="true" :remove="$editingId ? 'removeMedia(\'video\')' : null" />
+                    <x-admin.media-field :label="__('messages.admin.media.poster')" model="posterFile" :file="$posterFile" :existing="$existingPoster" :remove="$editingId ? 'removeMedia(\'video_poster\')' : null" />
+
+                    @foreach (['ar', 'en'] as $loc)
+                        <fieldset class="space-y-2" wire:key="faqs-{{ $loc }}">
+                            <legend class="adm-label">{{ __('messages.admin.service_page.faqs') }} ({{ __('messages.admin.' . ($loc === 'ar' ? 'arabic' : 'english')) }})</legend>
+                            @foreach ($form['translations'][$loc]['faqs'] ?? [] as $i => $faq)
+                                <div class="space-y-1 border border-line rounded-lg p-2" wire:key="faq-{{ $loc }}-{{ $i }}">
+                                    <input wire:model="form.translations.{{ $loc }}.faqs.{{ $i }}.question" class="adm-input w-full" placeholder="{{ __('messages.admin.service_page.question') }}" aria-label="{{ __('messages.admin.service_page.question') }}">
+                                    <textarea wire:model="form.translations.{{ $loc }}.faqs.{{ $i }}.answer" class="adm-input w-full" rows="2" placeholder="{{ __('messages.admin.service_page.answer') }}" aria-label="{{ __('messages.admin.service_page.answer') }}"></textarea>
+                                    @error("form.translations.$loc.faqs.$i.question")<p class="adm-error">{{ $message }}</p>@enderror
+                                    @error("form.translations.$loc.faqs.$i.answer")<p class="adm-error">{{ $message }}</p>@enderror
+                                    <button type="button" wire:click="removeFaq('{{ $loc }}', {{ $i }})" class="adm-btn adm-btn-ghost adm-btn-sm">{{ __('messages.admin.delete') }}</button>
+                                </div>
+                            @endforeach
+                            <button type="button" wire:click="addFaq('{{ $loc }}')" class="adm-btn adm-btn-ghost adm-btn-sm">+ {{ __('messages.admin.service_page.add_question') }}</button>
+                        </fieldset>
+                    @endforeach
+
                     <div><label class="adm-label" for="f-form.duration_minutes">{{ __('messages.admin.duration_minutes') }}</label><input id="f-form.duration_minutes" type="number"
                             wire:model="form.duration_minutes"
                             class="adm-input w-full"></div>

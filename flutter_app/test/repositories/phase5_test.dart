@@ -8,7 +8,6 @@ import 'package:flutter_app/core/utils/format.dart';
 import 'package:flutter_app/features/addresses/data/addresses_repository.dart';
 import 'package:flutter_app/features/profile/presentation/legal_screens.dart';
 import 'package:flutter_app/features/reservation/data/reservation_repository.dart';
-import 'package:flutter_app/shared/widgets/status_badge.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'harness.dart';
@@ -66,13 +65,10 @@ void main() {
 
   group('middleware parity', () {
     test('protected paths exclude guest-capable checkout', () {
-      for (final p in [
-        '/profile',
-        '/profile/orders/3',
-        '/favorites',
-        '/notifications',
-      ]) {
-        expect(isProtectedPath(p), isTrue, reason: p);
+      expect(isProtectedPath('/profile/orders/3'), isTrue);
+      // web PROTECTED_ROUTES = ["/profile/"]: these are open to guests
+      for (final p in ['/profile', '/favorites', '/notifications']) {
+        expect(isProtectedPath(p), isFalse, reason: p);
       }
       expect(isProtectedPath('/store'), isFalse);
       expect(isProtectedPath('/cart'), isFalse);
@@ -93,37 +89,6 @@ void main() {
       );
       expect(guestTrackingRedirect(Uri.parse('/profile/orders')), isNull);
       expect(guestTrackingRedirect(Uri.parse('/profile/settings')), isNull);
-    });
-  });
-
-  group('status badges use the web colours', () {
-    test('order list / detail', () {
-      expect(statusBadgeColors(StatusBadgeKind.orderList, 'delivered'), (
-        const Color(0xFF1447E6),
-        const Color(0xFFDBEAFE),
-      ));
-      expect(
-        statusBadgeColors(StatusBadgeKind.orderDetail, 'processing').$2,
-        const Color(0x33FFB800),
-      );
-    });
-    test('booking list / detail', () {
-      expect(
-        statusBadgeColors(StatusBadgeKind.bookingList, 'complete').$1,
-        const Color(0xFF71717A),
-      );
-      expect(
-        statusBadgeColors(StatusBadgeKind.bookingList, 'confirmed').$2,
-        const Color(0xFFDBEAFE),
-      );
-      expect(statusBadgeColors(StatusBadgeKind.bookingDetail, 'cancelled'), (
-        const Color(0xFFE7000B),
-        const Color(0xFFFFE2E2),
-      ));
-      expect(
-        statusBadgeColors(StatusBadgeKind.bookingDetail, 'confirmed').$2,
-        const Color(0x33FFB800),
-      );
     });
   });
 

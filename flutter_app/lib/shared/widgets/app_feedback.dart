@@ -9,44 +9,58 @@ import '../../l10n/l10n.dart';
 import 'app_inputs.dart';
 import 'shimmer_box.dart';
 
-/// Formatted IQD price (bold) with an optional strikethrough [oldPrice].
+/// Price as on the web (`useMoney`): `62,500 د.ع` / `62,500 IQD`, Western
+/// digits, bold, with an optional strikethrough [oldPrice]. [inline] puts the
+/// old price beside the price (web `.money` row) instead of under it.
 class PriceText extends StatelessWidget {
   const PriceText({
     super.key,
     required this.price,
     this.oldPrice,
     this.fontSize = 16,
+    this.inline = false,
   });
 
   final num price;
   final num? oldPrice;
   final double fontSize;
+  final bool inline;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+    final children = [
+      Text(
+        formatIqd(price),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyles.bodyStrong.copyWith(
+          fontSize: fontSize,
+          height: 1.3,
+        ),
+      ),
+      if (oldPrice != null)
         Text(
-          formatIqd(price),
+          formatIqd(oldPrice!),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.bodyStrong.copyWith(fontSize: fontSize),
-        ),
-        if (oldPrice != null)
-          Text(
-            formatIqd(oldPrice!),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.gray2,
-              decoration: TextDecoration.lineThrough,
-            ),
+          style: TextStyle(
+            fontSize: inline ? 15 : 12,
+            color: AppColors.muted,
+            decoration: TextDecoration.lineThrough,
           ),
-      ],
-    );
+        ),
+    ];
+    return inline
+        ? Wrap(
+            spacing: 10,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: children,
+          )
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: children,
+          );
   }
 }
 

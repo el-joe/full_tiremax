@@ -109,9 +109,11 @@ class CartNotifier extends AsyncNotifier<CustomerCart> {
     }
   }
 
-  Future<String?> applyOffer(String code) async {
+  Future<String?> applyOffer(String code, {int? governorateId}) async {
     try {
-      final result = await ref.read(cartRepositoryProvider).applyOffer(code);
+      final result = await ref
+          .read(cartRepositoryProvider)
+          .applyOffer(code, governorateId: governorateId);
       _appliedOffer = result;
       _applyOfferError = null;
       final current = state.value ?? _emptyCart;
@@ -123,8 +125,17 @@ class CartNotifier extends AsyncNotifier<CustomerCart> {
           ? error.message
           : currentL10n.somethingWentWrongPeriod;
       _applyOfferError = message;
+      // same cart, new object: listeners rebuild to show the error
+      if (state.value != null) state = AsyncData(state.value!);
       return message;
     }
+  }
+
+  /// Web `removeOffer`: forget the applied coupon and its error.
+  void removeOffer() {
+    _appliedOffer = null;
+    _applyOfferError = null;
+    if (state.value != null) state = AsyncData(state.value!);
   }
 
   void clearAppliedOfferError() {

@@ -45,7 +45,7 @@ class HomeController extends Controller
 
         $w = ['brand', 'brand.translations', 'images', 'badges', 'tireSpec', 'translations', 'activeFlashSale'];
         // New sections: best sellers (admin badge first, then real sales) and hot offers with countdowns
-        $topSellers = Product::active()->where('stock', '>', 0)->with($w)
+        $topSellers = Product::active()->catalog()->where('stock', '>', 0)->with($w)
             ->orderByRaw('(select count(*) from product_badges pb where pb.product_id = products.id and pb.badge = ?) desc', [Product::BADGE_BEST_SELLER])
             ->orderByDesc('real_sales_count')->orderBy('sort_order')->limit(8)->get();
         $hotOffers = Product::active()->where('stock', '>', 0)->with($w)

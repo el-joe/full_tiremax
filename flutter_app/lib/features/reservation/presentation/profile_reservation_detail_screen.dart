@@ -4,12 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../checkout/presentation/checkout_widgets.dart';
+import '../../services/presentation/tm_page_bits.dart';
 import '../data/reservation_repository.dart';
 import '../models/reservation.dart';
+
+/// A booking that can still change (web `isActive`).
+bool isBookingActive(String status) =>
+    status == 'pending' || status == 'confirmed';
 
 /// GET /bookings/{id} detail. Cancel -> POST /bookings/{id}/cancel with a
 /// confirm dialog. Reschedule -> a warning dialog explaining that
@@ -29,139 +34,125 @@ class ProfileReservationDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final bookingAsync = ref.watch(bookingDetailProvider(reservationId));
+    final async = ref.watch(bookingDetailProvider(reservationId));
+    final r = async.value;
+    const gap = SizedBox(height: 14);
+    Widget box(List<Widget> children) => TmPanel(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
+    Widget title(String text) => Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: FlowTitle(text),
+    );
 
-    return AppScaffold(
+    return TmPage(
       title: l.bookingDetail,
-      body: bookingAsync.when(
-        loading: () => const SkeletonList(itemCount: 2, itemHeight: 160),
-        error: (error, _) => ErrorState(
-          message: l.unexpectedError,
-          onRetry: () => ref.invalidate(bookingDetailProvider(reservationId)),
-        ),
-        data: (reservation) {
-          final cancellable = isBookingCancellable(reservation.status);
-          final cancelled = reservation.status == 'cancelled';
-          final done =
-              reservation.status == 'completed' ||
-              reservation.status == 'complete';
-          final idx = done
-              ? 2
-              : (reservation.status == 'confirmed' ||
-                        reservation.status == 'rescheduled'
-                    ? 1
-                    : 0);
-          return ListView(
-            padding: const EdgeInsets.all(AppSpacing.gutter),
+      gap: 16,
+      onRefresh: () => ref.refresh(bookingDetailProvider(reservationId).future),
+      children: [
+        AcHead(title: l.bookingDetail, text: l.tmAccountBookingText),
+        if (r == null)
+          async.hasError
+              ? ErrorState(
+                  message: l.unexpectedError,
+                  onRetry: () =>
+                      ref.invalidate(bookingDetailProvider(reservationId)),
+                )
+              : const SkeletonList(
+                  itemCount: 2,
+                  itemHeight: 160,
+                  shrinkWrap: true,
+                )
+        else ...[
+          box([
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
+              children: [FlowTitle(r.service.name), TmStatusTag(r.status)],
+            ),
+            gap,
+            FlowRow(l.bookingNumber, ltrIso(r.reference)),
+            gap,
+            FlowRow(
+              l.date,
+              tmDate('EEEE d MMMM yyyy', r.scheduled_at.toLocal()),
+            ),
+            gap,
+            FlowRow(
+              l.tmAccountTime,
+              tmDate('h:mm a', r.scheduled_at.toLocal()),
+            ),
+            gap,
+            FlowRow(l.duration, l.minutesCount(r.duration_minutes)),
+            gap,
+            FlowRow(l.price, formatIqd(r.service.price), sum: true),
+            if ((r.customer_notes ?? '').isNotEmpty) ...[
+              gap,
+              Text(
+                l.tmAccountNotes,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              Text(r.customer_notes!, style: tmBody),
+            ],
+          ]),
+          box([
+            title(l.tmAccountBookingStatus),
+            gap,
+            TrackSteps(status: r.status, branch: true),
+          ]),
+          box([
+            title(r.branch.name),
+            const SizedBox(height: 8),
+            Text(
+              [
+                r.branch.address,
+                if (r.branch.phone.isNotEmpty) ltrIso(r.branch.phone),
+              ].where((x) => x.isNotEmpty).join('\n'),
+              style: tmBody,
+            ),
+          ]),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12,
             children: [
-              AppCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '#${reservation.reference}',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.foregroundLight,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        StatusPill(
-                          label: statusLabel(reservation.status),
-                          color: statusColor(reservation.status),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    StatusTimeline(
-                      steps: [
-                        l.statusPending,
-                        l.statusConfirmed,
-                        l.statusComplete,
-                      ],
-                      current: cancelled ? 0 : idx,
-                      cancelled: cancelled,
-                    ),
-                  ],
+              // web `isActive`: only a pending / confirmed booking can still change
+              if (isBookingActive(r.status)) ...[
+                FlowLink(
+                  l.reschedule,
+                  color: AppColors.ink,
+                  onTap: () => confirmReschedule(context, ref, r),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    InfoLine(
-                      icon: Icons.build_outlined,
-                      label: l.service,
-                      value: reservation.service.name,
-                    ),
-                    InfoLine(
-                      icon: Icons.calendar_today_outlined,
-                      label: l.dateAndTime,
-                      value: formatDateLocalized(
-                        'MMM d, yyyy • h:mm a',
-                        reservation.scheduled_at.toLocal(),
-                      ),
-                    ),
-                    InfoLine(
-                      icon: Icons.timer_outlined,
-                      label: l.duration,
-                      value: l.minutesCount(reservation.duration_minutes),
-                    ),
-                    InfoLine(
-                      icon: Icons.storefront_outlined,
-                      label: l.branchLabel,
-                      value: reservation.branch.name,
-                    ),
-                    InfoLine(
-                      icon: Icons.place_outlined,
-                      label: l.address,
-                      value: reservation.branch.address,
-                    ),
-                    InfoLine(
-                      icon: Icons.phone_outlined,
-                      label: l.phoneLabel,
-                      value: reservation.branch.phone,
-                    ),
-                    if (reservation.customer_notes != null &&
-                        reservation.customer_notes!.isNotEmpty)
-                      InfoLine(
-                        icon: Icons.notes_outlined,
-                        label: l.notes,
-                        value: reservation.customer_notes!,
-                      ),
-                    const Divider(color: AppColors.gray),
-                    SummaryRow(
-                      label: l.price,
-                      value: formatIqd(reservation.service.price),
-                      bold: true,
-                    ),
-                  ],
-                ),
-              ),
-              if (cancellable) ...[
-                const SizedBox(height: AppSpacing.xl),
-                PrimaryButton(
-                  label: l.reschedule,
-                  icon: Icons.history,
-                  onPressed: () => confirmReschedule(context, ref, reservation),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                SecondaryButton(
-                  label: l.cancelBooking,
-                  icon: Icons.close,
-                  onPressed: () => confirmCancel(context, ref, reservation.id),
+                FlowLink(
+                  l.cancelBooking,
+                  onTap: () => confirmCancel(context, ref, r.id),
                 ),
               ],
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    l.tmAccountNeedHelp,
+                    style: const TextStyle(fontSize: 15),
+                  ),
+                  const SizedBox(width: 6),
+                  TmLink(
+                    label: l.tmAccountContact,
+                    fontSize: 15,
+                    onTap: () => context.push('/contact'),
+                  ),
+                ],
+              ),
             ],
-          );
-        },
-      ),
+          ),
+        ],
+      ],
     );
   }
 
@@ -217,7 +208,8 @@ class ProfileReservationDetailScreen extends ConsumerWidget {
       ref.invalidate(bookingsListProvider);
       if (context.mounted) {
         context.push(
-          '/reservation?service_id=${reservation.service.id}&branch_id=${reservation.branch.id}',
+          // the booking sheet opens for the same service
+          '/services?service_id=${reservation.service.id}',
         );
       }
     } catch (e) {

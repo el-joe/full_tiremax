@@ -1,40 +1,57 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_text_styles.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../data/product_repository.dart';
 
-/// Web `WriteReviewForm` as a bottom sheet (Figma "29 Product — reviews").
-Future<void> showWriteReviewSheet(BuildContext context, int productId) =>
-    showModalBottomSheet<void>(
-      useRootNavigator: true,
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.card,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (_) => _WriteReview(productId: productId),
-    );
+const _imageTypes = ['jpg', 'jpeg', 'png', 'webp'];
+const _videoTypes = ['mp4', 'webm'];
 
-class _WriteReview extends ConsumerStatefulWidget {
-  const _WriteReview({required this.productId});
-  final int productId;
-
-  @override
-  ConsumerState<_WriteReview> createState() => _WriteReviewState();
+/// True when [path] is a file the review form accepts for [kind].
+bool reviewFileOk(String kind, String? path) {
+  final ext = (path ?? '').split('.').last.toLowerCase();
+  return (kind == 'video' ? _videoTypes : _imageTypes).contains(ext);
 }
 
-class _WriteReviewState extends ConsumerState<_WriteReview> {
+/// "أضف تجربة" sheet (web `Reviews.tsx` `AddForm`): a written review, or a
+/// chat screenshot / photo / video. [label] is the "name · size" line.
+Future<void> showWriteReviewSheet(
+  BuildContext context,
+  int productId, {
+  String? label,
+  String startKind = 'text',
+}) => showTmSheet<void>(
+  context,
+  title: context.l10n.tmProductRvAddTitle,
+  child: _AddForm(productId: productId, label: label, startKind: startKind),
+);
+
+class _AddForm extends ConsumerStatefulWidget {
+  const _AddForm({
+    required this.productId,
+    this.label,
+    this.startKind = 'text',
+  });
+  final int productId;
+  final String? label;
+  final String startKind;
+
+  @override
+  ConsumerState<_AddForm> createState() => _AddFormState();
+}
+
+class _AddFormState extends ConsumerState<_AddForm> {
   final _comment = TextEditingController();
-  int _rating = 0;
+  late String _kind = widget.startKind;
+  int _rating = 5;
+  String? _file;
   bool _busy = false;
-  String? _error;
+  String _error = '';
 
   @override
   void dispose() {
@@ -42,94 +59,139 @@ class _WriteReviewState extends ConsumerState<_WriteReview> {
     super.dispose();
   }
 
+  Future<void> _pick() async {
+    final picker = ImagePicker();
+    final f = _kind == 'video'
+        ? await picker.pickVideo(source: ImageSource.gallery)
+        : await picker.pickImage(source: ImageSource.gallery);
+    if (f != null && mounted) setState(() => _file = f.path);
+  }
+
   Future<void> _submit() async {
     final l = context.l10n;
-    if (_rating == 0 || _comment.text.trim().isEmpty) {
-      setState(() => _error = l.pleaseFillRequiredFields);
-      return;
+    final text = _kind == 'text';
+    if (text && _comment.text.trim().isEmpty) {
+      return setState(() => _error = l.tmProductRvNeedBody);
+    }
+    if (!text && !reviewFileOk(_kind, _file)) {
+      return setState(() => _error = l.tmProductRvBadFile);
     }
     setState(() {
       _busy = true;
-      _error = null;
+      _error = '';
     });
+    final repo = ref.read(productRepositoryProvider);
     try {
-      await ref
-          .read(productRepositoryProvider)
-          .submitReview(
-            widget.productId,
-            rating: _rating,
-            comment: _comment.text.trim(),
-          );
-      if (!mounted) return;
-      final messenger = ScaffoldMessenger.of(context);
-      Navigator.pop(context);
-      messenger.showSnackBar(
-        SnackBar(content: Text(l.reviewSubmittedPendingApproval)),
-      );
+      final order = await repo.findReviewableOrder(widget.productId);
+      if (order == null) {
+        _error = l.tmProductRvNotBought;
+      } else {
+        await repo.submitExperience(
+          widget.productId,
+          orderId: order,
+          rating: _rating,
+          kind: _kind,
+          comment: text ? _comment.text.trim() : '',
+          mediaPath: text ? null : _file,
+        );
+        ref.invalidate(productExperiencesProvider);
+        if (!mounted) return;
+        final messenger = ScaffoldMessenger.of(context);
+        Navigator.pop(context);
+        messenger.showSnackBar(SnackBar(content: Text(l.tmProductRvSent)));
+        return;
+      }
     } catch (e) {
-      final err = e is ApiException ? e.message : null;
-      setState(() {
-        _busy = false;
-        _error = err ?? l.somethingWentWrong;
-      });
+      final err = e is DioException ? e.error : e;
+      _error = err is ApiException ? err.message : l.tmProductRvFailed;
     }
+    if (mounted) setState(() => _busy = false);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    const small = TextStyle(
+      fontSize: 14,
+      color: Color(0xFF575757),
+      height: 1.6,
+    );
+    final kinds = {
+      'text': l.tmProductRvKindsText,
+      'chat': l.tmProductRvKindsChat,
+      'photo': l.tmProductRvKindsPhoto,
+      'video': l.tmProductRvKindsVideo,
+    };
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        12,
-        20,
-        24 + MediaQuery.viewInsetsOf(context).bottom,
-      ),
+      padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.gray,
-                borderRadius: BorderRadius.circular(2),
+          if (widget.label != null) ...[
+            Text(widget.label!, style: const TextStyle(fontSize: 15)),
+            const SizedBox(height: 14),
+          ],
+          WebDropdown<String>(
+            label: l.tmProductRvKind,
+            placeholder: '',
+            value: _kind,
+            items: [
+              for (final e in kinds.entries)
+                DropdownMenuItem(value: e.key, child: Text(e.value)),
+            ],
+            onChanged: (v) => setState(() {
+              _kind = v ?? _kind;
+              _file = null;
+            }),
+          ),
+          const SizedBox(height: 14),
+          WebDropdown<int>(
+            label: l.tmProductRvRating,
+            placeholder: '',
+            value: _rating,
+            items: [
+              for (var n = 5; n >= 1; n--)
+                DropdownMenuItem(value: n, child: Text(l.tmProductRvStars(n))),
+            ],
+            onChanged: (v) => setState(() => _rating = v ?? _rating),
+          ),
+          const SizedBox(height: 14),
+          if (_kind == 'text')
+            AppTextField(
+              label: l.tmProductRvBody,
+              controller: _comment,
+              maxLines: 4,
+              maxLength: 1000,
+            )
+          else ...[
+            TmButton(
+              label:
+                  _file?.split('/').last ??
+                  (_kind == 'video' ? l.tmProductRvVideo : l.tmProductRvImage),
+              style: TmButtonStyle.outline,
+              fontSize: 14,
+              onPressed: _pick,
+            ),
+            const SizedBox(height: 8),
+            Text(l.tmProductRvConsent, style: small),
+          ],
+          const SizedBox(height: 8),
+          Text(l.tmProductRvPending, style: small),
+          if (_error.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  _error,
+                  style: const TextStyle(color: AppColors.error),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Text(l.writeAReview, style: AppTextStyles.title),
-          const SizedBox(height: AppSpacing.md),
-          Text(l.yourRating, style: AppTextStyles.label),
-          Row(
-            children: [
-              for (var i = 1; i <= 5; i++)
-                IconButton(
-                  tooltip: '$i',
-                  onPressed: () => setState(() => _rating = i),
-                  icon: Icon(
-                    i <= _rating
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
-                    size: 34,
-                    color: AppColors.primary,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          AppTextField(
-            label: l.yourComment,
-            hint: l.commentPlaceholder,
-            controller: _comment,
-            maxLines: 4,
-            errorText: _error,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          PrimaryButton(
-            label: l.submitReview,
+          const SizedBox(height: 14),
+          TmButton(
+            label: l.tmProductRvSubmit,
             loading: _busy,
             onPressed: _busy ? null : _submit,
           ),

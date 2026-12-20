@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/network/api_client.dart';
 import '../../product/models/product.dart';
 
-const maxCompare = 4;
+const maxCompare = 3; // web MAX_COMPARE
 const _key = 'tiremax_compare';
 
 /// Ids of products chosen for comparison, persisted locally (mirrors the web

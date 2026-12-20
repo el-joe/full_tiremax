@@ -17,4 +17,9 @@ class ServiceController extends Controller
             )
         );
     }
+
+    public function show(string $slug)
+    {
+        return ApiResponse::success(new ServiceResource(Service::where('is_active', true)->where('slug', $slug)->firstOrFail()));
+    }
 }

@@ -24,6 +24,8 @@ class StoreOrderRequest extends FormRequest
         return [
             'type' => ['required', 'in:basra,delivery'],
             'branch_id' => ['required_if:type,basra', 'nullable', 'exists:branches,id'],
+            // branch pickup: the slot itself is checked in the checkout transaction
+            'booking_at' => ['nullable', 'date', 'after:now'],
             'governorate_id' => ['required_if:type,delivery', 'nullable', 'exists:governorates,id'],
             'payment_method' => ['nullable', 'in:cod,bank_transfer,paymob,installment']
             ,'down_payment' => ['required_if:payment_method,installment', 'nullable', 'numeric', 'min:1']

@@ -6,81 +6,63 @@ import '../../../core/models/governorate.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../services/presentation/tm_page_bits.dart';
 import '../data/addresses_repository.dart';
 import '../models/address.dart';
 import '../providers/addresses_provider.dart';
 
-/// Saved-address-book CRUD screen: card list (GET /addresses), set-default,
-/// delete, and an add/edit bottom-sheet form with governorate -> city
-/// drill-down. Mirrors `frontend/components/dialogs/{CreateAddressDialog,
-/// RemoveAddressDialog,SetDefaultAddressDialog}.tsx`.
+/// Web `/profile/address` (`account/Addresses.tsx`): heading with "+ add",
+/// one panel per saved address (yellow top bar + label on the default one),
+/// set-default / remove behind a confirmation, and the add form in a sheet.
+/// The app also keeps "edit" (the API has it; the web does not show it).
 class AddressesScreen extends ConsumerWidget {
   const AddressesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final addressesAsync = ref.watch(addressesProvider);
+    final async = ref.watch(addressesProvider);
     final locale = ref.watch(localeProvider).languageCode;
+    final addresses = async.value;
 
-    return AppScaffold(
-      title: l.webProfileAddresses,
-      bottomBar: StickyBottomBar(
-        action: PrimaryButton(
-          label: l.addAddress,
-          icon: Icons.add,
-          onPressed: () => _openAddressForm(context),
-        ),
-      ),
-      body: RefreshIndicator(
-        color: AppColors.primary,
-        onRefresh: () => ref.read(addressesProvider.notifier).refresh(),
-        child: addressesAsync.when(
-          loading: () => const SkeletonList(itemCount: 3, itemHeight: 140),
-          error: (error, _) => ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              SizedBox(
-                height: 360,
-                child: ErrorState(
-                  message: _errorMessage(error, context),
-                  onRetry: () => ref.read(addressesProvider.notifier).refresh(),
-                ),
-              ),
-            ],
+    return TmPage(
+      title: l.savedAddresses,
+      gap: 14,
+      onRefresh: () => ref.read(addressesProvider.notifier).refresh(),
+      children: [
+        AcHead(
+          title: l.savedAddresses,
+          text: l.manageAddressesDescription,
+          action: TmButton(
+            label: '+ ${l.addAddress}',
+            onPressed: () => _openAddressForm(context),
           ),
-          data: (addresses) {
-            if (addresses.isEmpty) {
-              return ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  SizedBox(
-                    height: 360,
-                    child: EmptyState(
-                      icon: Icons.location_off_outlined,
-                      title: l.noAddressYet,
-                      message: l.manageAddressesDescription,
-                    ),
-                  ),
-                ],
-              );
-            }
-            return ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(AppSpacing.gutter),
-              children: [
-                for (final a in addresses) ...[
-                  _AddressCard(address: a, locale: locale),
-                  const SizedBox(height: AppSpacing.md),
-                ],
-              ],
-            );
-          },
         ),
-      ),
+        if (addresses == null)
+          async.hasError
+              ? ErrorState(
+                  message: _errorMessage(async.error!, context),
+                  onRetry: () => ref.read(addressesProvider.notifier).refresh(),
+                )
+              : const SkeletonList(
+                  itemCount: 2,
+                  itemHeight: 150,
+                  shrinkWrap: true,
+                )
+        else if (addresses.isEmpty)
+          TmPanel(
+            padding: const EdgeInsets.all(18),
+            child: Text(
+              l.noAddressYet,
+              style: tmH2,
+              textAlign: TextAlign.center,
+            ),
+          )
+        else
+          for (final a in addresses) _AddressCard(address: a, locale: locale),
+      ],
     );
   }
 }
@@ -94,88 +76,97 @@ class _AddressCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final isDefault = address.is_default;
-    final cityName = locale == 'ar'
-        ? address.city.name_ar
-        : address.city.name_en;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDefault ? AppColors.primary : Colors.transparent,
-          width: 2,
-        ),
-      ),
-      child: AppCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                const Icon(
-                  Icons.location_on_outlined,
-                  color: AppColors.primary,
+    final a = address;
+    final card = TmPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              Text(
+                '${a.governorate.name} · ${locale == 'ar' ? a.city.name_ar : a.city.name_en}',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
+              ),
+              if (a.is_default)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                   child: Text(
-                    '${address.governorate.name} - $cityName',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    l.defaultAddress,
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.foregroundLight,
+                      color: AppColors.ink,
                     ),
                   ),
                 ),
-                if (isDefault)
-                  StatusPill(label: l.defaultAddress, color: AppColors.green),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              address.full_name,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: AppColors.foregroundLight,
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${a.full_name}\n${a.address}\n${ltrIso(a.phone)}',
+            style: tmBody,
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 9,
+            runSpacing: 9,
+            children: [
+              if (!a.is_default)
+                TmButton(
+                  label: l.setAsDefaultAddress,
+                  style: TmButtonStyle.outline,
+                  expand: false,
+                  height: 44,
+                  onPressed: () => _confirmSetDefault(context, ref, a),
+                ),
+              TmButton(
+                label: l.edit,
+                style: TmButtonStyle.outline,
+                expand: false,
+                height: 44,
+                onPressed: () => _openAddressForm(context, existing: a),
               ),
-            ),
-            Text(
-              address.address,
-              style: const TextStyle(fontSize: 13, color: AppColors.gray2),
-            ),
-            Text(
-              address.phone,
-              textDirection: TextDirection.ltr,
-              style: const TextStyle(fontSize: 13, color: AppColors.gray2),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                if (!isDefault)
-                  TextButton(
-                    onPressed: () => _confirmSetDefault(context, ref, address),
-                    child: Text(l.setAsDefaultAddress),
-                  ),
-                TextButton.icon(
-                  onPressed: () => _openAddressForm(context, existing: address),
-                  icon: const Icon(Icons.edit_outlined, size: 18),
-                  label: Text(l.edit),
-                ),
-                TextButton.icon(
-                  style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                  onPressed: () => _confirmDelete(context, ref, address),
-                  icon: const Icon(Icons.delete_outline, size: 18),
-                  label: Text(l.remove),
-                ),
-              ],
-            ),
-          ],
-        ),
+              TmButton(
+                label: l.remove,
+                style: TmButtonStyle.danger,
+                expand: false,
+                height: 44,
+                onPressed: () => _confirmDelete(context, ref, a),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    if (!a.is_default) return card;
+    // web `.ac-book.on`: a yellow bar on top of the default address
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(17),
+      child: Stack(
+        children: [
+          card,
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Container(height: 5, color: AppColors.primary),
+          ),
+        ],
       ),
     );
   }
@@ -236,9 +227,13 @@ String _errorMessage(Object error, BuildContext context) {
 }
 
 void _openAddressForm(BuildContext context, {Address? existing}) {
-  showAppBottomSheet<void>(
+  final l = context.l10n;
+  showTmSheet<void>(
     context,
-    (context) => _AddressFormSheet(existing: existing),
+    title: existing == null
+        ? l.addAddress
+        : '${l.edit} ${l.webProfileAddresses}',
+    child: _AddressFormSheet(existing: existing),
   );
 }
 
@@ -372,84 +367,78 @@ class _AddressFormSheetState extends ConsumerState<_AddressFormSheet> {
     final governoratesAsync = ref.watch(_addressGovernoratesProvider);
     final isAr = ref.watch(localeProvider).languageCode == 'ar';
 
-    return BottomSheetScaffold(
-      title: widget.existing == null
-          ? l.createAddress
-          : '${l.edit} ${l.webProfileAddresses}',
-      actionBar: PrimaryButton(
-        label: widget.existing == null ? l.createAddress : l.saveChanges,
-        loading: _submitting,
-        onPressed: _submit,
-      ),
+    const gap = SizedBox(height: 14);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
       child: Form(
         key: _formKey,
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AppTextField(
               label: l.profileFullName,
+              hint: l.enterYourFullName,
               controller: _nameController,
               textInputAction: TextInputAction.next,
-              // Optional in the web schema but required by the API
-              // (`StoreAddressRequest`), so enforce it here.
+              // optional in the web schema but required by the API
               validator: (v) {
                 final t = v?.trim() ?? '';
                 if (t.isEmpty) return l.fullNameRequired;
                 return t.length > 120 ? l.nameMaxLength : null;
               },
             ),
-            const SizedBox(height: AppSpacing.md),
-            AppTextField(
-              label: l.profilePhoneNumber,
-              controller: _phoneController,
-              keyboardType: TextInputType.phone,
-              textInputAction: TextInputAction.next,
-              validator: (v) {
-                final t = v?.trim() ?? '';
-                if (t.isEmpty) return l.phoneRequired;
-                return t.length > 20 ? l.phoneNumberMaxLength : null;
-              },
-            ),
-            const SizedBox(height: AppSpacing.md),
-            governoratesAsync.when(
-              loading: () =>
-                  const LinearProgressIndicator(color: AppColors.primary),
-              error: (_, _) => Text(
-                l.somethingWentWrong,
-                style: const TextStyle(color: AppColors.gray2),
-              ),
-              data: (governorates) => _Dropdown<int>(
-                label: l.governorate,
-                value: _governorateId,
-                items: [
-                  for (final g in governorates)
-                    DropdownMenuItem(value: g.id, child: Text(g.name)),
-                ],
-                onChanged: (value) {
-                  setState(() => _governorateId = value);
-                  if (value != null) _loadCities(value);
+            gap,
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: AppTextField(
+                label: l.profilePhoneNumber,
+                hint: l.tmAccountPhonePh,
+                controller: _phoneController,
+                keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.next,
+                validator: (v) {
+                  final t = v?.trim() ?? '';
+                  if (t.isEmpty) return l.phoneRequired;
+                  return t.length > 20 ? l.phoneNumberMaxLength : null;
                 },
               ),
             ),
-            const SizedBox(height: AppSpacing.md),
-            if (_citiesLoading)
-              const LinearProgressIndicator(color: AppColors.primary)
-            else
-              _Dropdown<int>(
-                label: l.city,
-                value: _cityId,
-                items: [
-                  for (final c in _cities)
-                    DropdownMenuItem(
-                      value: c.id,
-                      child: Text(isAr ? c.name_ar : c.name_en),
-                    ),
-                ],
-                onChanged: (value) => setState(() => _cityId = value),
-              ),
-            const SizedBox(height: AppSpacing.md),
+            gap,
+            WebDropdown<int>(
+              label: l.governorate,
+              placeholder: l.tmCheckoutPickGovernorate,
+              isLoading: governoratesAsync.isLoading,
+              value: _governorateId,
+              items: [
+                for (final g
+                    in governoratesAsync.value ?? const <Governorate>[])
+                  DropdownMenuItem(value: g.id, child: Text(g.name)),
+              ],
+              onChanged: (value) {
+                setState(() => _governorateId = value);
+                if (value != null) _loadCities(value);
+              },
+            ),
+            gap,
+            WebDropdown<int>(
+              label: l.city,
+              placeholder: l.selectCity,
+              isLoading: _citiesLoading,
+              value: _cityId,
+              items: [
+                for (final c in _cities)
+                  DropdownMenuItem(
+                    value: c.id,
+                    child: Text(isAr ? c.name_ar : c.name_en),
+                  ),
+              ],
+              onChanged: (value) => setState(() => _cityId = value),
+            ),
+            gap,
             AppTextField(
               label: l.profileFullAddress,
+              hint: l.profileFullAddressPlaceholder,
               controller: _addressController,
               maxLines: 3,
               validator: (v) {
@@ -462,29 +451,26 @@ class _AddressFormSheetState extends ConsumerState<_AddressFormSheet> {
                 return null;
               },
             ),
-            if (_error != null) ...[
-              const SizedBox(height: AppSpacing.md),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.error_outline,
-                    size: 18,
-                    color: AppColors.error,
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Text(
-                      _error!,
-                      style: const TextStyle(
-                        color: AppColors.error,
-                        fontSize: 13,
-                      ),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _error!,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: AppColors.error,
                     ),
                   ),
-                ],
+                ),
               ),
-            ],
+            gap,
+            TmButton(
+              label: widget.existing == null ? l.createAddress : l.saveChanges,
+              loading: _submitting,
+              onPressed: _submitting ? null : _submit,
+            ),
           ],
         ),
       ),
@@ -495,43 +481,3 @@ class _AddressFormSheetState extends ConsumerState<_AddressFormSheet> {
 final _addressGovernoratesProvider = FutureProvider<List<Governorate>>((ref) {
   return ref.watch(addressesRepositoryProvider).fetchGovernorates();
 });
-
-class _Dropdown<T> extends StatelessWidget {
-  const _Dropdown({
-    required this.label,
-    required this.value,
-    required this.items,
-    required this.onChanged,
-  });
-
-  final String label;
-  final T? value;
-  final List<DropdownMenuItem<T>> items;
-  final ValueChanged<T?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    OutlineInputBorder border(Color c) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide(color: c),
-    );
-    return DropdownButtonFormField<T>(
-      key: ValueKey('$label-$value-${items.length}'),
-      initialValue: value,
-      isExpanded: true,
-      items: items,
-      onChanged: onChanged,
-      dropdownColor: Colors.white,
-      style: const TextStyle(fontSize: 14, color: AppColors.foregroundLight),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: const TextStyle(color: AppColors.gray2),
-        filled: true,
-        fillColor: Colors.white,
-        border: border(AppColors.gray),
-        enabledBorder: border(AppColors.gray),
-        focusedBorder: border(AppColors.primary),
-      ),
-    );
-  }
-}

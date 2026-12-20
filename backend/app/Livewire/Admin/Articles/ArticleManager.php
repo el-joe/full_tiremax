@@ -76,7 +76,7 @@ class ArticleManager extends Component
         }
         $a->fill([
             'slug' => $slug,
-            'cover' => $this->coverFile ? $this->coverFile->store('articles', 'public') : $this->form['cover'],
+            'cover' => $this->coverFile ? \App\Support\ImageStore::put($this->coverFile, 'articles', 1920) : $this->form['cover'],
             'video_url' => $this->form['video_url'] ?: null,
             'category' => $this->form['category'],
             'is_published' => (bool) $this->form['is_published'],

@@ -104,6 +104,7 @@ class CheckoutRepository {
     int? governorateId,
     String? shippingAddress,
     int? branchId,
+    String? bookingAt,
     num? downPayment,
     int? installmentMonths,
     String? proofPath,
@@ -121,6 +122,7 @@ class CheckoutRepository {
       if (offerCode != null && offerCode.isNotEmpty) 'offer_code': offerCode,
       if (notes != null && notes.isNotEmpty) 'notes': notes,
       if (type == 'basra' && branchId != null) 'branch_id': branchId,
+      if (type == 'basra' && bookingAt != null) 'booking_at': bookingAt,
       if (type != 'basra' && governorateId != null)
         'governorate_id': governorateId,
       if (type != 'basra' && shippingAddress != null)
@@ -141,6 +143,32 @@ class CheckoutRepository {
     );
     final res = response.data as Map<String, dynamic>;
     return Order.fromJson(res['data'] as Map<String, dynamic>);
+  }
+
+  /// Books a branch service at the visit of [orderId] (web checkout add-on,
+  /// `POST bookings` with `order_id`); returns the booking id.
+  Future<int> bookService({
+    required int branchId,
+    required int serviceId,
+    required int orderId,
+    required String scheduledAt,
+    required String customerName,
+    required String customerPhone,
+    String? locale,
+  }) async {
+    final res = await _dio.post(
+      'bookings',
+      data: {
+        'branch_id': branchId,
+        'service_id': serviceId,
+        'order_id': orderId,
+        'scheduled_at': scheduledAt,
+        'customer_name': customerName,
+        'customer_phone': customerPhone,
+        'locale': ?locale,
+      },
+    );
+    return (((res.data as Map)['data'] as Map)['id'] as num).toInt();
   }
 
   /// Returns null if the order has no payment record yet (e.g. COD), mirroring

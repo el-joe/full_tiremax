@@ -48,6 +48,7 @@ Route::prefix('v1')->group(function () {
         Route::get('governorates', [GovernorateController::class, 'index']);
         Route::get('governorates/{governorate}/cities', [CityController::class, 'byGovernorate']);
         Route::get('services', [ServiceController::class, 'index']);
+        Route::get('services/{slug}', [ServiceController::class, 'show']);
 
         Route::get('flash-sales', [FlashSaleController::class, 'index']);
         Route::get('flash-sales/{flashSale}/products', [FlashSaleController::class, 'products']);
@@ -83,6 +84,14 @@ Route::prefix('v1')->group(function () {
         Route::delete('cart/items/{item}', [CartController::class, 'removeItem']);
         Route::delete('cart', [CartController::class, 'clear']);
         Route::post('cart/apply-offer', [CartController::class, 'applyOffer']);
+        Route::put('cart/reminder', [CartController::class, 'reminder']);
+        Route::post('cart/restore', [CartController::class, 'restore'])->middleware('throttle:20,1');
+        Route::get('offers/welcome', [\App\Http\Controllers\Api\OfferController::class, 'welcome']);
+
+        // Stock / price alerts
+        Route::get('product-alerts', [\App\Http\Controllers\Api\ProductAlertController::class, 'index']);
+        Route::post('product-alerts', [\App\Http\Controllers\Api\ProductAlertController::class, 'store'])->middleware('throttle:20,1');
+        Route::delete('product-alerts/{alert}', [\App\Http\Controllers\Api\ProductAlertController::class, 'destroy']);
 
         // Orders
         Route::post('orders', [OrderController::class, 'store'])->middleware('throttle:10,1'); // checkout

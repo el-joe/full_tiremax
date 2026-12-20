@@ -27,6 +27,17 @@ class PagedResult<T> {
   final int lastPage;
 }
 
+/// Raw JSON of fetched orders by id, for fields the freezed `Order` lacks
+/// (`next_order_coupon {code, discount_percent, expires_at}`, `booking`).
+final orderJson = <int, Map<String, dynamic>>{};
+
+Order _order(Object? data) {
+  final json = data as Map<String, dynamic>;
+  final order = Order.fromJson(json);
+  orderJson[order.id] = json;
+  return order;
+}
+
 /// Handles fetching a single order, used by the confirmation screen. Mirrors
 /// `frontend/app/[locale]/checkout/confirm/[orderId]/page.tsx`.
 class OrdersRepository {
@@ -37,7 +48,7 @@ class OrdersRepository {
   Future<Order> fetchOrder(int id) async {
     final response = await _dio.get('orders/$id');
     final body = response.data as Map<String, dynamic>;
-    return Order.fromJson(body['data'] as Map<String, dynamic>);
+    return _order(body['data']);
   }
 
   /// Guest lookup by reference + phone (web `TrackForm`: `orders/{ref}?phone=`).
@@ -48,7 +59,7 @@ class OrdersRepository {
       queryParameters: {'phone': phone.trim()},
     );
     final body = response.data as Map<String, dynamic>;
-    return Order.fromJson(body['data'] as Map<String, dynamic>);
+    return _order(body['data']);
   }
 
   Future<List<Order>> fetchOrders() async => (await fetchOrdersPage()).items;
@@ -80,7 +91,7 @@ class OrdersRepository {
   Future<Order> cancelOrder(int id) async {
     final response = await _dio.post('orders/$id/cancel');
     final body = response.data as Map<String, dynamic>;
-    return Order.fromJson(body['data'] as Map<String, dynamic>);
+    return _order(body['data']);
   }
 }
 

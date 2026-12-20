@@ -19,6 +19,8 @@ class Product extends Model implements TranslatableContract
 
     public const TYPE_TIRE = 'tire';
     public const TYPE_BATTERY = 'battery';
+    /** Small add-ons (pressure gauge): sold through the cart, never listed with tyres and batteries. */
+    public const TYPE_ACCESSORY = 'accessory';
 
     public const BADGE_BEST_SELLER = 'best_seller';
     public const BADGE_BEST_CHOICE = 'best_choice';
@@ -51,6 +53,8 @@ class Product extends Model implements TranslatableContract
         'show_sales_count',
         'show_views_count',
         'installation_minutes',
+        'video',
+        'video_poster',
     ];
 
     protected $casts = [
@@ -171,6 +175,12 @@ class Product extends Model implements TranslatableContract
                 ->whereColumn('vts.aspect_ratio', 'tire_specs.aspect_ratio')
                 ->whereColumn('vts.rim_diameter', 'tire_specs.rim_diameter'))))
             ->whereDoesntHave('fitments', $row(true));
+    }
+
+    /** What the store lists: tyres and batteries, not add-ons. */
+    public function scopeCatalog(Builder $q): Builder
+    {
+        return $q->where('type', '!=', self::TYPE_ACCESSORY);
     }
 
     public function scopeOfType(Builder $q, string $type): Builder

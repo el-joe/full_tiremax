@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
 /// Type ramp mirrored 1:1 from the Figma text styles `TireMax/*`
-/// (Almarai; the family is applied app-wide by [AppTheme]).
+/// (Readex Pro 400/500/600/700; the family is applied app-wide by [AppTheme]).
 class AppTextStyles {
   AppTextStyles._();
 
@@ -14,8 +14,8 @@ class AppTextStyles {
     color: AppColors.foregroundLight,
   );
 
-  /// TireMax/Display — 28 / ExtraBold / 36.
-  static final TextStyle display = _s(28, FontWeight.w800, 36);
+  /// TireMax/Display — 28 / Bold / 36.
+  static final TextStyle display = _s(28, FontWeight.w700, 36);
 
   /// TireMax/Title — 20 / Bold / 28.
   static final TextStyle title = _s(20, FontWeight.w700, 28);
@@ -39,8 +39,8 @@ class AppTextStyles {
     16,
   ).copyWith(color: AppColors.gray2);
 
-  /// TireMax/Price — 18 / ExtraBold / 24.
-  static final TextStyle price = _s(18, FontWeight.w800, 24);
+  /// TireMax/Price — 18 / Bold / 24.
+  static final TextStyle price = _s(18, FontWeight.w700, 24);
 }
 
 /// Effect styles mirrored from Figma.

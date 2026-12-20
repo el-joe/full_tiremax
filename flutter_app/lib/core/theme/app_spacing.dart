@@ -15,5 +15,8 @@ class AppSpacing {
   static const double minTap = 44;
 
   /// Primary/secondary button height.
-  static const double buttonHeight = 52;
+  static const double buttonHeight = 49;
+
+  /// Inner padding of a panel on phones (web `.panel`).
+  static const double panel = 15;
 }

@@ -10,6 +10,8 @@ class Review extends Model
     public const TYPE_CUSTOMER = 'customer';
     public const TYPE_EXPERT = 'expert';
 
+    public const KINDS = ['text', 'chat', 'photo', 'video'];
+
     protected $fillable = [
         'customer_id',
         'product_id',
@@ -19,6 +21,9 @@ class Review extends Model
         'comment',
         'is_approved',
         'author_name',
+        'kind',
+        'media',
+        'poster',
     ];
 
     protected $casts = [

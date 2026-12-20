@@ -1,22 +1,22 @@
-import '../../../l10n/l10n.dart';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
-import '../../../shared/widgets/status_badge.dart';
+import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../checkout/presentation/checkout_widgets.dart';
+import '../../checkout/providers/checkout_draft.dart';
 import '../../reservation/data/reservation_repository.dart';
 import '../../reservation/models/reservation.dart';
 import '../data/orders_repository.dart';
 import '../models/order.dart';
+import 'order_confirmation_screen.dart';
 
-/// Mirrors `frontend/components/pages/trackOrder/TrackForm.tsx`: guest lookup
-/// of an order (or booking) by reference + phone. Tries `orders/{ref}` then
-/// `bookings/{ref}` (reversed when `type == 'booking'`), skipping 404s.
+/// Order / booking lookup by reference + phone (web `TrackOrder`); [type]
+/// only decides which one is tried first. A found order opens its thank-you
+/// page with the tracking steps shown.
 class TrackOrderScreen extends ConsumerStatefulWidget {
   const TrackOrderScreen({this.reference, this.phone, this.type, super.key});
 
@@ -33,12 +33,13 @@ class _TrackOrderScreenState extends ConsumerState<TrackOrderScreen> {
   late final _phone = TextEditingController(text: widget.phone ?? '');
   Order? _order;
   Reservation? _booking;
-  String? _error;
+  String _error = '';
   bool _loading = false;
 
   @override
   void initState() {
     super.initState();
+    // opened from a message link (?reference=&phone=): look it up straight away
     if ((widget.reference ?? '').isNotEmpty &&
         (widget.phone ?? '').isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _search());
@@ -53,212 +54,166 @@ class _TrackOrderScreenState extends ConsumerState<TrackOrderScreen> {
   }
 
   Future<void> _search() async {
-    final reference = _reference.text.trim();
+    final l = context.l10n;
+    final reference = _reference.text.trim().replaceFirst(RegExp('^#'), '');
     final phone = _phone.text.trim();
+    if (reference.isEmpty || phone.isEmpty) {
+      return setState(() => _error = l.tmCheckoutRequired);
+    }
     setState(() {
-      _error = null;
+      _error = '';
       _order = null;
       _booking = null;
+      _loading = true;
     });
-    if (reference.isEmpty || phone.isEmpty) {
-      setState(() => _error = context.l10n.required);
-      return;
-    }
-    setState(() => _loading = true);
-    final kinds = widget.type == 'booking'
-        ? ['booking', 'order']
-        : ['order', 'booking'];
+    Order? order;
+    Reservation? booking;
+    var error = '';
     try {
-      for (final kind in kinds) {
+      for (final kind
+          in widget.type == 'booking'
+              ? const ['booking', 'order']
+              : const ['order', 'booking']) {
         try {
           if (kind == 'order') {
-            final o = await ref
+            order = await ref
                 .read(ordersRepositoryProvider)
                 .trackOrder(reference, phone);
-            if (mounted) setState(() => _order = o);
           } else {
-            final b = await ref
+            booking = await ref
                 .read(reservationRepositoryProvider)
                 .trackBooking(reference, phone);
-            if (mounted) setState(() => _booking = b);
           }
-          return;
+          break;
         } on DioException catch (e) {
           if (e.response?.statusCode != 404) rethrow;
         }
       }
-      if (mounted) setState(() => _error = context.l10n.notFound);
+      if (order == null && booking == null) error = l.tmTrackNotFound;
     } catch (_) {
-      if (mounted) setState(() => _error = context.l10n.error);
-    } finally {
-      if (mounted) setState(() => _loading = false);
+      error = l.tmCheckoutFailed;
     }
+    if (!mounted) return;
+    setState(() {
+      _order = order;
+      _booking = booking;
+      _error = error;
+      _loading = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    // the last order placed on this device is offered first
+    final last = ref.watch(orderExtraProvider)['reference'] as String?;
+    if (_reference.text.isEmpty && last != null && widget.reference == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _reference.text.isEmpty) _reference.text = last;
+      });
+    }
+    if (_order != null) {
+      return AppScaffold(
+        title: l.tmTrackTitle,
+        body: ThanksView(order: _order!, track: true),
+      );
+    }
+    final b = _booking;
     return AppScaffold(
-      title: l.trackOrder,
-      bottomBar: StickyBottomBar(
-        action: PrimaryButton(
-          label: l.track,
-          icon: Icons.search,
-          loading: _loading,
-          onPressed: _loading ? null : _search,
-        ),
-      ),
+      title: l.tmTrackTitle,
       body: ListView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.all(AppSpacing.gutter),
         children: [
-          Text(
-            l.description,
-            style: const TextStyle(fontSize: 14, color: AppColors.gray2),
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          AppCard(
+          TmPanel(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
             child: Column(
               children: [
-                AppTextField(
-                  label: l.reference,
-                  controller: _reference,
-                  textInputAction: TextInputAction.next,
-                  prefixIcon: const Icon(Icons.confirmation_number_outlined),
+                Text(
+                  l.tmTrackTitle,
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-                const SizedBox(height: AppSpacing.md),
-                AppTextField(
-                  label: l.authPhoneNumber,
-                  controller: _phone,
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.search,
-                  onFieldSubmitted: (_) => _search(),
-                  prefixIcon: const Icon(Icons.phone_outlined),
+                const SizedBox(height: 6),
+                Text(
+                  l.tmTrackIntro,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 16),
                 ),
+                const SizedBox(height: 16),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 260),
+                  child: Column(
+                    children: [
+                      TextField(
+                        key: const Key('track-reference'),
+                        controller: _reference,
+                        textDirection: TextDirection.ltr,
+                        textInputAction: TextInputAction.next,
+                        decoration: InputDecoration(
+                          hintText: l.tmTrackReference,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        key: const Key('track-phone'),
+                        controller: _phone,
+                        keyboardType: TextInputType.phone,
+                        textDirection: TextDirection.ltr,
+                        decoration: InputDecoration(hintText: l.tmTrackPhone),
+                        onSubmitted: (_) => _search(),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TmButton(
+                  label: l.tmThanksTrack,
+                  expand: false,
+                  onPressed: _loading ? null : _search,
+                ),
+                if (_loading || _error.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(
+                      _loading ? l.tmCheckoutLoading : _error,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
               ],
             ),
           ),
-          if (_error != null) ...[
-            const SizedBox(height: AppSpacing.md),
-            Row(
-              children: [
-                const Icon(
-                  Icons.error_outline,
-                  size: 18,
-                  color: AppColors.error,
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text(
-                    _error!,
-                    style: const TextStyle(
-                      color: AppColors.error,
-                      fontSize: 13,
-                    ),
+          if (b != null) ...[
+            const SizedBox(height: 14),
+            TmPanel(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      LtrText(
+                        '#${b.reference}',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        formatDateLocalized(
+                          'd MMM y · HH:mm',
+                          b.scheduled_at.toLocal(),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 14),
+                  TrackSteps(status: b.status, branch: true),
+                  Text('${b.service.name} · ${b.branch.name}'),
+                ],
+              ),
             ),
           ],
-          if (_loading) ...[
-            const SizedBox(height: AppSpacing.lg),
-            const ShimmerBox(height: 140),
-          ],
-          if (_order != null)
-            _ResultCard(
-              reference: _order!.reference,
-              status: _order!.status,
-              kind: StatusBadgeKind.orderDetail,
-              children: [
-                for (final i in _order!.items)
-                  SummaryRow(
-                    label: '${i.product_name} x${i.quantity}',
-                    value: formatIqd(i.total),
-                  ),
-                const Divider(color: AppColors.gray),
-                SummaryRow(
-                  label: l.cartTotal,
-                  value: formatIqd(_order!.total),
-                  bold: true,
-                ),
-              ],
-            ),
-          if (_booking != null)
-            _ResultCard(
-              reference: _booking!.reference,
-              status: _booking!.status,
-              kind: StatusBadgeKind.bookingDetail,
-              children: [
-                InfoLine(
-                  icon: Icons.build_outlined,
-                  label: l.service,
-                  value: _booking!.service.name,
-                ),
-                InfoLine(
-                  icon: Icons.location_on_outlined,
-                  label: l.branch,
-                  value: _booking!.branch.name,
-                ),
-                InfoLine(
-                  icon: Icons.calendar_today_outlined,
-                  label: '${l.date} / ${l.time}',
-                  value: formatDateLocalized(
-                    'EEE, MMM d, yyyy • h:mm a',
-                    _booking!.scheduled_at.toLocal(),
-                  ),
-                ),
-              ],
-            ),
         ],
-      ),
-    );
-  }
-}
-
-class _ResultCard extends StatelessWidget {
-  const _ResultCard({
-    required this.reference,
-    required this.status,
-    required this.kind,
-    required this.children,
-  });
-
-  final String reference;
-  final String status;
-  final StatusBadgeKind kind;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final (fg, _) = statusBadgeColors(kind, status);
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.lg),
-      child: AppCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    reference,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.foregroundLight,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                StatusPill(label: statusLabel(status), color: fg),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
-            ...children,
-          ],
-        ),
       ),
     );
   }

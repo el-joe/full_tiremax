@@ -18,5 +18,6 @@ Schedule::command('bookings:send-reminders')->dailyAt('09:00');
 Schedule::command('whatsapp:order-notifications')->everyFiveMinutes();
 // daytime in Iraq, never at night
 Schedule::command('whatsapp:follow-ups')->dailyAt('11:00')->timezone('Asia/Baghdad')->withoutOverlapping();
+Schedule::command('whatsapp:product-alerts')->dailyAt('11:30')->timezone('Asia/Baghdad')->withoutOverlapping();
 Schedule::command('whatsapp:flush-queued')->everyFiveMinutes()->withoutOverlapping();
 Schedule::call(fn () => \App\Models\Cart::whereNull('customer_id')->whereNotNull('guest_token')->where('updated_at', '<', now()->subDays(30))->delete())->daily()->name('prune-guest-carts');

@@ -124,14 +124,14 @@ export const useCart = () => {
   const [applyOfferError, setApplyOfferError] = useState<string | null>(null);
 
   const { mutate: applyOffer, isPending: isApplyingOffer } = useMutation({
-    mutationFn: async ({ code, governorateId }: { code: string; governorateId?: number }) => {
+    mutationFn: async ({ code, governorateId }: { code: string; governorateId?: number; silent?: boolean }) => {
       const { data } = await axiosInstance.post<{ data: IApplyOfferResult }>(
         "cart/apply-offer",
         { code, governorate_id: governorateId },
       );
       return data.data;
     },
-    onSuccess: (res, { governorateId }) => {
+    onSuccess: (res, { governorateId, silent }) => {
       setCart((prev) => ({
         ...prev,
         subtotal: res.subtotal,
@@ -143,7 +143,7 @@ export const useCart = () => {
         offer: res.offer,
       });
       setApplyOfferError(null);
-      if (!governorateId) toast.success(res.offer.title);
+      if (!governorateId && !silent) toast.success(res.offer.title);
     },
     onError: (err: AxiosError<{ message: string }>, { governorateId }) => {
       if (err.status === 401) return;

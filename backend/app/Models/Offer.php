@@ -24,6 +24,8 @@ class Offer extends Model implements TranslatableContract
         'is_active',
         'notify_customers',
         'announced_at',
+        'first_order_only',
+        'phone',
     ];
 
     protected $casts = [
@@ -31,6 +33,7 @@ class Offer extends Model implements TranslatableContract
         'ends_at' => 'datetime',
         'is_active' => 'boolean',
         'notify_customers' => 'boolean',
+        'first_order_only' => 'boolean',
         'announced_at' => 'datetime',
         'discount_value' => 'decimal:2',
         'min_subtotal' => 'decimal:2',

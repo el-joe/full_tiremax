@@ -27,3 +27,10 @@ export async function pageMeta(key: string, path: string): Promise<Metadata> {
     openGraph: { title, description, url: `${SITE_URL}/${locale}${path === "/" ? "" : path}` },
   };
 }
+
+/** og:image for an uploaded (AVIF) image: a JPEG copy that social crawlers can read */
+export function ogImage(url?: string | null) {
+  if (!url) return undefined;
+  const path = url.replace(/^https?:\/\/[^/]+/, "");
+  return [{ url: `${SITE_URL}/api/og?src=${encodeURIComponent(path)}`, width: 1200, height: 630 }];
+}

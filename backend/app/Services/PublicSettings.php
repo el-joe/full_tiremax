@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Product;
 use App\Models\Setting;
 use App\Support\Phone;
 use Illuminate\Support\Facades\Cache;
@@ -66,6 +67,17 @@ class PublicSettings
         $expert = Phone::normalize($out['expert_phone'] ?: ($out['whatsapp_number'] ?: $out['site_phone']));
         $out['expert_call_url'] = $expert ? 'tel:+' . $expert : null;
         $out['expert_whatsapp_url'] = $expert ? 'https://wa.me/' . $expert : null;
+
+        $out['installation_fee_per_tire'] = (int) Setting::getValue('checkout', 'installation_fee_per_tire', 5000);
+        // offered only while it can really be bought (cached for a minute like the rest)
+        $addon = Product::active()->where('stock', '>', 0)->with(['images', 'activeFlashSale'])->find((int) Setting::getValue('checkout', 'addon_product_id'));
+        $out['addon_product'] = $addon ? [
+            'id' => $addon->id,
+            'name' => $addon->translate($locale)?->name ?? $addon->name,
+            'price' => $addon->effective_price,
+            'image' => $addon->primaryImageUrl(),
+            'stock' => $addon->stock,
+        ] : null;
 
         return $out;
     }

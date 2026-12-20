@@ -170,6 +170,35 @@ class WhatsappTemplateSeeder extends Seeder
                     'body' => "مرحباً {{customer_name}}،\n\nتركت منتجات بقيمة *{{cart_total}} دينار* في سلة التسوق.\n\nأكمل طلبك الآن واستلمه بسرعة:\n👉 {{cart_url}}\n\nتاير ماكس العراق",
                 ],
             ],
+            // ── Product alerts (one message per subscription) ─────────────
+            [
+                'key' => WhatsappTemplate::PRODUCT_BACK_IN_STOCK,
+                'trigger_after_days' => null,
+                'is_active' => true,
+                'variables' => ['customer_name', 'product_name', 'price', 'product_url'],
+                'en' => [
+                    'subject' => 'Back in stock ✅',
+                    'body' => "Hi {{customer_name}},\n\n*{{product_name}}* is back in stock at *{{price}} IQD*.\n\nOrder it before it sells out:\n👉 {{product_url}}\n\nIraq Max Tire",
+                ],
+                'ar' => [
+                    'subject' => 'توفر المنتج ✅',
+                    'body' => "مرحباً {{customer_name}}،\n\nتوفر *{{product_name}}* من جديد بسعر *{{price}} دينار*.\n\nاطلبه قبل نفاد الكمية:\n👉 {{product_url}}\n\nتاير ماكس العراق",
+                ],
+            ],
+            [
+                'key' => WhatsappTemplate::PRODUCT_PRICE_DROP,
+                'trigger_after_days' => null,
+                'is_active' => true,
+                'variables' => ['customer_name', 'product_name', 'price', 'old_price', 'product_url'],
+                'en' => [
+                    'subject' => 'Price drop 🔻',
+                    'body' => "Hi {{customer_name}},\n\nThe price of *{{product_name}}* dropped from {{old_price}} to *{{price}} IQD*.\n\n👉 {{product_url}}\n\nIraq Max Tire",
+                ],
+                'ar' => [
+                    'subject' => 'نزل السعر 🔻',
+                    'body' => "مرحباً {{customer_name}}،\n\nنزل سعر *{{product_name}}* من {{old_price}} إلى *{{price}} دينار*.\n\n👉 {{product_url}}\n\nتاير ماكس العراق",
+                ],
+            ],
         ];
 
         foreach ($templates as $data) {

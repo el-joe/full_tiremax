@@ -55,6 +55,10 @@ class ProductResource extends JsonResource
                 'url' => asset('storage/' . $i->path),
                 'is_primary' => $i->is_primary,
             ])),
+            'video' => $this->video ? [
+                'url' => asset('storage/' . $this->video),
+                'poster' => $this->video_poster ? asset('storage/' . $this->video_poster) : null,
+            ] : null,
             'primary_image' => $this->whenLoaded('images', fn() => $this->primaryImageUrl()),
             'brand' => new BrandResource($this->whenLoaded('brand')),
             'category' => new CategoryResource($this->whenLoaded('category')),

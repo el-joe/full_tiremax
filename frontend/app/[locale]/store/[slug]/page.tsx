@@ -2,15 +2,10 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getLocale } from "next-intl/server";
-import { alternates, SITE_URL } from "@/helpers/seo";
-import Actions from "@/components/pages/productView/Actions";
-import ProductDetails from "@/components/pages/productView/ProductDetails";
-import ProductImagesPreview from "@/components/pages/productView/ProductImagesPreview";
+import { alternates, SITE_URL, ogImage } from "@/helpers/seo";
+import ProductView from "@/components/tm/product/ProductView";
 import { IProduct, IProductReviewMeta, IReview } from "@/types";
-import { getPublicSettings } from "@/helpers/getPublicSettings";
 import axiosInstance from "@/utils/axiosInstance";
-import { Box, HStack } from "@chakra-ui/react";
-import MobileProductView from "@/components/mobile/store/MobileProductView";
 
 interface props {
   params: Promise<{ slug: string }>;
@@ -37,22 +32,20 @@ export async function generateMetadata({ params }: props): Promise<Metadata> {
     title,
     description,
     alternates: alternates(`/store/${slug}`, locale),
-    openGraph: { type: "website", title, description, url: `${SITE_URL}/${locale}/store/${slug}`, images: image ? [{ url: image }] : undefined },
+    openGraph: { type: "website", title, description, url: `${SITE_URL}/${locale}/store/${slug}`, images: ogImage(image) },
   };
 }
 
 const page = async ({ params }: props) => {
   const slug = (await params).slug;
-  const data = { data: await getProduct(slug) };
+  const p = await getProduct(slug);
   const locale = await getLocale();
-  const { data: reviewsData } = await axiosInstance<{
-    data: IReview[];
-    meta: IProductReviewMeta;
-  }>(`reviews/${slug}`);
-  const related = await axiosInstance<{ data: IProduct[] }>(`products/${slug}/related`)
-    .then((r) => r.data.data ?? [])
-    .catch(() => [] as IProduct[]);
-  const p = data.data;
+  const [{ data: reviewsData }, related] = await Promise.all([
+    axiosInstance<{ data: IReview[]; meta: IProductReviewMeta }>(`reviews/${slug}`),
+    axiosInstance<{ data: IProduct[] }>(`products/${slug}/related`)
+      .then((r) => r.data.data ?? [])
+      .catch(() => [] as IProduct[]),
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -74,19 +67,7 @@ const page = async ({ params }: props) => {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <MobileProductView hideFrom="lg" product={data.data} reviews={reviewsData} related={related} />
-      <Box hideBelow="lg">
-      <HStack
-        gap={{ base: "16px", md: "26px", lg: "32px", xl: "40px" }}
-        flexWrap={"wrap"}
-        align={"start"}
-        pb={{ base: "66px", "2xl": "36px" }}
-      >
-        <ProductImagesPreview product={data.data} />
-        <ProductDetails product={data.data} reviews={reviewsData} settings={await getPublicSettings()} />
-      </HStack>
-      <Actions product={data.data} />
-      </Box>
+      <ProductView product={p} reviews={reviewsData.data} related={related} />
     </>
   );
 };

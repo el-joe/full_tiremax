@@ -1,58 +1,14 @@
 "use client";
-import ChooseAppointment from "@/components/pages/reservation/ChooseAppointment";
-import ChooseBranch from "@/components/pages/reservation/ChooseBranch";
-import ChooseService from "@/components/pages/reservation/ChooseService";
-import ConfirmBooking from "@/components/pages/reservation/ConfirmBooking";
 import { IBranch, IService } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
-import {
-  useSteps as useChakraSteps,
-  type UseStepsReturn,
-} from "@chakra-ui/react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { createContext, ReactNode, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import { isValidIraqiPhone } from "@/helpers/phone";
 import { useLocale, useTranslations } from "next-intl";
 import toast from "react-hot-toast";
-import { AiOutlineTool } from "react-icons/ai";
-import { FaRegCheckCircle } from "react-icons/fa";
-import { IoCalendarClearOutline } from "react-icons/io5";
-import { IconType } from "react-icons/lib";
-import { LuMapPin } from "react-icons/lu";
 import { useAuthContext } from "./AuthProvider";
 import { AxiosError } from "axios";
-
-const steps = [
-  {
-    id: 1,
-    icon: AiOutlineTool,
-    stepName: "chooseService",
-    stepNum: "step1",
-    content: <ChooseService />,
-  },
-  {
-    id: 2,
-    icon: LuMapPin,
-    stepName: "chooseBranch",
-    stepNum: "step2",
-    content: <ChooseBranch />,
-  },
-  {
-    id: 3,
-    icon: IoCalendarClearOutline,
-    stepName: "chooseAppointment",
-    stepNum: "step3",
-    content: <ChooseAppointment />,
-  },
-  {
-    id: 4,
-    icon: FaRegCheckCircle,
-    stepName: "confirmBooking",
-    stepNum: "step4",
-    content: <ConfirmBooking />,
-  },
-];
 
 type TAvailableTimeSlot = {
   time: string;
@@ -74,14 +30,6 @@ export interface IBookingResult {
 }
 
 interface IreservationContext {
-  steps: {
-    id: number;
-    icon: IconType;
-    stepName: string;
-    stepNum: string;
-    content: ReactNode;
-  }[];
-  useSteps: UseStepsReturn;
   servicesList: IService[];
   branchesList: IBranch[];
   isServicesListLoading: boolean;
@@ -107,8 +55,6 @@ interface IreservationContext {
 }
 
 const initialState: IreservationContext = {
-  steps,
-  useSteps: {} as UseStepsReturn,
   servicesList: [],
   branchesList: [],
   isServicesListLoading: true,
@@ -169,10 +115,6 @@ export const ReservationProvider = ({
   };
   const setContact = (c: Partial<IBookingContact>) =>
     setContactInput((p) => ({ ...p, ...c }));
-  const useSteps = useChakraSteps({
-    defaultStep: selection.serviceId ? (selection.branchId ? 2 : 1) : 0,
-    count: steps.length,
-  });
   //   fetch the services data
   const { data: servicesList, isLoading: isServicesListLoading } = useQuery({
     queryKey: ["services"],
@@ -304,8 +246,6 @@ export const ReservationProvider = ({
   return (
     <reservationContext.Provider
       value={{
-        steps,
-        useSteps,
         servicesList: servicesList ?? [],
         branchesList: branchesList ?? [],
         isServicesListLoading,

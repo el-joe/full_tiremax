@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreCartItemRequest;
 use App\Http\Resources\CartResource;
+use App\Models\Cart;
 use App\Models\CartItem;
 use App\Services\CartService;
 use App\Support\Actor;
+use App\Support\ApiException;
 use App\Support\ApiResponse;
+use App\Support\Phone;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -45,6 +48,30 @@ class CartController extends Controller
     {
         $this->service->clear(Actor::fromRequest($request)->require());
         return ApiResponse::success(null, __('messages.deleted'));
+    }
+
+    public function reminder(Request $request)
+    {
+        $data = $request->validate([
+            'consent' => ['required', 'boolean'],
+            'phone' => ['nullable', 'string', 'max:20', fn ($attr, $value, $fail) => Phone::isValidIraqi($value) || $fail(__('messages.invalid_phone'))],
+            'locale' => ['nullable', 'in:en,ar'],
+        ]);
+        $cart = $this->service->setReminder(Actor::fromRequest($request)->require(), (bool) $data['consent'], $data['phone'] ?? null, $data['locale'] ?? null);
+
+        return ApiResponse::success(new CartResource($cart), __('messages.updated'));
+    }
+
+    /** Link of the WhatsApp reminder: the signed token only lets the holder copy that cart's items. */
+    public function restore(Request $request)
+    {
+        $data = $request->validate(['cart_id' => ['required', 'integer'], 'token' => ['required', 'string', 'max:64']]);
+        $source = Cart::find($data['cart_id']);
+        if (!$source || !hash_equals($source->restoreToken(), $data['token'])) {
+            throw ApiException::notFound();
+        }
+
+        return ApiResponse::success(new CartResource($this->service->restore(Actor::fromRequest($request)->require(), $source)));
     }
 
     public function applyOffer(Request $request)

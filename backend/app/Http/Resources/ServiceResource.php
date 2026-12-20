@@ -14,6 +14,12 @@ class ServiceResource extends JsonResource
             'slug' => $this->slug,
             'name' => $this->name,
             'description' => $this->description,
+            'long_description' => $this->long_description,
+            'video' => $this->video ? [
+                'url' => asset('storage/' . $this->video),
+                'poster' => $this->video_poster ? asset('storage/' . $this->video_poster) : null,
+            ] : null,
+            'faqs' => array_values($this->faqs ?? []),
             'icon' => $this->icon,
             'image_url' => $this->image ? asset('storage/' . $this->image) : null,
             'duration_minutes' => $this->duration_minutes,

@@ -1,26 +1,49 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../compare/providers/compare_provider.dart';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_radii.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
 import '../data/store_repository.dart';
 import '../providers/store_provider.dart';
-import 'filter_sheet.dart';
 
-/// Store / Offers screen. `/offers` is the same catalog preset to
-/// `badge=special_offer`. Large-title app bar with search + filter button
-/// (active-count badge), sticky All/Tires/Batteries chips, result count and a
-/// lazy 2-column grid with pull-to-refresh and infinite-scroll pagination.
+String _trim(num n) => n == n.roundToDouble() ? '${n.round()}' : '$n';
+
+/// Tyre size the store is filtered by (`205/55 R16`), or null.
+String? storeSize(ProductFilters f) =>
+    f.width == null || f.aspectRatio == null || f.rimDiameter == null
+    ? null
+    : '${_trim(f.width!)}/${_trim(f.aspectRatio!)} R${_trim(f.rimDiameter!)}';
+
+/// Value of the web sort select: `stock` | `price` | `default`.
+String storeSortValue(ProductFilters f) => f.extra.containsKey('in_stock')
+    ? 'stock'
+    : f.sort == 'price'
+    ? 'price'
+    : 'default';
+
+/// [f] with the sort select set to [value]; like the web, "lowest price" and
+/// "in stock only" replace each other and keep every other filter.
+ProductFilters storeWithSort(ProductFilters f, String value) => ProductFilters(
+  search: f.search,
+  type: f.type,
+  badge: f.badge,
+  width: f.width,
+  aspectRatio: f.aspectRatio,
+  rimDiameter: f.rimDiameter,
+  sort: value == 'price' ? 'price' : null,
+  extra: {
+    ...{...f.extra}..remove('in_stock'),
+    if (value == 'stock') 'in_stock': '1',
+  },
+);
+
+/// Web `/store` (`/offers` = the same list preset to `badge=special_offer`):
+/// title with "change size", category chips, the sort / in-stock select and
+/// a one-column product list that loads more while scrolling.
 class StoreScreen extends ConsumerStatefulWidget {
   const StoreScreen({
     super.key,
@@ -36,12 +59,9 @@ class StoreScreen extends ConsumerStatefulWidget {
 }
 
 class _StoreScreenState extends ConsumerState<StoreScreen> {
-  late final TextEditingController _search;
-
   @override
   void initState() {
     super.initState();
-    _search = TextEditingController(text: widget.initialFilters.search ?? '');
     Future.microtask(
       () => ref.read(storeListProvider.notifier).reset(widget.initialFilters),
     );
@@ -50,18 +70,11 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
   @override
   void didUpdateWidget(StoreScreen old) {
     super.didUpdateWidget(old);
-    if (widget.isOffers != old.isOffers ||
-        widget.initialFilters.toQuery(1).toString() !=
-            old.initialFilters.toQuery(1).toString()) {
-      _search.text = widget.initialFilters.search ?? '';
+    // the finder / "my car" push new filters while the store is open
+    if (widget.initialFilters.toQuery(1).toString() !=
+        old.initialFilters.toQuery(1).toString()) {
       ref.read(storeListProvider.notifier).reset(widget.initialFilters);
     }
-  }
-
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
   }
 
   void _apply(ProductFilters f) =>
@@ -76,16 +89,28 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final l = context.l10n;
     final listState = ref.watch(storeListProvider);
     final filters = listState.value?.filters ?? widget.initialFilters;
-    final activeCount = activeFilterCount(
-      filters,
-      ignoreBadge: widget.isOffers,
+    final size = storeSize(filters);
+    final offers = filters.badge == 'special_offer';
+    final inStockOnly = filters.extra.containsKey('in_stock');
+    const h1 = TextStyle(
+      fontSize: 26,
+      fontWeight: FontWeight.w700,
+      color: AppColors.ink,
+      height: 1.3,
+    );
+    Widget chip(String label, bool on, ProductFilters to) => TmButton(
+      label: label,
+      expand: false,
+      style: on ? TmButtonStyle.dark : TmButtonStyle.outline,
+      onPressed: () => _apply(to),
     );
 
     return Scaffold(
       backgroundColor: AppColors.page,
+      appBar: TmAppBar(title: widget.isOffers ? l.offers : l.store),
       body: NotificationListener<ScrollNotification>(
         onNotification: _onScroll,
         child: RefreshIndicator(
@@ -94,307 +119,170 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              SliverAppBar(
-                pinned: true,
-                backgroundColor: AppColors.chrome,
-                foregroundColor: Colors.white,
-                systemOverlayStyle: SystemUiOverlayStyle.light,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(
-                    bottom: Radius.circular(28),
-                  ),
-                ),
-                surfaceTintColor: Colors.transparent,
-                scrolledUnderElevation: 0,
-                centerTitle: false,
-                toolbarHeight: 64,
-                automaticallyImplyLeading: false,
-                leadingWidth: Navigator.of(context).canPop() ? 64 : 0,
-                leading: Navigator.of(context).canPop()
-                    ? const Padding(
-                        padding: EdgeInsetsDirectional.only(
-                          start: AppSpacing.gutter,
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.gutter,
+                        18,
+                        AppSpacing.gutter,
+                        12,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: size == null
+                                  ? Text(offers ? l.offers : l.store, style: h1)
+                                  : Row(
+                                      children: [
+                                        Text(l.tmStoreTiresOf, style: h1),
+                                        const SizedBox(width: 8),
+                                        LtrText(size, style: h1),
+                                      ],
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          TmLink(
+                            label: l.tmStoreChangeSize,
+                            onTap: () => context.go('/'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ChipRow(
+                      height: AppSpacing.buttonHeight,
+                      children: [
+                        // a size search lights no chip, like the web
+                        chip(
+                          l.all,
+                          !offers && filters.type == null && size == null,
+                          const ProductFilters(),
                         ),
-                        child: Center(child: AppBackButton()),
-                      )
-                    : null,
-                titleSpacing: Navigator.of(context).canPop()
-                    ? 4
-                    : AppSpacing.gutter,
-                title: Text(
-                  widget.isOffers ? l10n.offers : l10n.store,
-                  style: AppTextStyles.display.copyWith(color: Colors.white),
-                ),
-                actions: [
-                  Badge(
-                    isLabelVisible: ref.watch(compareProvider).isNotEmpty,
-                    label: Text('${ref.watch(compareProvider).length}'),
-                    child: IconButton.filled(
-                      tooltip: l10n.compareTitle,
-                      onPressed: () => context.push('/compare'),
-                      style: IconButton.styleFrom(
-                        backgroundColor: AppColors.cardDark,
-                        foregroundColor: AppColors.foregroundDark,
-                      ),
-                      icon: const Icon(Icons.compare_arrows_rounded),
+                        chip(
+                          l.tmStoreTires,
+                          !offers && filters.type == 'tire',
+                          const ProductFilters(type: 'tire'),
+                        ),
+                        chip(
+                          l.tmStoreBatteries,
+                          !offers && filters.type == 'battery',
+                          const ProductFilters(type: 'battery'),
+                        ),
+                        chip(
+                          l.offers,
+                          offers,
+                          const ProductFilters(badge: 'special_offer'),
+                        ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(width: AppSpacing.sm),
-                ],
-                bottom: PreferredSize(
-                  preferredSize: const Size.fromHeight(68),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.gutter,
-                      0,
-                      AppSpacing.gutter,
-                      AppSpacing.lg,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.gutter,
+                        8,
+                        AppSpacing.gutter,
+                        14,
+                      ),
+                      child: Semantics(
+                        label: l.tmStoreSortLabel,
+                        child: SizedBox(
+                          width: 190,
+                          child: WebDropdown<String>(
+                            label: null,
+                            placeholder: l.tmStoreSortLabel,
+                            value: storeSortValue(filters),
+                            items: [
+                              for (final (v, t) in [
+                                ('default', l.tmStoreSortDefault),
+                                ('price', l.tmStoreSortPrice),
+                                ('stock', l.tmStoreSortStock),
+                              ])
+                                DropdownMenuItem(value: v, child: Text(t)),
+                            ],
+                            onChanged: (v) =>
+                                _apply(storeWithSort(filters, v ?? 'default')),
+                          ),
+                        ),
+                      ),
                     ),
-                    child: _searchRow(filters, activeCount),
-                  ),
-                ),
-              ),
-              SliverPersistentHeader(
-                pinned: true,
-                delegate: _ChipsHeader(
-                  child: ChipRow(
-                    children: [
-                      AppChip(
-                        label: l10n.all,
-                        selected: filters.type == null,
-                        onTap: () => _apply(filters.copyWith(clearType: true)),
-                      ),
-                      AppChip(
-                        label: l10n.tires,
-                        selected: filters.type == 'tire',
-                        onTap: () => _apply(filters.copyWith(type: 'tire')),
-                      ),
-                      AppChip(
-                        label: l10n.batteries,
-                        selected: filters.type == 'battery',
-                        onTap: () => _apply(filters.copyWith(type: 'battery')),
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
               ),
               ...listState.when(
-                loading: () => [const _GridSkeleton()],
+                loading: () => const [
+                  SliverToBoxAdapter(
+                    child: SkeletonList(
+                      itemCount: 3,
+                      itemHeight: 236,
+                      shrinkWrap: true,
+                    ),
+                  ),
+                ],
                 error: (error, _) => [
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: ErrorState(
                       message: errorMessage(error),
-                      onRetry: () => ref.invalidate(storeListProvider),
+                      onRetry: () => _apply(filters),
                     ),
                   ),
                 ],
-                data: (state) => state.products.isEmpty
-                    ? [
-                        SliverFillRemaining(
-                          hasScrollBody: false,
-                          child: EmptyState(
-                            icon: Icons.search_off,
-                            title: l10n.noProducts,
-                            actionLabel: l10n.clearFilters,
-                            onAction: () {
-                              _search.clear();
-                              _apply(const ProductFilters());
-                            },
-                          ),
-                        ),
-                      ]
-                    : [
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(
-                              AppSpacing.gutter,
-                              AppSpacing.xs,
-                              AppSpacing.gutter,
-                              AppSpacing.sm,
-                            ),
-                            child: Text(
-                              l10n.resultsCount(state.total),
-                              style: AppTextStyles.caption,
-                            ),
-                          ),
-                        ),
-                        SliverPadding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.gutter,
-                          ),
-                          sliver: SliverProductGrid(products: state.products),
-                        ),
-                        SliverToBoxAdapter(
-                          child: SizedBox(
-                            height: 72,
-                            child: state.isLoadingMore
-                                ? const Center(
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
+                data: (state) => [
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.gutter,
+                    ),
+                    sliver: state.products.isEmpty
+                        ? SliverToBoxAdapter(
+                            child: TmPanel(
+                              child: Column(
+                                children: [
+                                  Text(
+                                    l.tmStoreEmpty,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(fontSize: 16),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  TmButton(
+                                    label: inStockOnly
+                                        ? l.tmStoreShowAll
+                                        : l.tmStoreBrowse,
+                                    expand: false,
+                                    onPressed: () => _apply(
+                                      inStockOnly
+                                          ? storeWithSort(filters, 'default')
+                                          : const ProductFilters(),
                                     ),
-                                  )
-                                : null,
-                          ),
-                        ),
-                      ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
+                        : SliverProductGrid(products: state.products),
+                  ),
+                  SliverToBoxAdapter(
+                    child: state.isLoadingMore
+                        ? const SizedBox(
+                            height: 72,
+                            child: Center(
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          )
+                        : state.hasMore
+                        ? const SizedBox(height: 72)
+                        : const TmRecent(),
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 90)),
+                ],
               ),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _searchRow(ProductFilters filters, int activeCount) {
-    return Row(
-      children: [
-        Expanded(
-          child: SizedBox(
-            height: 48,
-            child: TextField(
-              controller: _search,
-              style: AppTextStyles.body,
-              textInputAction: TextInputAction.search,
-              onChanged: (_) => setState(() {}),
-              onSubmitted: (v) =>
-                  _apply(filters.copyWith(search: v, clearSearch: v.isEmpty)),
-              decoration: InputDecoration(
-                hintText: context.l10n.searchPlaceholder,
-                hintStyle: AppTextStyles.body.copyWith(color: AppColors.gray2),
-                filled: true,
-                fillColor: AppColors.card,
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                prefixIcon: const Icon(
-                  Icons.search_rounded,
-                  size: 20,
-                  color: AppColors.gray2,
-                ),
-                suffixIcon: _search.text.isEmpty
-                    ? null
-                    : IconButton(
-                        icon: const Icon(
-                          Icons.close,
-                          size: 18,
-                          color: AppColors.gray2,
-                        ),
-                        onPressed: () {
-                          _search.clear();
-                          setState(() {});
-                          _apply(filters.copyWith(clearSearch: true));
-                        },
-                      ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadii.xl),
-                  borderSide: const BorderSide(color: AppColors.gray),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadii.xl),
-                  borderSide: const BorderSide(color: AppColors.gray),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppRadii.xl),
-                  borderSide: const BorderSide(
-                    color: AppColors.primary,
-                    width: 2,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Semantics(
-          button: true,
-          label: context.l10n.filters,
-          child: Material(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(AppRadii.xl),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(AppRadii.xl),
-              onTap: () =>
-                  showAppBottomSheet<void>(context, (_) => const FilterSheet()),
-              child: SizedBox(
-                width: 48,
-                height: 48,
-                child: Center(
-                  child: Badge(
-                    isLabelVisible: activeCount > 0,
-                    backgroundColor: AppColors.error,
-                    textColor: Colors.white,
-                    label: Text('$activeCount'),
-                    child: const Icon(
-                      Icons.tune_rounded,
-                      color: AppColors.onPrimary,
-                      size: 22,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ChipsHeader extends SliverPersistentHeaderDelegate {
-  _ChipsHeader({required this.child});
-
-  final Widget child;
-
-  static const double _height = 56;
-
-  @override
-  double get minExtent => _height;
-  @override
-  double get maxExtent => _height;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(
-      color: AppColors.page,
-      alignment: Alignment.center,
-      child: child,
-    );
-  }
-
-  @override
-  bool shouldRebuild(covariant _ChipsHeader old) => true;
-}
-
-class _GridSkeleton extends StatelessWidget {
-  const _GridSkeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverPadding(
-      padding: const EdgeInsets.all(AppSpacing.gutter),
-      sliver: SliverLayoutBuilder(
-        builder: (context, c) {
-          const gap = AppSpacing.md;
-          final h = productCardExtent(context, (c.crossAxisExtent - gap) / 2);
-          return SliverGrid(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: gap,
-              crossAxisSpacing: gap,
-              mainAxisExtent: h,
-            ),
-            delegate: SliverChildBuilderDelegate(
-              (_, _) => const ShimmerBox(
-                borderRadius: BorderRadius.all(Radius.circular(16)),
-              ),
-              childCount: 6,
-            ),
-          );
-        },
       ),
     );
   }

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_app/core/models/city.dart';
 import 'package:flutter_app/core/models/governorate.dart';
@@ -7,14 +10,13 @@ import 'package:flutter_app/features/addresses/providers/addresses_provider.dart
 import 'package:flutter_app/features/auth/presentation/auth_sheet.dart';
 import 'package:flutter_app/features/auth/providers/auth_provider.dart';
 import 'package:flutter_app/features/contact/presentation/contact_screen.dart';
-import 'package:flutter_app/features/favorites/models/customer_fav.dart';
 import 'package:flutter_app/features/favorites/presentation/favorites_screen.dart';
-import 'package:flutter_app/features/favorites/providers/favorites_list_provider.dart';
 import 'package:flutter_app/features/favorites/providers/favorites_provider.dart';
 import 'package:flutter_app/features/notifications/models/notification.dart';
 import 'package:flutter_app/features/notifications/presentation/notifications_screen.dart';
 import 'package:flutter_app/features/notifications/providers/notifications_provider.dart';
 import 'package:flutter_app/features/orders/data/orders_repository.dart';
+import 'package:flutter_app/features/product/models/product.dart';
 import 'package:flutter_app/features/orders/models/order.dart';
 import 'package:flutter_app/features/orders/presentation/order_detail_screen.dart';
 import 'package:flutter_app/features/orders/presentation/orders_screen.dart';
@@ -29,9 +31,13 @@ import 'package:flutter_app/features/reservation/presentation/profile_reservatio
 import 'package:flutter_app/features/reservation/presentation/profile_reservations_screen.dart';
 import 'package:flutter_app/features/settings/data/public_settings_repository.dart';
 import 'package:flutter_app/l10n/app_localizations.dart';
+import 'package:flutter_app/shared/widgets/app_inputs.dart';
+import 'package:flutter_app/shared/widgets/product_card.dart';
+import 'package:flutter_app/shared/widgets/tm_widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _customer = CustomerProfile(
   id: 1,
@@ -121,16 +127,6 @@ class _FakeAddresses extends AddressesNotifier {
   Future<void> refresh() async {}
 }
 
-class _FakeFavs extends FavoritesListNotifier {
-  _FakeFavs(this.list);
-  final List<CustomerFav> list;
-  @override
-  Future<List<CustomerFav>> build() async {
-    ref.read(favoritesProvider.notifier).syncIds(list.map((f) => f.id));
-    return list;
-  }
-}
-
 class _FakeNotifs extends NotificationsListNotifier {
   _FakeNotifs(this.list);
   final List<AppNotification> list;
@@ -162,16 +158,13 @@ List<AppNotification> _notifs() => [
   ),
 ];
 
-CustomerFav _fav(int id) => CustomerFav(
-  id: id,
-  sku: 'S$id',
-  name: 'Michelin Pilot Sport 4 SUV 255/45 R20 105Y XL',
-  price: 100000,
-  has_discount: false,
-  in_stock: true,
-  is_featured: false,
-  brand: const CustomerFavBrand(id: 1, slug: 'michelin', name: 'Michelin'),
-);
+Product _product(int id) => Product.fromJson(
+  ((jsonDecode(File('test/fixtures/products.json').readAsStringSync())
+                  as Map<String, dynamic>)['data']
+              as List)
+          .first
+      as Map<String, dynamic>,
+).copyWith(id: id);
 
 Future<void> _pump(
   WidgetTester tester,
@@ -218,11 +211,19 @@ void main() {
         tester,
         const ProfileHomeScreen(),
         rtl: rtl,
-        overrides: [customerProvider.overrideWithValue(_customer)],
+        overrides: [
+          isLoggedInProvider.overrideWithValue(true),
+          customerProvider.overrideWithValue(_customer),
+        ],
       );
       expect(tester.takeException(), isNull);
-      // Name shows in the header and the personal-info card.
-      expect(find.text('Ali Hassan'), findsWidgets);
+      final l = AppLocalizations.of(
+        tester.element(find.byType(ProfileHomeScreen)),
+      );
+      // signed in: the name, the account pages and "log out"
+      expect(find.text('Ali Hassan'), findsOneWidget);
+      expect(find.text(l.tmPagesAccountAddresses), findsOneWidget);
+      expect(find.text(l.tmPagesAccountLogin), findsNothing);
       await _scroll(tester);
       expect(tester.takeException(), isNull);
     });
@@ -352,42 +353,72 @@ void main() {
     });
 
     testWidgets('Favorites grid + empty ($tag)', (tester) async {
+      SharedPreferences.setMockInitialValues({'tm_fav': '[1,2]'});
       await _pump(
         tester,
         const FavoritesScreen(),
         rtl: rtl,
         overrides: [
-          favoritesListProvider.overrideWith(
-            () => _FakeFavs([_fav(1), _fav(2)]),
+          isLoggedInProvider.overrideWithValue(false),
+          favoriteProductsProvider.overrideWith(
+            (ref) async => [_product(1), _product(2)],
           ),
         ],
       );
       expect(tester.takeException(), isNull);
+      expect(find.byType(ProductCard), findsWidgets);
       await _scroll(tester);
       expect(tester.takeException(), isNull);
+      SharedPreferences.setMockInitialValues({});
+      // a fresh ProviderScope for the empty list
+      await tester.pumpWidget(const SizedBox());
       await _pump(
         tester,
         const FavoritesScreen(),
         rtl: rtl,
         overrides: [
-          favoritesListProvider.overrideWith(() => _FakeFavs(const [])),
+          isLoggedInProvider.overrideWithValue(false),
+          favoriteProductsProvider.overrideWith((ref) async => <Product>[]),
         ],
       );
       expect(tester.takeException(), isNull);
+      expect(find.byType(ProductCard), findsNothing);
+      expect(find.byType(TmPanel), findsOneWidget);
     });
 
-    testWidgets('Notifications grouped, swipe + tap ($tag)', (tester) async {
+    testWidgets('Profile home guest view ($tag)', (tester) async {
+      await _pump(tester, const ProfileHomeScreen(), rtl: rtl);
+      expect(tester.takeException(), isNull);
+      final l = AppLocalizations.of(
+        tester.element(find.byType(ProfileHomeScreen)),
+      );
+      expect(find.text(l.tmPagesAccountGuestTitle), findsOneWidget);
+      expect(find.text(l.tmPagesAccountLogin), findsOneWidget);
+      // account-only pages are not offered to guests
+      expect(find.text(l.tmPagesAccountAddresses), findsNothing);
+      await _scroll(tester);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Notifications: alerts + account notes ($tag)', (tester) async {
       await _pump(
         tester,
         const NotificationsScreen(),
         rtl: rtl,
         overrides: [
+          isLoggedInProvider.overrideWithValue(true),
           notificationsListProvider.overrideWith(() => _FakeNotifs(_notifs())),
         ],
       );
       expect(tester.takeException(), isNull);
-      expect(find.byKey(const ValueKey('unread-dot')), findsOneWidget);
-      expect(find.byType(Dismissible), findsOneWidget);
+      final l = AppLocalizations.of(
+        tester.element(find.byType(NotificationsScreen)),
+      );
+      expect(find.text(l.tmPagesAlertsEmpty), findsOneWidget);
+      // signed in: the account notifications follow, unread ones are marked
+      expect(find.text(l.tmPagesAlertsAccount), findsOneWidget);
+      expect(find.textContaining(l.tmPagesAlertsUnread), findsOneWidget);
+      expect(find.text(l.tmPagesAlertsMarkAll), findsOneWidget);
       await _scroll(tester);
       expect(tester.takeException(), isNull);
     });
@@ -430,7 +461,7 @@ void main() {
     ) async {
       await _pump(tester, const Scaffold(body: AuthSheet()), rtl: rtl);
       expect(tester.takeException(), isNull);
-      final submit = find.byType(ElevatedButton);
+      final submit = find.byType(PrimaryButton);
       await tester.ensureVisible(submit.first);
       await tester.tap(submit.first);
       await tester.pump(const Duration(milliseconds: 300));
@@ -440,7 +471,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull);
       await _scroll(tester);
-      await tester.tap(find.byType(ElevatedButton).first);
+      await tester.tap(find.byType(PrimaryButton).first);
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull);
     });

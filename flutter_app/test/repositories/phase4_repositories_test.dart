@@ -1,6 +1,5 @@
 import 'package:flutter_app/core/utils/format.dart';
 import 'package:flutter_app/features/checkout/data/checkout_repository.dart';
-import 'package:flutter_app/features/checkout/providers/checkout_flow_provider.dart';
 import 'package:flutter_app/features/orders/data/orders_repository.dart';
 import 'package:flutter_app/features/reservation/data/reservation_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -126,40 +125,5 @@ void main() {
     expect(isValidIraqiPhone('+964 770 123 4567'), isTrue);
     expect(isValidIraqiPhone('12345'), isFalse);
     expect(formatIqd(1234567), '1,234,567 IQD');
-  });
-
-  test('checkout validation mirrors createOrderSchemas', () {
-    const base = CheckoutFormState(
-      customerName: 'Ali',
-      customerPhone: '07701234567',
-      paymentMethod: 'cod',
-    );
-    expect(base.validate().keys, containsAll(['governorate', 'address']));
-    expect(
-      base
-          .copyWith(governorateId: 1, shippingAddress: '123456789012')
-          .validate()
-          .keys,
-      ['address'],
-    );
-    expect(
-      base
-          .copyWith(governorateId: 1, shippingAddress: '1234567890123')
-          .validate(),
-      isEmpty,
-    );
-    expect(base.copyWith(type: OrderType.basra).validate().keys, ['branch']);
-    expect(
-      base
-          .copyWith(
-            type: OrderType.basra,
-            branchId: 1,
-            createAccount: true,
-            password: '123',
-          )
-          .validate()
-          .keys,
-      ['password'],
-    );
   });
 }

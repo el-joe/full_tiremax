@@ -103,8 +103,8 @@ class BrandManager extends Component
         $brand->fill([
             'slug' => $slug,
             'country' => $this->form['country'],
-            'logo' => $this->logoFile ? $this->logoFile->store('brands', 'public') : ($this->form['logo'] ?: null),
-            'card_banner' => $this->bannerFile ? $this->bannerFile->store('brands', 'public') : ($this->form['card_banner'] ?: null),
+            'logo' => $this->logoFile ? \App\Support\ImageStore::put($this->logoFile, 'brands', 600) : ($this->form['logo'] ?: null),
+            'card_banner' => $this->bannerFile ? \App\Support\ImageStore::put($this->bannerFile, 'brands', 1920) : ($this->form['card_banner'] ?: null),
             'is_active' => $this->form['is_active'],
             'sort_order' => (int) $this->form['sort_order'],
         ])->save();

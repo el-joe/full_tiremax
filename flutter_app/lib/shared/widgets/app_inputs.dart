@@ -4,9 +4,9 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_radii.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text_styles.dart';
+import 'tm_widgets.dart';
 
-/// Figma `Button` (Style=Primary): 52px, radius 14, brand fill, on-brand label.
-/// Shows a spinner while [loading]; disabled when [onPressed] is null.
+/// Yellow primary button (web `.btn`); thin wrapper over [TmButton].
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -22,38 +22,15 @@ class PrimaryButton extends StatelessWidget {
   final IconData? icon;
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: AppSpacing.buttonHeight,
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: loading ? null : onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.onPrimary,
-          disabledBackgroundColor: AppColors.primary.withValues(
-            alpha: loading ? 1 : 0.5,
-          ),
-          disabledForegroundColor: AppColors.onPrimary.withValues(alpha: 0.7),
-          elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadii.button),
-          ),
-          textStyle: AppTextStyles.bodyStrong.copyWith(fontSize: 15),
-        ),
-        child: _ButtonContent(
-          label: label,
-          loading: loading,
-          icon: icon,
-          color: AppColors.onPrimary,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => TmButton(
+    label: label,
+    onPressed: onPressed,
+    loading: loading,
+    leading: icon == null ? null : Icon(icon, size: 20, color: AppColors.ink),
+  );
 }
 
-/// Figma `Button` (Style=Secondary): 52px, radius 14, white fill, 1px border.
+/// White outline button (web `.btn.ghost`); thin wrapper over [TmButton].
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
     super.key,
@@ -69,79 +46,17 @@ class SecondaryButton extends StatelessWidget {
   final IconData? icon;
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: AppSpacing.buttonHeight,
-      width: double.infinity,
-      child: OutlinedButton(
-        onPressed: loading ? null : onPressed,
-        style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.card,
-          foregroundColor: AppColors.foregroundLight,
-          side: const BorderSide(color: AppColors.gray),
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadii.button),
-          ),
-          textStyle: AppTextStyles.bodyStrong,
-        ),
-        child: _ButtonContent(
-          label: label,
-          loading: loading,
-          icon: icon,
-          color: AppColors.foregroundLight,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => TmButton(
+    label: label,
+    onPressed: onPressed,
+    loading: loading,
+    style: TmButtonStyle.outline,
+    leading: icon == null ? null : Icon(icon, size: 20, color: AppColors.ink),
+  );
 }
 
-class _ButtonContent extends StatelessWidget {
-  const _ButtonContent({
-    required this.label,
-    required this.loading,
-    required this.color,
-    this.icon,
-  });
-
-  final String label;
-  final bool loading;
-  final Color color;
-  final IconData? icon;
-
-  @override
-  Widget build(BuildContext context) {
-    if (loading) {
-      return SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(strokeWidth: 2.5, color: color),
-      );
-    }
-    // ButtonStyle.textStyle replaces (not merges) the theme style, so restore
-    // the app font family explicitly.
-    final text = Text(
-      label,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: TextStyle(
-        fontFamily: Theme.of(context).textTheme.labelLarge?.fontFamily,
-      ),
-    );
-    if (icon == null) return text;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 20),
-        const SizedBox(width: AppSpacing.sm),
-        Flexible(child: text),
-      ],
-    );
-  }
-}
-
-/// Text field: label above a white 52px field (radius 12, 1px gray border)
-/// with a red 1.5px outline and caption-sized helper text on error.
+/// Text field: label above a white 49px field (radius 10, 1px #ccc border,
+/// web `.tm input`) with a red outline and caption-sized helper text on error.
 /// Wraps [TextFormField] so it works in a `Form`.
 class AppTextField extends StatelessWidget {
   const AppTextField({
@@ -154,6 +69,7 @@ class AppTextField extends StatelessWidget {
     this.textInputAction,
     this.obscureText = false,
     this.maxLines = 1,
+    this.maxLength,
     this.prefixIcon,
     this.suffixIcon,
     this.validator,
@@ -171,6 +87,7 @@ class AppTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final bool obscureText;
   final int maxLines;
+  final int? maxLength;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final FormFieldValidator<String>? validator;
@@ -181,11 +98,13 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    OutlineInputBorder border([Color c = AppColors.gray, double w = 1]) =>
-        OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadii.xl),
-          borderSide: BorderSide(color: c, width: w),
-        );
+    OutlineInputBorder border([
+      Color c = AppColors.inputBorder,
+      double w = 1,
+    ]) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppRadii.input),
+      borderSide: BorderSide(color: c, width: w),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -200,6 +119,7 @@ class AppTextField extends StatelessWidget {
           textInputAction: textInputAction,
           obscureText: obscureText,
           maxLines: obscureText ? 1 : maxLines,
+          maxLength: maxLength,
           validator: validator,
           onChanged: onChanged,
           onFieldSubmitted: onFieldSubmitted,
@@ -214,13 +134,13 @@ class AppTextField extends StatelessWidget {
             hintStyle: AppTextStyles.body.copyWith(color: AppColors.gray5),
             errorStyle: AppTextStyles.caption.copyWith(color: AppColors.error),
             contentPadding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: 15,
+              horizontal: AppSpacing.md,
+              vertical: 13,
             ),
             border: border(),
             enabledBorder: border(),
             disabledBorder: border(),
-            focusedBorder: border(AppColors.primary, 1.5),
+            focusedBorder: border(const Color(0xFFA57000), 2),
             errorBorder: border(AppColors.error, 1.5),
             focusedErrorBorder: border(AppColors.error, 1.5),
           ),
@@ -230,8 +150,9 @@ class AppTextField extends StatelessWidget {
   }
 }
 
-/// Figma `Chip`: pill, Label style. Selected = dark chrome fill with white
-/// text; unselected = white with a 1px border. Min 44px tap target.
+/// Filter chip of the redesign (web store filter buttons): radius 10,
+/// 15/700. Selected = ink fill with white text; unselected = white with a
+/// 1px border. 44px high.
 class AppChip extends StatelessWidget {
   const AppChip({
     super.key,
@@ -258,19 +179,19 @@ class AppChip extends StatelessWidget {
       selected: selected,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadii.full),
+        borderRadius: BorderRadius.circular(AppRadii.button),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          constraints: const BoxConstraints(minHeight: AppSpacing.minTap - 8),
+          constraints: const BoxConstraints(minHeight: AppSpacing.minTap),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.sm,
           ),
           decoration: BoxDecoration(
             color: selected ? AppColors.chrome : AppColors.card,
-            borderRadius: BorderRadius.circular(AppRadii.full),
+            borderRadius: BorderRadius.circular(AppRadii.button),
             border: Border.all(
-              color: selected ? AppColors.chrome : AppColors.gray,
+              color: selected ? AppColors.chrome : AppColors.inputBorder,
             ),
           ),
           child: Row(
@@ -285,7 +206,7 @@ class AppChip extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.label.copyWith(color: fg),
+                  style: AppTextStyles.label.copyWith(color: fg, fontSize: 15),
                 ),
               ),
               if (badgeCount > 0) ...[
@@ -314,7 +235,7 @@ class AppChip extends StatelessWidget {
 /// Horizontally scrolling row of [AppChip]s with 16px gutters (use for
 /// filters/categories; wrap in a pinned header for a sticky filter row).
 class ChipRow extends StatelessWidget {
-  const ChipRow({super.key, required this.children, this.height = 44});
+  const ChipRow({super.key, required this.children, this.height = 46});
 
   final List<Widget> children;
   final double height;

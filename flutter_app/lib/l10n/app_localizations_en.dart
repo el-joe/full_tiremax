@@ -1921,7 +1921,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compareRemoveLabel => 'Remove from compare';
 
   @override
-  String get compareFull => 'You can compare up to 4 products.';
+  String get compareFull => 'Compare up to 3 tyres';
 
   @override
   String get compareBrand => 'Brand';
@@ -2488,4 +2488,1806 @@ class AppLocalizationsEn extends AppLocalizations {
   String fittingTime(int n) {
     return 'Fitting about $n min';
   }
+
+  @override
+  String get tmShellMyCar => 'My car';
+
+  @override
+  String get tmShellAccount => 'My account';
+
+  @override
+  String get tmShellCompare => 'Comparison';
+
+  @override
+  String get tmShellFavorites => 'Favorites';
+
+  @override
+  String get tmShellNotifications => 'Alerts';
+
+  @override
+  String get tmShellClose => 'Close';
+
+  @override
+  String get tmShellNeedHelp => 'Need help?';
+
+  @override
+  String get tmHelpTitle => 'How can we help?';
+
+  @override
+  String get tmHelpBody =>
+      'Not sure about the size? Send a photo of the numbers on the tyre sidewall to our expert.';
+
+  @override
+  String get tmHelpOpen => 'Open WhatsApp';
+
+  @override
+  String get tmHelpNote =>
+      'This opens TireMax on WhatsApp. You can edit the message before sending.';
+
+  @override
+  String get tmHelpHello => 'Hello TireMax, ';
+
+  @override
+  String get tmHelpDefault => 'I need help choosing the right tyre';
+
+  @override
+  String tmHelpMyCar(String car) {
+    return ', my car is $car';
+  }
+
+  @override
+  String get tmCarShow => 'Show tyres';
+
+  @override
+  String get tmCarEdit => 'Edit';
+
+  @override
+  String get tmCarDelete => 'Delete';
+
+  @override
+  String get tmCarDeleted => 'Your car was removed';
+
+  @override
+  String get tmCmpAdd => '+ Compare';
+
+  @override
+  String get tmCmpAdded => '✓ In comparison';
+
+  @override
+  String get tmCardInStock => 'In stock';
+
+  @override
+  String get tmCardOutOfStock => 'Out of stock';
+
+  @override
+  String get tmCardPerUnit => 'per tyre';
+
+  @override
+  String get tmCardPriceLater => 'Price when available';
+
+  @override
+  String get tmCardChooseQty => 'Choose quantity';
+
+  @override
+  String get tmCardAddToCart => 'Add to cart';
+
+  @override
+  String get tmCardDetails => 'Details';
+
+  @override
+  String get tmFinderMake => 'Make';
+
+  @override
+  String get tmFinderModel => 'Model';
+
+  @override
+  String get tmFinderYear => 'Year';
+
+  @override
+  String get tmFinderConfirmed => 'Confirmed size';
+
+  @override
+  String get tmFinderChoose => 'Choose';
+
+  @override
+  String get tmFinderSave => 'Save and search';
+
+  @override
+  String get tmFinderNote =>
+      'Pick the size from your car\'s manual. The model alone is not enough to confirm fitment.';
+
+  @override
+  String get tmAlertStock => 'Notify me when available';
+
+  @override
+  String get tmAlertPrice => 'Alert me if the price drops';
+
+  @override
+  String get tmAlertActive => 'Alert on · manage';
+
+  @override
+  String get tmAlertUnavailable => 'Out of stock';
+
+  @override
+  String get tmAlertPriceSoon => 'Price being updated';
+
+  @override
+  String get tmAlertAsk =>
+      'Do you agree to get one WhatsApp alert for this product only?';
+
+  @override
+  String get tmAlertAskSize =>
+      'Do you agree to get one WhatsApp alert for this product in this size only?';
+
+  @override
+  String get tmAlertPhone => 'WhatsApp number';
+
+  @override
+  String get tmAlertPhoneInvalid => 'Enter a valid Iraqi mobile number';
+
+  @override
+  String get tmAlertNote => 'One message only, then the alert closes.';
+
+  @override
+  String get tmAlertAgree => 'Yes, alert me';
+
+  @override
+  String get tmAlertDone => 'Alert saved';
+
+  @override
+  String get tmAlertDoneStock =>
+      'We will message you on WhatsApp as soon as it is back in stock.';
+
+  @override
+  String get tmAlertDonePrice =>
+      'We will message you on WhatsApp if the price drops.';
+
+  @override
+  String get tmAlertCancelled => 'Alert cancelled';
+
+  @override
+  String get tmAlertCancel => 'Cancel alert';
+
+  @override
+  String get tmAlertOk => 'Done';
+
+  @override
+  String get tmAlertError => 'Could not save the alert. Please try again.';
+
+  @override
+  String get tmPagesHome => 'Home';
+
+  @override
+  String get tmPagesWa => 'Chat with us on WhatsApp';
+
+  @override
+  String get tmPagesShopTires => 'Shop tires';
+
+  @override
+  String get tmPagesBranchServices => 'Branch services';
+
+  @override
+  String get tmPagesContactUs => 'Contact us';
+
+  @override
+  String get tmPagesAskTeam => 'Ask the team';
+
+  @override
+  String get tmPagesServicesCrumb => 'Services';
+
+  @override
+  String get tmPagesServicesTitle => 'Maintenance and fitting services';
+
+  @override
+  String get tmPagesServicesAll => 'All';
+
+  @override
+  String get tmPagesServicesTires => 'Tires';
+
+  @override
+  String get tmPagesServicesBatteries => 'Batteries';
+
+  @override
+  String get tmPagesServicesCheck => 'Inspection';
+
+  @override
+  String tmPagesServicesMinutes(Object n) {
+    return '$n min';
+  }
+
+  @override
+  String get tmPagesServicesBook => 'Book now';
+
+  @override
+  String get tmPagesServicesDetails => 'Service details';
+
+  @override
+  String tmPagesServicesDetailsOf(Object name) {
+    return 'Details of $name';
+  }
+
+  @override
+  String get tmPagesServicesIncludes => 'What does the service include?';
+
+  @override
+  String get tmPagesServicesBrowseTires => 'Browse tires';
+
+  @override
+  String get tmPagesServicesBrowseBatteries => 'Browse batteries';
+
+  @override
+  String get tmPagesServicesBookYours => 'Book your appointment';
+
+  @override
+  String get tmPagesServicesAllServices => 'All services';
+
+  @override
+  String tmPagesServicesToday(Object from, Object to) {
+    return 'Today $from – $to';
+  }
+
+  @override
+  String get tmPagesServicesClosedToday => 'Closed today';
+
+  @override
+  String get tmPagesServicesEmpty => 'No services are available right now.';
+
+  @override
+  String get tmPagesServicesLead => 'I want to book a service at the branch';
+
+  @override
+  String tmPagesServicesLeadOne(Object name) {
+    return 'I have a question about the service $name';
+  }
+
+  @override
+  String get tmPagesServicesEmptyGroup =>
+      'No services in this category right now.';
+
+  @override
+  String get tmPagesBookBranch => 'Branch';
+
+  @override
+  String get tmPagesBookName => 'Full name';
+
+  @override
+  String get tmPagesBookNamePh => 'e.g. Ali Ahmed';
+
+  @override
+  String get tmPagesBookPhone => 'Mobile number';
+
+  @override
+  String get tmPagesBookDay => 'Day';
+
+  @override
+  String get tmPagesBookHour => 'Time (Basra time)';
+
+  @override
+  String get tmPagesBookPickHour => 'Choose a time';
+
+  @override
+  String get tmPagesBookNoSlots =>
+      'No appointments are available on this day. Pick another day.';
+
+  @override
+  String get tmPagesBookConfirm => 'Confirm booking';
+
+  @override
+  String get tmPagesBookSending => 'Booking…';
+
+  @override
+  String get tmPagesBookPendingTitle =>
+      'Your booking is awaiting branch confirmation';
+
+  @override
+  String get tmPagesBookReference => 'Booking reference';
+
+  @override
+  String get tmPagesBookDone => 'Done';
+
+  @override
+  String get tmPagesAboutCareTitle => 'Tire care';
+
+  @override
+  String get tmPagesAboutCareText =>
+      'Our team checks the size with you and offers fitting, balancing and alignment on American equipment. See each service\'s details before you book.';
+
+  @override
+  String get tmPagesAboutBatteryTitle => 'Batteries and after-sales service';
+
+  @override
+  String get tmPagesAboutBatteryText =>
+      'We help you confirm your battery\'s specifications before you buy. For any warranty question, have the product name and your order number ready so the team can follow up with you.';
+
+  @override
+  String get tmPagesAboutIntro =>
+      'From our branch on Al-Tijari Street in Basra, we help you pick the right tires and batteries for your car. We fit them at the center and deliver across Iraq.';
+
+  @override
+  String get tmPagesArticlesTitle => 'Articles';
+
+  @override
+  String get tmPagesArticlesLabel => 'Articles and tips';
+
+  @override
+  String get tmPagesArticlesReadGuide => 'Read the guide';
+
+  @override
+  String get tmPagesArticlesRead => 'Read the article';
+
+  @override
+  String get tmPagesArticlesEmpty => 'No articles have been published yet.';
+
+  @override
+  String get tmPagesArticlesWatch => 'Watch the video';
+
+  @override
+  String get tmPagesArticlesCrumb => 'Driver\'s guide';
+
+  @override
+  String get tmPagesArticlesCatTires => 'Tire guide';
+
+  @override
+  String get tmPagesArticlesCatBatteries => 'Battery guide';
+
+  @override
+  String get tmPagesArticlesCatGuide => 'Quick guide';
+
+  @override
+  String get tmPagesContactTitle => 'Contact us';
+
+  @override
+  String get tmPagesContactBranch => 'Main branch';
+
+  @override
+  String get tmPagesContactMap => 'Open the map';
+
+  @override
+  String get tmPagesContactPhone => 'Hotline';
+
+  @override
+  String get tmPagesContactWhatsapp => 'WhatsApp';
+
+  @override
+  String get tmPagesContactEmail => 'Email';
+
+  @override
+  String get tmPagesContactFormTitle => 'What would you like to ask us?';
+
+  @override
+  String get tmPagesContactFormNote =>
+      'Write your question and the branch team will get back to you shortly.';
+
+  @override
+  String get tmPagesContactName => 'Full name';
+
+  @override
+  String get tmPagesContactNamePh => 'e.g. Ali Ahmed';
+
+  @override
+  String get tmPagesContactPhoneField => 'Phone number';
+
+  @override
+  String get tmPagesContactSubject => 'Subject';
+
+  @override
+  String get tmPagesContactMessage => 'Message';
+
+  @override
+  String get tmPagesContactMessagePh =>
+      'Mention the car model and year, or your order number';
+
+  @override
+  String get tmPagesContactSend => 'Send message';
+
+  @override
+  String get tmPagesContactSending => 'Sending…';
+
+  @override
+  String get tmPagesContactSentTitle => 'We received your message';
+
+  @override
+  String get tmPagesContactSentText =>
+      'The TireMax team will contact you shortly.';
+
+  @override
+  String get tmPagesContactAnother => 'Send another message';
+
+  @override
+  String get tmPagesContactTopicsSize => 'Choosing a tire size';
+
+  @override
+  String get tmPagesContactTopicsBattery => 'Car battery';
+
+  @override
+  String get tmPagesContactTopicsOrder => 'Previous order or warranty';
+
+  @override
+  String get tmPagesContactTopicsBooking => 'Booking a service';
+
+  @override
+  String get tmPagesContactTopicsOther => 'Other question';
+
+  @override
+  String get tmPagesAlertsTitle => 'My alerts';
+
+  @override
+  String get tmPagesAlertsIntro =>
+      'Here you see the availability and price-drop alerts for the sizes you chose.';
+
+  @override
+  String get tmPagesAlertsEmpty => 'You have no active alerts right now.';
+
+  @override
+  String get tmPagesAlertsStock => 'Back-in-stock alert is on';
+
+  @override
+  String get tmPagesAlertsPrice => 'Price-drop alert is on';
+
+  @override
+  String get tmPagesAlertsCancelFailed =>
+      'We could not cancel the alert. Please try again.';
+
+  @override
+  String get tmPagesAlertsAccount => 'Account notifications';
+
+  @override
+  String get tmPagesAlertsNoAccount => 'Your account has no notifications.';
+
+  @override
+  String get tmPagesAlertsMarkAll => 'Mark all as read';
+
+  @override
+  String get tmPagesAlertsUnread => 'New';
+
+  @override
+  String get tmPagesAlertsManage => 'Manage alerts and reminders';
+
+  @override
+  String get tmPagesAlertsManageTitle => 'Reminders and alerts';
+
+  @override
+  String get tmPagesAlertsCartTitle => 'Abandoned cart';
+
+  @override
+  String get tmPagesAlertsCartRemind =>
+      'Remind me about my cart on WhatsApp after a day';
+
+  @override
+  String get tmPagesAlertsCartPhone => 'WhatsApp number';
+
+  @override
+  String get tmPagesAlertsCartEmpty => 'You have no cart waiting for checkout.';
+
+  @override
+  String get tmPagesAlertsCartNote =>
+      'The reminder is sent before an order is created only. Orders awaiting confirmation are followed up separately.';
+
+  @override
+  String get tmPagesAlertsProductsTitle => 'Product alerts';
+
+  @override
+  String get tmPagesAlertsManageOne => 'Manage alert';
+
+  @override
+  String get tmPagesAccountTitle => 'My account';
+
+  @override
+  String get tmPagesAccountGuestTitle => 'Guest account';
+
+  @override
+  String get tmPagesAccountGuestText =>
+      'Your choices are saved in this browser. You can buy as a guest.';
+
+  @override
+  String get tmPagesAccountLogin => 'Sign in';
+
+  @override
+  String get tmPagesAccountProducts => 'See the products';
+
+  @override
+  String get tmPagesAccountFavorites => 'Favorites';
+
+  @override
+  String get tmPagesAccountAlerts => 'My alerts';
+
+  @override
+  String get tmPagesAccountMyCar => 'My car';
+
+  @override
+  String get tmPagesAccountTrack => 'Track your order';
+
+  @override
+  String get tmPagesAccountOrders => 'My orders';
+
+  @override
+  String get tmPagesAccountBookings => 'My bookings';
+
+  @override
+  String get tmPagesAccountAddresses => 'My addresses';
+
+  @override
+  String get tmPagesAccountSettings => 'Account settings';
+
+  @override
+  String get tmPagesAccountLogout => 'Sign out';
+
+  @override
+  String get tmAccountHome => 'My account';
+
+  @override
+  String get tmAccountBack => 'Back';
+
+  @override
+  String get tmAccountPrev => 'Previous';
+
+  @override
+  String get tmAccountNext => 'Next';
+
+  @override
+  String tmAccountPage(Object n, Object total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String get tmAccountLoading => 'One moment…';
+
+  @override
+  String tmAccountMoreItems(Object n) {
+    return '+$n more items';
+  }
+
+  @override
+  String get tmAccountNoOrdersHint =>
+      'Your orders will show up here after you shop.';
+
+  @override
+  String get tmAccountShopNow => 'Shop now';
+
+  @override
+  String get tmAccountNoBookingsHint =>
+      'Book a service and follow it from here.';
+
+  @override
+  String get tmAccountUpcoming => 'Upcoming';
+
+  @override
+  String get tmAccountPast => 'Past';
+
+  @override
+  String get tmAccountNothingHere => 'Nothing here yet';
+
+  @override
+  String get tmAccountTracking => 'Order status';
+
+  @override
+  String get tmAccountBookingStatus => 'Booking status';
+
+  @override
+  String get tmAccountTime => 'Time';
+
+  @override
+  String tmAccountStars(Object n) {
+    return '$n of 5';
+  }
+
+  @override
+  String get tmAccountNeedHelp => 'Need help?';
+
+  @override
+  String get tmAccountContact => 'Contact us';
+
+  @override
+  String get tmAccountSoon => 'Soon';
+
+  @override
+  String get tmPagesVideo => 'Watch the video';
+
+  @override
+  String get tmAccountLanguage => 'العربية';
+
+  @override
+  String get tmAccountOffers => 'Offers';
+
+  @override
+  String get tmAccountArticles => 'Articles';
+
+  @override
+  String get tmAccountAbout => 'About us';
+
+  @override
+  String get tmAccountContactUs => 'Contact us';
+
+  @override
+  String get tmAccountPrivacy => 'Privacy policy';
+
+  @override
+  String get tmAccountTerms => 'Terms and conditions';
+
+  @override
+  String get tmAccountFavorites => 'Favourites';
+
+  @override
+  String get tmAccountAlerts => 'My alerts';
+
+  @override
+  String get tmAccountMyCar => 'My car';
+
+  @override
+  String get tmAccountTrack => 'Track your order';
+
+  @override
+  String get tmAccountCompare => 'Compare';
+
+  @override
+  String get tmProductZoom => 'Enlarge image';
+
+  @override
+  String tmProductPhoto(int n) {
+    return 'Photo $n';
+  }
+
+  @override
+  String get tmProductPlay => '▶ Slideshow';
+
+  @override
+  String get tmProductStop => 'Stop slideshow';
+
+  @override
+  String get tmProductInStock => 'In stock';
+
+  @override
+  String get tmProductOutOfStock => 'Out of stock';
+
+  @override
+  String get tmProductFavorite => 'Favourite';
+
+  @override
+  String get tmProductInCompare => '✓ In compare';
+
+  @override
+  String get tmProductAddCompare => '+ Compare';
+
+  @override
+  String tmProductWarranty(int months) {
+    return '$months-month warranty';
+  }
+
+  @override
+  String get tmProductPerPiece => 'each';
+
+  @override
+  String get tmProductPriceLater => 'Price when available';
+
+  @override
+  String get tmProductQty => 'Quantity';
+
+  @override
+  String get tmProductFitIncluded => 'Free fitting at the branch included';
+
+  @override
+  String get tmProductFitFree =>
+      'Free fitting at the branch when you buy 4 tyres';
+
+  @override
+  String tmProductFitLeft(int stock) {
+    return '$stock left in this size';
+  }
+
+  @override
+  String get tmProductGauge => 'Add a tyre pressure gauge to your order';
+
+  @override
+  String get tmProductGaugeNote => 'One digital gauge per order';
+
+  @override
+  String get tmProductGaugeInCart => 'The gauge is already in your cart';
+
+  @override
+  String get tmProductGaugeAdded => 'Added';
+
+  @override
+  String get tmProductBatteryNote =>
+      'Check the dimensions and terminal layout before you order.';
+
+  @override
+  String get tmProductTotal => 'Selection total';
+
+  @override
+  String get tmProductBuyNow => 'Buy now';
+
+  @override
+  String get tmProductAddToCart => 'Add to cart';
+
+  @override
+  String get tmProductSoldOut =>
+      'This size is sold out. We will message you on WhatsApp when it is back in stock.';
+
+  @override
+  String get tmProductOverStock =>
+      'This quantity plus what is in your cart is more than we have. Adjust it here.';
+
+  @override
+  String get tmProductError => 'Something went wrong, please try again.';
+
+  @override
+  String get tmProductWaTalk => 'Chat with us on WhatsApp';
+
+  @override
+  String get tmProductWaExpert => 'Ask an expert';
+
+  @override
+  String get tmProductWaTire => 'Talk to a tyre expert';
+
+  @override
+  String get tmProductWaBattery => 'Talk to a battery expert';
+
+  @override
+  String tmProductWaLead(String name, String size) {
+    return 'I want to ask about $name $size';
+  }
+
+  @override
+  String tmProductWaQty(int q) {
+    return ', quantity $q';
+  }
+
+  @override
+  String get tmProductWaWhen => ', when will it be available?';
+
+  @override
+  String get tmProductSame => 'There is another option in the same size';
+
+  @override
+  String get tmProductSameCompare => 'Compare price and warranty';
+
+  @override
+  String get tmProductJumpDesc => 'Description';
+
+  @override
+  String get tmProductJumpSpecs => 'Specifications';
+
+  @override
+  String get tmProductJumpVideo => 'Product video';
+
+  @override
+  String get tmProductJumpReviews => 'Reviews';
+
+  @override
+  String tmProductAbout(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String get tmProductStatWidth => 'Tyre width';
+
+  @override
+  String get tmProductStatAspect => 'Aspect ratio';
+
+  @override
+  String get tmProductStatRim => 'Construction and rim';
+
+  @override
+  String get tmProductStatLoad => 'Load and speed';
+
+  @override
+  String get tmProductStatVoltage => 'Voltage';
+
+  @override
+  String get tmProductStatCapacity => 'Capacity';
+
+  @override
+  String get tmProductStatCca => 'Cold cranking current';
+
+  @override
+  String get tmProductStatCode => 'Model code';
+
+  @override
+  String get tmProductVideoTire => 'See the tyre up close';
+
+  @override
+  String get tmProductVideoBattery => 'Get to know the battery';
+
+  @override
+  String get tmProductVideoTireBody =>
+      'Match the size printed on the driver\'s door sticker with the numbers shown here. If they differ, send a photo of the sticker and our expert will help.';
+
+  @override
+  String get tmProductVideoBatteryBody =>
+      'Send a photo of your battery and your car details so we can check the dimensions and terminals with you.';
+
+  @override
+  String get tmProductSpecs => 'Specifications and warranty';
+
+  @override
+  String get tmProductSpecSize => 'Size';
+
+  @override
+  String get tmProductSpecLoad => 'Load and speed';
+
+  @override
+  String get tmProductSpecCapacity => 'Capacity';
+
+  @override
+  String get tmProductSpecCca => 'Cranking current';
+
+  @override
+  String get tmProductSpecWarranty => 'Warranty';
+
+  @override
+  String tmProductMonths(int months) {
+    return '$months months';
+  }
+
+  @override
+  String get tmProductDelivery => 'Delivery and pickup';
+
+  @override
+  String get tmProductDeliveryBody =>
+      'Choose your governorate to see the delivery fee, or pick a time at the Basra branch.';
+
+  @override
+  String get tmProductDeliveryFit => 'Fitting 4 tyres is free.';
+
+  @override
+  String get tmProductBranchDetails => 'Branch details';
+
+  @override
+  String get tmProductSvcTire => 'From fitting to alignment';
+
+  @override
+  String get tmProductSvcTireBody =>
+      'Picking up at the branch? Book the fitting time with your order and see what the offer includes before adding another service.';
+
+  @override
+  String get tmProductSvcBattery => 'Battery services';
+
+  @override
+  String get tmProductSvcBatteryBody =>
+      'Book an electrical system check or a battery replacement at the branch.';
+
+  @override
+  String get tmProductSvcGo => 'See the service';
+
+  @override
+  String get tmProductPinBack => 'Back to the quantity';
+
+  @override
+  String tmProductPinQty(int q) {
+    return 'Qty $q';
+  }
+
+  @override
+  String get tmProductPinGauge => ' + gauge';
+
+  @override
+  String get tmProductPinEdit => ' · edit';
+
+  @override
+  String get tmProductRvTitle => 'Customer experiences';
+
+  @override
+  String get tmProductRvAdd => '+ Add yours';
+
+  @override
+  String get tmProductRvTabsLabel => 'Type of experience';
+
+  @override
+  String get tmProductRvTabsAll => 'All';
+
+  @override
+  String get tmProductRvTabsText => 'Written reviews';
+
+  @override
+  String get tmProductRvTabsChat => 'Chats';
+
+  @override
+  String get tmProductRvTabsPhoto => 'Photos';
+
+  @override
+  String get tmProductRvTabsVideo => 'Video';
+
+  @override
+  String get tmProductRvEmpty =>
+      'Nothing here yet. If you bought this product, share your experience.';
+
+  @override
+  String tmProductRvStars(int n) {
+    return '$n out of 5';
+  }
+
+  @override
+  String get tmProductRvZoom => 'Enlarge ↗';
+
+  @override
+  String get tmProductRvChatCap => 'Chat screenshot';
+
+  @override
+  String get tmProductRvPhotoCap => 'Customer photo';
+
+  @override
+  String get tmProductRvVideoCap => 'Customer video';
+
+  @override
+  String get tmProductRvCustomer => 'TireMax customer';
+
+  @override
+  String get tmProductRvClose => 'Close';
+
+  @override
+  String get tmProductRvAddTitle => 'Add your experience';
+
+  @override
+  String get tmProductRvKind => 'Content type';
+
+  @override
+  String get tmProductRvKindsText => 'Written review';
+
+  @override
+  String get tmProductRvKindsChat => 'Chat screenshot';
+
+  @override
+  String get tmProductRvKindsPhoto => 'Photo';
+
+  @override
+  String get tmProductRvKindsVideo => 'Video';
+
+  @override
+  String get tmProductRvRating => 'Rating';
+
+  @override
+  String get tmProductRvBody => 'Your experience';
+
+  @override
+  String get tmProductRvImage => 'Choose a JPG, PNG or WebP image';
+
+  @override
+  String get tmProductRvVideo => 'Choose an MP4 or WebM video';
+
+  @override
+  String get tmProductRvConsent =>
+      'Make sure the owner of the content agrees, and hide phone numbers and personal data before sending.';
+
+  @override
+  String get tmProductRvPending =>
+      'Your experience appears on the site after the TireMax team reviews it.';
+
+  @override
+  String get tmProductRvSubmit => 'Send';
+
+  @override
+  String get tmProductRvNeedBody => 'Write your experience first';
+
+  @override
+  String get tmProductRvBadFile => 'Choose a file in one of the listed formats';
+
+  @override
+  String get tmProductRvNotBought =>
+      'Adding an experience is open to customers who received this product in an earlier order.';
+
+  @override
+  String get tmProductRvSent =>
+      'We received your experience. It appears after review.';
+
+  @override
+  String get tmProductRvFailed => 'Could not send. Please try again.';
+
+  @override
+  String get tmProductHelpBattery =>
+      'Send a photo of the old battery so we can check the specs with you.';
+
+  @override
+  String get tmProductSvcAll => 'All services';
+
+  @override
+  String get tmProductFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get tmProductFaqQ1 => 'How do I confirm the size?';
+
+  @override
+  String get tmProductFaqA1 =>
+      'Match the size and the load and speed ratings with your vehicle manual or the driver\'s door sticker.';
+
+  @override
+  String get tmProductFaqAsk => 'Ask the team';
+
+  @override
+  String get tmProductFaqQ2 => 'How do I book fitting?';
+
+  @override
+  String get tmProductFaqA2 =>
+      'Choose pickup and fitting at the branch during checkout, then pick the day and time. The booking is final once the branch confirms it.';
+
+  @override
+  String get tmProductFaqQ3 => 'How much is delivery?';
+
+  @override
+  String get tmProductFaqA3 =>
+      'Choose your governorate at checkout to see the delivery fee before you confirm.';
+
+  @override
+  String get tmProductRecent => 'Recently viewed';
+
+  @override
+  String get tmCheckoutTitle => 'Guest checkout';
+
+  @override
+  String tmCheckoutTitleFor(Object name) {
+    return 'Checkout · $name';
+  }
+
+  @override
+  String get tmCheckoutHaveAccount => 'Have an account?';
+
+  @override
+  String get tmCheckoutLogin => 'Log in';
+
+  @override
+  String get tmCheckoutN1 => '1';
+
+  @override
+  String get tmCheckoutN2 => '2';
+
+  @override
+  String get tmCheckoutYourDetails => 'Your details';
+
+  @override
+  String get tmCheckoutName => 'Name';
+
+  @override
+  String get tmCheckoutNamePh => 'Full name';
+
+  @override
+  String get tmCheckoutPhone => 'Mobile number';
+
+  @override
+  String get tmCheckoutMethod => 'How to receive it';
+
+  @override
+  String get tmCheckoutShip => 'Deliver to my address';
+
+  @override
+  String get tmCheckoutBranchFit => 'Pick up & fit at the branch';
+
+  @override
+  String get tmCheckoutBranchPickup => 'Pick up at the branch';
+
+  @override
+  String get tmCheckoutBranch => 'Branch';
+
+  @override
+  String get tmCheckoutDay => 'Visit day';
+
+  @override
+  String get tmCheckoutHour => 'Time';
+
+  @override
+  String get tmCheckoutLoading => 'One moment…';
+
+  @override
+  String get tmCheckoutNoSlots => 'No free slots on this day, pick another day';
+
+  @override
+  String get tmCheckoutSlotNote =>
+      'We confirm the appointment after reviewing your order.';
+
+  @override
+  String tmCheckoutFitNote(Object fee) {
+    return 'Fitting is $fee per tyre and free when you buy 4 tyres.';
+  }
+
+  @override
+  String get tmCheckoutSaved => 'My saved addresses';
+
+  @override
+  String get tmCheckoutSavedPick => 'Choose a saved address';
+
+  @override
+  String get tmCheckoutGovernorate => 'Governorate';
+
+  @override
+  String get tmCheckoutGovernoratePick => 'Choose the governorate';
+
+  @override
+  String get tmCheckoutAddress => 'Address';
+
+  @override
+  String get tmCheckoutAddressPh => 'Area, street and nearest landmark';
+
+  @override
+  String tmCheckoutDeliveryDays(Object n) {
+    return 'Expected delivery within $n business days.';
+  }
+
+  @override
+  String get tmCheckoutSummary => 'Order summary';
+
+  @override
+  String get tmCheckoutEditCart => 'Edit cart';
+
+  @override
+  String get tmCheckoutCoupon => 'Discount coupon';
+
+  @override
+  String get tmCheckoutCouponApply => 'Apply';
+
+  @override
+  String get tmCheckoutCouponRemove => 'Remove';
+
+  @override
+  String tmCheckoutCouponApplied(Object title) {
+    return 'Code applied: $title';
+  }
+
+  @override
+  String tmCheckoutCouponHint(Object code, Object percent) {
+    return 'Use $code for $percent% off tyres and batteries on your first order';
+  }
+
+  @override
+  String get tmCheckoutCouponHintNext =>
+      'Enter a discount code if you have one';
+
+  @override
+  String get tmCheckoutSubtotal => 'Subtotal';
+
+  @override
+  String get tmCheckoutDiscount => 'Discount';
+
+  @override
+  String get tmCheckoutShipping => 'Shipping';
+
+  @override
+  String get tmCheckoutFromBranch => 'Branch pickup';
+
+  @override
+  String get tmCheckoutPickGovernorate => 'Choose the governorate';
+
+  @override
+  String get tmCheckoutFree => 'Free';
+
+  @override
+  String get tmCheckoutFitting => 'Fitting';
+
+  @override
+  String get tmCheckoutBeforeShipping => 'Total before shipping';
+
+  @override
+  String get tmCheckoutTotal => 'Total';
+
+  @override
+  String get tmCheckoutPayment => 'Payment method';
+
+  @override
+  String get tmCheckoutCashDelivery => 'Cash on delivery';
+
+  @override
+  String get tmCheckoutCashBranch => 'Cash at the branch';
+
+  @override
+  String get tmCheckoutBankAfter =>
+      'Transfer the amount after confirming; the account details are on the order page.';
+
+  @override
+  String get tmCheckoutDueNow => 'Amount to pay';
+
+  @override
+  String get tmCheckoutDueDelivery => 'You pay on delivery';
+
+  @override
+  String get tmCheckoutDueBranch => 'You pay at the branch';
+
+  @override
+  String get tmCheckoutDueInstallment => 'Down payment today';
+
+  @override
+  String get tmCheckoutConfirm => 'Confirm order';
+
+  @override
+  String get tmCheckoutSending => 'Sending your order…';
+
+  @override
+  String get tmCheckoutPaymobNote =>
+      'After confirming you are taken to the secure payment page.';
+
+  @override
+  String get tmCheckoutFinishing => 'Order received, loading the details…';
+
+  @override
+  String get tmCheckoutEmpty => 'Your cart is empty';
+
+  @override
+  String get tmCheckoutBrowse => 'Browse the store';
+
+  @override
+  String tmCheckoutServiceNotBooked(Object reason) {
+    return 'Order placed, but the added service could not be booked. $reason';
+  }
+
+  @override
+  String get tmCheckoutFailed => 'Something went wrong, please try again.';
+
+  @override
+  String tmCheckoutCouponAppliedWelcome(Object percent) {
+    return '$percent% off tyres and batteries applied';
+  }
+
+  @override
+  String get tmCheckoutRemoveGauge => 'Remove gauge';
+
+  @override
+  String get tmCheckoutOfferOptional => 'Optional add-on';
+
+  @override
+  String get tmCheckoutOfferBeforePrep => 'Before we prepare your order';
+
+  @override
+  String get tmCheckoutOfferNextTime => 'Goes well with your order';
+
+  @override
+  String get tmCheckoutOfferAdded => 'Added';
+
+  @override
+  String get tmCheckoutOfferRemove => 'Remove add-on';
+
+  @override
+  String get tmCheckoutOfferWithout => 'Without add-on';
+
+  @override
+  String get tmCheckoutOfferWith => 'With add-on';
+
+  @override
+  String get tmCheckoutOfferPass => 'Continue without add-ons';
+
+  @override
+  String get tmCheckoutOfferNone => 'Your order has no add-ons';
+
+  @override
+  String get tmCheckoutOfferShow => 'Show add-on';
+
+  @override
+  String get tmCheckoutOfferSetTitle => 'Complete the set of 4 tyres';
+
+  @override
+  String tmCheckoutOfferAddSame(Object n) {
+    return 'Add $n more of the same tyre';
+  }
+
+  @override
+  String get tmCheckoutOfferAdd => 'Add to order';
+
+  @override
+  String get tmCheckoutOfferAddAfter => 'Add to my order and update the total';
+
+  @override
+  String get tmCheckoutOfferAlignSub =>
+      'We align the wheels with the fitting, in the same visit';
+
+  @override
+  String get tmCheckoutOfferElectricSub =>
+      'Have the charging system checked when you collect the battery';
+
+  @override
+  String get tmCheckoutOfferGaugeSub =>
+      'Check your tyre pressure yourself before a trip';
+
+  @override
+  String get tmCheckoutOfferPayAtBranch => 'paid at the branch';
+
+  @override
+  String get tmCheckoutOfferServicesHint =>
+      'Need another service at the branch?';
+
+  @override
+  String get tmCheckoutOfferServices => 'Branch services';
+
+  @override
+  String get tmCheckoutOfferViewGauge => 'View product';
+
+  @override
+  String get tmCheckoutErrPhoneInvalid =>
+      'Enter an 11-digit Iraqi number starting with 07 or +964';
+
+  @override
+  String get tmTrackStepReceived => 'We received your order';
+
+  @override
+  String get tmTrackStepWaiting => 'Awaiting confirmation';
+
+  @override
+  String get tmTrackStepConfirmed => 'Order confirmed';
+
+  @override
+  String get tmTrackStepWaitingBranch =>
+      'We check stock and confirm your branch appointment with you.';
+
+  @override
+  String get tmTrackStepWaitingDelivery =>
+      'We check stock and confirm your delivery address with you.';
+
+  @override
+  String get tmTrackStepPreparing => 'Preparing the order';
+
+  @override
+  String get tmTrackStepPickup => 'Pickup at the branch';
+
+  @override
+  String get tmTrackStepDelivery => 'Delivery to your address';
+
+  @override
+  String get tmTrackTitle => 'Track your order';
+
+  @override
+  String get tmTrackIntro =>
+      'Enter the order number and mobile number to see its status.';
+
+  @override
+  String get tmTrackReference => 'Order number';
+
+  @override
+  String get tmTrackPhone => 'Mobile number';
+
+  @override
+  String get tmTrackNotFound => 'No order matches this number and mobile.';
+
+  @override
+  String get tmTrackTracking => 'Tracking no.:';
+
+  @override
+  String get tmThanksTitle => 'Thank you for trusting Tire Max';
+
+  @override
+  String get tmThanksReceived => 'We got your order';
+
+  @override
+  String get tmThanksConfirmed => 'Your order is confirmed';
+
+  @override
+  String get tmThanksCancelled => 'This order is cancelled';
+
+  @override
+  String get tmThanksNumber => 'Order no.';
+
+  @override
+  String get tmThanksPickupFit => 'Pickup & fitting';
+
+  @override
+  String get tmThanksPickup => 'Branch pickup';
+
+  @override
+  String tmThanksDeliverTo(Object place) {
+    return 'Delivery to $place';
+  }
+
+  @override
+  String get tmThanksTrack => 'Track order';
+
+  @override
+  String get tmThanksHideTrack => 'Hide tracking';
+
+  @override
+  String get tmThanksContinue => 'Continue shopping';
+
+  @override
+  String get tmThanksSignup => 'Create account';
+
+  @override
+  String get tmThanksAccount => 'My account';
+
+  @override
+  String tmThanksVoucherTitle(Object percent) {
+    return '$percent% off your next order';
+  }
+
+  @override
+  String get tmThanksVoucherCopy => 'Copy coupon';
+
+  @override
+  String get tmThanksVoucherCopied => 'Coupon copied';
+
+  @override
+  String get tmThanksVoucherManual =>
+      'Select the code above and copy it manually';
+
+  @override
+  String tmThanksVoucherTerms(Object date) {
+    return 'On tyres and batteries, once, until $date. Cannot be combined with another discount.';
+  }
+
+  @override
+  String get tmCartRemindCart =>
+      'Remind me about my cart on WhatsApp after a day';
+
+  @override
+  String get tmCartRemindPhone => 'WhatsApp number';
+
+  @override
+  String get tmCartRemindPreview => 'Preview the reminder';
+
+  @override
+  String get tmCartRemindTitle => 'Reminders and alerts';
+
+  @override
+  String get tmCartRemindClose => 'Close';
+
+  @override
+  String get tmCartRemindAbandoned => 'Abandoned cart';
+
+  @override
+  String get tmCartRemindNoCart => 'You have no cart waiting to be bought.';
+
+  @override
+  String get tmCartRemindBeforeOrder =>
+      'The reminder is only sent before an order exists. An order awaiting confirmation is followed up separately.';
+
+  @override
+  String get tmCartRemindFrom => 'TireMax · WhatsApp';
+
+  @override
+  String get tmCartRemindStill => 'Still interested? We saved your cart.';
+
+  @override
+  String get tmCartRemindBeforeShipping => 'Total before shipping';
+
+  @override
+  String get tmCartRemindRestore => 'Restore the cart';
+
+  @override
+  String get tmCartRemindAlerts => 'Product alerts';
+
+  @override
+  String get tmCartRemindManage => 'Manage alert';
+
+  @override
+  String get tmCartRemindNoAlerts => 'You have no active alerts right now.';
+
+  @override
+  String get tmCartTitle => 'Shopping cart';
+
+  @override
+  String get tmCartEmpty => 'Your cart is empty';
+
+  @override
+  String get tmCartRemove => 'Remove';
+
+  @override
+  String get tmCartCoupon => 'Discount coupon';
+
+  @override
+  String get tmCartApply => 'Apply';
+
+  @override
+  String get tmCartRemoveCoupon => 'Remove';
+
+  @override
+  String tmCartDiscount(Object amount) {
+    return 'Discount $amount';
+  }
+
+  @override
+  String get tmCartBeforeShipping => 'Total before shipping';
+
+  @override
+  String get tmCartCheckout => 'Checkout';
+
+  @override
+  String get tmCartContinue => 'Continue shopping';
+
+  @override
+  String get tmCartOverStock =>
+      'This quantity plus what is in your cart exceeds stock. Adjust it here.';
+
+  @override
+  String get tmCartUnavailable =>
+      'Currently unavailable, remove it to complete your order';
+
+  @override
+  String tmThanksHelp(Object ref) {
+    return 'I want to ask about my order $ref';
+  }
+
+  @override
+  String get tmThanksWhatsapp => 'Help on WhatsApp';
+
+  @override
+  String get tmCheckoutAddressShort =>
+      'Write a more detailed address (more than 12 characters)';
+
+  @override
+  String get tmCheckoutRequired => 'This field is required';
+
+  @override
+  String get tmHomeEyebrow => 'TireMax Iraq';
+
+  @override
+  String get tmHomeTitle => 'Tyres for your car,';
+
+  @override
+  String get tmHomeTitleEm => 'in your size';
+
+  @override
+  String get tmHomeAdvDelivery => 'Delivery across Iraq';
+
+  @override
+  String get tmHomeAdvFit => 'Free fitting';
+
+  @override
+  String get tmHomeAdvWarranty => 'Tyre warranty';
+
+  @override
+  String get tmHomeAvailable => 'Tyres in stock';
+
+  @override
+  String get tmHomeViewAll => 'View all';
+
+  @override
+  String get tmHomePromoFit => 'Fit your tyres at the branch';
+
+  @override
+  String get tmHomePromoFitCta => 'Book with your order';
+
+  @override
+  String get tmHomePromoBattery => 'Your car battery';
+
+  @override
+  String get tmHomePromoBatteryCta => 'Browse batteries';
+
+  @override
+  String get tmHomeGuide => 'TireMax guide';
+
+  @override
+  String get tmHomeAllArticles => 'All articles';
+
+  @override
+  String get tmHomeArticleTag => 'Tyre guide';
+
+  @override
+  String get tmHomeTalkTitle => 'Need help choosing?';
+
+  @override
+  String get tmHomeTalkBody =>
+      'Send us a photo of your tyre size and your car model.';
+
+  @override
+  String get tmHomeTalkCta => 'Talk to a tyre expert';
+
+  @override
+  String get tmHomeBySize => 'By size';
+
+  @override
+  String get tmHomeByVehicle => 'By vehicle';
+
+  @override
+  String get tmHomeWhere => 'Where do I find the size?';
+
+  @override
+  String get tmHomeWidth => 'Width';
+
+  @override
+  String get tmHomeRatio => 'Profile';
+
+  @override
+  String get tmHomeRim => 'Rim';
+
+  @override
+  String get tmHomeSearch => 'Find tyres';
+
+  @override
+  String get tmHomeGuideTitle => 'On the tyre sidewall';
+
+  @override
+  String get tmHomeGuideBody =>
+      'Width 205 mm, profile 55% of the width and a 16-inch rim. Match the size, load and speed rating with your car\'s manual.';
+
+  @override
+  String tmHomeWelcome(Object percent) {
+    return '$percent% off your first order';
+  }
+
+  @override
+  String tmHomeWelcomeActive(Object percent) {
+    return '$percent% discount activated';
+  }
+
+  @override
+  String get tmHomeWelcomeActivate => 'Activate discount';
+
+  @override
+  String get tmHomeWelcomeRemove => 'Remove discount';
+
+  @override
+  String get tmHomeWelcomeDismiss => 'Dismiss offer';
+
+  @override
+  String tmHomeWelcomeActivated(Object percent) {
+    return '$percent% first-order discount activated';
+  }
+
+  @override
+  String get tmHomeRecent => 'Recently viewed';
+
+  @override
+  String get tmHomeFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get tmHomeFaqQ1 => 'How do I confirm the size?';
+
+  @override
+  String get tmHomeFaqA1 =>
+      'Match the size and the load and speed ratings with your vehicle manual or the driver\'s door sticker.';
+
+  @override
+  String get tmHomeFaqAsk => 'Ask the team';
+
+  @override
+  String get tmHomeFaqQ2 => 'How do I book fitting?';
+
+  @override
+  String get tmHomeFaqA2 =>
+      'Choose pickup and fitting at the branch during checkout, then pick the day and time. The booking is final once the branch confirms it.';
+
+  @override
+  String get tmHomeFaqQ3 => 'How much is delivery?';
+
+  @override
+  String get tmHomeFaqA3 =>
+      'Choose your governorate at checkout to see the delivery fee before you confirm.';
+
+  @override
+  String get tmStoreTiresOf => 'Tyres';
+
+  @override
+  String get tmStoreChangeSize => 'Change size';
+
+  @override
+  String get tmStoreSortLabel => 'Sort results';
+
+  @override
+  String get tmStoreSortDefault => 'All results';
+
+  @override
+  String get tmStoreSortPrice => 'Lowest price';
+
+  @override
+  String get tmStoreSortStock => 'In stock only';
+
+  @override
+  String get tmStoreEmpty => 'No product available in this size.';
+
+  @override
+  String get tmStoreShowAll => 'Show stock alerts';
+
+  @override
+  String get tmStoreBrowse => 'Browse the store';
+
+  @override
+  String get tmStoreCmpTitle => 'Tyre comparison';
+
+  @override
+  String get tmStoreCmpProduct => 'Product';
+
+  @override
+  String get tmStoreCmpSize => 'Size';
+
+  @override
+  String get tmStoreCmpRating => 'Load & speed';
+
+  @override
+  String get tmStoreCmpWarranty => 'Warranty';
+
+  @override
+  String tmStoreCmpMonths(Object n) {
+    return '$n months';
+  }
+
+  @override
+  String get tmStoreCmpUnitPrice => 'Unit price';
+
+  @override
+  String get tmStoreCmpUnavailable => 'Unavailable';
+
+  @override
+  String get tmStoreCmpView => 'View';
+
+  @override
+  String get tmStoreCmpMismatch =>
+      'Sizes differ. Check your vehicle manual before choosing.';
+
+  @override
+  String get tmStoreCmpMatch =>
+      'Match load and speed ratings with your vehicle manual before buying.';
+
+  @override
+  String get tmStoreCmpClear => 'Clear comparison';
+
+  @override
+  String get tmStoreCmpEmpty =>
+      'Tap Compare on two cards in the store to see the difference.';
+
+  @override
+  String get tmStoreCmpAll => 'All tyres';
+
+  @override
+  String get tmFavEmpty =>
+      'You haven\'t saved any product yet. Tap the heart to find it here later.';
+
+  @override
+  String get tmFavBrowse => 'Browse the store';
+
+  @override
+  String get tmFavAdded => 'Added to favourites';
+
+  @override
+  String get tmFavRemoved => 'Removed from favourites';
+
+  @override
+  String get tmStoreTires => 'Tyres';
+
+  @override
+  String get tmStoreBatteries => 'Batteries';
+
+  @override
+  String get tmPagesBrand => 'TireMax Iraq';
+
+  @override
+  String get tmAccountOrdersUnit => 'orders';
+
+  @override
+  String get tmAccountCancelReason => 'Cancellation reason';
+
+  @override
+  String get tmAccountRateTitle => 'Rate your products';
+
+  @override
+  String get tmAccountRateText =>
+      'Your order was delivered. Tell us what you think about each product.';
+
+  @override
+  String get tmAccountRated => 'Rated';
+
+  @override
+  String get tmAccountRate => 'Rate';
+
+  @override
+  String get tmAccountBookingText =>
+      'View all your booking details, service, and appointment information.';
+
+  @override
+  String get tmAccountCarrier => 'Carrier';
+
+  @override
+  String get tmAccountTrackingNo => 'Tracking number';
+
+  @override
+  String get tmAccountPhonePh => '07XX XXX XXXX';
+
+  @override
+  String get tmAccountPersonalInfo => 'Personal Information';
+
+  @override
+  String get tmAccountNotes => 'Notes';
+
+  @override
+  String get tmAccountForgot => 'Forgot password?';
+
+  @override
+  String get tmAccountForgotMessage =>
+      'Hello, I forgot my TireMax account password and need help resetting it.';
+
+  @override
+  String tmCheckoutInstMin(Object percent) {
+    return 'min $percent%';
+  }
+
+  @override
+  String get tmCheckoutInstMonthly => 'monthly';
+
+  @override
+  String tmCheckoutInstTransfer(Object amount) {
+    return 'Transfer $amount to the account below, then upload the receipt.';
+  }
+
+  @override
+  String get tmProductTitle => 'Product details';
 }

@@ -40,6 +40,8 @@ export interface IProduct {
   category: ICategory;
   tire_spec: TireSpec;
   battery_spec: IBatterySpec;
+  // redesign 2026-12: product video managed from admin
+  video?: { url: string; poster: string | null } | null;
 }
 
 export interface Brand {

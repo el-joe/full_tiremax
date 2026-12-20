@@ -22,6 +22,8 @@ class WhatsappTemplate extends Model implements TranslatableContract
     public array $translatedAttributes = ['subject', 'body'];
 
     public const CART_ABANDONMENT = 'cart_abandonment';
+    public const PRODUCT_BACK_IN_STOCK = 'product_back_in_stock';
+    public const PRODUCT_PRICE_DROP = 'product_price_drop';
     /** Keys created by the admin (extra offers); only these can be deleted. */
     public const CUSTOM_PREFIX = 'custom_';
 

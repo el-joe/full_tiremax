@@ -11,8 +11,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "api.tiremaxiq.com", pathname: "/storage/**" },
       { protocol: "http", hostname: "localhost", port: "8000", pathname: "/storage/**" },
+      { protocol: "http", hostname: "localhost", port: "8001", pathname: "/storage/**" },
     ],
-    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development", // local API only in dev
+    // local API only in dev (ALLOW_LOCAL_IMAGES=1 lets tools/lighthouse.sh measure a local production build)
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development" || process.env.ALLOW_LOCAL_IMAGES === "1",
   },
   async headers() {
     return [

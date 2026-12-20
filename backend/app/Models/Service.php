@@ -13,12 +13,12 @@ class Service extends Model implements TranslatableContract
     use \App\Models\Concerns\SearchesTranslations;
     use HasFactory, Translatable;
 
-    protected $fillable = ['slug', 'icon', 'image', 'duration_minutes', 'price', 'is_active', 'sort_order'];
+    protected $fillable = ['slug', 'icon', 'image', 'duration_minutes', 'price', 'is_active', 'sort_order', 'video', 'video_poster'];
     protected $casts = ['is_active' => 'boolean', 'price' => 'decimal:2'];
 
     protected $with = ['translations'];
 
-    public array $translatedAttributes = ['name', 'description'];
+    public array $translatedAttributes = ['name', 'description', 'long_description', 'faqs'];
 
     public function branches(): BelongsToMany
     {

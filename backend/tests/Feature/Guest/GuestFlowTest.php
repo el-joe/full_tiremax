@@ -119,14 +119,14 @@ class GuestFlowTest extends TestCase
         $this->postJson('/api/v1/orders', $this->checkoutPayload(['discount' => 99999, 'installation_fee' => 5000]), $this->h())->assertCreated();
         $o = Order::first();
         $this->assertEquals(0, $o->discount);
-        $this->assertEquals(0, $o->installation_fee);
-        $this->assertEquals(2000, $o->total);
+        $this->assertEquals(10000, $o->installation_fee); // 2 tyres at the branch × the server-side fee, not the 5000 sent
+        $this->assertEquals(12000, $o->total);
 
         $this->postJson('/api/v1/cart/items', ['product_id' => $p->id, 'quantity' => 2], $this->h());
         $this->postJson('/api/v1/orders', $this->checkoutPayload(['offer_code' => 'TEN']), $this->h())->assertCreated();
         $o2 = Order::latest('id')->first();
         $this->assertEquals(200, $o2->discount);
-        $this->assertEquals(1800, $o2->total);
+        $this->assertEquals(11800, $o2->total);
     }
 
     public function test_guest_checkout_validation(): void

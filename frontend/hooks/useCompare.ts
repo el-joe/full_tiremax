@@ -2,7 +2,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 const KEY = "tiremax_compare";
-export const MAX_COMPARE = 4;
+export const MAX_COMPARE = 3;
 const listeners = new Set<() => void>();
 const EMPTY: number[] = [];
 let cache: { raw: string | null; ids: number[] } = { raw: null, ids: EMPTY };

@@ -3,11 +3,8 @@ import { routing } from "./i18n/routing";
 const GUEST_COOKIE = "tiremax_guest";
 import { NextRequest, NextResponse } from "next/server";
 
-const PROTECTED_ROUTES = [
-  "/profile",
-  "/favorites",
-  "/notifications",
-];
+// redesign 2026-12: the account landing, the alerts page and favourites (kept on the device) have guest views; account sub-pages stay private
+const PROTECTED_ROUTES = ["/profile/"];
 
 function isAuthenticated(request: NextRequest): boolean {
   const token = request.cookies.get("tiremax_token");
@@ -21,7 +18,9 @@ function isProtectedRoute(pathname: string): boolean {
   // Check if it's a public route
   return PROTECTED_ROUTES.some(
     (route) =>
-      pathWithoutLocale === route || pathWithoutLocale.startsWith(`${route}/`),
+      route.endsWith("/")
+        ? pathWithoutLocale.startsWith(route)
+        : pathWithoutLocale === route || pathWithoutLocale.startsWith(`${route}/`),
   );
 }
 

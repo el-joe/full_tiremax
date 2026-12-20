@@ -1,55 +1,132 @@
+import { pic, sized } from "@/helpers/pic";
+import { getLocale, getTranslations } from "next-intl/server";
 import { pageMeta } from "@/helpers/seo";
-export const generateMetadata = () => pageMeta("home", "/");
-import BannersGridSection from "@/components/pages/home/BannersGridSection";
-import ContactUsSection from "@/components/shared/ContactUsSection";
-import HeroSection from "@/components/pages/home/HeroSection";
-import RecommendedOffersSection from "@/components/pages/home/RecommendedOffersSection";
-import RecommendedSection from "@/components/pages/home/RecommendedSection";
-import ReservationSection from "@/components/pages/home/ReservationSection";
-import WhyUsSection from "@/components/pages/home/WhyUsSection";
-import WhyTiremaxPoints from "@/components/pages/home/WhyTiremaxPoints";
-import BrandsStrip from "@/components/pages/home/BrandsStrip";
-import InstallmentBanner from "@/components/pages/home/InstallmentBanner";
-import HotOffersSection from "@/components/pages/home/HotOffersSection";
-import BestSellersSection from "@/components/pages/home/BestSellersSection";
-import ServicesShowcase from "@/components/pages/home/ServicesShowcase";
-import BranchesSection from "@/components/pages/home/BranchesSection";
-import ReviewsSection from "@/components/pages/home/ReviewsSection";
-import ArticlesSection from "@/components/pages/home/ArticlesSection";
-import MobileHome from "@/components/mobile/home/MobileHome";
-import { Box } from "@chakra-ui/react";
 import { getPublicSettings } from "@/helpers/getPublicSettings";
-import { IHomeResponse } from "@/types";
+import { Link } from "@/i18n/navigation";
+import type { IHomeResponse } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
+import Faq from "@/components/tm/Faq";
+import Recent from "@/components/tm/Recent";
+import { ProductGrid } from "@/components/tm/ProductCard";
+import Finder from "@/components/tm/catalog/Finder";
+import HelpButton from "@/components/tm/catalog/HelpButton";
+import { Ico } from "@/components/tm/ui";
+
+export const generateMetadata = () => pageMeta("home", "/");
+
+type Article = { id: number; slug: string; title: string; cover: string | null };
 
 export default async function Home() {
-  const endpoint = "home";
-  const { data } = await axiosInstance<{ data: IHomeResponse }>(endpoint);
-  const settings = await getPublicSettings();
+  const t = await getTranslations("tm.catalog");
+  const rtl = (await getLocale()) === "ar";
+  const [{ data }, settings, articles] = await Promise.all([
+    axiosInstance<{ data: IHomeResponse }>("home"),
+    getPublicSettings(),
+    axiosInstance<{ data: Article[] }>("articles", { params: { limit: 3 } })
+      .then((r) => r.data.data)
+      .catch(() => [] as Article[]),
+  ]);
+  const home = data.data;
+  const hero = settings?.hero_image || "/images/tm-hero.avif";
+  // buyable tyres only, featured first
+  const products = [...(home.featured ?? []), ...(home.top_sellers ?? [])]
+    .filter((p, i, all) => all.findIndex((x) => x.id === p.id) === i)
+    .filter((p) => p.type === "tire" && p.in_stock && p.stock > 0 && p.effective_price > 0)
+    .slice(0, 3);
+  const promos = [
+    [settings?.service_image_tire || "/images/tireInstallationBg.avif", "promoFit", "/services"],
+    [settings?.service_image_battery || "/images/battaryInstallationBg.avif", "promoBattery", "/store?filter_products_type=battery"],
+  ] as const;
+  const advantages = [
+    ["truck", "delivery"],
+    ["wheel", "fit"],
+    ["shield", "warranty"],
+  ] as const;
   return (
-    <>
-      {/* mobile + tablet (< lg): app-style home; desktop keeps the original sections untouched */}
-      <MobileHome data={data.data} settings={settings} />
-      <Box hideBelow="lg" data-desktop-home>
-        <HeroSection settings={settings} />
-        {/* Recommended Tires for You section */}
-        <RecommendedSection data={data.data.featured} />
-        <BannersGridSection settings={settings} />
-        <ReservationSection />
-        <RecommendedOffersSection data={data.data.offers} />
-        <WhyUsSection settings={settings} />
-        {/* new sections */}
-        <WhyTiremaxPoints />
-        <BrandsStrip brands={data.data.brands} />
-        <InstallmentBanner />
-        <HotOffersSection data={data.data.hot_offers} />
-        <BestSellersSection data={data.data.top_sellers} />
-        <ServicesShowcase />
-        <BranchesSection />
-        <ReviewsSection settings={settings} />
-        <ArticlesSection />
-        <ContactUsSection />
-      </Box>
-    </>
+    <div className="tm">
+      {/* the hero is the largest paint: fetch it with the HTML, sized per screen */}
+      <link rel="preload" as="image" href={sized(hero, 1200)} media="(min-width: 621px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={sized(hero, 640)} media="(max-width: 620px)" fetchPriority="high" />
+      {/* the banner image is managed from the dashboard (settings → hero image) */}
+      <section
+        className="hero"
+        style={{ "--tm-hero-d": `url("${sized(hero, 1200)}")`, "--tm-hero-m": `url("${sized(hero, 640)}")` } as React.CSSProperties}
+      >
+        <div className="wrap">
+          <div className="eyebrow">{t("hero.eyebrow")}</div>
+          <h1>{t.rich("hero.title", { em: (c) => <em>{c}</em> })}</h1>
+          <p>{t("hero.body")}</p>
+        </div>
+      </section>
+      <div className="wrap">
+        <section id="finder" className="panel finder">
+          <Finder />
+        </section>
+        <div className="advantages">
+          {advantages.map(([icon, key]) => (
+            <div key={key}>
+              <Ico k={icon} />
+              <span>
+                <b>{t(`adv.${key}Title`)}</b>
+                <small>{t(`adv.${key}Body`)}</small>
+              </span>
+            </div>
+          ))}
+        </div>
+        {products.length > 0 && (
+          <>
+            <div className="row spread title">
+              <h2>{t("home.available")}</h2>
+              <Link className="b hint" href="/store?filter_products_type=tire">
+                {t("home.viewAll")} <Ico k="back" />
+              </Link>
+            </div>
+            <ProductGrid products={products} />
+          </>
+        )}
+        <div className="promos">
+          {promos.map(([image, key, href]) => (
+            <div
+              key={key}
+              style={{ backgroundImage: `linear-gradient(${rtl ? 90 : 270}deg,transparent,#000d),url("${sized(image, 640)}")` }}
+            >
+              <h2>{t(`home.${key}`)}</h2>
+              <Link className="b btn" href={href}>
+                {t(`home.${key}Cta`)}
+              </Link>
+            </div>
+          ))}
+        </div>
+        {articles.length > 0 && (
+          <>
+            <div className="row spread title">
+              <h2>{t("home.guide")}</h2>
+              <Link className="b hint" href="/articles">
+                {t("home.allArticles")} <Ico k="back" />
+              </Link>
+            </div>
+            <div className="grid reads">
+              {articles.map((a) => (
+                <Link key={a.id} className="b panel" href={`/articles/${a.slug}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img {...pic(a.cover || "/images/hero-clean.avif", "card")} alt="" />
+                  <small>{t("home.articleTag")}</small>
+                  <b>{a.title}</b>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+        <section className="panel row spread talk">
+          <div>
+            <h2>{t("home.talkTitle")}</h2>
+            {t("home.talkBody")}
+          </div>
+          <HelpButton label={t("home.talkCta")} />
+        </section>
+        <Recent />
+        <Faq />
+      </div>
+    </div>
   );
 }

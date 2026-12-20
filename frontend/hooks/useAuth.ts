@@ -1,14 +1,13 @@
 import { ICustomerProfile } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { setCookie, deleteCookie, getCookie } from "cookies-next";
 import { AxiosError } from "axios";
 import { useQueryState } from "nuqs";
 import toast from "react-hot-toast";
 import { useTranslations } from "next-intl";
 import { clearGuestToken } from "@/helpers/guestToken";
-import { useDialog } from "@chakra-ui/react";
 
 export type TLoginCredential = { login: string; password: string };
 export type TRegisterCredential = {
@@ -33,7 +32,8 @@ type TLinkMeta = { linked_orders?: number; linked_bookings?: number };
 export const useAuth = () => {
   const t = useTranslations("auth");
   const queryClient = useQueryClient();
-  const authDialog = useDialog();
+  const [authOpen, setAuthOpen] = useState(false);
+  const authDialog = useMemo(() => ({ open: authOpen, setOpen: setAuthOpen }), [authOpen]);
   const [authDialogParam, setAuthDialogParam] = useQueryState("authDialog");
 
   // Start empty so the first client render matches the server HTML;
@@ -206,6 +206,7 @@ export const useAuth = () => {
       return;
     }
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the stored session can only be read after hydration
       setCustomer(JSON.parse(storedUser));
       setIsLogged(true);
     } catch {

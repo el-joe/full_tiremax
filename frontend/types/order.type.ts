@@ -15,6 +15,8 @@ export interface IOrder {
     discount: number;
     shipping_fee: number;
     installation_fee: number;
+    // redesign 2026-12: single-use coupon issued for the next order
+    next_order_coupon?: { code: string; discount_percent: number; expires_at: string } | null;
     total: number;
     down_payment?: number | null;
     installment_months?: number | null;

@@ -116,7 +116,10 @@ class SettingManager extends Component
             $value = $data['value'] ?? null;
 
             if (!empty($this->imageFiles[$id])) {
-                $value = $this->imageFiles[$id]->store('settings', 'public');
+                // the favicon and the social share image stay as uploaded (browsers and WhatsApp/Facebook previews cannot read AVIF); videos pass through ImageStore unchanged
+                $value = in_array($setting->key, \App\Console\Commands\ImagesToAvif::KEEP_SETTINGS, true)
+                    ? $this->imageFiles[$id]->store('settings', 'public')
+                    : \App\Support\ImageStore::put($this->imageFiles[$id], 'settings', $setting->key === 'logo' ? 600 : 1920);
             }
 
             $setting->update(['value' => $value]);

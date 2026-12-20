@@ -21,6 +21,10 @@ class PublicSettings {
     this.images = const {},
     this.aboutTitle = '',
     this.aboutText = '',
+    this.whatsappNumber = '',
+    this.installationFeePerTire = 0,
+    this.installmentsCount = 0,
+    this.addonProduct,
   });
 
   final String whatsappUrl;
@@ -50,6 +54,18 @@ class PublicSettings {
   final String aboutTitle;
   final String aboutText;
 
+  /// Digits only, for `https://wa.me/<number>?text=` links (web `help()`).
+  final String whatsappNumber;
+
+  /// Branch fitting fee per tyre (`installation_fee_per_tire`).
+  final num installationFeePerTire;
+
+  /// Number of monthly instalments shown on prices (0 = hidden).
+  final int installmentsCount;
+
+  /// Checkout add-on offered while it is in stock (`addon_product`), or null.
+  final AddonProduct? addonProduct;
+
   List<String> get announcements => announcementEnabled
       ? announcementText
             .split(RegExp(r'[|\n]'))
@@ -64,6 +80,7 @@ class PublicSettings {
   bool get showWhatsapp => whatsappButtonEnabled && whatsappUrl.isNotEmpty;
 
   static const imageKeys = [
+    'hero_image',
     'card_banner_1',
     'card_banner_2',
     'service_image_maintenance',
@@ -104,12 +121,47 @@ class PublicSettings {
       googleReviewsUrl: str('google_reviews_url'),
       aboutTitle: str('about_title'),
       aboutText: str('about_text'),
+      whatsappNumber: '${json['whatsapp_number'] ?? ''}'.replaceAll(
+        RegExp(r'\D'),
+        '',
+      ),
+      installationFeePerTire:
+          num.tryParse('${json['installation_fee_per_tire']}') ?? 0,
+      installmentsCount: int.tryParse('${json['installments_count']}') ?? 0,
+      addonProduct: json['addon_product'] is Map<String, dynamic>
+          ? AddonProduct.fromJson(json['addon_product'] as Map<String, dynamic>)
+          : null,
       images: {
         for (final k in imageKeys)
           if (str(k).isNotEmpty) k: str(k),
       },
     );
   }
+}
+
+/// `settings/public.addon_product`: the one-tap add-on of the checkout.
+class AddonProduct {
+  const AddonProduct({
+    required this.id,
+    required this.name,
+    required this.price,
+    this.image,
+    this.stock = 0,
+  });
+
+  factory AddonProduct.fromJson(Map<String, dynamic> j) => AddonProduct(
+    id: (j['id'] as num).toInt(),
+    name: '${j['name'] ?? ''}',
+    price: num.tryParse('${j['price']}') ?? 0,
+    image: j['image'] as String?,
+    stock: (j['stock'] as num?)?.toInt() ?? 0,
+  );
+
+  final int id;
+  final String name;
+  final num price;
+  final String? image;
+  final int stock;
 }
 
 final publicSettingsProvider = FutureProvider<PublicSettings>((ref) async {

@@ -9,8 +9,15 @@ export default getRequestConfig(async ({ requestLocale }) => {
     ? requested
     : routing.defaultLocale;
 
+  // redesign 2026-12: one message file per area under locale/tm, exposed as the `tm.<area>` namespaces
+  const areas = ["shell", "catalog", "product", "checkout", "pages", "account"] as const;
+  const tm = Object.fromEntries(
+    await Promise.all(
+      areas.map(async (a) => [a, (await import(`../locale/tm/${a}.${locale}.json`)).default]),
+    ),
+  );
   return {
     locale,
-    messages: (await import(`../locale/${locale}.json`)).default,
+    messages: { ...(await import(`../locale/${locale}.json`)).default, tm },
   };
 });

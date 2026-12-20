@@ -37,6 +37,7 @@ class OfferManager extends Component
         'ends_at' => null,
         'is_active' => true,
         'notify_customers' => false,
+        'first_order_only' => false,
         // empty list = no restriction
         'products' => [],
         'governorates' => [],
@@ -85,6 +86,7 @@ class OfferManager extends Component
             'ends_at' => optional($o->ends_at)->format('Y-m-d\TH:i'),
             'is_active' => $o->is_active,
             'notify_customers' => $o->notify_customers,
+            'first_order_only' => $o->first_order_only,
             'products' => $o->products->pluck('id')->all(),
             'governorates' => $o->governorates->pluck('id')->all(),
             'customers' => $o->customers->pluck('id')->all(),
@@ -110,6 +112,7 @@ class OfferManager extends Component
             'starts_at' => $this->form['starts_at'] ?: null,
             'ends_at' => $this->form['ends_at'] ?: null,
             'is_active' => (bool) $this->form['is_active'],
+            'first_order_only' => (bool) ($this->form['first_order_only'] ?? false),
         ])->save();
         foreach ($this->form['translations'] as $loc => $tr) {
             $o->translateOrNew($loc)->fill($tr);

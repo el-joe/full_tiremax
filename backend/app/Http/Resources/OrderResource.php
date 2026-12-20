@@ -16,6 +16,10 @@ class OrderResource extends JsonResource
             ? \App\Models\Review::where('order_id', $this->id)->pluck('product_id')->all()
             : [];
 
+        // explicit load: lazy loading is disabled outside production
+        $coupon = $this->next_offer_id ? $this->resource->loadMissing('nextOffer')->nextOffer : null;
+        $booking = $this->resource->loadMissing('bookings')->bookings->first();
+
         return [
             'id' => $this->id,
             'reference' => $this->reference,
@@ -45,6 +49,17 @@ class OrderResource extends JsonResource
             'tracking_number' => $this->tracking_number,
             'shipping_company' => $this->shipping_company,
             'placed_at' => optional($this->placed_at)->toIso8601String(),
+            'next_order_coupon' => $coupon?->is_active ? [
+                'code' => $coupon->code,
+                'discount_percent' => (float) $coupon->discount_value,
+                'expires_at' => $coupon->ends_at?->toIso8601String(),
+            ] : null,
+            // branch pickup booked at checkout
+            'booking' => $booking ? [
+                'reference' => $booking->reference,
+                'scheduled_at' => $booking->scheduled_at?->toIso8601String(),
+                'status' => $booking->status,
+            ] : null,
             'governorate' => new GovernorateResource($this->whenLoaded('governorate')),
             'branch' => new BranchResource($this->whenLoaded('branch')),
             'items' => $this->whenLoaded('items', fn() => $this->items->map(fn($i) => [

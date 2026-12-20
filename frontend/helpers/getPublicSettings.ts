@@ -39,6 +39,9 @@ export type PublicSettings = {
   meta_pixel_id?: string | null;
   ga4_measurement_id?: string | null;
   gsc_verification?: string | null;
+  // redesign 2026-12
+  addon_product?: { id: number; name: string; price: number; image: string | null; stock: number } | null;
+  installation_fee_per_tire?: number | null;
 };
 
 export async function getPublicSettings(): Promise<PublicSettings | null> {

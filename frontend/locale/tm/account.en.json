@@ -1,0 +1,22 @@
+{
+  "home": "My account",
+  "back": "Back",
+  "prev": "Previous",
+  "next": "Next",
+  "page": "Page {n} of {total}",
+  "loading": "One moment…",
+  "moreItems": "+{n} more items",
+  "noOrdersHint": "Your orders will show up here after you shop.",
+  "shopNow": "Shop now",
+  "noBookingsHint": "Book a service and follow it from here.",
+  "upcoming": "Upcoming",
+  "past": "Past",
+  "nothingHere": "Nothing here yet",
+  "tracking": "Order status",
+  "bookingStatus": "Booking status",
+  "time": "Time",
+  "stars": "{n} of 5",
+  "needHelp": "Need help?",
+  "contact": "Contact us",
+  "soon": "Soon"
+}

@@ -43,6 +43,9 @@ return [
     'offer_not_for_you' => 'This offer is not available for your account.',
     'offer_not_in_governorate' => 'This offer is not available in your governorate.',
     'offer_not_for_products' => 'This offer does not cover the products in your cart.',
+    'offer_first_order_only' => 'This discount is for the first order only.',
+    'alert_saved' => 'We will message you once on WhatsApp.',
+    'dear_customer' => 'Dear customer',
     'invoice' => ['title' => 'Invoice', 'qty' => 'Qty', 'payment' => 'Payment method', 'thanks' => 'Thank you for shopping with us', 'print' => 'Print / Save as PDF'],
     'branch_closed' => 'The branch is closed at the selected time.',
     'slot_full' => 'The selected time slot is fully booked.',
@@ -96,6 +99,8 @@ return [
             'number' => 'Tracking number',
         ],
         'offer_targets' => [
+            'first_order_only' => 'First order only',
+            'first_order_only_hint' => 'The coupon is refused when the customer (account or phone number) already has an order that was not cancelled.',
             'title' => 'Who and what it covers',
             'hint' => 'Leave a field empty to cover everything.',
             'products' => 'Products',
@@ -537,6 +542,27 @@ return [
 
         'tire' => 'Tire',
         'battery' => 'Battery',
+        'accessory' => 'Accessory (add-on)',
+        'media' => [
+            'product_video' => 'Product video',
+            'video' => 'Video file',
+            'poster' => 'Cover image',
+            'video_help' => 'MP4 or WebM file, up to 12 MB.',
+        ],
+        'service_page' => [
+            'long_description' => 'Long description',
+            'faqs' => 'Frequently asked questions',
+            'question' => 'Question',
+            'answer' => 'Answer',
+            'add_question' => 'Add question',
+        ],
+        'experiences' => [
+            'add' => 'Add customer experience',
+            'author_name' => 'Displayed name',
+            'author_hint' => 'Shown instead of the customer name. Do not write full names or phone numbers.',
+            'media' => 'Image or video',
+            'kinds' => ['text' => 'Text', 'chat' => 'Chat screenshot', 'photo' => 'Photo', 'video' => 'Video'],
+        ],
         'slug' => 'Slug',
 
         'back' => '← Back',
@@ -605,6 +631,8 @@ return [
         'driver' => 'Driver',
 
         'whatsapp_templates' => [
+            'product_back_in_stock' => ['name' => 'Back in stock', 'desc' => 'One message to whoever asked to be told when stock returns.'],
+            'product_price_drop' => ['name' => 'Price drop', 'desc' => 'One message to whoever asked to be told when the selling price drops.'],
             'order_placed' => ['name' => 'Order Placed', 'desc' => 'Sent instantly when a customer places an order.'],
             'order_confirmed' => ['name' => 'Order Confirmed', 'desc' => 'Sent when the order status changes to confirmed.'],
             'order_shipped' => ['name' => 'Order Shipped', 'desc' => 'Sent when the order status changes to shipped.'],
@@ -722,6 +750,7 @@ return [
             'currency' => 'IQD',
         ],
         'setting_groups' => [
+            'checkout' => 'Checkout and add-ons',
             'home' => 'Home page',
             'tracking' => 'Tracking & analytics',
             'installments' => 'Installments',
@@ -1121,6 +1150,9 @@ return [
             'system' => 'System & settings',
         ],
         'setting_keys' => [
+            'welcome_offer_code' => 'First-order coupon code (shown in the top bar)',
+            'addon_product_id' => 'Add-on product ID (pressure gauge)',
+            'installation_fee_per_tire' => 'Branch fitting fee per tyre (free for 4 tyres)',
             'hero_video' => 'Hero video file (upload)',
             'api_secret' => 'API secret',
             'username' => 'Username',

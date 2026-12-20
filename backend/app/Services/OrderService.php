@@ -13,6 +13,8 @@ use App\Models\Order;
 use App\Models\OrderStatusLog;
 use App\Models\Payment;
 use App\Models\Product;
+use App\Models\Service;
+use App\Models\Setting;
 use App\Support\ApiException;
 use App\Support\Actor;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -32,13 +34,14 @@ class OrderService
     public function __construct(
         protected CartService $cartService,
         protected PaymentService $paymentService,
+        protected BookingService $bookingService,
     ) {}
 
 
     public function paginateForCustomer(Customer $customer, array $filters = []): LengthAwarePaginator
     {
         $query = $customer->orders()
-            ->with(['items.product.images', 'governorate', 'governorate.translations', 'branch', 'branch.translations']);
+            ->with(['items.product.images', 'governorate', 'governorate.translations', 'branch', 'branch.translations', 'nextOffer', 'bookings']);
 
         if (!empty($filters['status'])) {
             $statuses = self::STATUS_GROUPS[$filters['status']] ?? (array) $filters['status'];
@@ -67,7 +70,6 @@ class OrderService
 
             if ($type === Order::TYPE_BASRA) {
                 $branch = Branch::findOrFail($data['branch_id']);
-                // installation fee is never accepted from the client
             } else {
                 $governorate = Governorate::findOrFail($data['governorate_id']);
                 if ($governorate->is_basra) {
@@ -77,6 +79,7 @@ class OrderService
             }
 
             $subtotal = 0;
+            $tires = 0;
             $itemsData = [];
 
             foreach ($cart->items as $item) {
@@ -90,6 +93,7 @@ class OrderService
                 $price = (float) $product->effective_price;
                 $line = round($price * $item->quantity, 2);
                 $subtotal += $line;
+                $tires += $product->type === Product::TYPE_TIRE ? $item->quantity : 0;
 
                 $itemsData[] = [
                     'product_id' => $product->id,
@@ -104,6 +108,12 @@ class OrderService
                 $product->increment('real_sales_count', $item->quantity);
             }
 
+            // fitting at the branch is charged per tyre and free for a full set; never accepted from the client, never with shipping
+            if ($type === Order::TYPE_BASRA && $tires > 0 && $tires < 4) {
+                $installationFee = $tires * (float) Setting::getValue('checkout', 'installation_fee_per_tire', 5000);
+            }
+
+            $phone = $data['customer_phone'] ?? $customer?->phone;
             $discount = 0.0;
             $offerId = null;
             if (!empty($data['offer_code'])) {
@@ -113,6 +123,8 @@ class OrderService
                     $customer?->id,
                     // pickup in Basra has no governorate on the order, but Basra-only offers must still match it
                     $governorate?->id ?? Governorate::where('is_basra', true)->value('id'),
+                    actor: $actor,
+                    phone: $phone,
                 );
                 $discount = (float) $applied['discount'];
                 $offerId = $applied['offer']->id;
@@ -165,7 +177,7 @@ class OrderService
                 'installation_fee' => $installationFee,
                 'total' => $total,
                 'customer_name' => $data['customer_name'] ?? $customer?->name,
-                'customer_phone' => $data['customer_phone'] ?? $customer?->phone,
+                'customer_phone' => $phone,
                 'customer_email' => $data['customer_email'] ?? $customer?->email,
                 'shipping_address' => $data['shipping_address'] ?? null,
                 'notes' => $data['notes'] ?? null,
@@ -173,6 +185,22 @@ class OrderService
             ]);
 
             $order->items()->createMany($itemsData);
+
+            if ($type === Order::TYPE_BASRA && !empty($data['booking_at'])) {
+                // same slot rules as a booking made on its own; a full or closed slot rolls the whole order back
+                $this->bookingService->create($actor, [
+                    'branch_id' => $branch->id,
+                    'service_id' => Service::where('is_active', true)->orderByRaw("slug = 'tire-installation' desc")->orderBy('sort_order')->firstOrFail()->id,
+                    'order_id' => $order->id,
+                    'scheduled_at' => $data['booking_at'],
+                    'customer_name' => $order->customer_name,
+                    'customer_phone' => $order->customer_phone,
+                    'customer_email' => $order->customer_email,
+                    'locale' => $order->customer_locale,
+                ]);
+            }
+
+            $order->update(['next_offer_id' => $this->issueNextOrderCoupon($order)->id]);
 
             if ($installment) {
                 $months = (int) $data['installment_months'];
@@ -205,7 +233,7 @@ class OrderService
 
             OrderPlaced::dispatch($order);
 
-            return $order->load('items.product.images', 'governorate', 'governorate.translations', 'branch', 'branch.translations', 'payments.gateway');
+            return $order->load('items.product.images', 'governorate', 'governorate.translations', 'branch', 'branch.translations', 'payments.gateway', 'nextOffer', 'bookings');
         });
     }
 
@@ -244,6 +272,8 @@ class OrderService
                 if ($order->offer_id) {
                     Offer::whereKey($order->offer_id)->where('used_count', '>', 0)->decrement('used_count');
                 }
+                // the thank-you coupon is earned by an order that stands
+                Offer::whereKey($order->next_offer_id)->where('used_count', 0)->update(['is_active' => false]);
                 foreach ($order->items as $item) {
                     if ($item->product) {
                         $item->product->increment('stock', $item->quantity);
@@ -267,6 +297,33 @@ class OrderService
 
             return $order->fresh('items.product.images');
         });
+    }
+
+    /** Thank-you coupon: 5 % once within 30 days, for this customer (or this guest's phone) only. */
+    protected function issueNextOrderCoupon(Order $order): Offer
+    {
+        do {
+            $code = 'TM-' . strtoupper(Str::random(6));
+        } while (Offer::where('code', $code)->exists());
+
+        $offer = Offer::create([
+            'code' => $code,
+            'discount_type' => 'percent',
+            'discount_value' => 5,
+            'min_subtotal' => 0,
+            'usage_limit' => 1,
+            'starts_at' => now(),
+            'ends_at' => now()->addDays(30),
+            'is_active' => true,
+            'phone' => $order->customer_id ? null : $order->phone_normalized,
+            'ar' => ['title' => 'خصم 5% على طلبك القادم'],
+            'en' => ['title' => '5% off your next order'],
+        ]);
+        if ($order->customer_id) {
+            $offer->customers()->attach($order->customer_id);
+        }
+
+        return $offer;
     }
 
     protected function generateReference(): string

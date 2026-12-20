@@ -26,7 +26,6 @@ class TireMaxApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.light,
       theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
       routerConfig: router,
       locale: locale,
       supportedLocales: const [Locale('en'), Locale('ar')],

@@ -1,307 +1,162 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/providers/locale_provider.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_text_styles.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../auth/presentation/auth_sheet.dart';
 import '../../auth/providers/auth_provider.dart';
-import 'profile_dashboard.dart';
+import '../../services/presentation/tm_page_bits.dart';
 
-/// Account hub: header card, the website dashboard cards (personal info,
-/// recent orders, upcoming booking, favourites) and grouped list tiles.
+/// Account tab = web `/profile` (`Account.tsx`): the guest / customer panel
+/// (sign-in or sign-out), then the account navigation and the web menu links
+/// that are not tabs.
 class ProfileHomeScreen extends ConsumerWidget {
   const ProfileHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final customer = ref.watch(customerProvider);
-    final locale = ref.watch(localeProvider);
     final l = context.l10n;
-    final isAr = locale.languageCode == 'ar';
+    final isLogged = ref.watch(isLoggedInProvider);
+    final customer = ref.watch(customerProvider);
+    final isAr = ref.watch(localeProvider).languageCode == 'ar';
+    GroupTile tile(IconData icon, String label, String path) =>
+        GroupTile(icon: icon, label: label, onTap: () => context.push(path));
 
-    Widget section(String title, List<Widget> tiles) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    Future<void> logout() async {
+      final yes = await showConfirmDialog(
+        context,
+        title: l.logoutTitle,
+        message: l.logoutWarning,
+        confirmLabel: l.logoutConfirm,
+        cancelLabel: l.logoutCancel,
+      );
+      if (!yes) return;
+      await ref.read(authProvider.notifier).logout();
+      if (context.mounted) context.go('/');
+    }
+
+    return TmPage(
+      title: l.tmPagesAccountTitle,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.xs,
-            AppSpacing.xl,
-            AppSpacing.xs,
-            AppSpacing.sm,
-          ),
-          child: Text(
-            title,
-            style: AppTextStyles.label.copyWith(color: AppColors.gray2),
+        TmPanel(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            children: [
+              Text(
+                isLogged ? (customer?.name ?? '') : l.tmPagesAccountGuestTitle,
+                style: tmH2,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 6),
+              if (!isLogged)
+                Text(
+                  l.tmPagesAccountGuestText,
+                  style: tmBody,
+                  textAlign: TextAlign.center,
+                )
+              else if ((customer?.phone ?? '').isNotEmpty)
+                LtrText(customer!.phone, style: tmBody),
+              const SizedBox(height: 14),
+              ButtonRow([
+                TmButton(
+                  label: l.tmPagesAccountProducts,
+                  onPressed: () => context.go('/store'),
+                ),
+                TmButton(
+                  label: isLogged
+                      ? l.tmPagesAccountLogout
+                      : l.tmPagesAccountLogin,
+                  style: TmButtonStyle.outline,
+                  onPressed: isLogged ? logout : () => showAuthSheet(context),
+                ),
+              ]),
+            ],
           ),
         ),
-        TileGroup(children: tiles),
-      ],
-    );
-
-    final name = (customer?.name ?? '').trim();
-    return Scaffold(
-      backgroundColor: AppColors.page,
-      body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
-        child: ListView(
-          padding: EdgeInsets.zero,
+        // prototype order: favourites, alerts, my car, orders; the account-only pages follow
+        TileGroup(
           children: [
-            _ProfileHeader(
-              initials: name.isEmpty
-                  ? '?'
-                  : name.characters.first.toUpperCase(),
-              name: name,
-              phone: customer?.phone ?? '',
-              email: customer?.email,
-              editLabel: l.profileSettings,
-              onEdit: () => context.push('/profile/settings'),
+            tile(Icons.favorite_border, l.tmAccountFavorites, '/favorites'),
+            tile(Icons.notifications_none, l.tmAccountAlerts, '/notifications'),
+            GroupTile(
+              icon: Icons.directions_car_outlined,
+              label: l.tmAccountMyCar,
+              onTap: () => showMyCarSheet(context),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.gutter,
+            if (isLogged) ...[
+              tile(
+                Icons.receipt_long_outlined,
+                l.tmPagesAccountOrders,
+                '/profile/orders',
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const ProfileDashboard(),
-                  section(l.profileSectionActivity, [
-                    GroupTile(
-                      icon: Icons.receipt_long_outlined,
-                      label: l.profileMyOrders,
-                      onTap: () => context.push('/profile/orders'),
-                    ),
-                    GroupTile(
-                      icon: Icons.event_available_outlined,
-                      label: l.profileMyBookings,
-                      onTap: () => context.push('/profile/reservations'),
-                    ),
-                    GroupTile(
-                      icon: Icons.favorite_border,
-                      label: l.favorites,
-                      onTap: () => context.push('/favorites'),
-                    ),
-                    GroupTile(
-                      icon: Icons.notifications_none,
-                      label: l.notificationsTitle,
-                      onTap: () => context.push('/notifications'),
-                    ),
-                    GroupTile(
-                      icon: Icons.local_shipping_outlined,
-                      label: l.trackOrder,
-                      onTap: () => context.push('/track-order'),
-                    ),
-                    GroupTile(
-                      icon: Icons.compare_arrows_rounded,
-                      label: l.compareProfileEntry,
-                      onTap: () => context.push('/compare'),
-                    ),
-                  ]),
-                  section(l.profileSectionAccount, [
-                    GroupTile(
-                      icon: Icons.settings_outlined,
-                      label: l.profileSettings,
-                      onTap: () => context.push('/profile/settings'),
-                    ),
-                    GroupTile(
-                      icon: Icons.location_on_outlined,
-                      label: l.profileAddresses,
-                      onTap: () => context.push('/profile/addresses'),
-                    ),
-                    GroupTile(
-                      icon: Icons.language,
-                      label: l.profileLanguage,
-                      onTap: () => ref
-                          .read(localeProvider.notifier)
-                          .setLocale(Locale(isAr ? 'en' : 'ar')),
-                      trailing: StatusPill(
-                        label: isAr
-                            ? l.profileLanguageEnglish
-                            : l.profileLanguageArabic,
-                        color: AppColors.blue,
-                      ),
-                    ),
-                  ]),
-                  section(l.profileSectionSupport, [
-                    GroupTile(
-                      icon: Icons.support_agent_outlined,
-                      label: l.contactUs,
-                      onTap: () => context.push('/contact'),
-                    ),
-                    GroupTile(
-                      icon: Icons.info_outline,
-                      label: l.aboutTireMax,
-                      onTap: () => context.push('/about'),
-                    ),
-                    GroupTile(
-                      icon: Icons.privacy_tip_outlined,
-                      label: l.profilePrivacyPolicy,
-                      onTap: () => context.push('/privacy-policy'),
-                    ),
-                    GroupTile(
-                      icon: Icons.description_outlined,
-                      label: l.profileTerms,
-                      onTap: () => context.push('/terms'),
-                    ),
-                  ]),
-                  const SizedBox(height: AppSpacing.xl),
-                  TileGroup(
-                    children: [
-                      GroupTile(
-                        icon: Icons.logout,
-                        label: l.profileLogOut,
-                        destructive: true,
-                        onTap: () => _confirmLogout(context, ref),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                ],
+              tile(
+                Icons.event_available_outlined,
+                l.tmPagesAccountBookings,
+                '/profile/reservations',
               ),
-            ),
+              tile(
+                Icons.location_on_outlined,
+                l.tmPagesAccountAddresses,
+                '/profile/addresses',
+              ),
+              tile(
+                Icons.settings_outlined,
+                l.tmPagesAccountSettings,
+                '/profile/settings',
+              ),
+            ] else
+              tile(
+                Icons.receipt_long_outlined,
+                l.tmPagesAccountOrders,
+                '/track-order',
+              ),
           ],
         ),
-      ),
-    );
-  }
-
-  void _confirmLogout(BuildContext context, WidgetRef ref) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: Colors.white,
-        title: Text(
-          context.l10n.logoutTitle,
-          style: const TextStyle(
-            color: AppColors.foregroundLight,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        content: Text(
-          context.l10n.logoutWarning,
-          style: const TextStyle(color: AppColors.gray2),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(
-              context.l10n.logoutCancel,
-              style: const TextStyle(color: AppColors.gray2),
+        // web header menu entries that are not tabs
+        TileGroup(
+          children: [
+            tile(Icons.local_offer_outlined, l.tmAccountOffers, '/offers'),
+            tile(Icons.compare_arrows_rounded, l.tmAccountCompare, '/compare'),
+            tile(Icons.menu_book_outlined, l.tmAccountArticles, '/articles'),
+            tile(Icons.info_outline, l.tmAccountAbout, '/about'),
+            tile(
+              Icons.support_agent_outlined,
+              l.tmAccountContactUs,
+              '/contact',
             ),
-          ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(dialogContext);
-              await ref.read(authProvider.notifier).logout();
-              if (context.mounted) context.go('/');
-            },
-            child: Text(
-              context.l10n.logoutConfirm,
-              style: const TextStyle(color: AppColors.error),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Figma Profile header: dark chrome block (rounded bottom corners) with a
-/// brand initials avatar, name, phone/email and an edit shortcut.
-class _ProfileHeader extends StatelessWidget {
-  const _ProfileHeader({
-    required this.initials,
-    required this.name,
-    required this.phone,
-    required this.email,
-    required this.editLabel,
-    required this.onEdit,
-  });
-
-  final String initials;
-  final String name;
-  final String phone;
-  final String? email;
-  final String editLabel;
-  final VoidCallback onEdit;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.gutter,
-        MediaQuery.paddingOf(context).top + AppSpacing.lg,
-        AppSpacing.gutter,
-        AppSpacing.xl,
-      ),
-      decoration: const BoxDecoration(
-        color: AppColors.chrome,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 56,
-            height: 56,
-            alignment: Alignment.center,
-            decoration: const BoxDecoration(
-              color: AppColors.primary,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              initials,
-              style: AppTextStyles.title.copyWith(color: AppColors.onPrimary),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.title.copyWith(
-                    color: AppColors.foregroundDark,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  phone,
-                  textDirection: TextDirection.ltr,
-                  style: AppTextStyles.caption,
-                ),
-                if ((email ?? '').isNotEmpty)
-                  Text(
-                    email!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textDirection: TextDirection.ltr,
-                    style: AppTextStyles.caption,
-                  ),
-              ],
-            ),
-          ),
-          Material(
-            color: Colors.white.withValues(alpha: 0.1),
-            shape: const CircleBorder(),
-            child: IconButton(
-              tooltip: editLabel,
-              onPressed: onEdit,
-              icon: const Icon(
-                Icons.edit_outlined,
-                size: 20,
-                color: AppColors.foregroundDark,
+            if (isLogged)
+              tile(
+                Icons.local_shipping_outlined,
+                l.tmAccountTrack,
+                '/track-order',
               ),
+            tile(
+              Icons.privacy_tip_outlined,
+              l.tmAccountPrivacy,
+              '/privacy-policy',
             ),
-          ),
-        ],
-      ),
+            tile(Icons.description_outlined, l.tmAccountTerms, '/terms'),
+            GroupTile(
+              icon: Icons.language,
+              // the label is the language you switch to
+              label: l.tmAccountLanguage,
+              onTap: () => ref
+                  .read(localeProvider.notifier)
+                  .setLocale(Locale(isAr ? 'en' : 'ar')),
+            ),
+            if (isLogged)
+              GroupTile(
+                icon: Icons.logout,
+                label: l.tmPagesAccountLogout,
+                destructive: true,
+                onTap: logout,
+              ),
+          ],
+        ),
+        const TmRecent(gutter: 0),
+      ],
     );
   }
 }

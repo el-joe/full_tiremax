@@ -26,10 +26,12 @@ class ProductService
 
         if (!empty($filters['type'])) {
             $q->ofType($filters['type']);
+        } elseif (empty($filters['ids'])) {
+            $q->catalog();
         }
 
         if (!empty($filters['ids'])) {
-            $q->whereIn('id', array_slice(array_filter(array_map('intval', (array) $filters['ids'])), 0, 4));
+            $q->whereIn('id', array_slice(array_filter(array_map('intval', (array) $filters['ids'])), 0, 24)); // compare sends 3, guest favourites (kept on the device) up to a page
         }
 
         if (!empty($filters['brand_id'])) {
@@ -122,7 +124,15 @@ class ProductService
         if (!in_array($sort, $allowed, true)) {
             $sort = 'sort_order';
         }
-        $q->orderBy($sort, $dir === 'desc' ? 'desc' : 'asc')->orderBy('products.id', 'desc');
+        $dir = $dir === 'desc' ? 'desc' : 'asc';
+        if ($sort === 'price') {
+            // the price on the card (sale price when there is one); anything without a real price goes last either way
+            // shortcut: a running flash sale is not in the SQL order, add a join if flash prices must sort exactly
+            $q->orderByRaw('COALESCE(sale_price, price) >= ? desc', [Product::MIN_PRICE])->orderByRaw("COALESCE(sale_price, price) $dir");
+        } else {
+            $q->orderBy($sort, $dir);
+        }
+        $q->orderBy('products.id', 'desc');
 
         return $q;
     }

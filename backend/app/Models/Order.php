@@ -77,6 +77,7 @@ class Order extends Model
         'installment_months',
         'payment_proof',
         'placed_at',
+        'next_offer_id',
     ];
 
     protected $hidden = ['guest_token'];
@@ -132,6 +133,12 @@ class Order extends Model
     public function branch(): BelongsTo
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    /** The single-use coupon issued with this order for the next one. */
+    public function nextOffer(): BelongsTo
+    {
+        return $this->belongsTo(Offer::class, 'next_offer_id');
     }
 
     public function installments(): HasMany

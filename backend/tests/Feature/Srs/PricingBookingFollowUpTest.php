@@ -43,7 +43,7 @@ class PricingBookingFollowUpTest extends TestCase
         $this->getJson("/api/v1/products/{$p->id}")->assertJsonPath('data.effective_price', 75000);
         $this->getJson('/api/v1/cart', $g)->assertJsonPath('data.subtotal', 150000);
         $this->postJson('/api/v1/orders', ['type' => 'basra', 'branch_id' => Branch::factory()->create()->id, 'customer_name' => 'G', 'customer_phone' => '07701234567'], $g)
-            ->assertCreated()->assertJsonPath('data.total', 150000);
+            ->assertCreated()->assertJsonPath('data.subtotal', 150000)->assertJsonPath('data.total', 160000); // + fitting for 2 tyres
     }
 
     public function test_offer_targeting_limits_products_governorates_and_customers(): void

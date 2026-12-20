@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/articles/presentation/articles_screen.dart';
-import '../../features/home/presentation/home_sections.dart';
 import '../../features/addresses/presentation/addresses_screen.dart';
 import '../../features/auth/presentation/auth_sheet.dart';
 import '../../features/auth/providers/auth_provider.dart';
@@ -29,25 +28,19 @@ import '../../features/profile/presentation/profile_settings_screen.dart';
 import '../../features/reservation/presentation/profile_reservation_detail_screen.dart';
 import '../../features/reservation/presentation/profile_reservations_screen.dart';
 import '../../features/orders/presentation/order_confirmation_screen.dart';
-import '../../features/reservation/presentation/reservation_screen.dart';
+import '../../features/services/presentation/service_detail_screen.dart';
 import '../../features/services/presentation/services_screen.dart';
 import '../../features/store/presentation/store_screen.dart';
 import '../../features/settings/presentation/whatsapp_fab.dart';
 import '../../shared/widgets/bottom_nav_bar.dart';
+import '../providers/device_state.dart';
 
-/// Base paths considered auth-gated, mirroring `middleware.ts`'s
-/// `PROTECTED_ROUTES`.
-const List<String> protectedRoutes = [
-  '/profile',
-  '/favorites',
-  '/notifications',
-];
+/// Auth-gated paths, mirroring `middleware.ts`'s `PROTECTED_ROUTES`
+/// (`["/profile/"]`): the account tab, favourites and notifications are open
+/// to guests; only the account's sub-pages need a sign-in.
+const List<String> protectedRoutes = ['/profile/'];
 
-bool isProtectedPath(String path) {
-  return protectedRoutes.any(
-    (route) => path == route || path.startsWith('$route/'),
-  );
-}
+bool isProtectedPath(String path) => path.startsWith('/profile/');
 
 /// Mirrors the first block of `middleware.ts`: guests opening
 /// `/profile/(orders|bookings|reservation|reservations)[/ref]` land on
@@ -166,24 +159,38 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/services',
             name: 'services',
-            builder: (context, state) => const ServicesScreen(),
+            // `?service_id=` opens the booking sheet for that service (web)
+            builder: (context, state) => ServicesScreen(
+              bookId: int.tryParse(
+                state.uri.queryParameters['service_id'] ?? '',
+              ),
+            ),
           ),
+          GoRoute(
+            path: '/services/:slug',
+            name: 'service-detail',
+            builder: (context, state) =>
+                ServiceDetailScreen(slug: state.pathParameters['slug']!),
+          ),
+          // Booking moved into a sheet on /services (web redirect).
           GoRoute(
             path: '/reservation',
             name: 'reservation',
-            builder: (context, state) {
-              final serviceId = state.uri.queryParameters['service_id'];
-              final branchId = state.uri.queryParameters['branch_id'];
-              return ReservationScreen(
-                serviceId: serviceId != null ? int.tryParse(serviceId) : null,
-                branchId: branchId != null ? int.tryParse(branchId) : null,
-              );
+            redirect: (context, state) {
+              final id = state.uri.queryParameters['service_id'];
+              return id == null ? '/services' : '/services?service_id=$id';
             },
           ),
           GoRoute(
             path: '/cart',
             name: 'cart',
-            builder: (context, state) => const CartScreen(),
+            // reminder link: /cart?restore=<id>&t=<token>
+            builder: (context, state) => CartScreen(
+              restoreId: int.tryParse(
+                state.uri.queryParameters['restore'] ?? '',
+              ),
+              restoreToken: state.uri.queryParameters['t'],
+            ),
           ),
           GoRoute(
             path: '/checkout',
@@ -292,49 +299,28 @@ final goRouterProvider = Provider<GoRouter>((ref) {
   );
 });
 
-/// Shared shell scaffold wrapping the 5 primary tabs (Home, Store, Services, Cart, Profile) with the bottom nav bar.
-class AppShell extends StatelessWidget {
+/// Shell of every screen after onboarding: the page, the floating WhatsApp
+/// help button and (outside product / checkout / booking flows) the tab bar.
+class AppShell extends ConsumerWidget {
   const AppShell({required this.child, super.key});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    // Screens with their own action bar: the contact buttons sit above it on
-    // the product page and stay out of the way in cart, checkout and forms.
-    final path = GoRouterState.of(context).matchedLocation;
-    final onProduct = path.startsWith('/product/');
-    final showContact =
-        onProduct ||
-        const {
-          '/',
-          '/store',
-          '/offers',
-          '/services',
-          '/profile',
-        }.contains(path);
-    final contactBottom = onProduct ? 92.0 : 12.0;
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(couponSyncProvider);
+    final path = GoRouterState.of(context).uri.path;
+    final tabs = BottomNavBar.showsOn(path);
     return Scaffold(
       body: Stack(
         children: [
           child,
-          // Bottom-end, above the bottom bar.
-          if (showContact)
-            PositionedDirectional(
-              end: 16,
-              bottom: contactBottom,
-              child: const WhatsappFab(),
-            ),
-          // Talk to a tire expert: bottom-start, opposite WhatsApp (web).
-          if (showContact)
-            PositionedDirectional(
-              start: 16,
-              bottom: contactBottom,
-              child: const ExpertFab(),
-            ),
+          // web `#waFloat`: physical bottom-left; flows have their own bars
+          if (tabs && path != '/cart')
+            const Positioned(left: 10, bottom: 14, child: WhatsappFab()),
         ],
       ),
-      bottomNavigationBar: const BottomNavBar(),
+      bottomNavigationBar: tabs ? const BottomNavBar() : null,
     );
   }
 }

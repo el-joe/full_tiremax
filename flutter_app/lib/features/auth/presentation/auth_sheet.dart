@@ -2,6 +2,7 @@ import '../../../l10n/l10n.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/utils/format.dart';
@@ -12,6 +13,7 @@ import '../../../core/providers/locale_provider.dart';
 import '../../cart/providers/cart_provider.dart';
 import '../../orders/providers/orders_provider.dart';
 import '../../reservation/data/reservation_repository.dart';
+import '../../settings/data/public_settings_repository.dart';
 import '../data/auth_repository.dart';
 import '../providers/auth_provider.dart';
 
@@ -62,24 +64,32 @@ class _AuthSheetState extends ConsumerState<AuthSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: _Segment(
-                  label: context.l10n.authLogin,
-                  active: _showLogin,
-                  onTap: () => setState(() => _showLogin = true),
+          // web `.tabs.ac-auth`: grey track, the chosen tab is ink
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppColors.tabsTrack,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _Segment(
+                    label: context.l10n.authLogin,
+                    active: _showLogin,
+                    onTap: () => setState(() => _showLogin = true),
+                  ),
                 ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: _Segment(
-                  label: context.l10n.authRegister,
-                  active: !_showLogin,
-                  onTap: () => setState(() => _showLogin = false),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: _Segment(
+                    label: context.l10n.authRegister,
+                    active: !_showLogin,
+                    onTap: () => setState(() => _showLogin = false),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.xl),
           AnimatedSwitcher(
@@ -118,18 +128,18 @@ class _Segment extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           constraints: const BoxConstraints(minHeight: AppSpacing.minTap),
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
           decoration: BoxDecoration(
-            color: active ? AppColors.primary : AppColors.gray4,
-            borderRadius: BorderRadius.circular(14),
+            color: active ? AppColors.ink : Colors.transparent,
+            borderRadius: BorderRadius.circular(9),
           ),
           child: Text(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
+              fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: active ? AppColors.chrome : AppColors.gray2,
+              color: active ? Colors.white : const Color(0xFF505050),
             ),
           ),
         ),
@@ -202,6 +212,14 @@ class _LoginFormState extends ConsumerState<_LoginForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final settings = ref.watch(publicSettingsProvider).value;
+    final wa = settings?.whatsappNumber ?? '';
+    final phone = settings?.sitePhone ?? '';
+    final resetUrl = wa.isNotEmpty
+        ? Uri.https('wa.me', '/$wa', {'text': l10n.tmAccountForgotMessage})
+        : phone.isNotEmpty
+        ? Uri(scheme: 'tel', path: phone)
+        : null;
     return Form(
       key: _formKey,
       child: Column(
@@ -210,7 +228,6 @@ class _LoginFormState extends ConsumerState<_LoginForm> {
           AppTextField(
             controller: _identifierController,
             textInputAction: TextInputAction.next,
-            prefixIcon: const Icon(Icons.person_outline),
             onChanged: (_) => _clearServerError('login'),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
@@ -225,7 +242,6 @@ class _LoginFormState extends ConsumerState<_LoginForm> {
           AppTextField(
             controller: _passwordController,
             obscureText: true,
-            prefixIcon: const Icon(Icons.lock_outline),
             onChanged: (_) => _clearServerError('password'),
             validator: (value) {
               if (value == null || value.length < 6) {
@@ -236,6 +252,28 @@ class _LoginFormState extends ConsumerState<_LoginForm> {
             label: l10n.authPassword,
             errorText: _serverErrors['password'],
           ),
+          // shortcut: no self-service reset API yet, support resets it over WhatsApp; replace with an OTP flow when the API has one
+          if (resetUrl != null)
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: InkWell(
+                onTap: () =>
+                    launchUrl(resetUrl, mode: LaunchMode.externalApplication),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    l10n.tmAccountForgot,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF7A5200),
+                      decoration: TextDecoration.underline,
+                      decorationColor: Color(0xFF7A5200),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           if (_apiError != null) ...[
             const SizedBox(height: AppSpacing.md),
             _ErrorBadge(message: _apiError!),

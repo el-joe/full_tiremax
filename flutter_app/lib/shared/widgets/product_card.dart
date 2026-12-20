@@ -3,515 +3,265 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/providers/device_state.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_radii.dart';
-import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_text_styles.dart';
-import '../../core/utils/protected_action.dart';
+import '../../features/cart/presentation/cart_sheet.dart';
 import '../../features/cart/providers/cart_provider.dart';
 import '../../features/compare/providers/compare_provider.dart';
 import '../../features/favorites/providers/favorites_provider.dart';
 import '../../features/product/models/product.dart';
 import '../../l10n/l10n.dart';
+import '../sheets/product_alert_sheet.dart';
 import 'app_feedback.dart';
 import 'shimmer_box.dart';
-
-const double _promoHeight = 24;
+import 'tm_icon.dart';
+import 'tm_widgets.dart';
 
 /// Default Hero tag for a product's main image (card -> detail gallery).
 Object productHeroTag(int id) => 'product-image-$id';
 
-/// Mobile product card: 1:1 white image well with a 36px circular favorite
-/// button (top-start) and discount pill + badge (top-end), then small-caps
-/// brand, 2-line name, spec line, rating, bold price (+ strikethrough old
-/// price) and a 40px circular yellow add-to-cart button. The whole card is
-/// tappable. Adding to cart gives haptic feedback and a snackbar with a
-/// "View cart" action.
+/// Spec line under the name (web card): `205/55 R16   91V` for tyres,
+/// `12V · 60Ah   540A` for batteries. Always LTR.
+String productSpecLine(Product p) {
+  final b = p.battery_spec;
+  if (p.type == 'battery' && b != null) {
+    return '${b.voltage}V · ${b.ampere_hour}Ah   ${b.cca}A';
+  }
+  final t = p.tire_spec;
+  return '${productSize(p)}   ${t == null ? '' : '${t.load_index}${t.speed_rating}'}'
+      .trim();
+}
+
+/// Catalogue card of the redesign (web `ProductCard.tsx`, phone layout): a
+/// full-width white panel with the stock tag, favourite heart and "+ قارن"
+/// (tyres) on top; image beside name and LTR size; price, old price and
+/// "للقطعة"; then "اختار الكمية" + "أضف للسلة". Products that cannot be bought
+/// show "السعر عند التوفر" / "التفاصيل" + "بلغني لما يتوفر" instead.
 ///
-/// Height must be bounded by the parent: use [ProductGrid] /
-/// [SliverProductGrid] (see `productCardExtent`) or give it a fixed height.
-/// Pass [heroTag] to enable a Hero transition on the image.
+/// Sizes itself to its content: use it in a list ([ProductGrid] /
+/// [SliverProductGrid]), not in a fixed-height grid cell.
+/// Pass [heroTag] when the product may appear twice on one screen.
 class ProductCard extends ConsumerWidget {
   const ProductCard({super.key, required this.product, this.heroTag});
 
   final Product product;
   final Object? heroTag;
 
-  int? get _discountPercent {
-    if (!product.has_discount || product.price <= 0) return null;
-    final p = ((product.price - product.effective_price) / product.price * 100)
-        .round();
-    return p > 0 ? p : null;
-  }
-
-  String? get _spec =>
-      product.tire_spec?.size_string ??
-      product.battery_spec?.battery_type ??
-      product.category?.name;
-
   Future<void> _addToCart(BuildContext context, WidgetRef ref) async {
     HapticFeedback.lightImpact();
     final messenger = ScaffoldMessenger.of(context);
-    final l10n = context.l10n;
-    final router = GoRouter.maybeOf(context);
     final error = await ref
         .read(cartProvider.notifier)
         .addProduct(product.id, 1);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          persist: false,
-          content: Text(error ?? l10n.addedToCart),
-          action: error == null && router != null
-              ? SnackBarAction(
-                  label: l10n.viewCart,
-                  onPressed: () => router.push('/cart'),
-                )
-              : null,
-        ),
-      );
+    if (error != null) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(error)));
+      // as web `open('cart')`
+    } else if (context.mounted) {
+      showCartSheet(context);
+    }
+  }
+
+  void _toggleCompare(BuildContext context, WidgetRef ref) {
+    final had = ref.read(compareProvider).contains(product.id);
+    if (!ref.read(compareProvider.notifier).toggle(product.id)) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(context.l10n.compareFull)));
+      // the second tyre opens the comparison, as on the web
+    } else if (!had && ref.read(compareProvider).length >= 2) {
+      GoRouter.maybeOf(context)?.push('/compare');
+    }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isFavorited = ref.watch(favoritesProvider).contains(product.id);
-    final l10n = context.l10n;
-    final image = product.images.isNotEmpty
-        ? product.images.first.url
-        : product.primary_image;
-    final discount = _discountPercent;
-    final spec = _spec;
+    final l = context.l10n;
+    final p = product;
+    final buyable = canBuy(p);
+    final liked = ref.watch(favoritesProvider).contains(p.id);
+    final inCompare = ref.watch(compareProvider).contains(p.id);
+    final spec = productSpecLine(p);
+    void open() => context.push('/product/${p.id}');
 
-    Widget img = AppNetworkImage(url: image, fit: BoxFit.cover);
-    img = Hero(tag: heroTag ?? productHeroTag(product.id), child: img);
-
-    // admin → Products: per-product strips, empty = hidden
-    final promoRed = product.promo_red?.trim() ?? '';
-    final promoYellow = product.promo_yellow?.trim() ?? '';
-    final isTire = product.tire_spec != null || product.type == 'tire';
-    final chips = [
-      if ((spec ?? '').isNotEmpty) spec!,
-      if (product.manufacture_year > 0) '${product.manufacture_year}',
-    ];
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(AppRadii.xxl),
-        border: Border.all(color: AppColors.gray),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(AppRadii.xxl),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => context.push('/product/${product.id}'),
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AspectRatio(
-                  aspectRatio: kProductImageAspect,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(AppRadii.xl),
-                    child: ColoredBox(
-                      color: const Color(0xFFFAFAFA),
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: Padding(
-                              padding: const EdgeInsets.all(AppSpacing.sm),
-                              child: img,
-                            ),
+    return TmPanel(
+      padding: const EdgeInsets.fromLTRB(14, 11, 14, 15),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: TmStockTag(inStock: buyable),
+                ),
+              ),
+              Semantics(
+                button: true,
+                toggled: liked,
+                label: liked
+                    ? l.removeFromFavoritesLabel
+                    : l.addToFavoritesLabel,
+                child: InkResponse(
+                  radius: 22,
+                  // guests keep favourites on the device (web `useFav`)
+                  onTap: () {
+                    ref
+                        .read(favoritesProvider.notifier)
+                        .toggle(p.id)
+                        .catchError((Object _) {});
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            liked ? l.tmFavRemoved : l.tmFavAdded,
                           ),
-                          PositionedDirectional(
-                            top: 0,
-                            end: 0,
-                            child: _FavoriteButton(
-                              isFavorited: isFavorited,
-                              label: isFavorited
-                                  ? l10n.removeFromFavoritesLabel
-                                  : l10n.addToFavoritesLabel,
-                              onTap: () => requireAuth(
-                                context,
-                                ref,
-                                () => ref
-                                    .read(favoritesProvider.notifier)
-                                    .toggle(product.id),
-                              ),
-                            ),
-                          ),
-                          PositionedDirectional(
-                            top: 40,
-                            end: 0,
-                            child: _CompareButton(
-                              active: ref
-                                  .watch(compareProvider)
-                                  .contains(product.id),
-                              label: l10n.compareAdd,
-                              onTap: () {
-                                final ok = ref
-                                    .read(compareProvider.notifier)
-                                    .toggle(product.id);
-                                if (!ok) {
-                                  ScaffoldMessenger.of(context)
-                                    ..hideCurrentSnackBar()
-                                    ..showSnackBar(
-                                      SnackBar(content: Text(l10n.compareFull)),
-                                    );
-                                }
-                              },
-                            ),
-                          ),
-                          PositionedDirectional(
-                            top: 0,
-                            start: 0,
-                            end: 52,
-                            child: Align(
-                              alignment: AlignmentDirectional.topStart,
-                              child: _BrandTag(name: product.brand.name),
-                            ),
-                          ),
-                          if (promoRed.isNotEmpty)
-                            Positioned(
-                              bottom: 0,
-                              left: 0,
-                              right: 0,
-                              child: Container(
-                                height: _promoHeight,
-                                alignment: Alignment.center,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                ),
-                                color: const Color(0xFFD32F2F),
-                                child: Text(
-                                  promoRed,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 11,
-                                    height: 1.2,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          PositionedDirectional(
-                            bottom: promoRed.isEmpty ? 8 : _promoHeight + 6,
-                            start: 8,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (product.badges.isNotEmpty) ...[
-                                  ProductBadge(content: product.badges.first),
-                                  if (discount != null)
-                                    const SizedBox(height: 4),
-                                ],
-                                if (discount != null)
-                                  _DiscountPill(percent: discount),
-                              ],
-                            ),
-                          ),
-                        ],
+                        ),
+                      );
+                  },
+                  child: SizedBox(
+                    width: 44,
+                    height: 42,
+                    child: Center(
+                      child: TmIcon(
+                        TmIcons.heart,
+                        filled: liked,
+                        color: liked ? AppColors.heart : AppColors.ink,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          product.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyles.label.copyWith(height: 1.35),
-                        ),
-                        const SizedBox(height: 6),
-                        if (chips.isNotEmpty)
-                          Row(
-                            children: [
-                              for (final c in chips)
-                                Flexible(child: _SpecChip(label: c)),
-                            ],
+              ),
+              if (p.type == 'tire')
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: InkWell(
+                      onTap: () => _toggleCompare(context, ref),
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 42),
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text(
+                          inCompare ? l.tmCmpAdded : l.tmCmpAdd,
+                          style: const TextStyle(
+                            color: Color(0xFF494949),
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
                           ),
-                        if (promoYellow.isNotEmpty) ...[
-                          const SizedBox(height: 6),
-                          _FreeInstallTag(label: promoYellow, promo: true),
-                        ] else if (isTire) ...[
-                          const SizedBox(height: 6),
-                          _FreeInstallTag(label: l10n.freeInstallation),
-                        ],
-                        const Spacer(),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: AlignmentDirectional.bottomStart,
-                                child: PriceText(
-                                  price: product.effective_price,
-                                  oldPrice: product.has_discount
-                                      ? product.price
-                                      : null,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ),
-                            Semantics(
-                              button: true,
-                              enabled: product.in_stock,
-                              label: product.in_stock
-                                  ? l10n.commonAddToCart
-                                  : l10n.compareOutOfStock,
-                              child: InkResponse(
-                                radius: 22,
-                                onTap: product.in_stock
-                                    ? () => _addToCart(context, ref)
-                                    : null,
-                                child: SizedBox(
-                                  width: 44,
-                                  height: 44,
-                                  child: Center(
-                                    child: Container(
-                                      width: 36,
-                                      height: 36,
-                                      decoration: BoxDecoration(
-                                        color: product.in_stock
-                                            ? AppColors.primary
-                                            : AppColors.gray,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Icon(
-                                        product.in_stock
-                                            ? Icons.add_rounded
-                                            : Icons
-                                                  .remove_shopping_cart_outlined,
-                                        size: product.in_stock ? 22 : 18,
-                                        color: product.in_stock
-                                            ? AppColors.onPrimary
-                                            : AppColors.gray2,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          InkWell(
+            onTap: open,
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 106,
+                  height: 107,
+                  child: Hero(
+                    tag: heroTag ?? productHeroTag(p.id),
+                    child: AppNetworkImage(
+                      url: productImage(p),
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 13),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        p.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          height: 1.4,
+                        ),
+                      ),
+                      if (spec.isNotEmpty) ...[
+                        const SizedBox(height: 5),
+                        LtrText(
+                          spec,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.3,
+                          ),
                         ),
                       ],
-                    ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Black brand tag with yellow text, flush to the image well's top-start.
-class _BrandTag extends StatelessWidget {
-  const _BrandTag({required this.name});
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 24,
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      alignment: Alignment.center,
-      decoration: const BoxDecoration(
-        color: AppColors.chrome,
-        borderRadius: BorderRadiusDirectional.only(
-          bottomEnd: Radius.circular(12),
-        ),
-      ),
-      child: Text(
-        name,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
-          color: AppColors.primary,
-          fontSize: 11,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-    );
-  }
-}
-
-/// Small gray spec chip (size / year).
-class _SpecChip extends StatelessWidget {
-  const _SpecChip({required this.label});
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 20,
-      margin: const EdgeInsetsDirectional.only(end: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.gray4,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        textDirection: TextDirection.ltr,
-        style: const TextStyle(
-          color: AppColors.gray2,
-          fontSize: 10,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-}
-
-/// Soft-yellow "Free installation" tag shown on tire cards.
-class _FreeInstallTag extends StatelessWidget {
-  const _FreeInstallTag({required this.label, this.promo = false});
-  final String label;
-  final bool promo;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 20,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: BoxDecoration(
-        color: promo ? AppColors.primary : AppColors.primarySubtle,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (!promo) ...[
-            const Icon(
-              Icons.build_outlined,
-              size: 11,
-              color: Color(0xFF8A6100),
+          const SizedBox(height: 10),
+          if (p.effective_price > 0)
+            Row(
+              children: [
+                Expanded(
+                  child: PriceText(
+                    price: p.effective_price,
+                    oldPrice: p.has_discount ? p.price : null,
+                    fontSize: 20,
+                    inline: true,
+                  ),
+                ),
+                Text(
+                  l.tmCardPerUnit,
+                  style: const TextStyle(fontSize: 14, color: AppColors.muted),
+                ),
+              ],
+            )
+          else
+            Text(
+              l.tmCardPriceLater,
+              style: const TextStyle(fontSize: 14, color: AppColors.muted),
             ),
-            const SizedBox(width: 3),
-          ],
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: promo ? AppColors.onPrimary : const Color(0xFF8A6100),
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
+          const SizedBox(height: 13),
+          Row(
+            children: [
+              Expanded(
+                child: buyable
+                    ? TmButton(
+                        label: l.tmCardChooseQty,
+                        fontSize: 14,
+                        onPressed: open,
+                      )
+                    : TmButton(
+                        label: l.tmCardDetails,
+                        fontSize: 14,
+                        style: TmButtonStyle.outline,
+                        onPressed: open,
+                      ),
               ),
-            ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: buyable
+                    ? TmButton(
+                        label: l.tmCardAddToCart,
+                        fontSize: 14,
+                        style: TmButtonStyle.outline,
+                        onPressed: () => _addToCart(context, ref),
+                      )
+                    : TmAlertButton(product: p),
+              ),
+            ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// 32px white circular favorite toggle inside a 44px tap target.
-class _FavoriteButton extends StatelessWidget {
-  const _FavoriteButton({
-    required this.isFavorited,
-    required this.label,
-    required this.onTap,
-  });
-
-  final bool isFavorited;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      child: InkResponse(
-        radius: 22,
-        onTap: onTap,
-        child: SizedBox(
-          width: 44,
-          height: 44,
-          child: Center(
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.gray),
-              ),
-              child: Icon(
-                isFavorited
-                    ? Icons.favorite_rounded
-                    : Icons.favorite_border_rounded,
-                size: 18,
-                color: isFavorited
-                    ? AppColors.error
-                    : AppColors.foregroundLight,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 32px circular compare toggle (44px tap target), under the favorite button.
-class _CompareButton extends StatelessWidget {
-  const _CompareButton({
-    required this.active,
-    required this.label,
-    required this.onTap,
-  });
-  final bool active;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      child: InkResponse(
-        radius: 22,
-        onTap: onTap,
-        child: SizedBox(
-          width: 44,
-          height: 44,
-          child: Center(
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: active ? AppColors.primary : AppColors.card,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.compare_arrows_rounded,
-                size: 18,
-                color: AppColors.foregroundLight,
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -545,34 +295,6 @@ class StarRating extends StatelessWidget {
               color: const Color(0xFFFFB400),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _DiscountPill extends StatelessWidget {
-  const _DiscountPill({required this.percent});
-
-  final int percent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-      decoration: BoxDecoration(
-        color: AppColors.error,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Directionality(
-        textDirection: TextDirection.ltr,
-        child: Text(
-          '-$percent%',
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 11,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
       ),
     );
   }

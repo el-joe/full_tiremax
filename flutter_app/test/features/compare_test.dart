@@ -13,8 +13,8 @@ void main() {
       expect(n.toggle(i), isTrue);
     }
     expect(n.toggle(99), isFalse);
-    expect(c.read(compareProvider), [1, 2, 3, 4]);
+    expect(c.read(compareProvider), [1, 2, 3]);
     expect(n.toggle(2), isTrue);
-    expect(c.read(compareProvider), [1, 3, 4]);
+    expect(c.read(compareProvider), [1, 3]);
   });
 }

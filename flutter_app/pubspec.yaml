@@ -109,6 +109,12 @@ flutter:
   assets:
     - assets/icon/app_icon.png
     - assets/images/
+
+  # Readex Pro variable font (SIL OFL, licence next to the file); weights 400-700 come from the wght axis
+  fonts:
+    - family: ReadexPro
+      fonts:
+        - asset: assets/fonts/ReadexPro.ttf
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg

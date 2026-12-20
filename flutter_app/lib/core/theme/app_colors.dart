@@ -15,7 +15,7 @@ class AppColors {
   static const Color foregroundDark = Color(0xFFFFFFFF);
 
   /// Foreground text on light surfaces.
-  static const Color foregroundLight = Color(0xFF18181B);
+  static const Color foregroundLight = Color(0xFF0E0E0E);
 
   /// Secondary / error red.
   static const Color error = Color(0xFFDC2626);
@@ -24,16 +24,16 @@ class AppColors {
   static const Color red = Color(0xFFAE1819);
 
   /// Border / divider gray.
-  static const Color gray = Color(0xFFE7E7EA);
+  static const Color gray = Color(0xFFE7E6E2);
 
   /// Muted text gray.
-  static const Color gray2 = Color(0xFF71717A);
+  static const Color gray2 = Color(0xFF6B6B6B);
 
   /// Dark gray surface.
   static const Color gray3 = Color(0xFF333333);
 
   /// Light surface gray.
-  static const Color gray4 = Color(0xFFF5F5F6);
+  static const Color gray4 = Color(0xFFF6F6F5);
 
   /// Info blue.
   static const Color blue = Color(0xFF1976D2);
@@ -46,7 +46,7 @@ class AppColors {
   static const Color onPrimary = Color(0xFF0E0E0E);
 
   /// Mobile page background (light content surface).
-  static const Color page = Color(0xFFF5F5F6);
+  static const Color page = Color(0xFFF6F6F5);
 
   /// Card surface on [page].
   static const Color card = Colors.white;
@@ -55,7 +55,7 @@ class AppColors {
   static const Color chrome = Color(0xFF0E0E0E);
 
   /// Tinted brand surface (icon wells, pending pills). Figma: color/bg/brand-subtle.
-  static const Color primarySubtle = Color(0xFFFFF6DB);
+  static const Color primarySubtle = Color(0xFFFFF6DF);
 
   /// Card surface in dark mode. Figma: neutral/850.
   static const Color cardDark = Color(0xFF1C1C1E);
@@ -70,4 +70,34 @@ class AppColors {
   static const Color successSubtle = Color(0xFFE8F7EE);
   static const Color errorSubtle = Color(0xFFFDECEC);
   static const Color infoSubtle = Color(0xFFEAF1FE);
+
+  // ── 2026-12 redesign names (web tm.css) ──
+  static const Color ink = Color(0xFF0E0E0E);
+  static const Color border = gray;
+  static const Color muted = gray2;
+  static const Color whatsapp = Color(0xFF25D366);
+
+  /// Text on WhatsApp green (web `.waLink`).
+  static const Color onWhatsapp = Color(0xFF062E1E);
+
+  /// WhatsApp message preview box (web `.waMsg`).
+  static const Color whatsappSubtle = Color(0xFFE5F8EC);
+
+  /// Inputs, selects and outline ("ghost") buttons.
+  static const Color inputBorder = Color(0xFFCCCCCC);
+
+  /// Bottom tab bar top border.
+  static const Color navBorder = Color(0xFFE4E4E2);
+
+  /// Segmented tabs track (web `.tabs`).
+  static const Color tabsTrack = Color(0xFFF1F1EF);
+
+  /// Stock tags (web `.tag` / `.tag.off`).
+  static const Color inStock = Color(0xFF09653A);
+  static const Color inStockSubtle = Color(0xFFEDF6EF);
+  static const Color outOfStock = Color(0xFF943526);
+  static const Color outOfStockSubtle = Color(0xFFFFF0EA);
+
+  /// Favourite heart when active.
+  static const Color heart = Color(0xFFC3273C);
 }

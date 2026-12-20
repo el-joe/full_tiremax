@@ -1,54 +1,46 @@
 import { pageMeta } from "@/helpers/seo";
-import FeaturesSection from "@/components/pages/services/FeaturesSection";
-import ReservationBanner from "@/components/pages/services/ReservationBanner";
-import ServicesList from "@/components/pages/services/ServicesList";
-import ServiceSteps from "@/components/pages/services/ServiceSteps";
-import WhyChoose from "@/components/pages/services/WhyChoose";
-import Container from "@/components/ui/Container";
 import { IService } from "@/types";
 import axiosInstance from "@/utils/axiosInstance";
-import { Box, Heading, Text, VStack } from "@chakra-ui/react";
-import { getLocale, getTranslations } from "next-intl/server";
-import MobileServices from "@/components/mobile/pages/MobileServices";
-import { MTitle, sheet } from "@/components/mobile/pages/ui";
+import { getTranslations } from "next-intl/server";
+import { WaLead } from "@/components/tm/TmProvider";
+import { Crumb } from "@/components/tm/pages/Inf";
+import { WaButton } from "@/components/tm/pages/bits";
+import { ServicesGrid } from "@/components/tm/pages/Services";
+import { getMainBranch, todayHours } from "@/components/tm/pages/lib";
 
 export const generateMetadata = () => pageMeta("services", "/services");
 
-export default async function page() {
-  const t = await getTranslations("services");
-  const { data: services } = await axiosInstance<{ data: IService[] }>(
-    "services",
-  );
-  const rtl = (await getLocale()) === "ar";
+type Props = { searchParams: Promise<{ service_id?: string }> };
+
+export default async function page({ searchParams }: Props) {
+  const t = await getTranslations("tm.pages");
+  const [services, branch, { service_id }] = await Promise.all([
+    axiosInstance<{ data: IService[] }>("services").then((r) => r.data.data).catch(() => []),
+    getMainBranch(),
+    searchParams,
+  ]);
+  const hours = branch && todayHours(branch);
   return (
-    <>
-    <MTitle rtl={rtl} title={t("completeVehicleServices")} sub={t("completeVehicleServicesDescription")} />
-    <Container {...sheet}>
-      <Box hideFrom="lg">
-        <MobileServices services={services.data} />
-      </Box>
-      <Box hideBelow="lg">
-      <VStack
-        textAlign={"center"}
-        mx={"auto"}
-        maxW={"680px"}
-        gap={"16px"}
-        mb={{ base: "44px", lg: "88px" }}
-      >
-        <Heading fontSize={{ base: "24px", md: "34px" }} fontWeight={"bold"}>
-          {t("completeVehicleServices")}
-        </Heading>
-        <Text fontSize={{ base: "14px", md: "18px" }}>
-          {t("completeVehicleServicesDescription")}
-        </Text>
-      </VStack>
-      <ServicesList services={services.data} />
-      <ServiceSteps />
-      <WhyChoose />
-      <FeaturesSection />
-      <ReservationBanner />
-      </Box>
-    </Container>
-    </>
+    <div className="tm tm-page">
+      <WaLead text={t("services.lead")} />
+      <Crumb className="crumb" trail={[["/", t("home")], t("services.crumb")]} />
+      <div className="sv-top">
+        <div>
+          <h1>{t("services.title")}</h1>
+          {branch && (
+            <p>
+              {[branch.name, branch.address].filter(Boolean).join(" · ")} &nbsp; | &nbsp;{" "}
+              {hours ? (
+                <bdi>{t("services.today", { from: hours[0], to: hours[1] })}</bdi>
+              ) : (
+                t("services.closedToday")
+              )}
+            </p>
+          )}
+        </div>
+        <WaButton label={t("wa")} />
+      </div>
+      <ServicesGrid services={services} bookId={Number(service_id) || undefined} />
+    </div>
   );
 }

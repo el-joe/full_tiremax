@@ -162,6 +162,58 @@ void main() {
     expect(h.last.data, {'rating': 5, 'comment': 'great'});
   });
 
+  test('experiences by kind, product video and the reviewable order', () async {
+    h.reply('GET', 'reviews/1', {
+      'data': [
+        {'id': 3, 'rating': 5, 'kind': 'photo', 'media_url': 'https://x/a.jpg'},
+        {'id': 4, 'rating': 4, 'kind': 'video', 'author_name': 'Ali'},
+      ],
+    });
+    h.reply('GET', 'orders', {
+      'data': [
+        {
+          'id': 7,
+          'status': 'pending',
+          'items': [
+            {'product_id': 1},
+          ],
+        },
+        {
+          'id': 8,
+          'status': 'delivered',
+          'items': [
+            {'product_id': 1, 'reviewed': true},
+          ],
+        },
+        {
+          'id': 9,
+          'status': 'completed',
+          'items': [
+            {'product_id': 1, 'reviewed': false},
+          ],
+        },
+      ],
+    });
+    h.reply('GET', 'products/1', {
+      'data': {
+        ...(fixture('product') as Map)['data'] as Map<String, dynamic>,
+        'video': {'url': 'https://x/v.mp4', 'poster': null},
+      },
+    });
+    final repo = h.container.read(productRepositoryProvider);
+    final rows = await repo.fetchExperiences(1, kind: 'photo');
+    expect(h.last.queryParameters, {'kind': 'photo'});
+    expect(rows.map((r) => r.kind), ['photo', 'text']);
+    expect(rows.last.name, 'Ali');
+    expect(await repo.findReviewableOrder(1), 9);
+    expect(await repo.findReviewableOrder(2), isNull);
+    expect(
+      (await h.container.read(productVideoProvider(1).future))?.url,
+      'https://x/v.mp4',
+    );
+    expect((await h.container.read(productDetailProvider(1).future)).id, 1);
+  });
+
   test('flash sales list + products', () async {
     h.reply('GET', 'flash-sales', {
       'success': true,

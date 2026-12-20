@@ -3,15 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/format.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../services/presentation/tm_page_bits.dart';
 import '../models/order.dart';
 import '../providers/orders_provider.dart';
 
-/// GET /orders list with status chips + pagination. Mirrors
-/// `frontend/app/[locale]/profile/orders/**` (OrdersHeader/OrdersList).
+/// Web `/profile/orders` (`account/Orders.tsx`): heading with the count,
+/// status chips (server-side filter), order cards, pager.
 class OrdersScreen extends ConsumerStatefulWidget {
   const OrdersScreen({super.key});
 
@@ -20,102 +20,81 @@ class OrdersScreen extends ConsumerStatefulWidget {
 }
 
 class _OrdersScreenState extends ConsumerState<OrdersScreen> {
-  String? _status;
+  String _status = '';
   int _page = 1;
-
-  List<(String?, String)> _tabs(BuildContext context) => <(String?, String)>[
-    (null, context.l10n.all),
-    ('processing', context.l10n.processing),
-    ('on_the_way', context.l10n.onTheWay),
-    ('delivered', context.l10n.delivered),
-    ('cancelled', context.l10n.cancelled),
-  ];
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final key = (status: _status, page: _page);
-    final ordersAsync = ref.watch(ordersListProvider(key));
+    final key = (status: _status.isEmpty ? null : _status, page: _page);
+    final async = ref.watch(ordersListProvider(key));
+    final page = async.value;
 
-    return AppScaffold(
+    return TmPage(
       title: l.myOrders,
-      body: Column(
-        children: [
-          const SizedBox(height: AppSpacing.sm),
-          ChipRow(
-            children: [
-              for (final t in _tabs(context))
-                AppChip(
-                  label: t.$2,
-                  selected: _status == t.$1,
-                  onTap: () => setState(() {
-                    _status = t.$1;
-                    _page = 1;
-                  }),
+      gap: 14,
+      onRefresh: () => ref.refresh(ordersListProvider(key).future),
+      children: [
+        AcHead(
+          title: l.myOrders,
+          text: '${l.youHave} ${page?.total ?? 0} ${l.tmAccountOrdersUnit}',
+        ),
+        AcChips(
+          items: [
+            ('', l.all),
+            ('processing', l.processing),
+            ('on_the_way', l.onTheWay),
+            ('delivered', l.delivered),
+            ('cancelled', l.cancelled),
+          ],
+          value: _status,
+          onChanged: (s) => setState(() {
+            _status = s;
+            _page = 1;
+          }),
+        ),
+        if (page == null)
+          async.hasError
+              ? ErrorState(
+                  message: l.unexpectedError,
+                  onRetry: () => ref.invalidate(ordersListProvider(key)),
+                )
+              : const SkeletonList(
+                  itemCount: 3,
+                  itemHeight: 130,
+                  shrinkWrap: true,
+                )
+        else if (page.items.isEmpty)
+          TmPanel(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              children: [
+                Text(l.noOrdersYet, style: tmH2, textAlign: TextAlign.center),
+                const SizedBox(height: 6),
+                Text(
+                  l.tmAccountNoOrdersHint,
+                  style: tmBody,
+                  textAlign: TextAlign.center,
                 ),
-            ],
-          ),
-          Expanded(
-            child: RefreshIndicator(
-              color: AppColors.primary,
-              onRefresh: () async {
-                ref.invalidate(ordersListProvider(key));
-                await ref.read(ordersListProvider(key).future);
-              },
-              child: ordersAsync.when(
-                loading: () => const SkeletonList(itemHeight: 112),
-                error: (error, _) => ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    SizedBox(
-                      height: 360,
-                      child: ErrorState(
-                        message: l.unexpectedError,
-                        onRetry: () => ref.invalidate(ordersListProvider(key)),
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 12),
+                TmButton(
+                  label: l.tmAccountShopNow,
+                  expand: false,
+                  onPressed: () => context.go('/store'),
                 ),
-                data: (page) {
-                  if (page.items.isEmpty) {
-                    return ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      children: [
-                        SizedBox(
-                          height: 360,
-                          child: EmptyState(
-                            imageAsset: 'assets/images/empty_orders.webp',
-                            icon: Icons.receipt_long_outlined,
-                            title: l.noOrdersYet,
-                            actionLabel: l.goToShopping,
-                            onAction: () => context.go('/store'),
-                          ),
-                        ),
-                      ],
-                    );
-                  }
-                  return ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(AppSpacing.gutter),
-                    children: [
-                      for (final o in page.items) ...[
-                        _OrderCard(order: o),
-                        const SizedBox(height: AppSpacing.md),
-                      ],
-                      if (page.lastPage > 1)
-                        PagerBar(
-                          current: page.currentPage,
-                          last: page.lastPage,
-                          onPage: (p) => setState(() => _page = p),
-                        ),
-                    ],
-                  );
-                },
-              ),
+              ],
             ),
-          ),
+          )
+        else ...[
+          for (final o in page.items) _OrderCard(order: o),
+          if (page.lastPage > 1)
+            PagerBar(
+              current: page.currentPage,
+              last: page.lastPage,
+              onPage: (p) => setState(() => _page = p),
+            ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -130,83 +109,76 @@ class _OrderCard extends StatelessWidget {
     final l = context.l10n;
     final first = order.items.isEmpty ? null : order.items.first;
     final date = DateTime.tryParse(order.placed_at)?.toLocal();
-    return AppCard(
-      onTap: () => context.push('/profile/orders/${order.id}'),
+    void open() => context.push('/profile/orders/${order.id}');
+    return TmPanel(
+      onTap: open,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 64,
-            height: 64,
-            child: AppNetworkImage(
-              url: first?.image,
-              borderRadius: BorderRadius.circular(12),
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF6F6F6),
+              borderRadius: BorderRadius.circular(10),
             ),
+            clipBehavior: Clip.antiAlias,
+            child: AppNetworkImage(url: first?.image, fit: BoxFit.contain),
           ),
-          const SizedBox(width: AppSpacing.md),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
+                // web `.tm-row`: wraps when the name and the tag do not fit
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 8,
+                  runSpacing: 6,
                   children: [
-                    Expanded(
-                      child: Text(
-                        '${l.orderNumber} ${order.reference}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.foregroundLight,
-                        ),
+                    Text(
+                      first == null
+                          ? ''
+                          : '${first.product_name} × ${first.quantity}',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink,
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    StatusPill(
-                      label: statusLabel(order.status),
-                      color: statusColor(order.status),
-                    ),
+                    TmStatusTag(order.status),
                   ],
                 ),
-                if (first != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(
-                      order.items.length > 1
-                          ? '${first.product_name} +${order.items.length - 1}'
-                          : '${first.product_name} x ${first.quantity}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.gray2,
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: AppSpacing.sm),
-                Row(
+                const SizedBox(height: 8),
+                Text(
+                  [
+                    '${l.orderNumber} ${ltrIso('#${order.reference}')}',
+                    date == null ? order.placed_at : tmDate('d MMM yyyy', date),
+                    if (order.items.length > 1)
+                      l.tmAccountMoreItems(order.items.length - 1),
+                  ].join(' · '),
+                  style: const TextStyle(fontSize: 13, color: AppColors.muted),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 6,
                   children: [
-                    Expanded(
-                      child: Text(
-                        date == null
-                            ? order.placed_at
-                            : formatDateLocalized('EEE MMM dd yyyy', date),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.gray2,
-                        ),
-                      ),
-                    ),
                     Text(
                       formatIqd(order.total),
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.foregroundLight,
+                        color: AppColors.ink,
                       ),
+                    ),
+                    TmButton(
+                      label: l.viewDetails,
+                      expand: false,
+                      height: 44,
+                      fontSize: 14,
+                      onPressed: open,
                     ),
                   ],
                 ),

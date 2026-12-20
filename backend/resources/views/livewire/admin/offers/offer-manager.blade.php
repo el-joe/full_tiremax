@@ -110,6 +110,8 @@
                     </fieldset>
                     <label class="sm:col-span-2 flex items-start gap-3 cursor-pointer"><input type="checkbox" role="switch" wire:model="form.notify_customers" class="adm-switch mt-1">
                         <span>{{ __('messages.admin.offer_targets.notify') }}<span class="block text-xs text-muted">{{ __('messages.admin.offer_targets.notify_hint') }}</span></span></label>
+                    <label class="sm:col-span-2 flex items-start gap-3 cursor-pointer"><input type="checkbox" role="switch" wire:model="form.first_order_only" class="adm-switch mt-1">
+                        <span>{{ __('messages.admin.offer_targets.first_order_only') }}<span class="block text-xs text-muted">{{ __('messages.admin.offer_targets.first_order_only_hint') }}</span></span></label>
                     <label class="flex items-center gap-2 mt-6"><input type="checkbox" wire:model="form.is_active"
                             class="adm-check"> {{ __('messages.admin.active') }}</label>
                 </div>

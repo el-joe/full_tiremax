@@ -1,13 +1,8 @@
-import NotificationsList from "@/components/pages/notifications/NotificationsList";
-import { IApiMetaRes, INotification } from "@/types";
-import axiosInstance from "@/utils/axiosInstance";
+import { pageMeta } from "@/helpers/seo";
+import Alerts from "@/components/tm/pages/Alerts";
 
-export default async function page() {
-  const { data: notificationsData } = await axiosInstance<{
-    data: INotification[];
-    meta: IApiMetaRes;
-  }>("notifications");
-  return (
-    <NotificationsList initialNotifications={notificationsData.data} />
-  );
+export const generateMetadata = () => pageMeta("notifications", "/notifications");
+
+export default function page() {
+  return <Alerts />;
 }

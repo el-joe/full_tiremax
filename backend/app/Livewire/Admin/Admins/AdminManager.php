@@ -130,7 +130,7 @@ class AdminManager extends Component
             $data['password'] = $this->form['password'];
         }
         if ($this->avatarUpload) {
-            $data['avatar'] = $this->avatarUpload->store('avatars', 'public');
+            $data['avatar'] = \App\Support\ImageStore::put($this->avatarUpload, 'avatars', 400);
         }
         $admin->fill($data)->save();
 

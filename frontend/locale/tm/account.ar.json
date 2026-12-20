@@ -1,0 +1,22 @@
+{
+  "home": "حسابي",
+  "back": "رجوع",
+  "prev": "السابق",
+  "next": "التالي",
+  "page": "صفحة {n} من {total}",
+  "loading": "لحظة…",
+  "moreItems": "+{n} منتجات أخرى",
+  "noOrdersHint": "طلباتك تظهر هنا بعد ما تتسوق.",
+  "shopNow": "تسوق هسه",
+  "noBookingsHint": "احجز خدمة وتابعها من هنا.",
+  "upcoming": "القادمة",
+  "past": "السابقة",
+  "nothingHere": "ماكو شي هنا بعد",
+  "tracking": "حالة الطلب",
+  "bookingStatus": "حالة الحجز",
+  "time": "الوقت",
+  "stars": "{n} من 5",
+  "needHelp": "تحتاج مساعدة؟",
+  "contact": "تواصل ويانا",
+  "soon": "قريبا"
+}

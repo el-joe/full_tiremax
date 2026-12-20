@@ -11,7 +11,7 @@
                 <label class="adm-label">{{ __('messages.admin.type') }}</label>
                 <x-admin.select
                     wire:model.live="form.type"
-                    :options="[['value' => 'tire', 'label' => __('messages.admin.tire')], ['value' => 'battery', 'label' => __('messages.admin.battery')]]"
+                    :options="[['value' => 'tire', 'label' => __('messages.admin.tire')], ['value' => 'battery', 'label' => __('messages.admin.battery')], ['value' => 'accessory', 'label' => __('messages.admin.accessory')]]"
                     :searchable="false"
                     :nullable="false"
                     placeholder="{{ __('messages.admin.select_type') }}"
@@ -165,7 +165,7 @@
                 <label class="flex items-center gap-2 mt-6"><input type="checkbox" wire:model="form.tire.runflat"
                         class="adm-check"> {{ __('messages.admin.run_flat') }}</label>
             </div>
-        @else
+        @elseif ($form['type'] === 'battery')
             <div class="adm-card p-5 grid sm:grid-cols-3 gap-4">
                 <h3 class="sm:col-span-3 font-bold text-ink">{{ __('messages.admin.battery_specifications') }}</h3>
                 <div><label class="adm-label" for="f-form.battery.voltage">{{ __('messages.admin.voltage') }}</label><input id="f-form.battery.voltage" type="number"
@@ -202,10 +202,16 @@
                     <img src="{{ $f->temporaryUrl() }}" class="w-28 h-28 object-cover rounded-lg border border-dashed border-gold" wire:key="new-{{ $i }}">
                 @endforeach
             </div>
-            <input type="file" wire:model="newImages" multiple accept="image/png,image/jpeg,image/webp" class="adm-file">
+            <input type="file" wire:model="newImages" multiple accept="image/png,image/jpeg,image/webp,image/avif" class="adm-file">
             <div wire:loading wire:target="newImages" class="text-xs text-muted">{{ __('messages.admin.uploading') }}</div>
             @error('newImages.*')<p class="adm-error">{{ $message }}</p>@enderror
             @unless ($productId)<p class="text-xs text-muted mt-1">{{ __('messages.admin.images_saved_with_product') }}</p>@endunless
+        </div>
+
+        <div class="adm-card p-5 grid sm:grid-cols-2 gap-4">
+            <h3 class="sm:col-span-2 font-bold text-ink">{{ __('messages.admin.media.product_video') }}</h3>
+            <x-admin.media-field :label="__('messages.admin.media.video')" model="videoFile" :file="$videoFile" :existing="$video" :video="true" :remove="$productId ? 'removeMedia(\'video\')' : null" />
+            <x-admin.media-field :label="__('messages.admin.media.poster')" model="posterFile" :file="$posterFile" :existing="$videoPoster" :remove="$productId ? 'removeMedia(\'video_poster\')' : null" />
         </div>
 
         <div class="adm-card p-5">

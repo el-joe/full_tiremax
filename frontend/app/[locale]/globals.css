@@ -1,3 +1,5 @@
+/* redesign 2026-12: the prototype stylesheet (layer tm) sits above Tailwind preflight and below Tailwind utilities */
+@layer base, theme, components, tm, utilities;
 @import "tailwindcss";
 
 :root {
@@ -33,14 +35,14 @@
   --color-blue: var(--color-blue);
   --color-green: var(--color-green);
   --color-dar-yellow: var(--color-dark-yellow);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-readex);
+  --font-mono: ui-monospace, monospace;
 }
 
 body {
-  background: var(--color-black);
+  background: #f6f6f5;
   color: var(--foreground);
-  font-family: Almarai, Arial, Helvetica, sans-serif;
+  font-family: var(--font-readex), Arial, Helvetica, sans-serif;
 }
 
 @utility container {
@@ -51,18 +53,6 @@ body {
 
 img {
   max-height: 100%;
-}
-
-.productSwiperThumbs .swiper-slide {
-  width: fit-content;
-  opacity: 0.4;
-  border-radius: 8px;
-}
-
-.productSwiperThumbs .swiper-slide-thumb-active {
-  opacity: 1;
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
 }
 
 /* Announcement marquee: two identical tracks; move one track width, then loop. */

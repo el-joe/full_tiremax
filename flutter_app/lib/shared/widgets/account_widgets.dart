@@ -4,109 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/theme/app_spacing.dart';
 import 'app_layout.dart';
-
-/// Light-surface colour for a raw order/booking status (pill text + tint).
-Color statusColor(String status) {
-  switch (status) {
-    case 'pending':
-      return const Color(0xFFB45309);
-    case 'delivered':
-    case 'complete':
-    case 'completed':
-    case 'paid':
-      return AppColors.green;
-    case 'cancelled':
-    case 'canceled':
-    case 'failed':
-      return AppColors.error;
-    default:
-      return AppColors.blue;
-  }
-}
-
-/// Vertical, timeline-like progress list. [steps] are labels in order;
-/// [current] is the index of the active step (-1 = none reached, and
-/// [cancelled] paints the whole timeline red/inactive).
-class StatusTimeline extends StatelessWidget {
-  const StatusTimeline({
-    super.key,
-    required this.steps,
-    required this.current,
-    this.cancelled = false,
-  });
-
-  final List<String> steps;
-  final int current;
-  final bool cancelled;
-
-  @override
-  Widget build(BuildContext context) {
-    final active = cancelled ? AppColors.error : AppColors.primary;
-    return Column(
-      children: [
-        for (var i = 0; i < steps.length; i++)
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  width: 28,
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 20,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: i <= current ? active : Colors.white,
-                          border: Border.all(
-                            color: i <= current ? active : AppColors.gray,
-                            width: 2,
-                          ),
-                        ),
-                        child: i <= current && !cancelled
-                            ? const Icon(
-                                Icons.check,
-                                size: 12,
-                                color: AppColors.chrome,
-                              )
-                            : null,
-                      ),
-                      if (i < steps.length - 1)
-                        Expanded(
-                          child: Container(
-                            width: 2,
-                            color: i < current ? active : AppColors.gray,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-                    child: Text(
-                      steps[i],
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: i == current
-                            ? FontWeight.w700
-                            : FontWeight.w400,
-                        color: i <= current
-                            ? AppColors.foregroundLight
-                            : AppColors.gray2,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-}
+import 'tm_widgets.dart';
 
 /// Single grouped-list row (icon, label, optional trailing, chevron).
 class GroupTile extends StatelessWidget {
@@ -199,7 +97,8 @@ class TileGroup extends StatelessWidget {
   }
 }
 
-/// Light confirm dialog; resolves true when the user confirms.
+/// "Are you sure" sheet (web account `Confirm`); true when confirmed. A
+/// [destructive] action keeps "no" as the yellow button.
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,
@@ -208,38 +107,44 @@ Future<bool> showConfirmDialog(
   required String cancelLabel,
   bool destructive = true,
 }) async {
-  final result = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      backgroundColor: Colors.white,
-      title: Text(
-        title,
-        style: const TextStyle(
-          color: AppColors.foregroundLight,
-          fontWeight: FontWeight.w700,
-          fontSize: 18,
+  final result = await showTmSheet<bool>(
+    context,
+    title: title,
+    child: Builder(
+      builder: (context) => Padding(
+        padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(message, style: const TextStyle(fontSize: 16, height: 1.9)),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: TmButton(
+                    label: cancelLabel,
+                    style: destructive
+                        ? TmButtonStyle.primary
+                        : TmButtonStyle.outline,
+                    onPressed: () => Navigator.pop(context, false),
+                  ),
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: TmButton(
+                    label: confirmLabel,
+                    style: destructive
+                        ? TmButtonStyle.danger
+                        : TmButtonStyle.primary,
+                    onPressed: () => Navigator.pop(context, true),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
-      content: Text(message, style: const TextStyle(color: AppColors.gray2)),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(
-            cancelLabel,
-            style: const TextStyle(color: AppColors.gray2),
-          ),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(
-            confirmLabel,
-            style: TextStyle(
-              color: destructive ? AppColors.error : AppColors.onPrimary,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-      ],
     ),
   );
   return result ?? false;

@@ -1891,7 +1891,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get compareRemoveLabel => 'إزالة من المقارنة';
 
   @override
-  String get compareFull => 'يمكنك مقارنة 4 منتجات كحد أقصى.';
+  String get compareFull => 'قارن 3 إطارات كحد أقصى';
 
   @override
   String get compareBrand => 'الماركة';
@@ -2444,4 +2444,1785 @@ class AppLocalizationsAr extends AppLocalizations {
   String fittingTime(int n) {
     return 'التركيب نحو $n دقيقة';
   }
+
+  @override
+  String get tmShellMyCar => 'سيارتي';
+
+  @override
+  String get tmShellAccount => 'حسابي';
+
+  @override
+  String get tmShellCompare => 'المقارنة';
+
+  @override
+  String get tmShellFavorites => 'المفضلة';
+
+  @override
+  String get tmShellNotifications => 'التنبيهات';
+
+  @override
+  String get tmShellClose => 'إغلاق';
+
+  @override
+  String get tmShellNeedHelp => 'تحتاج مساعدة؟';
+
+  @override
+  String get tmHelpTitle => 'شلون نكدر نساعدك؟';
+
+  @override
+  String get tmHelpBody =>
+      'إذا محتار بالقياس، دز صورة الأرقام على جنب التاير للخبير.';
+
+  @override
+  String get tmHelpOpen => 'فتح واتساب';
+
+  @override
+  String get tmHelpNote =>
+      'راح يفتح رقم تاير ماكس الفعلي. تقدر تعدل الرسالة قبل الإرسال.';
+
+  @override
+  String get tmHelpHello => 'هلا تاير ماكس، ';
+
+  @override
+  String get tmHelpDefault => 'أريد مساعدة باختيار التاير المناسب';
+
+  @override
+  String tmHelpMyCar(String car) {
+    return '، سيارتي $car';
+  }
+
+  @override
+  String get tmCarShow => 'اعرض الإطارات';
+
+  @override
+  String get tmCarEdit => 'تعديل';
+
+  @override
+  String get tmCarDelete => 'حذف';
+
+  @override
+  String get tmCarDeleted => 'حذفنا سيارتك';
+
+  @override
+  String get tmCmpAdd => '+ قارن';
+
+  @override
+  String get tmCmpAdded => '✓ في المقارنة';
+
+  @override
+  String get tmCardInStock => 'متوفر';
+
+  @override
+  String get tmCardOutOfStock => 'غير متوفر';
+
+  @override
+  String get tmCardPerUnit => 'للقطعة';
+
+  @override
+  String get tmCardPriceLater => 'السعر عند التوفر';
+
+  @override
+  String get tmCardChooseQty => 'اختار الكمية';
+
+  @override
+  String get tmCardAddToCart => 'أضف للسلة';
+
+  @override
+  String get tmCardDetails => 'التفاصيل';
+
+  @override
+  String get tmFinderMake => 'الماركة';
+
+  @override
+  String get tmFinderModel => 'الموديل';
+
+  @override
+  String get tmFinderYear => 'السنة';
+
+  @override
+  String get tmFinderConfirmed => 'المقاس المؤكد';
+
+  @override
+  String get tmFinderChoose => 'اختار';
+
+  @override
+  String get tmFinderSave => 'احفظ وابحث';
+
+  @override
+  String get tmFinderNote =>
+      'اختار المقاس من دليل السيارة. الموديل وحده ما يكفي لتأكيد التوافق.';
+
+  @override
+  String get tmAlertStock => 'بلغني لما يتوفر';
+
+  @override
+  String get tmAlertPrice => 'نبهني لو السعر نزل';
+
+  @override
+  String get tmAlertActive => 'تنبيه مفعّل · إدارة';
+
+  @override
+  String get tmAlertUnavailable => 'غير متوفر';
+
+  @override
+  String get tmAlertPriceSoon => 'السعر قيد التحديث';
+
+  @override
+  String get tmAlertAsk => 'توافق تستلم تنبيه على واتساب لهذا المنتج بس؟';
+
+  @override
+  String get tmAlertAskSize =>
+      'توافق تستلم تنبيه على واتساب لهذا المنتج بنفس المقاس بس؟';
+
+  @override
+  String get tmAlertPhone => 'رقم واتساب';
+
+  @override
+  String get tmAlertPhoneInvalid => 'اكتب رقم موبايل عراقي صحيح';
+
+  @override
+  String get tmAlertNote => 'رسالة وحدة فقط، وبعدها ينغلق التنبيه.';
+
+  @override
+  String get tmAlertAgree => 'أوافق على التنبيه';
+
+  @override
+  String get tmAlertDone => 'تم الاشتراك بالتنبيه';
+
+  @override
+  String get tmAlertDoneStock => 'نبلغك على واتساب أول ما يرجع للمخزون.';
+
+  @override
+  String get tmAlertDonePrice => 'نبلغك على واتساب إذا نزل السعر.';
+
+  @override
+  String get tmAlertCancelled => 'تم إلغاء الاشتراك';
+
+  @override
+  String get tmAlertCancel => 'إلغاء الاشتراك';
+
+  @override
+  String get tmAlertOk => 'تم';
+
+  @override
+  String get tmAlertError => 'تعذر حفظ التنبيه. حاول مرة ثانية.';
+
+  @override
+  String get tmPagesHome => 'الرئيسية';
+
+  @override
+  String get tmPagesWa => 'احچي ويانا على واتساب';
+
+  @override
+  String get tmPagesShopTires => 'تسوق الإطارات';
+
+  @override
+  String get tmPagesBranchServices => 'خدمات الفرع';
+
+  @override
+  String get tmPagesContactUs => 'تواصل معنا';
+
+  @override
+  String get tmPagesAskTeam => 'اسأل الفريق';
+
+  @override
+  String get tmPagesServicesCrumb => 'الخدمات';
+
+  @override
+  String get tmPagesServicesTitle => 'خدمات الصيانة والتركيب';
+
+  @override
+  String get tmPagesServicesAll => 'الكل';
+
+  @override
+  String get tmPagesServicesTires => 'إطارات';
+
+  @override
+  String get tmPagesServicesBatteries => 'بطاريات';
+
+  @override
+  String get tmPagesServicesCheck => 'فحص';
+
+  @override
+  String tmPagesServicesMinutes(Object n) {
+    return '$n دقيقة';
+  }
+
+  @override
+  String get tmPagesServicesBook => 'احجز الآن';
+
+  @override
+  String get tmPagesServicesDetails => 'تفاصيل الخدمة';
+
+  @override
+  String tmPagesServicesDetailsOf(Object name) {
+    return 'تفاصيل $name';
+  }
+
+  @override
+  String get tmPagesServicesIncludes => 'شنو تشمل الخدمة؟';
+
+  @override
+  String get tmPagesServicesBrowseTires => 'تصفح الإطارات';
+
+  @override
+  String get tmPagesServicesBrowseBatteries => 'تصفح البطاريات';
+
+  @override
+  String get tmPagesServicesBookYours => 'احجز موعدك';
+
+  @override
+  String get tmPagesServicesAllServices => 'كل الخدمات';
+
+  @override
+  String tmPagesServicesToday(Object from, Object to) {
+    return 'اليوم $from – $to';
+  }
+
+  @override
+  String get tmPagesServicesClosedToday => 'مغلق اليوم';
+
+  @override
+  String get tmPagesServicesEmpty => 'ماكو خدمات متاحة حاليا.';
+
+  @override
+  String get tmPagesServicesLead => 'أريد أحجز خدمة بالفرع';
+
+  @override
+  String tmPagesServicesLeadOne(Object name) {
+    return 'أريد أستفسر عن خدمة $name';
+  }
+
+  @override
+  String get tmPagesServicesEmptyGroup => 'ماكو خدمات بهذا القسم حاليا.';
+
+  @override
+  String get tmPagesBookBranch => 'الفرع';
+
+  @override
+  String get tmPagesBookName => 'الاسم الكامل';
+
+  @override
+  String get tmPagesBookNamePh => 'مثال، علي أحمد';
+
+  @override
+  String get tmPagesBookPhone => 'رقم الموبايل';
+
+  @override
+  String get tmPagesBookDay => 'اليوم';
+
+  @override
+  String get tmPagesBookHour => 'الساعة بتوقيت البصرة';
+
+  @override
+  String get tmPagesBookPickHour => 'اختار الساعة';
+
+  @override
+  String get tmPagesBookNoSlots =>
+      'ماكو مواعيد متاحة بهذا اليوم. اختار يوم ثاني.';
+
+  @override
+  String get tmPagesBookConfirm => 'تأكيد الحجز';
+
+  @override
+  String get tmPagesBookSending => 'جاري الحجز…';
+
+  @override
+  String get tmPagesBookPendingTitle => 'حجزك بانتظار تأكيد الفرع';
+
+  @override
+  String get tmPagesBookReference => 'رقم الحجز';
+
+  @override
+  String get tmPagesBookDone => 'تم';
+
+  @override
+  String get tmPagesAboutCareTitle => 'العناية بالإطارات';
+
+  @override
+  String get tmPagesAboutCareText =>
+      'فريقنا يراجع القياس وياك ويقدم خدمات التركيب والموازنة وضبط الزوايا بأجهزة أمريكية. شوف تفاصيل كل خدمة قبل حجز موعدك.';
+
+  @override
+  String get tmPagesAboutBatteryTitle => 'البطاريات وخدمة ما بعد البيع';
+
+  @override
+  String get tmPagesAboutBatteryText =>
+      'نساعدك تتأكد من مواصفات بطاريتك قبل الشراء. ولأي سؤال عن الضمان، جهز اسم المنتج ورقم طلبك حتى يقدر الفريق يتابع وياك.';
+
+  @override
+  String get tmPagesAboutIntro =>
+      'من فرعنا في الشارع التجاري بالبصرة، نساعدك تختار الإطارات والبطاريات المناسبة لسيارتك. نوفر التركيب في المركز والتوصيل لمحافظات العراق.';
+
+  @override
+  String get tmPagesArticlesTitle => 'المقالات';
+
+  @override
+  String get tmPagesArticlesLabel => 'مقالات ونصائح';
+
+  @override
+  String get tmPagesArticlesReadGuide => 'اقرأ الدليل';
+
+  @override
+  String get tmPagesArticlesRead => 'اقرأ المقال';
+
+  @override
+  String get tmPagesArticlesEmpty => 'ماكو مقالات منشورة حاليا.';
+
+  @override
+  String get tmPagesArticlesWatch => 'شوف الفيديو';
+
+  @override
+  String get tmPagesArticlesCrumb => 'دليل السائق';
+
+  @override
+  String get tmPagesArticlesCatTires => 'دليل الإطارات';
+
+  @override
+  String get tmPagesArticlesCatBatteries => 'دليل البطاريات';
+
+  @override
+  String get tmPagesArticlesCatGuide => 'دليل سريع';
+
+  @override
+  String get tmPagesContactTitle => 'تواصل معنا';
+
+  @override
+  String get tmPagesContactBranch => 'الفرع الرئيسي';
+
+  @override
+  String get tmPagesContactMap => 'افتح الخريطة';
+
+  @override
+  String get tmPagesContactPhone => 'الرقم الموحد';
+
+  @override
+  String get tmPagesContactWhatsapp => 'واتساب';
+
+  @override
+  String get tmPagesContactEmail => 'البريد الإلكتروني';
+
+  @override
+  String get tmPagesContactFormTitle => 'شنو تحب تسألنا؟';
+
+  @override
+  String get tmPagesContactFormNote =>
+      'اكتب استفسارك ويرجع لك فريق الفرع بأقرب وقت.';
+
+  @override
+  String get tmPagesContactName => 'الاسم الكامل';
+
+  @override
+  String get tmPagesContactNamePh => 'مثال، علي أحمد';
+
+  @override
+  String get tmPagesContactPhoneField => 'رقم الهاتف';
+
+  @override
+  String get tmPagesContactSubject => 'موضوع الاستفسار';
+
+  @override
+  String get tmPagesContactMessage => 'الرسالة';
+
+  @override
+  String get tmPagesContactMessagePh =>
+      'اذكر موديل السيارة وسنة الصنع أو رقم الطلب';
+
+  @override
+  String get tmPagesContactSend => 'إرسال الرسالة';
+
+  @override
+  String get tmPagesContactSending => 'جاري الإرسال…';
+
+  @override
+  String get tmPagesContactSentTitle => 'وصلتنا رسالتك';
+
+  @override
+  String get tmPagesContactSentText =>
+      'راح يتواصل وياك فريق تاير ماكس بأقرب وقت.';
+
+  @override
+  String get tmPagesContactAnother => 'إرسال رسالة ثانية';
+
+  @override
+  String get tmPagesContactTopicsSize => 'اختيار قياس الإطار';
+
+  @override
+  String get tmPagesContactTopicsBattery => 'بطارية السيارة';
+
+  @override
+  String get tmPagesContactTopicsOrder => 'طلب سابق أو ضمان';
+
+  @override
+  String get tmPagesContactTopicsBooking => 'حجز خدمة';
+
+  @override
+  String get tmPagesContactTopicsOther => 'استفسار آخر';
+
+  @override
+  String get tmPagesAlertsTitle => 'تنبيهاتي';
+
+  @override
+  String get tmPagesAlertsIntro =>
+      'هنا تشوف تنبيهات التوفر ونزول السعر للمقاسات اللي اخترتها.';
+
+  @override
+  String get tmPagesAlertsEmpty => 'ما عندك تنبيهات مفعلة حاليا.';
+
+  @override
+  String get tmPagesAlertsStock => 'تنبيه التوفر مفعّل';
+
+  @override
+  String get tmPagesAlertsPrice => 'تنبيه نزول السعر مفعّل';
+
+  @override
+  String get tmPagesAlertsCancelFailed =>
+      'ما قدرنا نلغي التنبيه. جرّب مرة ثانية.';
+
+  @override
+  String get tmPagesAlertsAccount => 'إشعارات الحساب';
+
+  @override
+  String get tmPagesAlertsNoAccount => 'ما عندك إشعارات بحسابك.';
+
+  @override
+  String get tmPagesAlertsMarkAll => 'تعليم الكل كمقروء';
+
+  @override
+  String get tmPagesAlertsUnread => 'جديد';
+
+  @override
+  String get tmPagesAlertsManage => 'إدارة التنبيهات والتذكيرات';
+
+  @override
+  String get tmPagesAlertsManageTitle => 'التذكيرات والتنبيهات';
+
+  @override
+  String get tmPagesAlertsCartTitle => 'السلة المتروكة';
+
+  @override
+  String get tmPagesAlertsCartRemind => 'ذكرني بسلتي على واتساب بعد يوم';
+
+  @override
+  String get tmPagesAlertsCartPhone => 'رقم الواتساب';
+
+  @override
+  String get tmPagesAlertsCartEmpty => 'ما عندك سلة بانتظار الشراء.';
+
+  @override
+  String get tmPagesAlertsCartNote =>
+      'التذكير قبل إنشاء الطلب فقط. الطلب قيد التأكيد إله متابعة منفصلة.';
+
+  @override
+  String get tmPagesAlertsProductsTitle => 'تنبيهات المنتجات';
+
+  @override
+  String get tmPagesAlertsManageOne => 'إدارة التنبيه';
+
+  @override
+  String get tmPagesAccountTitle => 'حسابي';
+
+  @override
+  String get tmPagesAccountGuestTitle => 'حساب ضيف';
+
+  @override
+  String get tmPagesAccountGuestText =>
+      'اختياراتك محفوظة بهالمتصفح. تقدر تشتري كضيف.';
+
+  @override
+  String get tmPagesAccountLogin => 'تسجيل الدخول';
+
+  @override
+  String get tmPagesAccountProducts => 'شوف المنتجات';
+
+  @override
+  String get tmPagesAccountFavorites => 'المفضلة';
+
+  @override
+  String get tmPagesAccountAlerts => 'تنبيهاتي';
+
+  @override
+  String get tmPagesAccountMyCar => 'سيارتي';
+
+  @override
+  String get tmPagesAccountTrack => 'تتبع طلبك';
+
+  @override
+  String get tmPagesAccountOrders => 'طلباتي';
+
+  @override
+  String get tmPagesAccountBookings => 'حجوزاتي';
+
+  @override
+  String get tmPagesAccountAddresses => 'عناويني';
+
+  @override
+  String get tmPagesAccountSettings => 'إعدادات الحساب';
+
+  @override
+  String get tmPagesAccountLogout => 'تسجيل الخروج';
+
+  @override
+  String get tmAccountHome => 'حسابي';
+
+  @override
+  String get tmAccountBack => 'رجوع';
+
+  @override
+  String get tmAccountPrev => 'السابق';
+
+  @override
+  String get tmAccountNext => 'التالي';
+
+  @override
+  String tmAccountPage(Object n, Object total) {
+    return 'صفحة $n من $total';
+  }
+
+  @override
+  String get tmAccountLoading => 'لحظة…';
+
+  @override
+  String tmAccountMoreItems(Object n) {
+    return '+$n منتجات أخرى';
+  }
+
+  @override
+  String get tmAccountNoOrdersHint => 'طلباتك تظهر هنا بعد ما تتسوق.';
+
+  @override
+  String get tmAccountShopNow => 'تسوق هسه';
+
+  @override
+  String get tmAccountNoBookingsHint => 'احجز خدمة وتابعها من هنا.';
+
+  @override
+  String get tmAccountUpcoming => 'القادمة';
+
+  @override
+  String get tmAccountPast => 'السابقة';
+
+  @override
+  String get tmAccountNothingHere => 'ماكو شي هنا بعد';
+
+  @override
+  String get tmAccountTracking => 'حالة الطلب';
+
+  @override
+  String get tmAccountBookingStatus => 'حالة الحجز';
+
+  @override
+  String get tmAccountTime => 'الوقت';
+
+  @override
+  String tmAccountStars(Object n) {
+    return '$n من 5';
+  }
+
+  @override
+  String get tmAccountNeedHelp => 'تحتاج مساعدة؟';
+
+  @override
+  String get tmAccountContact => 'تواصل ويانا';
+
+  @override
+  String get tmAccountSoon => 'قريبا';
+
+  @override
+  String get tmPagesVideo => 'شوف الفيديو';
+
+  @override
+  String get tmAccountLanguage => 'English';
+
+  @override
+  String get tmAccountOffers => 'العروض';
+
+  @override
+  String get tmAccountArticles => 'المقالات';
+
+  @override
+  String get tmAccountAbout => 'من نحن';
+
+  @override
+  String get tmAccountContactUs => 'تواصل معنا';
+
+  @override
+  String get tmAccountPrivacy => 'سياسة الخصوصية';
+
+  @override
+  String get tmAccountTerms => 'الشروط والأحكام';
+
+  @override
+  String get tmAccountFavorites => 'المفضلة';
+
+  @override
+  String get tmAccountAlerts => 'تنبيهاتي';
+
+  @override
+  String get tmAccountMyCar => 'سيارتي';
+
+  @override
+  String get tmAccountTrack => 'تتبع طلبك';
+
+  @override
+  String get tmAccountCompare => 'المقارنة';
+
+  @override
+  String get tmProductZoom => 'تكبير الصورة';
+
+  @override
+  String tmProductPhoto(int n) {
+    return 'صورة $n';
+  }
+
+  @override
+  String get tmProductPlay => '▶ عرض الصور';
+
+  @override
+  String get tmProductStop => 'إيقاف العرض';
+
+  @override
+  String get tmProductInStock => 'متوفر';
+
+  @override
+  String get tmProductOutOfStock => 'غير متوفر';
+
+  @override
+  String get tmProductFavorite => 'المفضلة';
+
+  @override
+  String get tmProductInCompare => '✓ في المقارنة';
+
+  @override
+  String get tmProductAddCompare => '+ قارن';
+
+  @override
+  String tmProductWarranty(int months) {
+    return 'ضمان $months شهر';
+  }
+
+  @override
+  String get tmProductPerPiece => 'للقطعة';
+
+  @override
+  String get tmProductPriceLater => 'السعر عند التوفر';
+
+  @override
+  String get tmProductQty => 'الكمية';
+
+  @override
+  String get tmProductFitIncluded => 'يشمل التركيب مجانا بالفرع';
+
+  @override
+  String get tmProductFitFree => 'تركيب مجاني بالفرع عند شراء 4 إطارات';
+
+  @override
+  String tmProductFitLeft(int stock) {
+    return 'المتبقي $stock من هذا القياس';
+  }
+
+  @override
+  String get tmProductGauge => 'اطلب الإطار مع مقياس ضغط الإطارات';
+
+  @override
+  String get tmProductGaugeNote => 'مقياس رقمي واحد للطلب';
+
+  @override
+  String get tmProductGaugeInCart => 'المقياس موجود بالسلة';
+
+  @override
+  String get tmProductGaugeAdded => 'مضاف';
+
+  @override
+  String get tmProductBatteryNote =>
+      'تأكد من الأبعاد واتجاه الأقطاب قبل إتمام الطلب.';
+
+  @override
+  String get tmProductTotal => 'إجمالي الاختيار';
+
+  @override
+  String get tmProductBuyNow => 'اشتر الآن';
+
+  @override
+  String get tmProductAddToCart => 'أضف للسلة';
+
+  @override
+  String get tmProductSoldOut =>
+      'هذا القياس نافد. نبلغك على واتساب من يرجع للمخزون.';
+
+  @override
+  String get tmProductOverStock =>
+      'الكمية مع ما في السلة تتجاوز المخزون. عدّل الكمية هنا.';
+
+  @override
+  String get tmProductError => 'صار خطأ، حاول مرة ثانية.';
+
+  @override
+  String get tmProductWaTalk => 'احچي ويانا على واتساب';
+
+  @override
+  String get tmProductWaExpert => 'احچي ويا خبير';
+
+  @override
+  String get tmProductWaTire => 'احچي ويا خبير الإطارات';
+
+  @override
+  String get tmProductWaBattery => 'احچي ويا خبير البطاريات';
+
+  @override
+  String tmProductWaLead(String name, String size) {
+    return 'أريد أسأل عن $name $size';
+  }
+
+  @override
+  String tmProductWaQty(int q) {
+    return '، العدد $q';
+  }
+
+  @override
+  String get tmProductWaWhen => '، شوكت يتوفر؟';
+
+  @override
+  String get tmProductSame => 'أكو خيار ثاني بنفس المقاس';
+
+  @override
+  String get tmProductSameCompare => 'قارن السعر والضمان';
+
+  @override
+  String get tmProductJumpDesc => 'الوصف';
+
+  @override
+  String get tmProductJumpSpecs => 'المواصفات';
+
+  @override
+  String get tmProductJumpVideo => 'فيديو المنتج';
+
+  @override
+  String get tmProductJumpReviews => 'آراء الزبائن';
+
+  @override
+  String tmProductAbout(String name) {
+    return 'عن $name';
+  }
+
+  @override
+  String get tmProductStatWidth => 'عرض الإطار';
+
+  @override
+  String get tmProductStatAspect => 'نسبة ارتفاع الجنب';
+
+  @override
+  String get tmProductStatRim => 'رمز البناء والجنط';
+
+  @override
+  String get tmProductStatLoad => 'الحمولة والسرعة';
+
+  @override
+  String get tmProductStatVoltage => 'الجهد';
+
+  @override
+  String get tmProductStatCapacity => 'السعة';
+
+  @override
+  String get tmProductStatCca => 'تيار التشغيل البارد';
+
+  @override
+  String get tmProductStatCode => 'رمز الموديل';
+
+  @override
+  String get tmProductVideoTire => 'شوف التاير عن قرب';
+
+  @override
+  String get tmProductVideoBattery => 'تعرف على البطارية';
+
+  @override
+  String get tmProductVideoTireBody =>
+      'طابق القياس المكتوب على ملصق باب السائق ويا الأرقام المعروضة هنا. إذا اختلفت الأرقام دز صورة الملصق حتى يساعدك الخبير.';
+
+  @override
+  String get tmProductVideoBatteryBody =>
+      'دز صورة البطارية ومعلومات سيارتك حتى نراجع الأبعاد والأقطاب وياك.';
+
+  @override
+  String get tmProductSpecs => 'المواصفات والضمان';
+
+  @override
+  String get tmProductSpecSize => 'المقاس';
+
+  @override
+  String get tmProductSpecLoad => 'الحمولة والسرعة';
+
+  @override
+  String get tmProductSpecCapacity => 'السعة';
+
+  @override
+  String get tmProductSpecCca => 'تيار التشغيل';
+
+  @override
+  String get tmProductSpecWarranty => 'الضمان';
+
+  @override
+  String tmProductMonths(int months) {
+    return '$months شهر';
+  }
+
+  @override
+  String get tmProductDelivery => 'التوصيل والاستلام';
+
+  @override
+  String get tmProductDeliveryBody =>
+      'حدد المحافظة لمعرفة أجور التوصيل، أو اختار موعدك بفرع البصرة.';
+
+  @override
+  String get tmProductDeliveryFit => 'تركيب 4 إطارات مجاني.';
+
+  @override
+  String get tmProductBranchDetails => 'تفاصيل الفرع';
+
+  @override
+  String get tmProductSvcTire => 'من التركيب إلى الميزانية';
+
+  @override
+  String get tmProductSvcTireBody =>
+      'تختار الاستلام بالفرع؟ حدد موعد التركيب ويا طلبك، وشوف شنو يشمله العرض قبل إضافة خدمة ثانية.';
+
+  @override
+  String get tmProductSvcBattery => 'خدمات البطارية';
+
+  @override
+  String get tmProductSvcBatteryBody =>
+      'احجز فحص النظام الكهربائي أو اختر خدمة تبديل البطارية من الفرع.';
+
+  @override
+  String get tmProductSvcGo => 'شوف الخدمة';
+
+  @override
+  String get tmProductPinBack => 'ارجع لاختيار الكمية';
+
+  @override
+  String tmProductPinQty(int q) {
+    return 'الكمية $q';
+  }
+
+  @override
+  String get tmProductPinGauge => ' + مقياس';
+
+  @override
+  String get tmProductPinEdit => ' · تعديل';
+
+  @override
+  String get tmProductRvTitle => 'تجارب الزبائن';
+
+  @override
+  String get tmProductRvAdd => '+ أضف تجربة';
+
+  @override
+  String get tmProductRvTabsLabel => 'نوع التجربة';
+
+  @override
+  String get tmProductRvTabsAll => 'الكل';
+
+  @override
+  String get tmProductRvTabsText => 'آراء مكتوبة';
+
+  @override
+  String get tmProductRvTabsChat => 'محادثات';
+
+  @override
+  String get tmProductRvTabsPhoto => 'صور';
+
+  @override
+  String get tmProductRvTabsVideo => 'فيديو';
+
+  @override
+  String get tmProductRvEmpty =>
+      'بعد ماكو تجارب هنا. إذا اشتريت هذا المنتج، شاركنا تجربتك.';
+
+  @override
+  String tmProductRvStars(int n) {
+    return '$n من 5';
+  }
+
+  @override
+  String get tmProductRvZoom => 'تكبير ↗';
+
+  @override
+  String get tmProductRvChatCap => 'لقطة محادثة';
+
+  @override
+  String get tmProductRvPhotoCap => 'صورة من زبون';
+
+  @override
+  String get tmProductRvVideoCap => 'فيديو من زبون';
+
+  @override
+  String get tmProductRvCustomer => 'زبون تاير ماكس';
+
+  @override
+  String get tmProductRvClose => 'إغلاق';
+
+  @override
+  String get tmProductRvAddTitle => 'أضف تجربة';
+
+  @override
+  String get tmProductRvKind => 'نوع المحتوى';
+
+  @override
+  String get tmProductRvKindsText => 'رأي مكتوب';
+
+  @override
+  String get tmProductRvKindsChat => 'لقطة محادثة';
+
+  @override
+  String get tmProductRvKindsPhoto => 'صورة';
+
+  @override
+  String get tmProductRvKindsVideo => 'فيديو';
+
+  @override
+  String get tmProductRvRating => 'التقييم';
+
+  @override
+  String get tmProductRvBody => 'تجربتك';
+
+  @override
+  String get tmProductRvImage => 'اختر صورة JPG أو PNG أو WebP';
+
+  @override
+  String get tmProductRvVideo => 'اختر فيديو MP4 أو WebM';
+
+  @override
+  String get tmProductRvConsent =>
+      'تأكد من موافقة صاحب المحتوى وإخفاء الأرقام والبيانات الشخصية قبل الإرسال.';
+
+  @override
+  String get tmProductRvPending =>
+      'تجربتك تظهر على الموقع بعد مراجعتها من فريق تاير ماكس.';
+
+  @override
+  String get tmProductRvSubmit => 'إرسال التجربة';
+
+  @override
+  String get tmProductRvNeedBody => 'اكتب تجربتك أولا';
+
+  @override
+  String get tmProductRvBadFile => 'اختر ملف من الصيغ المذكورة';
+
+  @override
+  String get tmProductRvNotBought =>
+      'إضافة التجربة متاحة للزبائن اللي استلموا هذا المنتج بطلب سابق.';
+
+  @override
+  String get tmProductRvSent => 'وصلتنا تجربتك. تظهر بعد المراجعة.';
+
+  @override
+  String get tmProductRvFailed => 'تعذر الإرسال. حاول مرة ثانية.';
+
+  @override
+  String get tmProductHelpBattery =>
+      'دز صورة البطارية القديمة حتى نراجع المواصفات وياك.';
+
+  @override
+  String get tmProductSvcAll => 'كل الخدمات';
+
+  @override
+  String get tmProductFaqTitle => 'أسئلة متكررة';
+
+  @override
+  String get tmProductFaqQ1 => 'شلون أتأكد من القياس؟';
+
+  @override
+  String get tmProductFaqA1 =>
+      'طابق المقاس ومؤشري الحمولة والسرعة مع دليل السيارة أو ملصق باب السائق.';
+
+  @override
+  String get tmProductFaqAsk => 'اسأل الفريق';
+
+  @override
+  String get tmProductFaqQ2 => 'شلون أحجز تركيب؟';
+
+  @override
+  String get tmProductFaqA2 =>
+      'اختار الاستلام والتركيب بالفرع عند إتمام الطلب، وحدد اليوم والساعة. يصير الحجز نهائي بعد تأكيد الفرع.';
+
+  @override
+  String get tmProductFaqQ3 => 'شكد أجور التوصيل؟';
+
+  @override
+  String get tmProductFaqA3 =>
+      'اختار المحافظة وقت إتمام الطلب حتى تظهر الأجور قبل التأكيد.';
+
+  @override
+  String get tmProductRecent => 'شفت مؤخرا';
+
+  @override
+  String get tmCheckoutTitle => 'إتمام الطلب كضيف';
+
+  @override
+  String tmCheckoutTitleFor(Object name) {
+    return 'إتمام الطلب · $name';
+  }
+
+  @override
+  String get tmCheckoutHaveAccount => 'عندك حساب؟';
+
+  @override
+  String get tmCheckoutLogin => 'تسجيل الدخول';
+
+  @override
+  String get tmCheckoutN1 => '١';
+
+  @override
+  String get tmCheckoutN2 => '٢';
+
+  @override
+  String get tmCheckoutYourDetails => 'بياناتك';
+
+  @override
+  String get tmCheckoutName => 'الاسم';
+
+  @override
+  String get tmCheckoutNamePh => 'الاسم الكامل';
+
+  @override
+  String get tmCheckoutPhone => 'رقم الموبايل';
+
+  @override
+  String get tmCheckoutMethod => 'طريقة الاستلام';
+
+  @override
+  String get tmCheckoutShip => 'توصيل للعنوان';
+
+  @override
+  String get tmCheckoutBranchFit => 'استلام وتركيب بالفرع';
+
+  @override
+  String get tmCheckoutBranchPickup => 'استلام من الفرع';
+
+  @override
+  String get tmCheckoutBranch => 'الفرع';
+
+  @override
+  String get tmCheckoutDay => 'يوم الزيارة';
+
+  @override
+  String get tmCheckoutHour => 'الساعة';
+
+  @override
+  String get tmCheckoutLoading => 'لحظة…';
+
+  @override
+  String get tmCheckoutNoSlots => 'ماكو مواعيد متاحة بهاليوم، اختار يوم ثاني';
+
+  @override
+  String get tmCheckoutSlotNote => 'نثبت الموعد بعد مراجعة طلبك.';
+
+  @override
+  String tmCheckoutFitNote(Object fee) {
+    return 'التركيب $fee للإطار ومجاني عند شراء ٤ إطارات.';
+  }
+
+  @override
+  String get tmCheckoutSaved => 'عناويني المحفوظة';
+
+  @override
+  String get tmCheckoutSavedPick => 'اختر عنوان محفوظ';
+
+  @override
+  String get tmCheckoutGovernorate => 'المحافظة';
+
+  @override
+  String get tmCheckoutGovernoratePick => 'اختر المحافظة';
+
+  @override
+  String get tmCheckoutAddress => 'العنوان';
+
+  @override
+  String get tmCheckoutAddressPh => 'المنطقة والشارع وأقرب نقطة دالة';
+
+  @override
+  String tmCheckoutDeliveryDays(Object n) {
+    return 'التوصيل المتوقع خلال $n أيام عمل.';
+  }
+
+  @override
+  String get tmCheckoutSummary => 'ملخص الطلب';
+
+  @override
+  String get tmCheckoutEditCart => 'تعديل السلة';
+
+  @override
+  String get tmCheckoutCoupon => 'كوبون الخصم';
+
+  @override
+  String get tmCheckoutCouponApply => 'تطبيق';
+
+  @override
+  String get tmCheckoutCouponRemove => 'إزالة';
+
+  @override
+  String tmCheckoutCouponApplied(Object title) {
+    return 'تم تطبيق الكود: $title';
+  }
+
+  @override
+  String tmCheckoutCouponHint(Object code, Object percent) {
+    return 'استخدم $code لخصم $percent٪ على الإطارات والبطاريات بأول طلب';
+  }
+
+  @override
+  String get tmCheckoutCouponHintNext => 'أدخل كود الخصم إذا عندك';
+
+  @override
+  String get tmCheckoutSubtotal => 'المجموع الفرعي';
+
+  @override
+  String get tmCheckoutDiscount => 'الخصم';
+
+  @override
+  String get tmCheckoutShipping => 'الشحن';
+
+  @override
+  String get tmCheckoutFromBranch => 'استلام من الفرع';
+
+  @override
+  String get tmCheckoutPickGovernorate => 'اختر المحافظة';
+
+  @override
+  String get tmCheckoutFree => 'مجاني';
+
+  @override
+  String get tmCheckoutFitting => 'التركيب';
+
+  @override
+  String get tmCheckoutBeforeShipping => 'الإجمالي قبل الشحن';
+
+  @override
+  String get tmCheckoutTotal => 'الإجمالي';
+
+  @override
+  String get tmCheckoutPayment => 'طريقة الدفع';
+
+  @override
+  String get tmCheckoutCashDelivery => 'نقدا عند التسليم';
+
+  @override
+  String get tmCheckoutCashBranch => 'نقدا بالفرع';
+
+  @override
+  String get tmCheckoutBankAfter =>
+      'حوّل المبلغ بعد تأكيد الطلب، وتلكى تفاصيل الحساب بصفحة الطلب.';
+
+  @override
+  String get tmCheckoutDueNow => 'المبلغ المطلوب';
+
+  @override
+  String get tmCheckoutDueDelivery => 'تدفعه عند التسليم';
+
+  @override
+  String get tmCheckoutDueBranch => 'تدفعه بالفرع';
+
+  @override
+  String get tmCheckoutDueInstallment => 'الدفعة الأولى اليوم';
+
+  @override
+  String get tmCheckoutConfirm => 'تأكيد الطلب';
+
+  @override
+  String get tmCheckoutSending => 'جاري إرسال الطلب…';
+
+  @override
+  String get tmCheckoutPaymobNote => 'بعد التأكيد نحولك لصفحة الدفع الآمن.';
+
+  @override
+  String get tmCheckoutFinishing => 'وصل طلبك، لحظة ونعرض لك التفاصيل…';
+
+  @override
+  String get tmCheckoutEmpty => 'سلتك فارغة';
+
+  @override
+  String get tmCheckoutBrowse => 'تصفح المتجر';
+
+  @override
+  String tmCheckoutServiceNotBooked(Object reason) {
+    return 'تم الطلب، بس ما كدرنا نحجز الخدمة المضافة. $reason';
+  }
+
+  @override
+  String get tmCheckoutFailed => 'صار خطأ، حاول مرة ثانية.';
+
+  @override
+  String tmCheckoutCouponAppliedWelcome(Object percent) {
+    return 'تم تطبيق خصم $percent٪ على الإطارات والبطاريات';
+  }
+
+  @override
+  String get tmCheckoutRemoveGauge => 'إزالة المقياس';
+
+  @override
+  String get tmCheckoutOfferOptional => 'إضافة اختيارية';
+
+  @override
+  String get tmCheckoutOfferBeforePrep => 'قبل تجهيز طلبك';
+
+  @override
+  String get tmCheckoutOfferNextTime => 'يفيدك ويا طلبك';
+
+  @override
+  String get tmCheckoutOfferAdded => 'تمت الإضافة';
+
+  @override
+  String get tmCheckoutOfferRemove => 'إزالة الإضافة';
+
+  @override
+  String get tmCheckoutOfferWithout => 'بدون الإضافة';
+
+  @override
+  String get tmCheckoutOfferWith => 'مع الإضافة';
+
+  @override
+  String get tmCheckoutOfferPass => 'متابعة الطلب بدون إضافات';
+
+  @override
+  String get tmCheckoutOfferNone => 'طلبك بدون إضافات';
+
+  @override
+  String get tmCheckoutOfferShow => 'عرض الإضافة';
+
+  @override
+  String get tmCheckoutOfferSetTitle => 'كمّل الطقم إلى ٤ إطارات';
+
+  @override
+  String tmCheckoutOfferAddSame(Object n) {
+    return 'أضف $n من نفس الإطار';
+  }
+
+  @override
+  String get tmCheckoutOfferAdd => 'أضف إلى الطلب';
+
+  @override
+  String get tmCheckoutOfferAddAfter => 'أضف إلى طلبي وأعد حساب الإجمالي';
+
+  @override
+  String get tmCheckoutOfferAlignSub =>
+      'نضبط زوايا العجلات مع التركيب بنفس الموعد';
+
+  @override
+  String get tmCheckoutOfferElectricSub =>
+      'اطمئن على نظام الشحن وقت استلام البطارية';
+
+  @override
+  String get tmCheckoutOfferGaugeSub => 'افحص ضغط الإطارات بنفسك قبل السفر';
+
+  @override
+  String get tmCheckoutOfferPayAtBranch => 'تدفع بالفرع';
+
+  @override
+  String get tmCheckoutOfferServicesHint => 'تحتاج خدمة ثانية بالفرع؟';
+
+  @override
+  String get tmCheckoutOfferServices => 'خدمات الفرع';
+
+  @override
+  String get tmCheckoutOfferViewGauge => 'شوف المنتج';
+
+  @override
+  String get tmCheckoutErrPhoneInvalid =>
+      'أدخل رقم عراقي من 11 رقما يبدأ بـ 07 أو برمز +964';
+
+  @override
+  String get tmTrackStepReceived => 'استلمنا طلبك';
+
+  @override
+  String get tmTrackStepWaiting => 'بانتظار التأكيد';
+
+  @override
+  String get tmTrackStepConfirmed => 'تم تأكيد الطلب';
+
+  @override
+  String get tmTrackStepWaitingBranch =>
+      'نراجع توفر المنتجات ونأكد وياك موعدك بالفرع.';
+
+  @override
+  String get tmTrackStepWaitingDelivery =>
+      'نراجع توفر المنتجات ونأكد وياك عنوان التوصيل.';
+
+  @override
+  String get tmTrackStepPreparing => 'تجهيز الطلب';
+
+  @override
+  String get tmTrackStepPickup => 'الاستلام بالفرع';
+
+  @override
+  String get tmTrackStepDelivery => 'التوصيل لعنوانك';
+
+  @override
+  String get tmTrackTitle => 'تتبع طلبك';
+
+  @override
+  String get tmTrackIntro => 'اكتب رقم الطلب ورقم الموبايل حتى تشوف حالته.';
+
+  @override
+  String get tmTrackReference => 'رقم الطلب';
+
+  @override
+  String get tmTrackPhone => 'رقم الموبايل';
+
+  @override
+  String get tmTrackNotFound => 'ما لقينا طلب بهذا الرقم ورقم الموبايل.';
+
+  @override
+  String get tmTrackTracking => 'رقم الشحنة:';
+
+  @override
+  String get tmThanksTitle => 'تسلم على ثقتك بتاير ماكس';
+
+  @override
+  String get tmThanksReceived => 'طلبك وصلنا';
+
+  @override
+  String get tmThanksConfirmed => 'طلبك مؤكد';
+
+  @override
+  String get tmThanksCancelled => 'هذا الطلب ملغي';
+
+  @override
+  String get tmThanksNumber => 'طلب رقم';
+
+  @override
+  String get tmThanksPickupFit => 'استلام وتركيب';
+
+  @override
+  String get tmThanksPickup => 'استلام من الفرع';
+
+  @override
+  String tmThanksDeliverTo(Object place) {
+    return 'توصيل إلى $place';
+  }
+
+  @override
+  String get tmThanksTrack => 'تتبع الطلب';
+
+  @override
+  String get tmThanksHideTrack => 'إخفاء التتبع';
+
+  @override
+  String get tmThanksContinue => 'متابعة التسوق';
+
+  @override
+  String get tmThanksSignup => 'إنشاء حساب';
+
+  @override
+  String get tmThanksAccount => 'حسابي';
+
+  @override
+  String tmThanksVoucherTitle(Object percent) {
+    return 'خصم $percent٪ لطلبك الجاي';
+  }
+
+  @override
+  String get tmThanksVoucherCopy => 'نسخ الكوبون';
+
+  @override
+  String get tmThanksVoucherCopied => 'تم نسخ الكوبون';
+
+  @override
+  String get tmThanksVoucherManual => 'حدد الكود أعلاه وانسخه يدويا';
+
+  @override
+  String tmThanksVoucherTerms(Object date) {
+    return 'على الإطارات والبطاريات مرة واحدة حتى $date، بدون جمعه مع خصم آخر.';
+  }
+
+  @override
+  String get tmCartRemindCart => 'ذكرني بسلتي على واتساب بعد يوم';
+
+  @override
+  String get tmCartRemindPhone => 'رقم الواتساب';
+
+  @override
+  String get tmCartRemindPreview => 'معاينة التذكير';
+
+  @override
+  String get tmCartRemindTitle => 'التذكيرات والتنبيهات';
+
+  @override
+  String get tmCartRemindClose => 'إغلاق';
+
+  @override
+  String get tmCartRemindAbandoned => 'السلة المتروكة';
+
+  @override
+  String get tmCartRemindNoCart => 'ما عندك سلة بانتظار الشراء.';
+
+  @override
+  String get tmCartRemindBeforeOrder =>
+      'التذكير قبل إنشاء الطلب فقط. الطلب قيد التأكيد إله متابعة منفصلة.';
+
+  @override
+  String get tmCartRemindFrom => 'تاير ماكس · واتساب';
+
+  @override
+  String get tmCartRemindStill => 'بعدك مهتم؟ حفظنا لك سلتك.';
+
+  @override
+  String get tmCartRemindBeforeShipping => 'الإجمالي قبل الشحن';
+
+  @override
+  String get tmCartRemindRestore => 'استرجاع السلة';
+
+  @override
+  String get tmCartRemindAlerts => 'تنبيهات المنتجات';
+
+  @override
+  String get tmCartRemindManage => 'إدارة التنبيه';
+
+  @override
+  String get tmCartRemindNoAlerts => 'ما عندك تنبيهات مفعلة حاليا.';
+
+  @override
+  String get tmCartTitle => 'سلة التسوق';
+
+  @override
+  String get tmCartEmpty => 'سلتك فارغة';
+
+  @override
+  String get tmCartRemove => 'حذف';
+
+  @override
+  String get tmCartCoupon => 'كوبون الخصم';
+
+  @override
+  String get tmCartApply => 'تطبيق';
+
+  @override
+  String get tmCartRemoveCoupon => 'إزالة';
+
+  @override
+  String tmCartDiscount(Object amount) {
+    return 'خصم $amount';
+  }
+
+  @override
+  String get tmCartBeforeShipping => 'الإجمالي قبل الشحن';
+
+  @override
+  String get tmCartCheckout => 'إتمام الطلب';
+
+  @override
+  String get tmCartContinue => 'متابعة التسوق';
+
+  @override
+  String get tmCartOverStock =>
+      'الكمية مع ما في السلة تتجاوز المخزون. عدّل الكمية هنا.';
+
+  @override
+  String get tmCartUnavailable => 'غير متوفر حاليا، احذفه حتى تكمل الطلب';
+
+  @override
+  String tmThanksHelp(Object ref) {
+    return 'أريد أسأل عن طلبي رقم $ref';
+  }
+
+  @override
+  String get tmThanksWhatsapp => 'مساعدة عبر واتساب';
+
+  @override
+  String get tmCheckoutAddressShort =>
+      'اكتب العنوان بتفصيل أكثر (أكثر من 12 حرف)';
+
+  @override
+  String get tmCheckoutRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get tmHomeEyebrow => 'تاير ماكس العراق';
+
+  @override
+  String get tmHomeTitle => 'تاير سيارتك';
+
+  @override
+  String get tmHomeTitleEm => 'على قياسك';
+
+  @override
+  String get tmHomeAdvDelivery => 'توصيل لكل العراق';
+
+  @override
+  String get tmHomeAdvFit => 'تركيب مجاني';
+
+  @override
+  String get tmHomeAdvWarranty => 'ضمان على الإطارات';
+
+  @override
+  String get tmHomeAvailable => 'إطارات متوفرة';
+
+  @override
+  String get tmHomeViewAll => 'عرض الكل';
+
+  @override
+  String get tmHomePromoFit => 'ركب إطاراتك بالفرع';
+
+  @override
+  String get tmHomePromoFitCta => 'احجز مع الطلب';
+
+  @override
+  String get tmHomePromoBattery => 'بطارية سيارتك';
+
+  @override
+  String get tmHomePromoBatteryCta => 'تصفح البطاريات';
+
+  @override
+  String get tmHomeGuide => 'دليل تاير ماكس';
+
+  @override
+  String get tmHomeAllArticles => 'كل المقالات';
+
+  @override
+  String get tmHomeArticleTag => 'دليل الإطارات';
+
+  @override
+  String get tmHomeTalkTitle => 'تريد نساعدك بالاختيار؟';
+
+  @override
+  String get tmHomeTalkBody => 'دز لنا صورة قياس التاير ونوع سيارتك.';
+
+  @override
+  String get tmHomeTalkCta => 'احچي ويا خبير الإطارات';
+
+  @override
+  String get tmHomeBySize => 'بالمقاس';
+
+  @override
+  String get tmHomeByVehicle => 'بالسيارة';
+
+  @override
+  String get tmHomeWhere => 'وين ألقى المقاس؟';
+
+  @override
+  String get tmHomeWidth => 'العرض';
+
+  @override
+  String get tmHomeRatio => 'الارتفاع';
+
+  @override
+  String get tmHomeRim => 'الجنط';
+
+  @override
+  String get tmHomeSearch => 'ابحث عن إطارات';
+
+  @override
+  String get tmHomeGuideTitle => 'على جانب التاير';
+
+  @override
+  String get tmHomeGuideBody =>
+      'العرض 205 ملم، الارتفاع 55% من العرض والجنط 16 إنش. طابق المقاس والحمولة والسرعة مع دليل سيارتك.';
+
+  @override
+  String tmHomeWelcome(Object percent) {
+    return 'خصم $percent% على أول طلب';
+  }
+
+  @override
+  String tmHomeWelcomeActive(Object percent) {
+    return 'تم تفعيل خصم $percent%';
+  }
+
+  @override
+  String get tmHomeWelcomeActivate => 'فعّل الخصم';
+
+  @override
+  String get tmHomeWelcomeRemove => 'إزالة الخصم';
+
+  @override
+  String get tmHomeWelcomeDismiss => 'إغلاق العرض';
+
+  @override
+  String tmHomeWelcomeActivated(Object percent) {
+    return 'خصم $percent% مفعّل لأول طلب';
+  }
+
+  @override
+  String get tmHomeRecent => 'شفت مؤخرا';
+
+  @override
+  String get tmHomeFaqTitle => 'أسئلة متكررة';
+
+  @override
+  String get tmHomeFaqQ1 => 'شلون أتأكد من القياس؟';
+
+  @override
+  String get tmHomeFaqA1 =>
+      'طابق المقاس ومؤشري الحمولة والسرعة مع دليل السيارة أو ملصق باب السائق.';
+
+  @override
+  String get tmHomeFaqAsk => 'اسأل الفريق';
+
+  @override
+  String get tmHomeFaqQ2 => 'شلون أحجز تركيب؟';
+
+  @override
+  String get tmHomeFaqA2 =>
+      'اختار الاستلام والتركيب بالفرع عند إتمام الطلب، وحدد اليوم والساعة. يصير الحجز نهائي بعد تأكيد الفرع.';
+
+  @override
+  String get tmHomeFaqQ3 => 'شكد أجور التوصيل؟';
+
+  @override
+  String get tmHomeFaqA3 =>
+      'اختار المحافظة وقت إتمام الطلب حتى تظهر الأجور قبل التأكيد.';
+
+  @override
+  String get tmStoreTiresOf => 'إطارات';
+
+  @override
+  String get tmStoreChangeSize => 'تغيير المقاس';
+
+  @override
+  String get tmStoreSortLabel => 'ترتيب النتائج';
+
+  @override
+  String get tmStoreSortDefault => 'كل النتائج';
+
+  @override
+  String get tmStoreSortPrice => 'الأقل سعرا';
+
+  @override
+  String get tmStoreSortStock => 'المتوفر فقط';
+
+  @override
+  String get tmStoreEmpty => 'ماكو منتج متوفر بهذا القياس.';
+
+  @override
+  String get tmStoreShowAll => 'عرض تنبيه التوفر';
+
+  @override
+  String get tmStoreBrowse => 'تصفح المتجر';
+
+  @override
+  String get tmStoreCmpTitle => 'مقارنة الإطارات';
+
+  @override
+  String get tmStoreCmpProduct => 'المنتج';
+
+  @override
+  String get tmStoreCmpSize => 'المقاس';
+
+  @override
+  String get tmStoreCmpRating => 'الحمولة والسرعة';
+
+  @override
+  String get tmStoreCmpWarranty => 'الضمان';
+
+  @override
+  String tmStoreCmpMonths(Object n) {
+    return '$n أشهر';
+  }
+
+  @override
+  String get tmStoreCmpUnitPrice => 'سعر القطعة';
+
+  @override
+  String get tmStoreCmpUnavailable => 'غير متوفر';
+
+  @override
+  String get tmStoreCmpView => 'عرض';
+
+  @override
+  String get tmStoreCmpMismatch =>
+      'المقاسات مختلفة، راجع دليل السيارة قبل الاختيار.';
+
+  @override
+  String get tmStoreCmpMatch =>
+      'طابق الحمولة والسرعة مع دليل السيارة قبل الشراء.';
+
+  @override
+  String get tmStoreCmpClear => 'مسح المقارنة';
+
+  @override
+  String get tmStoreCmpEmpty =>
+      'اختار قارن على بطاقتين في المتجر حتى تشوف الفرق.';
+
+  @override
+  String get tmStoreCmpAll => 'كل الإطارات';
+
+  @override
+  String get tmFavEmpty =>
+      'بعدك ما حفظت أي منتج. اضغط على القلب حتى ترجع له هنا.';
+
+  @override
+  String get tmFavBrowse => 'تصفح المتجر';
+
+  @override
+  String get tmFavAdded => 'انضاف للمفضلة';
+
+  @override
+  String get tmFavRemoved => 'انحذف من المفضلة';
+
+  @override
+  String get tmStoreTires => 'إطارات';
+
+  @override
+  String get tmStoreBatteries => 'بطاريات';
+
+  @override
+  String get tmPagesBrand => 'تاير ماكس العراق';
+
+  @override
+  String get tmAccountOrdersUnit => 'طلبات';
+
+  @override
+  String get tmAccountCancelReason => 'سبب الإلغاء';
+
+  @override
+  String get tmAccountRateTitle => 'قيّم منتجاتك';
+
+  @override
+  String get tmAccountRateText => 'تم تسليم طلبك. شاركنا رأيك في كل منتج.';
+
+  @override
+  String get tmAccountRated => 'تم التقييم';
+
+  @override
+  String get tmAccountRate => 'قيّم';
+
+  @override
+  String get tmAccountBookingText =>
+      'استعرض جميع تفاصيل حجزك والخدمة وموعد الحجز.';
+
+  @override
+  String get tmAccountCarrier => 'شركة الشحن';
+
+  @override
+  String get tmAccountTrackingNo => 'رقم التتبع';
+
+  @override
+  String get tmAccountPhonePh => '07XX XXX XXXX';
+
+  @override
+  String get tmAccountPersonalInfo => 'المعلومات الشخصية';
+
+  @override
+  String get tmAccountNotes => 'ملاحظات';
+
+  @override
+  String get tmAccountForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get tmAccountForgotMessage =>
+      'مرحباً، نسيت كلمة مرور حسابي في موقع تاير ماكس وأحتاج مساعدة لإعادة تعيينها.';
+
+  @override
+  String tmCheckoutInstMin(Object percent) {
+    return 'الحد الأدنى $percent%';
+  }
+
+  @override
+  String get tmCheckoutInstMonthly => 'شهرياً';
+
+  @override
+  String tmCheckoutInstTransfer(Object amount) {
+    return 'حوّل مبلغ $amount إلى الحساب أدناه ثم ارفع الإيصال.';
+  }
+
+  @override
+  String get tmProductTitle => 'تفاصيل المنتج';
 }

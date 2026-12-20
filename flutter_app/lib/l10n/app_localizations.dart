@@ -3683,7 +3683,7 @@ abstract class AppLocalizations {
   /// No description provided for @compareFull.
   ///
   /// In en, this message translates to:
-  /// **'You can compare up to 4 products.'**
+  /// **'Compare up to 3 tyres'**
   String get compareFull;
 
   /// No description provided for @compareBrand.
@@ -4705,6 +4705,3324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fitting about {n} min'**
   String fittingTime(int n);
+
+  /// No description provided for @tmShellMyCar.
+  ///
+  /// In en, this message translates to:
+  /// **'My car'**
+  String get tmShellMyCar;
+
+  /// No description provided for @tmShellAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get tmShellAccount;
+
+  /// No description provided for @tmShellCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison'**
+  String get tmShellCompare;
+
+  /// No description provided for @tmShellFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get tmShellFavorites;
+
+  /// No description provided for @tmShellNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get tmShellNotifications;
+
+  /// No description provided for @tmShellClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get tmShellClose;
+
+  /// No description provided for @tmShellNeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help?'**
+  String get tmShellNeedHelp;
+
+  /// No description provided for @tmHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help?'**
+  String get tmHelpTitle;
+
+  /// No description provided for @tmHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure about the size? Send a photo of the numbers on the tyre sidewall to our expert.'**
+  String get tmHelpBody;
+
+  /// No description provided for @tmHelpOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp'**
+  String get tmHelpOpen;
+
+  /// No description provided for @tmHelpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This opens TireMax on WhatsApp. You can edit the message before sending.'**
+  String get tmHelpNote;
+
+  /// No description provided for @tmHelpHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello TireMax, '**
+  String get tmHelpHello;
+
+  /// No description provided for @tmHelpDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'I need help choosing the right tyre'**
+  String get tmHelpDefault;
+
+  /// No description provided for @tmHelpMyCar.
+  ///
+  /// In en, this message translates to:
+  /// **', my car is {car}'**
+  String tmHelpMyCar(String car);
+
+  /// No description provided for @tmCarShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tyres'**
+  String get tmCarShow;
+
+  /// No description provided for @tmCarEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get tmCarEdit;
+
+  /// No description provided for @tmCarDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get tmCarDelete;
+
+  /// No description provided for @tmCarDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car was removed'**
+  String get tmCarDeleted;
+
+  /// No description provided for @tmCmpAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Compare'**
+  String get tmCmpAdd;
+
+  /// No description provided for @tmCmpAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ In comparison'**
+  String get tmCmpAdded;
+
+  /// No description provided for @tmCardInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get tmCardInStock;
+
+  /// No description provided for @tmCardOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get tmCardOutOfStock;
+
+  /// No description provided for @tmCardPerUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'per tyre'**
+  String get tmCardPerUnit;
+
+  /// No description provided for @tmCardPriceLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Price when available'**
+  String get tmCardPriceLater;
+
+  /// No description provided for @tmCardChooseQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose quantity'**
+  String get tmCardChooseQty;
+
+  /// No description provided for @tmCardAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get tmCardAddToCart;
+
+  /// No description provided for @tmCardDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get tmCardDetails;
+
+  /// No description provided for @tmFinderMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make'**
+  String get tmFinderMake;
+
+  /// No description provided for @tmFinderModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get tmFinderModel;
+
+  /// No description provided for @tmFinderYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get tmFinderYear;
+
+  /// No description provided for @tmFinderConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed size'**
+  String get tmFinderConfirmed;
+
+  /// No description provided for @tmFinderChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get tmFinderChoose;
+
+  /// No description provided for @tmFinderSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and search'**
+  String get tmFinderSave;
+
+  /// No description provided for @tmFinderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the size from your car\'s manual. The model alone is not enough to confirm fitment.'**
+  String get tmFinderNote;
+
+  /// No description provided for @tmAlertStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me when available'**
+  String get tmAlertStock;
+
+  /// No description provided for @tmAlertPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me if the price drops'**
+  String get tmAlertPrice;
+
+  /// No description provided for @tmAlertActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert on · manage'**
+  String get tmAlertActive;
+
+  /// No description provided for @tmAlertUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get tmAlertUnavailable;
+
+  /// No description provided for @tmAlertPriceSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Price being updated'**
+  String get tmAlertPriceSoon;
+
+  /// No description provided for @tmAlertAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you agree to get one WhatsApp alert for this product only?'**
+  String get tmAlertAsk;
+
+  /// No description provided for @tmAlertAskSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you agree to get one WhatsApp alert for this product in this size only?'**
+  String get tmAlertAskSize;
+
+  /// No description provided for @tmAlertPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number'**
+  String get tmAlertPhone;
+
+  /// No description provided for @tmAlertPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Iraqi mobile number'**
+  String get tmAlertPhoneInvalid;
+
+  /// No description provided for @tmAlertNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One message only, then the alert closes.'**
+  String get tmAlertNote;
+
+  /// No description provided for @tmAlertAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, alert me'**
+  String get tmAlertAgree;
+
+  /// No description provided for @tmAlertDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert saved'**
+  String get tmAlertDone;
+
+  /// No description provided for @tmAlertDoneStock.
+  ///
+  /// In en, this message translates to:
+  /// **'We will message you on WhatsApp as soon as it is back in stock.'**
+  String get tmAlertDoneStock;
+
+  /// No description provided for @tmAlertDonePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'We will message you on WhatsApp if the price drops.'**
+  String get tmAlertDonePrice;
+
+  /// No description provided for @tmAlertCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert cancelled'**
+  String get tmAlertCancelled;
+
+  /// No description provided for @tmAlertCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel alert'**
+  String get tmAlertCancel;
+
+  /// No description provided for @tmAlertOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tmAlertOk;
+
+  /// No description provided for @tmAlertError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the alert. Please try again.'**
+  String get tmAlertError;
+
+  /// No description provided for @tmPagesHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tmPagesHome;
+
+  /// No description provided for @tmPagesWa.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with us on WhatsApp'**
+  String get tmPagesWa;
+
+  /// No description provided for @tmPagesShopTires.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop tires'**
+  String get tmPagesShopTires;
+
+  /// No description provided for @tmPagesBranchServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch services'**
+  String get tmPagesBranchServices;
+
+  /// No description provided for @tmPagesContactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get tmPagesContactUs;
+
+  /// No description provided for @tmPagesAskTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the team'**
+  String get tmPagesAskTeam;
+
+  /// No description provided for @tmPagesServicesCrumb.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get tmPagesServicesCrumb;
+
+  /// No description provided for @tmPagesServicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance and fitting services'**
+  String get tmPagesServicesTitle;
+
+  /// No description provided for @tmPagesServicesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tmPagesServicesAll;
+
+  /// No description provided for @tmPagesServicesTires.
+  ///
+  /// In en, this message translates to:
+  /// **'Tires'**
+  String get tmPagesServicesTires;
+
+  /// No description provided for @tmPagesServicesBatteries.
+  ///
+  /// In en, this message translates to:
+  /// **'Batteries'**
+  String get tmPagesServicesBatteries;
+
+  /// No description provided for @tmPagesServicesCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection'**
+  String get tmPagesServicesCheck;
+
+  /// No description provided for @tmPagesServicesMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String tmPagesServicesMinutes(Object n);
+
+  /// No description provided for @tmPagesServicesBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book now'**
+  String get tmPagesServicesBook;
+
+  /// No description provided for @tmPagesServicesDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Service details'**
+  String get tmPagesServicesDetails;
+
+  /// No description provided for @tmPagesServicesDetailsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Details of {name}'**
+  String tmPagesServicesDetailsOf(Object name);
+
+  /// No description provided for @tmPagesServicesIncludes.
+  ///
+  /// In en, this message translates to:
+  /// **'What does the service include?'**
+  String get tmPagesServicesIncludes;
+
+  /// No description provided for @tmPagesServicesBrowseTires.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse tires'**
+  String get tmPagesServicesBrowseTires;
+
+  /// No description provided for @tmPagesServicesBrowseBatteries.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse batteries'**
+  String get tmPagesServicesBrowseBatteries;
+
+  /// No description provided for @tmPagesServicesBookYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Book your appointment'**
+  String get tmPagesServicesBookYours;
+
+  /// No description provided for @tmPagesServicesAllServices.
+  ///
+  /// In en, this message translates to:
+  /// **'All services'**
+  String get tmPagesServicesAllServices;
+
+  /// No description provided for @tmPagesServicesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today {from} – {to}'**
+  String tmPagesServicesToday(Object from, Object to);
+
+  /// No description provided for @tmPagesServicesClosedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed today'**
+  String get tmPagesServicesClosedToday;
+
+  /// No description provided for @tmPagesServicesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No services are available right now.'**
+  String get tmPagesServicesEmpty;
+
+  /// No description provided for @tmPagesServicesLead.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to book a service at the branch'**
+  String get tmPagesServicesLead;
+
+  /// No description provided for @tmPagesServicesLeadOne.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a question about the service {name}'**
+  String tmPagesServicesLeadOne(Object name);
+
+  /// No description provided for @tmPagesServicesEmptyGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'No services in this category right now.'**
+  String get tmPagesServicesEmptyGroup;
+
+  /// No description provided for @tmPagesBookBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get tmPagesBookBranch;
+
+  /// No description provided for @tmPagesBookName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get tmPagesBookName;
+
+  /// No description provided for @tmPagesBookNamePh.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ali Ahmed'**
+  String get tmPagesBookNamePh;
+
+  /// No description provided for @tmPagesBookPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get tmPagesBookPhone;
+
+  /// No description provided for @tmPagesBookDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get tmPagesBookDay;
+
+  /// No description provided for @tmPagesBookHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (Basra time)'**
+  String get tmPagesBookHour;
+
+  /// No description provided for @tmPagesBookPickHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get tmPagesBookPickHour;
+
+  /// No description provided for @tmPagesBookNoSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments are available on this day. Pick another day.'**
+  String get tmPagesBookNoSlots;
+
+  /// No description provided for @tmPagesBookConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get tmPagesBookConfirm;
+
+  /// No description provided for @tmPagesBookSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking…'**
+  String get tmPagesBookSending;
+
+  /// No description provided for @tmPagesBookPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking is awaiting branch confirmation'**
+  String get tmPagesBookPendingTitle;
+
+  /// No description provided for @tmPagesBookReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking reference'**
+  String get tmPagesBookReference;
+
+  /// No description provided for @tmPagesBookDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tmPagesBookDone;
+
+  /// No description provided for @tmPagesAboutCareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tire care'**
+  String get tmPagesAboutCareTitle;
+
+  /// No description provided for @tmPagesAboutCareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team checks the size with you and offers fitting, balancing and alignment on American equipment. See each service\'s details before you book.'**
+  String get tmPagesAboutCareText;
+
+  /// No description provided for @tmPagesAboutBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Batteries and after-sales service'**
+  String get tmPagesAboutBatteryTitle;
+
+  /// No description provided for @tmPagesAboutBatteryText.
+  ///
+  /// In en, this message translates to:
+  /// **'We help you confirm your battery\'s specifications before you buy. For any warranty question, have the product name and your order number ready so the team can follow up with you.'**
+  String get tmPagesAboutBatteryText;
+
+  /// No description provided for @tmPagesAboutIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'From our branch on Al-Tijari Street in Basra, we help you pick the right tires and batteries for your car. We fit them at the center and deliver across Iraq.'**
+  String get tmPagesAboutIntro;
+
+  /// No description provided for @tmPagesArticlesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get tmPagesArticlesTitle;
+
+  /// No description provided for @tmPagesArticlesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles and tips'**
+  String get tmPagesArticlesLabel;
+
+  /// No description provided for @tmPagesArticlesReadGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the guide'**
+  String get tmPagesArticlesReadGuide;
+
+  /// No description provided for @tmPagesArticlesRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the article'**
+  String get tmPagesArticlesRead;
+
+  /// No description provided for @tmPagesArticlesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles have been published yet.'**
+  String get tmPagesArticlesEmpty;
+
+  /// No description provided for @tmPagesArticlesWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the video'**
+  String get tmPagesArticlesWatch;
+
+  /// No description provided for @tmPagesArticlesCrumb.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s guide'**
+  String get tmPagesArticlesCrumb;
+
+  /// No description provided for @tmPagesArticlesCatTires.
+  ///
+  /// In en, this message translates to:
+  /// **'Tire guide'**
+  String get tmPagesArticlesCatTires;
+
+  /// No description provided for @tmPagesArticlesCatBatteries.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery guide'**
+  String get tmPagesArticlesCatBatteries;
+
+  /// No description provided for @tmPagesArticlesCatGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick guide'**
+  String get tmPagesArticlesCatGuide;
+
+  /// No description provided for @tmPagesContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get tmPagesContactTitle;
+
+  /// No description provided for @tmPagesContactBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Main branch'**
+  String get tmPagesContactBranch;
+
+  /// No description provided for @tmPagesContactMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the map'**
+  String get tmPagesContactMap;
+
+  /// No description provided for @tmPagesContactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotline'**
+  String get tmPagesContactPhone;
+
+  /// No description provided for @tmPagesContactWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get tmPagesContactWhatsapp;
+
+  /// No description provided for @tmPagesContactEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get tmPagesContactEmail;
+
+  /// No description provided for @tmPagesContactFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to ask us?'**
+  String get tmPagesContactFormTitle;
+
+  /// No description provided for @tmPagesContactFormNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your question and the branch team will get back to you shortly.'**
+  String get tmPagesContactFormNote;
+
+  /// No description provided for @tmPagesContactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get tmPagesContactName;
+
+  /// No description provided for @tmPagesContactNamePh.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ali Ahmed'**
+  String get tmPagesContactNamePh;
+
+  /// No description provided for @tmPagesContactPhoneField.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get tmPagesContactPhoneField;
+
+  /// No description provided for @tmPagesContactSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get tmPagesContactSubject;
+
+  /// No description provided for @tmPagesContactMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get tmPagesContactMessage;
+
+  /// No description provided for @tmPagesContactMessagePh.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention the car model and year, or your order number'**
+  String get tmPagesContactMessagePh;
+
+  /// No description provided for @tmPagesContactSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get tmPagesContactSend;
+
+  /// No description provided for @tmPagesContactSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get tmPagesContactSending;
+
+  /// No description provided for @tmPagesContactSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We received your message'**
+  String get tmPagesContactSentTitle;
+
+  /// No description provided for @tmPagesContactSentText.
+  ///
+  /// In en, this message translates to:
+  /// **'The TireMax team will contact you shortly.'**
+  String get tmPagesContactSentText;
+
+  /// No description provided for @tmPagesContactAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Send another message'**
+  String get tmPagesContactAnother;
+
+  /// No description provided for @tmPagesContactTopicsSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a tire size'**
+  String get tmPagesContactTopicsSize;
+
+  /// No description provided for @tmPagesContactTopicsBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Car battery'**
+  String get tmPagesContactTopicsBattery;
+
+  /// No description provided for @tmPagesContactTopicsOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous order or warranty'**
+  String get tmPagesContactTopicsOrder;
+
+  /// No description provided for @tmPagesContactTopicsBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking a service'**
+  String get tmPagesContactTopicsBooking;
+
+  /// No description provided for @tmPagesContactTopicsOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other question'**
+  String get tmPagesContactTopicsOther;
+
+  /// No description provided for @tmPagesAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get tmPagesAlertsTitle;
+
+  /// No description provided for @tmPagesAlertsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you see the availability and price-drop alerts for the sizes you chose.'**
+  String get tmPagesAlertsIntro;
+
+  /// No description provided for @tmPagesAlertsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active alerts right now.'**
+  String get tmPagesAlertsEmpty;
+
+  /// No description provided for @tmPagesAlertsStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Back-in-stock alert is on'**
+  String get tmPagesAlertsStock;
+
+  /// No description provided for @tmPagesAlertsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price-drop alert is on'**
+  String get tmPagesAlertsPrice;
+
+  /// No description provided for @tmPagesAlertsCancelFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not cancel the alert. Please try again.'**
+  String get tmPagesAlertsCancelFailed;
+
+  /// No description provided for @tmPagesAlertsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account notifications'**
+  String get tmPagesAlertsAccount;
+
+  /// No description provided for @tmPagesAlertsNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has no notifications.'**
+  String get tmPagesAlertsNoAccount;
+
+  /// No description provided for @tmPagesAlertsMarkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get tmPagesAlertsMarkAll;
+
+  /// No description provided for @tmPagesAlertsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get tmPagesAlertsUnread;
+
+  /// No description provided for @tmPagesAlertsManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage alerts and reminders'**
+  String get tmPagesAlertsManage;
+
+  /// No description provided for @tmPagesAlertsManageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and alerts'**
+  String get tmPagesAlertsManageTitle;
+
+  /// No description provided for @tmPagesAlertsCartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned cart'**
+  String get tmPagesAlertsCartTitle;
+
+  /// No description provided for @tmPagesAlertsCartRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me about my cart on WhatsApp after a day'**
+  String get tmPagesAlertsCartRemind;
+
+  /// No description provided for @tmPagesAlertsCartPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number'**
+  String get tmPagesAlertsCartPhone;
+
+  /// No description provided for @tmPagesAlertsCartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no cart waiting for checkout.'**
+  String get tmPagesAlertsCartEmpty;
+
+  /// No description provided for @tmPagesAlertsCartNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder is sent before an order is created only. Orders awaiting confirmation are followed up separately.'**
+  String get tmPagesAlertsCartNote;
+
+  /// No description provided for @tmPagesAlertsProductsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product alerts'**
+  String get tmPagesAlertsProductsTitle;
+
+  /// No description provided for @tmPagesAlertsManageOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage alert'**
+  String get tmPagesAlertsManageOne;
+
+  /// No description provided for @tmPagesAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get tmPagesAccountTitle;
+
+  /// No description provided for @tmPagesAccountGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest account'**
+  String get tmPagesAccountGuestTitle;
+
+  /// No description provided for @tmPagesAccountGuestText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices are saved in this browser. You can buy as a guest.'**
+  String get tmPagesAccountGuestText;
+
+  /// No description provided for @tmPagesAccountLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get tmPagesAccountLogin;
+
+  /// No description provided for @tmPagesAccountProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'See the products'**
+  String get tmPagesAccountProducts;
+
+  /// No description provided for @tmPagesAccountFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get tmPagesAccountFavorites;
+
+  /// No description provided for @tmPagesAccountAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get tmPagesAccountAlerts;
+
+  /// No description provided for @tmPagesAccountMyCar.
+  ///
+  /// In en, this message translates to:
+  /// **'My car'**
+  String get tmPagesAccountMyCar;
+
+  /// No description provided for @tmPagesAccountTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your order'**
+  String get tmPagesAccountTrack;
+
+  /// No description provided for @tmPagesAccountOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'My orders'**
+  String get tmPagesAccountOrders;
+
+  /// No description provided for @tmPagesAccountBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get tmPagesAccountBookings;
+
+  /// No description provided for @tmPagesAccountAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'My addresses'**
+  String get tmPagesAccountAddresses;
+
+  /// No description provided for @tmPagesAccountSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Account settings'**
+  String get tmPagesAccountSettings;
+
+  /// No description provided for @tmPagesAccountLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get tmPagesAccountLogout;
+
+  /// No description provided for @tmAccountHome.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get tmAccountHome;
+
+  /// No description provided for @tmAccountBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tmAccountBack;
+
+  /// No description provided for @tmAccountPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get tmAccountPrev;
+
+  /// No description provided for @tmAccountNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tmAccountNext;
+
+  /// No description provided for @tmAccountPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {total}'**
+  String tmAccountPage(Object n, Object total);
+
+  /// No description provided for @tmAccountLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment…'**
+  String get tmAccountLoading;
+
+  /// No description provided for @tmAccountMoreItems.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} more items'**
+  String tmAccountMoreItems(Object n);
+
+  /// No description provided for @tmAccountNoOrdersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your orders will show up here after you shop.'**
+  String get tmAccountNoOrdersHint;
+
+  /// No description provided for @tmAccountShopNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop now'**
+  String get tmAccountShopNow;
+
+  /// No description provided for @tmAccountNoBookingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a service and follow it from here.'**
+  String get tmAccountNoBookingsHint;
+
+  /// No description provided for @tmAccountUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get tmAccountUpcoming;
+
+  /// No description provided for @tmAccountPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get tmAccountPast;
+
+  /// No description provided for @tmAccountNothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get tmAccountNothingHere;
+
+  /// No description provided for @tmAccountTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Order status'**
+  String get tmAccountTracking;
+
+  /// No description provided for @tmAccountBookingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking status'**
+  String get tmAccountBookingStatus;
+
+  /// No description provided for @tmAccountTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get tmAccountTime;
+
+  /// No description provided for @tmAccountStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 5'**
+  String tmAccountStars(Object n);
+
+  /// No description provided for @tmAccountNeedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help?'**
+  String get tmAccountNeedHelp;
+
+  /// No description provided for @tmAccountContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get tmAccountContact;
+
+  /// No description provided for @tmAccountSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get tmAccountSoon;
+
+  /// No description provided for @tmPagesVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the video'**
+  String get tmPagesVideo;
+
+  /// No description provided for @tmAccountLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get tmAccountLanguage;
+
+  /// No description provided for @tmAccountOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get tmAccountOffers;
+
+  /// No description provided for @tmAccountArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get tmAccountArticles;
+
+  /// No description provided for @tmAccountAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get tmAccountAbout;
+
+  /// No description provided for @tmAccountContactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get tmAccountContactUs;
+
+  /// No description provided for @tmAccountPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get tmAccountPrivacy;
+
+  /// No description provided for @tmAccountTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions'**
+  String get tmAccountTerms;
+
+  /// No description provided for @tmAccountFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get tmAccountFavorites;
+
+  /// No description provided for @tmAccountAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'My alerts'**
+  String get tmAccountAlerts;
+
+  /// No description provided for @tmAccountMyCar.
+  ///
+  /// In en, this message translates to:
+  /// **'My car'**
+  String get tmAccountMyCar;
+
+  /// No description provided for @tmAccountTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your order'**
+  String get tmAccountTrack;
+
+  /// No description provided for @tmAccountCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get tmAccountCompare;
+
+  /// No description provided for @tmProductZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Enlarge image'**
+  String get tmProductZoom;
+
+  /// No description provided for @tmProductPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {n}'**
+  String tmProductPhoto(int n);
+
+  /// No description provided for @tmProductPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'▶ Slideshow'**
+  String get tmProductPlay;
+
+  /// No description provided for @tmProductStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop slideshow'**
+  String get tmProductStop;
+
+  /// No description provided for @tmProductInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get tmProductInStock;
+
+  /// No description provided for @tmProductOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get tmProductOutOfStock;
+
+  /// No description provided for @tmProductFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get tmProductFavorite;
+
+  /// No description provided for @tmProductInCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ In compare'**
+  String get tmProductInCompare;
+
+  /// No description provided for @tmProductAddCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Compare'**
+  String get tmProductAddCompare;
+
+  /// No description provided for @tmProductWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'{months}-month warranty'**
+  String tmProductWarranty(int months);
+
+  /// No description provided for @tmProductPerPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'each'**
+  String get tmProductPerPiece;
+
+  /// No description provided for @tmProductPriceLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Price when available'**
+  String get tmProductPriceLater;
+
+  /// No description provided for @tmProductQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get tmProductQty;
+
+  /// No description provided for @tmProductFitIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Free fitting at the branch included'**
+  String get tmProductFitIncluded;
+
+  /// No description provided for @tmProductFitFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free fitting at the branch when you buy 4 tyres'**
+  String get tmProductFitFree;
+
+  /// No description provided for @tmProductFitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{stock} left in this size'**
+  String tmProductFitLeft(int stock);
+
+  /// No description provided for @tmProductGauge.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tyre pressure gauge to your order'**
+  String get tmProductGauge;
+
+  /// No description provided for @tmProductGaugeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'One digital gauge per order'**
+  String get tmProductGaugeNote;
+
+  /// No description provided for @tmProductGaugeInCart.
+  ///
+  /// In en, this message translates to:
+  /// **'The gauge is already in your cart'**
+  String get tmProductGaugeInCart;
+
+  /// No description provided for @tmProductGaugeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get tmProductGaugeAdded;
+
+  /// No description provided for @tmProductBatteryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the dimensions and terminal layout before you order.'**
+  String get tmProductBatteryNote;
+
+  /// No description provided for @tmProductTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection total'**
+  String get tmProductTotal;
+
+  /// No description provided for @tmProductBuyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy now'**
+  String get tmProductBuyNow;
+
+  /// No description provided for @tmProductAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to cart'**
+  String get tmProductAddToCart;
+
+  /// No description provided for @tmProductSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'This size is sold out. We will message you on WhatsApp when it is back in stock.'**
+  String get tmProductSoldOut;
+
+  /// No description provided for @tmProductOverStock.
+  ///
+  /// In en, this message translates to:
+  /// **'This quantity plus what is in your cart is more than we have. Adjust it here.'**
+  String get tmProductOverStock;
+
+  /// No description provided for @tmProductError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong, please try again.'**
+  String get tmProductError;
+
+  /// No description provided for @tmProductWaTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with us on WhatsApp'**
+  String get tmProductWaTalk;
+
+  /// No description provided for @tmProductWaExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask an expert'**
+  String get tmProductWaExpert;
+
+  /// No description provided for @tmProductWaTire.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a tyre expert'**
+  String get tmProductWaTire;
+
+  /// No description provided for @tmProductWaBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a battery expert'**
+  String get tmProductWaBattery;
+
+  /// No description provided for @tmProductWaLead.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to ask about {name} {size}'**
+  String tmProductWaLead(String name, String size);
+
+  /// No description provided for @tmProductWaQty.
+  ///
+  /// In en, this message translates to:
+  /// **', quantity {q}'**
+  String tmProductWaQty(int q);
+
+  /// No description provided for @tmProductWaWhen.
+  ///
+  /// In en, this message translates to:
+  /// **', when will it be available?'**
+  String get tmProductWaWhen;
+
+  /// No description provided for @tmProductSame.
+  ///
+  /// In en, this message translates to:
+  /// **'There is another option in the same size'**
+  String get tmProductSame;
+
+  /// No description provided for @tmProductSameCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare price and warranty'**
+  String get tmProductSameCompare;
+
+  /// No description provided for @tmProductJumpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get tmProductJumpDesc;
+
+  /// No description provided for @tmProductJumpSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Specifications'**
+  String get tmProductJumpSpecs;
+
+  /// No description provided for @tmProductJumpVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Product video'**
+  String get tmProductJumpVideo;
+
+  /// No description provided for @tmProductJumpReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get tmProductJumpReviews;
+
+  /// No description provided for @tmProductAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {name}'**
+  String tmProductAbout(String name);
+
+  /// No description provided for @tmProductStatWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyre width'**
+  String get tmProductStatWidth;
+
+  /// No description provided for @tmProductStatAspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Aspect ratio'**
+  String get tmProductStatAspect;
+
+  /// No description provided for @tmProductStatRim.
+  ///
+  /// In en, this message translates to:
+  /// **'Construction and rim'**
+  String get tmProductStatRim;
+
+  /// No description provided for @tmProductStatLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load and speed'**
+  String get tmProductStatLoad;
+
+  /// No description provided for @tmProductStatVoltage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voltage'**
+  String get tmProductStatVoltage;
+
+  /// No description provided for @tmProductStatCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get tmProductStatCapacity;
+
+  /// No description provided for @tmProductStatCca.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold cranking current'**
+  String get tmProductStatCca;
+
+  /// No description provided for @tmProductStatCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Model code'**
+  String get tmProductStatCode;
+
+  /// No description provided for @tmProductVideoTire.
+  ///
+  /// In en, this message translates to:
+  /// **'See the tyre up close'**
+  String get tmProductVideoTire;
+
+  /// No description provided for @tmProductVideoBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Get to know the battery'**
+  String get tmProductVideoBattery;
+
+  /// No description provided for @tmProductVideoTireBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the size printed on the driver\'s door sticker with the numbers shown here. If they differ, send a photo of the sticker and our expert will help.'**
+  String get tmProductVideoTireBody;
+
+  /// No description provided for @tmProductVideoBatteryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a photo of your battery and your car details so we can check the dimensions and terminals with you.'**
+  String get tmProductVideoBatteryBody;
+
+  /// No description provided for @tmProductSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Specifications and warranty'**
+  String get tmProductSpecs;
+
+  /// No description provided for @tmProductSpecSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get tmProductSpecSize;
+
+  /// No description provided for @tmProductSpecLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load and speed'**
+  String get tmProductSpecLoad;
+
+  /// No description provided for @tmProductSpecCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get tmProductSpecCapacity;
+
+  /// No description provided for @tmProductSpecCca.
+  ///
+  /// In en, this message translates to:
+  /// **'Cranking current'**
+  String get tmProductSpecCca;
+
+  /// No description provided for @tmProductSpecWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get tmProductSpecWarranty;
+
+  /// No description provided for @tmProductMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months} months'**
+  String tmProductMonths(int months);
+
+  /// No description provided for @tmProductDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery and pickup'**
+  String get tmProductDelivery;
+
+  /// No description provided for @tmProductDeliveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your governorate to see the delivery fee, or pick a time at the Basra branch.'**
+  String get tmProductDeliveryBody;
+
+  /// No description provided for @tmProductDeliveryFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitting 4 tyres is free.'**
+  String get tmProductDeliveryFit;
+
+  /// No description provided for @tmProductBranchDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch details'**
+  String get tmProductBranchDetails;
+
+  /// No description provided for @tmProductSvcTire.
+  ///
+  /// In en, this message translates to:
+  /// **'From fitting to alignment'**
+  String get tmProductSvcTire;
+
+  /// No description provided for @tmProductSvcTireBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Picking up at the branch? Book the fitting time with your order and see what the offer includes before adding another service.'**
+  String get tmProductSvcTireBody;
+
+  /// No description provided for @tmProductSvcBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery services'**
+  String get tmProductSvcBattery;
+
+  /// No description provided for @tmProductSvcBatteryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an electrical system check or a battery replacement at the branch.'**
+  String get tmProductSvcBatteryBody;
+
+  /// No description provided for @tmProductSvcGo.
+  ///
+  /// In en, this message translates to:
+  /// **'See the service'**
+  String get tmProductSvcGo;
+
+  /// No description provided for @tmProductPinBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the quantity'**
+  String get tmProductPinBack;
+
+  /// No description provided for @tmProductPinQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {q}'**
+  String tmProductPinQty(int q);
+
+  /// No description provided for @tmProductPinGauge.
+  ///
+  /// In en, this message translates to:
+  /// **' + gauge'**
+  String get tmProductPinGauge;
+
+  /// No description provided for @tmProductPinEdit.
+  ///
+  /// In en, this message translates to:
+  /// **' · edit'**
+  String get tmProductPinEdit;
+
+  /// No description provided for @tmProductRvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer experiences'**
+  String get tmProductRvTitle;
+
+  /// No description provided for @tmProductRvAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add yours'**
+  String get tmProductRvAdd;
+
+  /// No description provided for @tmProductRvTabsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of experience'**
+  String get tmProductRvTabsLabel;
+
+  /// No description provided for @tmProductRvTabsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tmProductRvTabsAll;
+
+  /// No description provided for @tmProductRvTabsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Written reviews'**
+  String get tmProductRvTabsText;
+
+  /// No description provided for @tmProductRvTabsChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get tmProductRvTabsChat;
+
+  /// No description provided for @tmProductRvTabsPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get tmProductRvTabsPhoto;
+
+  /// No description provided for @tmProductRvTabsVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get tmProductRvTabsVideo;
+
+  /// No description provided for @tmProductRvEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. If you bought this product, share your experience.'**
+  String get tmProductRvEmpty;
+
+  /// No description provided for @tmProductRvStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} out of 5'**
+  String tmProductRvStars(int n);
+
+  /// No description provided for @tmProductRvZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Enlarge ↗'**
+  String get tmProductRvZoom;
+
+  /// No description provided for @tmProductRvChatCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat screenshot'**
+  String get tmProductRvChatCap;
+
+  /// No description provided for @tmProductRvPhotoCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer photo'**
+  String get tmProductRvPhotoCap;
+
+  /// No description provided for @tmProductRvVideoCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer video'**
+  String get tmProductRvVideoCap;
+
+  /// No description provided for @tmProductRvCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'TireMax customer'**
+  String get tmProductRvCustomer;
+
+  /// No description provided for @tmProductRvClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get tmProductRvClose;
+
+  /// No description provided for @tmProductRvAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your experience'**
+  String get tmProductRvAddTitle;
+
+  /// No description provided for @tmProductRvKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Content type'**
+  String get tmProductRvKind;
+
+  /// No description provided for @tmProductRvKindsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Written review'**
+  String get tmProductRvKindsText;
+
+  /// No description provided for @tmProductRvKindsChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat screenshot'**
+  String get tmProductRvKindsChat;
+
+  /// No description provided for @tmProductRvKindsPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get tmProductRvKindsPhoto;
+
+  /// No description provided for @tmProductRvKindsVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get tmProductRvKindsVideo;
+
+  /// No description provided for @tmProductRvRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get tmProductRvRating;
+
+  /// No description provided for @tmProductRvBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experience'**
+  String get tmProductRvBody;
+
+  /// No description provided for @tmProductRvImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPG, PNG or WebP image'**
+  String get tmProductRvImage;
+
+  /// No description provided for @tmProductRvVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an MP4 or WebM video'**
+  String get tmProductRvVideo;
+
+  /// No description provided for @tmProductRvConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure the owner of the content agrees, and hide phone numbers and personal data before sending.'**
+  String get tmProductRvConsent;
+
+  /// No description provided for @tmProductRvPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experience appears on the site after the TireMax team reviews it.'**
+  String get tmProductRvPending;
+
+  /// No description provided for @tmProductRvSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get tmProductRvSubmit;
+
+  /// No description provided for @tmProductRvNeedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your experience first'**
+  String get tmProductRvNeedBody;
+
+  /// No description provided for @tmProductRvBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file in one of the listed formats'**
+  String get tmProductRvBadFile;
+
+  /// No description provided for @tmProductRvNotBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding an experience is open to customers who received this product in an earlier order.'**
+  String get tmProductRvNotBought;
+
+  /// No description provided for @tmProductRvSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We received your experience. It appears after review.'**
+  String get tmProductRvSent;
+
+  /// No description provided for @tmProductRvFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send. Please try again.'**
+  String get tmProductRvFailed;
+
+  /// No description provided for @tmProductHelpBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a photo of the old battery so we can check the specs with you.'**
+  String get tmProductHelpBattery;
+
+  /// No description provided for @tmProductSvcAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All services'**
+  String get tmProductSvcAll;
+
+  /// No description provided for @tmProductFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get tmProductFaqTitle;
+
+  /// No description provided for @tmProductFaqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I confirm the size?'**
+  String get tmProductFaqQ1;
+
+  /// No description provided for @tmProductFaqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the size and the load and speed ratings with your vehicle manual or the driver\'s door sticker.'**
+  String get tmProductFaqA1;
+
+  /// No description provided for @tmProductFaqAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the team'**
+  String get tmProductFaqAsk;
+
+  /// No description provided for @tmProductFaqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I book fitting?'**
+  String get tmProductFaqQ2;
+
+  /// No description provided for @tmProductFaqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pickup and fitting at the branch during checkout, then pick the day and time. The booking is final once the branch confirms it.'**
+  String get tmProductFaqA2;
+
+  /// No description provided for @tmProductFaqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How much is delivery?'**
+  String get tmProductFaqQ3;
+
+  /// No description provided for @tmProductFaqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your governorate at checkout to see the delivery fee before you confirm.'**
+  String get tmProductFaqA3;
+
+  /// No description provided for @tmProductRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get tmProductRecent;
+
+  /// No description provided for @tmCheckoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest checkout'**
+  String get tmCheckoutTitle;
+
+  /// No description provided for @tmCheckoutTitleFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout · {name}'**
+  String tmCheckoutTitleFor(Object name);
+
+  /// No description provided for @tmCheckoutHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Have an account?'**
+  String get tmCheckoutHaveAccount;
+
+  /// No description provided for @tmCheckoutLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get tmCheckoutLogin;
+
+  /// No description provided for @tmCheckoutN1.
+  ///
+  /// In en, this message translates to:
+  /// **'1'**
+  String get tmCheckoutN1;
+
+  /// No description provided for @tmCheckoutN2.
+  ///
+  /// In en, this message translates to:
+  /// **'2'**
+  String get tmCheckoutN2;
+
+  /// No description provided for @tmCheckoutYourDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get tmCheckoutYourDetails;
+
+  /// No description provided for @tmCheckoutName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get tmCheckoutName;
+
+  /// No description provided for @tmCheckoutNamePh.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get tmCheckoutNamePh;
+
+  /// No description provided for @tmCheckoutPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get tmCheckoutPhone;
+
+  /// No description provided for @tmCheckoutMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'How to receive it'**
+  String get tmCheckoutMethod;
+
+  /// No description provided for @tmCheckoutShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to my address'**
+  String get tmCheckoutShip;
+
+  /// No description provided for @tmCheckoutBranchFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up & fit at the branch'**
+  String get tmCheckoutBranchFit;
+
+  /// No description provided for @tmCheckoutBranchPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up at the branch'**
+  String get tmCheckoutBranchPickup;
+
+  /// No description provided for @tmCheckoutBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get tmCheckoutBranch;
+
+  /// No description provided for @tmCheckoutDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit day'**
+  String get tmCheckoutDay;
+
+  /// No description provided for @tmCheckoutHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get tmCheckoutHour;
+
+  /// No description provided for @tmCheckoutLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment…'**
+  String get tmCheckoutLoading;
+
+  /// No description provided for @tmCheckoutNoSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'No free slots on this day, pick another day'**
+  String get tmCheckoutNoSlots;
+
+  /// No description provided for @tmCheckoutSlotNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We confirm the appointment after reviewing your order.'**
+  String get tmCheckoutSlotNote;
+
+  /// No description provided for @tmCheckoutFitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitting is {fee} per tyre and free when you buy 4 tyres.'**
+  String tmCheckoutFitNote(Object fee);
+
+  /// No description provided for @tmCheckoutSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'My saved addresses'**
+  String get tmCheckoutSaved;
+
+  /// No description provided for @tmCheckoutSavedPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a saved address'**
+  String get tmCheckoutSavedPick;
+
+  /// No description provided for @tmCheckoutGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Governorate'**
+  String get tmCheckoutGovernorate;
+
+  /// No description provided for @tmCheckoutGovernoratePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the governorate'**
+  String get tmCheckoutGovernoratePick;
+
+  /// No description provided for @tmCheckoutAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get tmCheckoutAddress;
+
+  /// No description provided for @tmCheckoutAddressPh.
+  ///
+  /// In en, this message translates to:
+  /// **'Area, street and nearest landmark'**
+  String get tmCheckoutAddressPh;
+
+  /// No description provided for @tmCheckoutDeliveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected delivery within {n} business days.'**
+  String tmCheckoutDeliveryDays(Object n);
+
+  /// No description provided for @tmCheckoutSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Order summary'**
+  String get tmCheckoutSummary;
+
+  /// No description provided for @tmCheckoutEditCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit cart'**
+  String get tmCheckoutEditCart;
+
+  /// No description provided for @tmCheckoutCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount coupon'**
+  String get tmCheckoutCoupon;
+
+  /// No description provided for @tmCheckoutCouponApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get tmCheckoutCouponApply;
+
+  /// No description provided for @tmCheckoutCouponRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get tmCheckoutCouponRemove;
+
+  /// No description provided for @tmCheckoutCouponApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code applied: {title}'**
+  String tmCheckoutCouponApplied(Object title);
+
+  /// No description provided for @tmCheckoutCouponHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {code} for {percent}% off tyres and batteries on your first order'**
+  String tmCheckoutCouponHint(Object code, Object percent);
+
+  /// No description provided for @tmCheckoutCouponHintNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a discount code if you have one'**
+  String get tmCheckoutCouponHintNext;
+
+  /// No description provided for @tmCheckoutSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get tmCheckoutSubtotal;
+
+  /// No description provided for @tmCheckoutDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get tmCheckoutDiscount;
+
+  /// No description provided for @tmCheckoutShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get tmCheckoutShipping;
+
+  /// No description provided for @tmCheckoutFromBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch pickup'**
+  String get tmCheckoutFromBranch;
+
+  /// No description provided for @tmCheckoutPickGovernorate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the governorate'**
+  String get tmCheckoutPickGovernorate;
+
+  /// No description provided for @tmCheckoutFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get tmCheckoutFree;
+
+  /// No description provided for @tmCheckoutFitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitting'**
+  String get tmCheckoutFitting;
+
+  /// No description provided for @tmCheckoutBeforeShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Total before shipping'**
+  String get tmCheckoutBeforeShipping;
+
+  /// No description provided for @tmCheckoutTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get tmCheckoutTotal;
+
+  /// No description provided for @tmCheckoutPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get tmCheckoutPayment;
+
+  /// No description provided for @tmCheckoutCashDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery'**
+  String get tmCheckoutCashDelivery;
+
+  /// No description provided for @tmCheckoutCashBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at the branch'**
+  String get tmCheckoutCashBranch;
+
+  /// No description provided for @tmCheckoutBankAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer the amount after confirming; the account details are on the order page.'**
+  String get tmCheckoutBankAfter;
+
+  /// No description provided for @tmCheckoutDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to pay'**
+  String get tmCheckoutDueNow;
+
+  /// No description provided for @tmCheckoutDueDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay on delivery'**
+  String get tmCheckoutDueDelivery;
+
+  /// No description provided for @tmCheckoutDueBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay at the branch'**
+  String get tmCheckoutDueBranch;
+
+  /// No description provided for @tmCheckoutDueInstallment.
+  ///
+  /// In en, this message translates to:
+  /// **'Down payment today'**
+  String get tmCheckoutDueInstallment;
+
+  /// No description provided for @tmCheckoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm order'**
+  String get tmCheckoutConfirm;
+
+  /// No description provided for @tmCheckoutSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your order…'**
+  String get tmCheckoutSending;
+
+  /// No description provided for @tmCheckoutPaymobNote.
+  ///
+  /// In en, this message translates to:
+  /// **'After confirming you are taken to the secure payment page.'**
+  String get tmCheckoutPaymobNote;
+
+  /// No description provided for @tmCheckoutFinishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Order received, loading the details…'**
+  String get tmCheckoutFinishing;
+
+  /// No description provided for @tmCheckoutEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get tmCheckoutEmpty;
+
+  /// No description provided for @tmCheckoutBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the store'**
+  String get tmCheckoutBrowse;
+
+  /// No description provided for @tmCheckoutServiceNotBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed, but the added service could not be booked. {reason}'**
+  String tmCheckoutServiceNotBooked(Object reason);
+
+  /// No description provided for @tmCheckoutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong, please try again.'**
+  String get tmCheckoutFailed;
+
+  /// No description provided for @tmCheckoutCouponAppliedWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off tyres and batteries applied'**
+  String tmCheckoutCouponAppliedWelcome(Object percent);
+
+  /// No description provided for @tmCheckoutRemoveGauge.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove gauge'**
+  String get tmCheckoutRemoveGauge;
+
+  /// No description provided for @tmCheckoutOfferOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional add-on'**
+  String get tmCheckoutOfferOptional;
+
+  /// No description provided for @tmCheckoutOfferBeforePrep.
+  ///
+  /// In en, this message translates to:
+  /// **'Before we prepare your order'**
+  String get tmCheckoutOfferBeforePrep;
+
+  /// No description provided for @tmCheckoutOfferNextTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes well with your order'**
+  String get tmCheckoutOfferNextTime;
+
+  /// No description provided for @tmCheckoutOfferAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get tmCheckoutOfferAdded;
+
+  /// No description provided for @tmCheckoutOfferRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove add-on'**
+  String get tmCheckoutOfferRemove;
+
+  /// No description provided for @tmCheckoutOfferWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Without add-on'**
+  String get tmCheckoutOfferWithout;
+
+  /// No description provided for @tmCheckoutOfferWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With add-on'**
+  String get tmCheckoutOfferWith;
+
+  /// No description provided for @tmCheckoutOfferPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without add-ons'**
+  String get tmCheckoutOfferPass;
+
+  /// No description provided for @tmCheckoutOfferNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has no add-ons'**
+  String get tmCheckoutOfferNone;
+
+  /// No description provided for @tmCheckoutOfferShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show add-on'**
+  String get tmCheckoutOfferShow;
+
+  /// No description provided for @tmCheckoutOfferSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the set of 4 tyres'**
+  String get tmCheckoutOfferSetTitle;
+
+  /// No description provided for @tmCheckoutOfferAddSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {n} more of the same tyre'**
+  String tmCheckoutOfferAddSame(Object n);
+
+  /// No description provided for @tmCheckoutOfferAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to order'**
+  String get tmCheckoutOfferAdd;
+
+  /// No description provided for @tmCheckoutOfferAddAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my order and update the total'**
+  String get tmCheckoutOfferAddAfter;
+
+  /// No description provided for @tmCheckoutOfferAlignSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We align the wheels with the fitting, in the same visit'**
+  String get tmCheckoutOfferAlignSub;
+
+  /// No description provided for @tmCheckoutOfferElectricSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Have the charging system checked when you collect the battery'**
+  String get tmCheckoutOfferElectricSub;
+
+  /// No description provided for @tmCheckoutOfferGaugeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your tyre pressure yourself before a trip'**
+  String get tmCheckoutOfferGaugeSub;
+
+  /// No description provided for @tmCheckoutOfferPayAtBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'paid at the branch'**
+  String get tmCheckoutOfferPayAtBranch;
+
+  /// No description provided for @tmCheckoutOfferServicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Need another service at the branch?'**
+  String get tmCheckoutOfferServicesHint;
+
+  /// No description provided for @tmCheckoutOfferServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch services'**
+  String get tmCheckoutOfferServices;
+
+  /// No description provided for @tmCheckoutOfferViewGauge.
+  ///
+  /// In en, this message translates to:
+  /// **'View product'**
+  String get tmCheckoutOfferViewGauge;
+
+  /// No description provided for @tmCheckoutErrPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an 11-digit Iraqi number starting with 07 or +964'**
+  String get tmCheckoutErrPhoneInvalid;
+
+  /// No description provided for @tmTrackStepReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'We received your order'**
+  String get tmTrackStepReceived;
+
+  /// No description provided for @tmTrackStepWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting confirmation'**
+  String get tmTrackStepWaiting;
+
+  /// No description provided for @tmTrackStepConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmed'**
+  String get tmTrackStepConfirmed;
+
+  /// No description provided for @tmTrackStepWaitingBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'We check stock and confirm your branch appointment with you.'**
+  String get tmTrackStepWaitingBranch;
+
+  /// No description provided for @tmTrackStepWaitingDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'We check stock and confirm your delivery address with you.'**
+  String get tmTrackStepWaitingDelivery;
+
+  /// No description provided for @tmTrackStepPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the order'**
+  String get tmTrackStepPreparing;
+
+  /// No description provided for @tmTrackStepPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup at the branch'**
+  String get tmTrackStepPickup;
+
+  /// No description provided for @tmTrackStepDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery to your address'**
+  String get tmTrackStepDelivery;
+
+  /// No description provided for @tmTrackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your order'**
+  String get tmTrackTitle;
+
+  /// No description provided for @tmTrackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the order number and mobile number to see its status.'**
+  String get tmTrackIntro;
+
+  /// No description provided for @tmTrackReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Order number'**
+  String get tmTrackReference;
+
+  /// No description provided for @tmTrackPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get tmTrackPhone;
+
+  /// No description provided for @tmTrackNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No order matches this number and mobile.'**
+  String get tmTrackNotFound;
+
+  /// No description provided for @tmTrackTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking no.:'**
+  String get tmTrackTracking;
+
+  /// No description provided for @tmThanksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for trusting Tire Max'**
+  String get tmThanksTitle;
+
+  /// No description provided for @tmThanksReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'We got your order'**
+  String get tmThanksReceived;
+
+  /// No description provided for @tmThanksConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is confirmed'**
+  String get tmThanksConfirmed;
+
+  /// No description provided for @tmThanksCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is cancelled'**
+  String get tmThanksCancelled;
+
+  /// No description provided for @tmThanksNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order no.'**
+  String get tmThanksNumber;
+
+  /// No description provided for @tmThanksPickupFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup & fitting'**
+  String get tmThanksPickupFit;
+
+  /// No description provided for @tmThanksPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch pickup'**
+  String get tmThanksPickup;
+
+  /// No description provided for @tmThanksDeliverTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery to {place}'**
+  String tmThanksDeliverTo(Object place);
+
+  /// No description provided for @tmThanksTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get tmThanksTrack;
+
+  /// No description provided for @tmThanksHideTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide tracking'**
+  String get tmThanksHideTrack;
+
+  /// No description provided for @tmThanksContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get tmThanksContinue;
+
+  /// No description provided for @tmThanksSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get tmThanksSignup;
+
+  /// No description provided for @tmThanksAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get tmThanksAccount;
+
+  /// No description provided for @tmThanksVoucherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off your next order'**
+  String tmThanksVoucherTitle(Object percent);
+
+  /// No description provided for @tmThanksVoucherCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy coupon'**
+  String get tmThanksVoucherCopy;
+
+  /// No description provided for @tmThanksVoucherCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon copied'**
+  String get tmThanksVoucherCopied;
+
+  /// No description provided for @tmThanksVoucherManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the code above and copy it manually'**
+  String get tmThanksVoucherManual;
+
+  /// No description provided for @tmThanksVoucherTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'On tyres and batteries, once, until {date}. Cannot be combined with another discount.'**
+  String tmThanksVoucherTerms(Object date);
+
+  /// No description provided for @tmCartRemindCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me about my cart on WhatsApp after a day'**
+  String get tmCartRemindCart;
+
+  /// No description provided for @tmCartRemindPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp number'**
+  String get tmCartRemindPhone;
+
+  /// No description provided for @tmCartRemindPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the reminder'**
+  String get tmCartRemindPreview;
+
+  /// No description provided for @tmCartRemindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and alerts'**
+  String get tmCartRemindTitle;
+
+  /// No description provided for @tmCartRemindClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get tmCartRemindClose;
+
+  /// No description provided for @tmCartRemindAbandoned.
+  ///
+  /// In en, this message translates to:
+  /// **'Abandoned cart'**
+  String get tmCartRemindAbandoned;
+
+  /// No description provided for @tmCartRemindNoCart.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no cart waiting to be bought.'**
+  String get tmCartRemindNoCart;
+
+  /// No description provided for @tmCartRemindBeforeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'The reminder is only sent before an order exists. An order awaiting confirmation is followed up separately.'**
+  String get tmCartRemindBeforeOrder;
+
+  /// No description provided for @tmCartRemindFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'TireMax · WhatsApp'**
+  String get tmCartRemindFrom;
+
+  /// No description provided for @tmCartRemindStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Still interested? We saved your cart.'**
+  String get tmCartRemindStill;
+
+  /// No description provided for @tmCartRemindBeforeShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Total before shipping'**
+  String get tmCartRemindBeforeShipping;
+
+  /// No description provided for @tmCartRemindRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the cart'**
+  String get tmCartRemindRestore;
+
+  /// No description provided for @tmCartRemindAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Product alerts'**
+  String get tmCartRemindAlerts;
+
+  /// No description provided for @tmCartRemindManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage alert'**
+  String get tmCartRemindManage;
+
+  /// No description provided for @tmCartRemindNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no active alerts right now.'**
+  String get tmCartRemindNoAlerts;
+
+  /// No description provided for @tmCartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping cart'**
+  String get tmCartTitle;
+
+  /// No description provided for @tmCartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get tmCartEmpty;
+
+  /// No description provided for @tmCartRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get tmCartRemove;
+
+  /// No description provided for @tmCartCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount coupon'**
+  String get tmCartCoupon;
+
+  /// No description provided for @tmCartApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get tmCartApply;
+
+  /// No description provided for @tmCartRemoveCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get tmCartRemoveCoupon;
+
+  /// No description provided for @tmCartDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount {amount}'**
+  String tmCartDiscount(Object amount);
+
+  /// No description provided for @tmCartBeforeShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Total before shipping'**
+  String get tmCartBeforeShipping;
+
+  /// No description provided for @tmCartCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get tmCartCheckout;
+
+  /// No description provided for @tmCartContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue shopping'**
+  String get tmCartContinue;
+
+  /// No description provided for @tmCartOverStock.
+  ///
+  /// In en, this message translates to:
+  /// **'This quantity plus what is in your cart exceeds stock. Adjust it here.'**
+  String get tmCartOverStock;
+
+  /// No description provided for @tmCartUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently unavailable, remove it to complete your order'**
+  String get tmCartUnavailable;
+
+  /// No description provided for @tmThanksHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to ask about my order {ref}'**
+  String tmThanksHelp(Object ref);
+
+  /// No description provided for @tmThanksWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help on WhatsApp'**
+  String get tmThanksWhatsapp;
+
+  /// No description provided for @tmCheckoutAddressShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a more detailed address (more than 12 characters)'**
+  String get tmCheckoutAddressShort;
+
+  /// No description provided for @tmCheckoutRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get tmCheckoutRequired;
+
+  /// No description provided for @tmHomeEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'TireMax Iraq'**
+  String get tmHomeEyebrow;
+
+  /// No description provided for @tmHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyres for your car,'**
+  String get tmHomeTitle;
+
+  /// No description provided for @tmHomeTitleEm.
+  ///
+  /// In en, this message translates to:
+  /// **'in your size'**
+  String get tmHomeTitleEm;
+
+  /// No description provided for @tmHomeAdvDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery across Iraq'**
+  String get tmHomeAdvDelivery;
+
+  /// No description provided for @tmHomeAdvFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Free fitting'**
+  String get tmHomeAdvFit;
+
+  /// No description provided for @tmHomeAdvWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyre warranty'**
+  String get tmHomeAdvWarranty;
+
+  /// No description provided for @tmHomeAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyres in stock'**
+  String get tmHomeAvailable;
+
+  /// No description provided for @tmHomeViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get tmHomeViewAll;
+
+  /// No description provided for @tmHomePromoFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit your tyres at the branch'**
+  String get tmHomePromoFit;
+
+  /// No description provided for @tmHomePromoFitCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Book with your order'**
+  String get tmHomePromoFitCta;
+
+  /// No description provided for @tmHomePromoBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car battery'**
+  String get tmHomePromoBattery;
+
+  /// No description provided for @tmHomePromoBatteryCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse batteries'**
+  String get tmHomePromoBatteryCta;
+
+  /// No description provided for @tmHomeGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'TireMax guide'**
+  String get tmHomeGuide;
+
+  /// No description provided for @tmHomeAllArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'All articles'**
+  String get tmHomeAllArticles;
+
+  /// No description provided for @tmHomeArticleTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyre guide'**
+  String get tmHomeArticleTag;
+
+  /// No description provided for @tmHomeTalkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help choosing?'**
+  String get tmHomeTalkTitle;
+
+  /// No description provided for @tmHomeTalkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send us a photo of your tyre size and your car model.'**
+  String get tmHomeTalkBody;
+
+  /// No description provided for @tmHomeTalkCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a tyre expert'**
+  String get tmHomeTalkCta;
+
+  /// No description provided for @tmHomeBySize.
+  ///
+  /// In en, this message translates to:
+  /// **'By size'**
+  String get tmHomeBySize;
+
+  /// No description provided for @tmHomeByVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'By vehicle'**
+  String get tmHomeByVehicle;
+
+  /// No description provided for @tmHomeWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I find the size?'**
+  String get tmHomeWhere;
+
+  /// No description provided for @tmHomeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get tmHomeWidth;
+
+  /// No description provided for @tmHomeRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tmHomeRatio;
+
+  /// No description provided for @tmHomeRim.
+  ///
+  /// In en, this message translates to:
+  /// **'Rim'**
+  String get tmHomeRim;
+
+  /// No description provided for @tmHomeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find tyres'**
+  String get tmHomeSearch;
+
+  /// No description provided for @tmHomeGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On the tyre sidewall'**
+  String get tmHomeGuideTitle;
+
+  /// No description provided for @tmHomeGuideBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Width 205 mm, profile 55% of the width and a 16-inch rim. Match the size, load and speed rating with your car\'s manual.'**
+  String get tmHomeGuideBody;
+
+  /// No description provided for @tmHomeWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% off your first order'**
+  String tmHomeWelcome(Object percent);
+
+  /// No description provided for @tmHomeWelcomeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% discount activated'**
+  String tmHomeWelcomeActive(Object percent);
+
+  /// No description provided for @tmHomeWelcomeActivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate discount'**
+  String get tmHomeWelcomeActivate;
+
+  /// No description provided for @tmHomeWelcomeRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove discount'**
+  String get tmHomeWelcomeRemove;
+
+  /// No description provided for @tmHomeWelcomeDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss offer'**
+  String get tmHomeWelcomeDismiss;
+
+  /// No description provided for @tmHomeWelcomeActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% first-order discount activated'**
+  String tmHomeWelcomeActivated(Object percent);
+
+  /// No description provided for @tmHomeRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get tmHomeRecent;
+
+  /// No description provided for @tmHomeFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get tmHomeFaqTitle;
+
+  /// No description provided for @tmHomeFaqQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I confirm the size?'**
+  String get tmHomeFaqQ1;
+
+  /// No description provided for @tmHomeFaqA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the size and the load and speed ratings with your vehicle manual or the driver\'s door sticker.'**
+  String get tmHomeFaqA1;
+
+  /// No description provided for @tmHomeFaqAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the team'**
+  String get tmHomeFaqAsk;
+
+  /// No description provided for @tmHomeFaqQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I book fitting?'**
+  String get tmHomeFaqQ2;
+
+  /// No description provided for @tmHomeFaqA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose pickup and fitting at the branch during checkout, then pick the day and time. The booking is final once the branch confirms it.'**
+  String get tmHomeFaqA2;
+
+  /// No description provided for @tmHomeFaqQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How much is delivery?'**
+  String get tmHomeFaqQ3;
+
+  /// No description provided for @tmHomeFaqA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your governorate at checkout to see the delivery fee before you confirm.'**
+  String get tmHomeFaqA3;
+
+  /// No description provided for @tmStoreTiresOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyres'**
+  String get tmStoreTiresOf;
+
+  /// No description provided for @tmStoreChangeSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Change size'**
+  String get tmStoreChangeSize;
+
+  /// No description provided for @tmStoreSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort results'**
+  String get tmStoreSortLabel;
+
+  /// No description provided for @tmStoreSortDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'All results'**
+  String get tmStoreSortDefault;
+
+  /// No description provided for @tmStoreSortPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price'**
+  String get tmStoreSortPrice;
+
+  /// No description provided for @tmStoreSortStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock only'**
+  String get tmStoreSortStock;
+
+  /// No description provided for @tmStoreEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No product available in this size.'**
+  String get tmStoreEmpty;
+
+  /// No description provided for @tmStoreShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show stock alerts'**
+  String get tmStoreShowAll;
+
+  /// No description provided for @tmStoreBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the store'**
+  String get tmStoreBrowse;
+
+  /// No description provided for @tmStoreCmpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyre comparison'**
+  String get tmStoreCmpTitle;
+
+  /// No description provided for @tmStoreCmpProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get tmStoreCmpProduct;
+
+  /// No description provided for @tmStoreCmpSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get tmStoreCmpSize;
+
+  /// No description provided for @tmStoreCmpRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Load & speed'**
+  String get tmStoreCmpRating;
+
+  /// No description provided for @tmStoreCmpWarranty.
+  ///
+  /// In en, this message translates to:
+  /// **'Warranty'**
+  String get tmStoreCmpWarranty;
+
+  /// No description provided for @tmStoreCmpMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} months'**
+  String tmStoreCmpMonths(Object n);
+
+  /// No description provided for @tmStoreCmpUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get tmStoreCmpUnitPrice;
+
+  /// No description provided for @tmStoreCmpUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get tmStoreCmpUnavailable;
+
+  /// No description provided for @tmStoreCmpView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get tmStoreCmpView;
+
+  /// No description provided for @tmStoreCmpMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes differ. Check your vehicle manual before choosing.'**
+  String get tmStoreCmpMismatch;
+
+  /// No description provided for @tmStoreCmpMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Match load and speed ratings with your vehicle manual before buying.'**
+  String get tmStoreCmpMatch;
+
+  /// No description provided for @tmStoreCmpClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear comparison'**
+  String get tmStoreCmpClear;
+
+  /// No description provided for @tmStoreCmpEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Compare on two cards in the store to see the difference.'**
+  String get tmStoreCmpEmpty;
+
+  /// No description provided for @tmStoreCmpAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All tyres'**
+  String get tmStoreCmpAll;
+
+  /// No description provided for @tmFavEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t saved any product yet. Tap the heart to find it here later.'**
+  String get tmFavEmpty;
+
+  /// No description provided for @tmFavBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the store'**
+  String get tmFavBrowse;
+
+  /// No description provided for @tmFavAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to favourites'**
+  String get tmFavAdded;
+
+  /// No description provided for @tmFavRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favourites'**
+  String get tmFavRemoved;
+
+  /// No description provided for @tmStoreTires.
+  ///
+  /// In en, this message translates to:
+  /// **'Tyres'**
+  String get tmStoreTires;
+
+  /// No description provided for @tmStoreBatteries.
+  ///
+  /// In en, this message translates to:
+  /// **'Batteries'**
+  String get tmStoreBatteries;
+
+  /// No description provided for @tmPagesBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'TireMax Iraq'**
+  String get tmPagesBrand;
+
+  /// No description provided for @tmAccountOrdersUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'orders'**
+  String get tmAccountOrdersUnit;
+
+  /// No description provided for @tmAccountCancelReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation reason'**
+  String get tmAccountCancelReason;
+
+  /// No description provided for @tmAccountRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your products'**
+  String get tmAccountRateTitle;
+
+  /// No description provided for @tmAccountRateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order was delivered. Tell us what you think about each product.'**
+  String get tmAccountRateText;
+
+  /// No description provided for @tmAccountRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated'**
+  String get tmAccountRated;
+
+  /// No description provided for @tmAccountRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get tmAccountRate;
+
+  /// No description provided for @tmAccountBookingText.
+  ///
+  /// In en, this message translates to:
+  /// **'View all your booking details, service, and appointment information.'**
+  String get tmAccountBookingText;
+
+  /// No description provided for @tmAccountCarrier.
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier'**
+  String get tmAccountCarrier;
+
+  /// No description provided for @tmAccountTrackingNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking number'**
+  String get tmAccountTrackingNo;
+
+  /// No description provided for @tmAccountPhonePh.
+  ///
+  /// In en, this message translates to:
+  /// **'07XX XXX XXXX'**
+  String get tmAccountPhonePh;
+
+  /// No description provided for @tmAccountPersonalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get tmAccountPersonalInfo;
+
+  /// No description provided for @tmAccountNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get tmAccountNotes;
+
+  /// No description provided for @tmAccountForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get tmAccountForgot;
+
+  /// No description provided for @tmAccountForgotMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, I forgot my TireMax account password and need help resetting it.'**
+  String get tmAccountForgotMessage;
+
+  /// No description provided for @tmCheckoutInstMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min {percent}%'**
+  String tmCheckoutInstMin(Object percent);
+
+  /// No description provided for @tmCheckoutInstMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'monthly'**
+  String get tmCheckoutInstMonthly;
+
+  /// No description provided for @tmCheckoutInstTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer {amount} to the account below, then upload the receipt.'**
+  String tmCheckoutInstTransfer(Object amount);
+
+  /// No description provided for @tmProductTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product details'**
+  String get tmProductTitle;
 }
 
 class _AppLocalizationsDelegate

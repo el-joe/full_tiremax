@@ -21,6 +21,12 @@ class ProductForm extends Component
     /** @var array<int, \Livewire\Features\SupportFileUploads\TemporaryUploadedFile> */
     public array $newImages = [];
 
+    /** @var \Livewire\Features\SupportFileUploads\TemporaryUploadedFile|null */
+    public $videoFile = null;
+    public $posterFile = null;
+    public ?string $video = null;
+    public ?string $videoPoster = null;
+
     public ?int $productId = null;
 
     public array $form = [
@@ -110,6 +116,8 @@ class ProductForm extends Component
             if ($p->batterySpec)
                 $this->form['battery'] = $p->batterySpec->only(['voltage', 'ampere_hour', 'cca', 'battery_type', 'terminal_position', 'size_code']);
             $this->badges = $p->badges->pluck('badge')->toArray();
+            $this->video = $p->video;
+            $this->videoPoster = $p->video_poster;
         }
     }
 
@@ -145,7 +153,9 @@ class ProductForm extends Component
         }
 
         return $tire + [
-            'form.type' => ['required', 'in:tire,battery'],
+            'form.type' => ['required', 'in:tire,battery,accessory'],
+            'videoFile' => ['nullable', 'file', 'mimetypes:video/mp4,video/webm', 'max:12288'],
+            'posterFile' => ['nullable', 'mimes:jpg,jpeg,png,webp,avif', 'max:2048'],
             // soft-deleted products still hold their SKU in the unique index, so don't exclude them
             'form.sku' => ['required', 'string', 'max:80', \Illuminate\Validation\Rule::unique('products', 'sku')->ignore($this->productId)],
             'form.brand_id' => ['required', 'integer', 'exists:brands,id'],
@@ -164,7 +174,7 @@ class ProductForm extends Component
             'form.virtual_sales_count' => ['nullable', 'integer', 'min:0'],
             'form.virtual_views_count' => ['nullable', 'integer', 'min:0'],
             'form.installation_minutes' => ['nullable', 'integer', 'between:1,600'],
-            'newImages.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'newImages.*' => ['mimes:jpg,jpeg,png,webp,avif', 'max:4096'],
             'form.translations.ar.name' => ['required', 'string'],
             'form.translations.en.name' => ['required', 'string'],
             'form.translations.*.promo_red' => ['nullable', 'string', 'max:80'],
@@ -200,6 +210,13 @@ class ProductForm extends Component
                 'is_active' => (bool) $this->form['is_active'],
                 'is_featured' => (bool) $this->form['is_featured'],
             ]);
+            foreach (['video' => 'videoFile', 'video_poster' => 'posterFile'] as $column => $upload) {
+                if ($this->$upload) {
+                    Storage::disk('public')->delete((string) $p->$column);
+                    // the video passes through unchanged, the poster becomes AVIF
+                    $p->$column = \App\Support\ImageStore::put($this->$upload, 'products/video', 1280);
+                }
+            }
             if ($this->can('products.view_cost')) {
                 $p->cost = $this->form['cost'] !== null && $this->form['cost'] !== '' ? (float) $this->form['cost'] : null;
             }
@@ -218,15 +235,18 @@ class ProductForm extends Component
             if ($this->form['type'] === 'tire') {
                 $p->tireSpec()->updateOrCreate([], array_map(fn ($v) => $v === '' ? null : $v, $this->form['tire']));
                 $p->batterySpec()->delete();
-            } else {
+            } elseif ($this->form['type'] === 'battery') {
                 $p->batterySpec()->updateOrCreate([], array_map(fn ($v) => $v === '' ? null : $v, $this->form['battery']));
                 $p->tireSpec()->delete();
+            } else {
+                $p->tireSpec()->delete();
+                $p->batterySpec()->delete();
             }
 
             foreach ($this->newImages as $file) {
                 $hasPrimary = $p->images()->where('is_primary', true)->exists();
                 $p->images()->create([
-                    'path' => $file->store('products', 'public'),
+                    'path' => \App\Support\ImageStore::put($file, 'products', 1600),
                     'is_primary' => !$hasPrimary,
                     'sort_order' => (int) $p->images()->max('sort_order') + 1,
                 ]);
@@ -254,6 +274,17 @@ class ProductForm extends Component
         if ($wasPrimary) {
             ProductImage::where('product_id', $this->productId)->orderBy('sort_order')->first()?->update(['is_primary' => true]);
         }
+    }
+
+    /** @param string $column video | video_poster */
+    public function removeMedia(string $column): void
+    {
+        $this->authorizePermission('products.update');
+        abort_unless(in_array($column, ['video', 'video_poster'], true), 404);
+        $p = Product::findOrFail($this->productId);
+        Storage::disk('public')->delete((string) $p->$column);
+        $p->update([$column => null]);
+        $this->{$column === 'video' ? 'video' : 'videoPoster'} = null;
     }
 
     public function makePrimary(int $imageId): void

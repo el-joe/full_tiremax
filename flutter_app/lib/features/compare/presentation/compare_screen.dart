@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/providers/device_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/format.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
-import '../../cart/providers/cart_provider.dart';
 import '../../product/models/product.dart';
 import '../providers/compare_provider.dart';
 
-/// Side-by-side product comparison (Figma "08 Compare"; web `/compare`).
+/// Web `Comparison` (compare dialog and `/compare`): up to 3 tyres side by
+/// side — product, size, load & speed, warranty, unit price, "view".
 class CompareScreen extends ConsumerWidget {
   const CompareScreen({super.key});
 
@@ -21,216 +21,129 @@ class CompareScreen extends ConsumerWidget {
     final l = context.l10n;
     final ids = ref.watch(compareProvider);
     final async = ref.watch(compareProductsProvider);
+    final items = async.value ?? const <Product>[];
+    const text = TextStyle(fontSize: 16, height: 1.6, color: AppColors.ink);
+
     return AppScaffold(
-      title: l.compareTitle,
-      actions: [
-        if (ids.isNotEmpty)
-          TextButton(
-            onPressed: () => ref.read(compareProvider.notifier).clear(),
-            child: Text(l.compareClear),
-          ),
-      ],
-      body: ids.isEmpty
-          ? EmptyState(
-              icon: Icons.compare_arrows_rounded,
-              message: l.compareEmpty,
-              title: l.compareTitle,
-              actionLabel: l.compareBrowse,
-              onAction: () => context.go('/store'),
-            )
-          : async.when(
-              loading: () => const SkeletonList(),
-              error: (_, _) => ErrorState(
+      title: l.tmStoreCmpTitle,
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.gutter),
+        children: [
+          if (ids.isEmpty)
+            Text(l.tmStoreCmpEmpty, style: text)
+          else if (async.hasError && !async.hasValue)
+            SizedBox(
+              height: 300,
+              child: ErrorState(
                 onRetry: () => ref.invalidate(compareProductsProvider),
               ),
-              data: (products) => _Table(products: products),
+            )
+          else if (!async.hasValue)
+            const SkeletonList(itemCount: 4, shrinkWrap: true)
+          else ...[
+            TmPanel(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: _table(context, items),
+              ),
             ),
+            const SizedBox(height: 12),
+            Text(
+              items.map(productSize).toSet().length > 1
+                  ? l.tmStoreCmpMismatch
+                  : l.tmStoreCmpMatch,
+              style: text,
+            ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TmLink(
+                label: l.tmStoreCmpClear,
+                fontSize: 16,
+                onTap: () {
+                  ref.read(compareProvider.notifier).clear();
+                  context.go('/store');
+                },
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
+          Center(
+            child: TmButton(
+              label: l.tmStoreCmpAll,
+              style: TmButtonStyle.dark,
+              expand: false,
+              onPressed: () => context.go('/store'),
+            ),
+          ),
+        ],
+      ),
     );
   }
-}
 
-class _Table extends ConsumerWidget {
-  const _Table({required this.products});
-  final List<Product> products;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget _table(BuildContext context, List<Product> items) {
     final l = context.l10n;
-    final lowest = products.isEmpty
-        ? 0
-        : products
-              .map((p) => p.effective_price)
-              .reduce((a, b) => a < b ? a : b);
-    final rows = <(String, String Function(Product), bool Function(Product)?)>[
-      (l.compareBrand, (p) => p.brand.name, null),
-      (l.compareSize, (p) => p.tire_spec?.size_string ?? '-', null),
+    const cell = TextStyle(fontSize: 14, height: 1.5, color: AppColors.ink);
+    Widget pad(Widget child) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+      child: child,
+    );
+    Widget txt(String s) => Text(s, textAlign: TextAlign.center, style: cell);
+    // products without specs show a dash, not an empty cell or "0 months"
+    Widget ltr(String s) =>
+        Center(child: LtrText(s.isEmpty ? '—' : s, style: cell));
+    final rows = <(String, Widget Function(Product))>[
+      (l.tmStoreCmpProduct, (p) => txt(p.name)),
+      (l.tmStoreCmpSize, (p) => ltr(productSize(p))),
       (
-        l.comparePrice,
-        (p) => formatIqd(p.effective_price),
-        (p) => products.length > 1 && p.effective_price == lowest,
-      ),
-      (l.compareLoadIndex, (p) => p.tire_spec?.load_index ?? '-', null),
-      (l.compareSpeedRating, (p) => p.tire_spec?.speed_rating ?? '-', null),
-      (
-        l.noiseLevel,
-        (p) =>
-            p.tire_spec?.noise_db == null ? '-' : '${p.tire_spec!.noise_db} dB',
-        null,
+        l.tmStoreCmpRating,
+        (p) => ltr(
+          '${p.tire_spec?.load_index ?? ''}${p.tire_spec?.speed_rating ?? ''}',
+        ),
       ),
       (
-        l.customerRating,
-        (p) => p.rating_avg == null
-            ? '-'
-            : '★ ${p.rating_avg!.toStringAsFixed(1)}',
-        null,
-      ),
-      (l.compareUsage, (p) => p.tire_spec?.usage_type ?? '-', null),
-      (
-        l.compareStock,
-        (p) => p.in_stock ? l.compareInStock : l.compareOutOfStock,
-        null,
+        l.tmStoreCmpWarranty,
+        (p) {
+          final months =
+              p.agency_warranty_months + p.manufacturer_warranty_months;
+          return txt(months > 0 ? l.tmStoreCmpMonths(months) : '—');
+        },
       ),
       (
-        l.compareWarranty,
-        (p) => p.manufacturer_warranty_months > 0
-            ? l.monthsCount(p.manufacturer_warranty_months)
-            : '-',
-        null,
+        l.tmStoreCmpUnitPrice,
+        (p) => p.effective_price > 0
+            ? txt(formatIqd(p.effective_price))
+            : txt(l.tmStoreCmpUnavailable),
       ),
-    ];
-    const colW = 150.0;
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.gutter),
-      children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final p in products)
-                    SizedBox(
-                      width: colW,
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 10),
-                        child: AppCard(
-                          padding: const EdgeInsets.all(AppSpacing.md),
-                          child: Column(
-                            children: [
-                              InkWell(
-                                onTap: () => context.push('/product/${p.id}'),
-                                child: SizedBox(
-                                  height: 96,
-                                  child: AppNetworkImage(
-                                    url: p.images.isNotEmpty
-                                        ? p.images.first.url
-                                        : p.primary_image,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: AppSpacing.sm),
-                              Text(
-                                p.name,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: AppTextStyles.label,
-                              ),
-                              const SizedBox(height: AppSpacing.sm),
-                              SizedBox(
-                                height: 40,
-                                child: PrimaryButton(
-                                  label: l.commonAddToCart,
-                                  onPressed: p.in_stock
-                                      ? () async {
-                                          final err = await ref
-                                              .read(cartProvider.notifier)
-                                              .addProduct(p.id, 1);
-                                          if (!context.mounted) return;
-                                          ScaffoldMessenger.of(context)
-                                            ..hideCurrentSnackBar()
-                                            ..showSnackBar(
-                                              SnackBar(
-                                                content: Text(
-                                                  err ?? l.addedToCart,
-                                                ),
-                                              ),
-                                            );
-                                        }
-                                      : null,
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: () => ref
-                                    .read(compareProvider.notifier)
-                                    .remove(p.id),
-                                child: Text(
-                                  l.compareRemove,
-                                  style: const TextStyle(
-                                    color: AppColors.gray2,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.md),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Column(
-                  children: [
-                    for (var i = 0; i < rows.length; i++)
-                      Container(
-                        color: i.isEven ? AppColors.gray4 : AppColors.card,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              rows[i].$1,
-                              style: AppTextStyles.caption.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                for (final p in products)
-                                  SizedBox(
-                                    width:
-                                        colW +
-                                        10 -
-                                        (p == products.last ? 10 : 0),
-                                    child: Text(
-                                      rows[i].$2(p),
-                                      style: AppTextStyles.bodyStrong.copyWith(
-                                        color: rows[i].$3?.call(p) == true
-                                            ? AppColors.green
-                                            : AppColors.foregroundLight,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+      (
+        '',
+        (p) => Center(
+          child: TmButton(
+            label: l.tmStoreCmpView,
+            expand: false,
+            onPressed: () => context.push('/product/${p.id}'),
           ),
         ),
+      ),
+    ];
+    return Table(
+      defaultColumnWidth: const FixedColumnWidth(124),
+      columnWidths: const {0: FixedColumnWidth(104)},
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      border: const TableBorder(
+        horizontalInside: BorderSide(color: AppColors.border),
+      ),
+      children: [
+        for (final (label, value) in rows)
+          TableRow(
+            children: [
+              pad(
+                Text(label, style: cell.copyWith(fontWeight: FontWeight.w700)),
+              ),
+              for (final p in items) pad(value(p)),
+            ],
+          ),
       ],
     );
   }

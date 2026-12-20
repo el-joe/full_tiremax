@@ -14,7 +14,7 @@ class WebDropdown<T> extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.isLoading = false,
-    this.radius = 12,
+    this.radius = 10,
   });
 
   final String? label;
@@ -88,8 +88,8 @@ class WebDropdown<T> extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
               color: AppColors.foregroundLight,
             ),
           ),
@@ -100,13 +100,17 @@ class WebDropdown<T> extends StatelessWidget {
           enabled: enabled,
           label: label,
           child: Material(
-            color: enabled ? AppColors.gray4 : AppColors.gray4.withAlpha(128),
-            borderRadius: BorderRadius.circular(radius),
+            // web select: white, 1px border, radius 10
+            color: enabled ? Colors.white : AppColors.gray4,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(radius),
+              side: const BorderSide(color: AppColors.inputBorder),
+            ),
             child: InkWell(
               borderRadius: BorderRadius.circular(radius),
               onTap: enabled ? () => _pick(context) : null,
               child: Container(
-                constraints: const BoxConstraints(minHeight: 48),
+                constraints: const BoxConstraints(minHeight: 49),
                 padding: const EdgeInsetsDirectional.only(start: 12, end: 8),
                 child: Row(
                   children: [
@@ -115,10 +119,10 @@ class WebDropdown<T> extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 16,
                           fontWeight: selected == null
                               ? FontWeight.w400
-                              : FontWeight.w700,
+                              : FontWeight.w600,
                           color: selected == null
                               ? AppColors.gray2
                               : AppColors.foregroundLight,

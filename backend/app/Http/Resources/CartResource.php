@@ -15,6 +15,7 @@ class CartResource extends JsonResource
         return [
             'id' => $this->id,
             'governorate_id' => $this->governorate_id,
+            'reminder_consent' => (bool) $this->reminder_consent,
             'governorate' => new GovernorateResource($this->whenLoaded('governorate')),
             'items' => $items->map(fn($item) => [
                 'id' => $item->id,

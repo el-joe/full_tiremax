@@ -40,6 +40,13 @@ class ShimmerBox extends StatelessWidget {
   }
 }
 
+/// The API stores uploads as AVIF, which Flutter cannot decode before
+/// Android 12 / iOS 16; the backend keeps a WebP copy next to each one.
+String appImageUrl(String url) => url.replaceFirst(
+  RegExp(r'\.avif(?=$|\?)'),
+  '.app.webp',
+);
+
 /// A remote image with a [ShimmerBox] placeholder and a fallback to the
 /// bundled default product image on error — mirrors the web app's fallback
 /// to `/images/product-image.jpg` (see `ItemsList.tsx`:
@@ -81,7 +88,7 @@ class AppNetworkImage extends StatelessWidget {
     return ClipRRect(
       borderRadius: borderRadius,
       child: CachedNetworkImage(
-        imageUrl: url!,
+        imageUrl: appImageUrl(url!),
         width: width,
         height: height,
         fit: fit,

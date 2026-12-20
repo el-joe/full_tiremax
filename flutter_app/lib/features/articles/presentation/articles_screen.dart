@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_text_styles.dart';
+import '../../../core/network/api_exception.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
-import '../../home/presentation/home_sections.dart';
+import '../../services/presentation/service_detail_screen.dart' show VideoTile;
+import '../../services/presentation/tm_page_bits.dart';
+import '../../store/data/store_repository.dart';
 import '../data/articles_repository.dart';
 
-/// Web `/articles`: grid of article cards.
+const _cover = 'assets/images/article_cover.webp';
+
+String? _cat(AppLocalizations l, String? c) => switch (c) {
+  'tires' => l.tmPagesArticlesCatTires,
+  'batteries' => l.tmPagesArticlesCatBatteries,
+  'guide' => l.tmPagesArticlesCatGuide,
+  _ => null,
+};
+
+/// Web `/articles`: the newest article as the dark cover, the rest as cards.
 class ArticlesScreen extends ConsumerWidget {
   const ArticlesScreen({super.key});
 
@@ -18,31 +28,93 @@ class ArticlesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final async = ref.watch(articlesProvider);
-    return AppScaffold(
-      title: l.articlesTitle,
-      body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) =>
-            ErrorState(onRetry: () => ref.invalidate(articlesProvider)),
-        data: (items) => items.isEmpty
-            ? EmptyState(icon: Icons.article_outlined, title: l.noArticles)
-            : RefreshIndicator(
-                onRefresh: () => ref.refresh(articlesProvider.future),
-                child: ListView.separated(
-                  padding: const EdgeInsets.all(AppSpacing.gutter),
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: AppSpacing.md),
-                  itemBuilder: (_, i) => ArticleCard(article: items[i]),
-                ),
+    final items = async.value ?? const <Article>[];
+    void open(Article a) => context.push('/articles/${a.slug}');
+    return TmPage(
+      title: l.tmPagesArticlesTitle,
+      onRefresh: () => ref.refresh(articlesProvider.future),
+      children: [
+        if (async.isLoading && items.isEmpty)
+          const SkeletonList(itemCount: 2, itemHeight: 300, shrinkWrap: true)
+        else if (async.hasError && items.isEmpty)
+          ErrorState(
+            message: errorMessage(async.error!),
+            onRetry: () => ref.invalidate(articlesProvider),
+          )
+        else if (items.isEmpty)
+          TmPanel(
+            child: Text(
+              l.tmPagesArticlesEmpty,
+              style: tmBody,
+              textAlign: TextAlign.center,
+            ),
+          )
+        else ...[
+          InfCover(
+            label: l.tmPagesArticlesLabel,
+            title: items.first.title,
+            desc: items.first.excerpt,
+            imageUrl: items.first.cover,
+            asset: _cover,
+            action: TmButton(
+              label: l.tmPagesArticlesReadGuide,
+              onPressed: () => open(items.first),
+            ),
+          ),
+          for (final a in items.skip(1))
+            TmPanel(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  InfImage(
+                    url: a.cover,
+                    asset: _cover,
+                    height: 200,
+                    radius: 12,
+                  ),
+                  const SizedBox(height: 12),
+                  if (_cat(l, a.category) != null) ...[
+                    Text(
+                      _cat(l, a.category)!,
+                      style: tmBody.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 4),
+                  ],
+                  Text(a.title, style: tmH2),
+                  if (a.excerpt != null) ...[
+                    const SizedBox(height: 12),
+                    Text(a.excerpt!, style: tmBody),
+                  ],
+                  const SizedBox(height: 12),
+                  TmButton(
+                    label: l.tmPagesArticlesRead,
+                    style: TmButtonStyle.dark,
+                    onPressed: () => open(a),
+                  ),
+                ],
               ),
-      ),
+            ),
+        ],
+      ],
     );
   }
 }
 
-/// Web `/articles/[slug]`: cover, optional video (opened outside the app) and
-/// the body as plain text, never HTML.
+/// Admin body is plain text; a line starting with `## ` opens a titled
+/// section (web article page). Returns (heading, text) pairs.
+List<(String, String)> articleSections(String body) {
+  final parts = body.split(RegExp(r'^## ', multiLine: true));
+  return [
+    for (final (i, x) in parts.indexed)
+      if (i == 0)
+        ('', x.trim())
+      else
+        (x.split('\n').first.trim(), x.split('\n').skip(1).join('\n').trim()),
+  ].where((s) => s.$1.isNotEmpty || s.$2.isNotEmpty).toList();
+}
+
+/// Web `/articles/[slug]`: cover, video, titled sections, shop / ask buttons.
 class ArticleDetailScreen extends ConsumerWidget {
   const ArticleDetailScreen({super.key, required this.slug});
 
@@ -52,65 +124,81 @@ class ArticleDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final async = ref.watch(articleProvider(slug));
-    return AppScaffold(
-      title: async.value?.title ?? l.articlesTitle,
-      body: async.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) =>
-            ErrorState(onRetry: () => ref.invalidate(articleProvider(slug))),
-        data: (a) => ListView(
-          padding: const EdgeInsets.all(AppSpacing.gutter),
-          children: [
-            Text(a.title, style: AppTextStyles.display.copyWith(fontSize: 24)),
-            if (a.publishedAt != null) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                MaterialLocalizations.of(context)
-                    .formatMediumDate(a.publishedAt!.toLocal()),
-                style: AppTextStyles.caption,
+    final a = async.value;
+    if (a == null) {
+      return TmPage(
+        title: l.tmPagesArticlesCrumb,
+        children: [
+          if (async.hasError)
+            ErrorState(
+              message: errorMessage(async.error!),
+              onRetry: () => ref.invalidate(articleProvider(slug)),
+            )
+          else
+            const SkeletonList(itemCount: 2, itemHeight: 280, shrinkWrap: true),
+        ],
+      );
+    }
+    final video = a.videoUrl;
+    final direct =
+        video != null &&
+        RegExp(r'\.(mp4|webm)(\?|$)').hasMatch(video.toLowerCase());
+    final youtube = video != null && RegExp(r'youtu\.?be').hasMatch(video);
+    final (String label, VoidCallback go) = switch (a.category) {
+      'guide' => (l.tmPagesBranchServices, () => context.go('/services')),
+      'batteries' => (
+        l.tmPagesServicesBrowseBatteries,
+        () =>
+            context.go('/store', extra: const ProductFilters(type: 'battery')),
+      ),
+      _ => (l.tmPagesShopTires, () => context.go('/store')),
+    };
+    return TmPage(
+      title: l.tmPagesArticlesCrumb,
+      children: [
+        InfCover(
+          label: _cat(l, a.category) ?? l.tmPagesArticlesLabel,
+          title: a.title,
+          desc: a.excerpt,
+          imageUrl: a.cover,
+          asset: _cover,
+        ),
+        InfRead(
+          sections: [
+            if (video != null)
+              direct || youtube
+                  ? VideoTile(
+                      url: video,
+                      poster: a.cover,
+                      asset: _cover,
+                      label: a.title,
+                    )
+                  : Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TmLink(
+                        label: '▶ ${l.tmPagesArticlesWatch}',
+                        fontSize: 16,
+                        onTap: () => launchUrl(
+                          Uri.parse(video),
+                          mode: LaunchMode.externalApplication,
+                        ),
+                      ),
+                    ),
+            for (final (h, b) in articleSections(a.body ?? ''))
+              InfSection(title: h.isEmpty ? null : h, children: [infP(b)]),
+          ],
+          footer: [
+            ButtonRow([
+              TmButton(label: label, onPressed: go),
+              TmButton(
+                label: l.tmPagesAskTeam,
+                style: TmButtonStyle.outline,
+                onPressed: () => showWhatsAppHelp(context),
               ),
-            ],
-            const SizedBox(height: AppSpacing.lg),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: AspectRatio(
-                aspectRatio: 16 / 10,
-                child: a.cover == null
-                    ? Image.asset(articleCoverAsset, fit: BoxFit.cover)
-                    : AppNetworkImage(url: a.cover),
-              ),
-            ),
-            if (a.videoUrl != null) ...[
-              const SizedBox(height: AppSpacing.md),
-              PrimaryButton(
-                label: l.watchVideo,
-                icon: Icons.play_circle_outline_rounded,
-                onPressed: () => launchUrl(
-                  Uri.parse(a.videoUrl!),
-                  mode: LaunchMode.externalApplication,
-                ),
-              ),
-            ],
-            const SizedBox(height: AppSpacing.lg),
-            if (a.excerpt != null) ...[
-              Text(
-                a.excerpt!,
-                style: AppTextStyles.bodyStrong.copyWith(height: 1.7),
-              ),
-              const SizedBox(height: AppSpacing.md),
-            ],
-            if (a.body != null)
-              SelectableText(
-                a.body!,
-                style: AppTextStyles.body.copyWith(
-                  height: 1.9,
-                  color: AppColors.foregroundLight,
-                ),
-              ),
-            const SizedBox(height: AppSpacing.xl),
+            ]),
           ],
         ),
-      ),
+      ],
     );
   }
 }

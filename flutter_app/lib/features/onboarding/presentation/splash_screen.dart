@@ -96,7 +96,7 @@ class _SplashScreenState extends State<SplashScreen>
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(24),
+                              borderRadius: BorderRadius.circular(17),
                               boxShadow: const [
                                 BoxShadow(
                                   color: Color(0x40000000),

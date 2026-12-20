@@ -14,6 +14,7 @@ class Article {
     this.videoUrl,
     this.body,
     this.publishedAt,
+    this.category,
   });
 
   final int id;
@@ -26,6 +27,9 @@ class Article {
   /// Plain text (web renders it pre-line, never as HTML).
   final String? body;
   final DateTime? publishedAt;
+
+  /// `tires` | `batteries` | `guide` (null for anything else).
+  final String? category;
 
   factory Article.fromJson(Map<String, dynamic> json) {
     String? s(String k) {
@@ -42,6 +46,9 @@ class Article {
       videoUrl: s('video_url'),
       body: s('body'),
       publishedAt: DateTime.tryParse(json['published_at']?.toString() ?? ''),
+      category: const ['tires', 'batteries', 'guide'].contains(json['category'])
+          ? json['category'] as String
+          : null,
     );
   }
 }
@@ -73,7 +80,7 @@ final articlesRepositoryProvider = Provider<ArticlesRepository>(
 
 /// Latest articles; the home section shows the first 3.
 final articlesProvider = FutureProvider<List<Article>>(
-  (ref) => ref.watch(articlesRepositoryProvider).fetchArticles(limit: 24),
+  (ref) => ref.watch(articlesRepositoryProvider).fetchArticles(limit: 50),
 );
 
 final articleProvider = FutureProvider.family<Article, String>(

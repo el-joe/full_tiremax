@@ -1,33 +1,56 @@
+import { pic } from "@/helpers/pic";
+import { getTranslations } from "next-intl/server";
 import { pageMeta } from "@/helpers/seo";
-import { Article, ArticleCard } from "@/components/pages/home/ArticlesSection";
-import Container from "@/components/ui/Container";
+import { Link } from "@/i18n/navigation";
 import axiosInstance from "@/utils/axiosInstance";
-import { Box, Heading, Text } from "@chakra-ui/react";
-import { getLocale, getTranslations } from "next-intl/server";
-import { MTitle, sheet } from "@/components/mobile/pages/ui";
+import { Crumb, InfCover } from "@/components/tm/pages/Inf";
+import { ARTICLE_IMG } from "@/components/tm/pages/lib";
+
+type Article = { id: number; slug: string; title: string; excerpt: string | null; cover: string | null; video_url: string | null; body?: string | null; published_at: string; category?: string };
+const CATS = ["tires", "batteries", "guide"];
 
 export const generateMetadata = () => pageMeta("articles", "/articles");
 
 export default async function ArticlesPage() {
-  const t = await getTranslations("newHome");
+  const t = await getTranslations("tm.pages");
   let items: Article[] = [];
   try {
     items = (await axiosInstance<{ data: Article[] }>("articles", { params: { limit: 50 } })).data.data;
   } catch {}
-  const rtl = (await getLocale()) === "ar";
+  const [first, ...rest] = items;
   return (
-    <>
-    <MTitle rtl={rtl} title={t("articlesTitle")} />
-    <Container {...sheet}>
-      <Heading as="h1" fontWeight="700" fontSize={{ base: "24px", md: "40px" }} mb="32px" hideBelow="lg">{t("articlesTitle")}</Heading>
-      {items.length ? (
-        <Box display="grid" gridTemplateColumns={{ base: "1fr", md: "repeat(2,1fr)", xl: "repeat(3,1fr)" }} gap={{ base: "12px", lg: "20px" }} maxW={{ base: "960px", lg: "none" }} mx={{ base: "auto", lg: "0" }}>
-          {items.map((a) => <ArticleCard key={a.id} a={a} readMore={t("readMore")} />)}
-        </Box>
-      ) : (
-        <Text>{t("noArticles")}</Text>
-      )}
-    </Container>
-    </>
+    <div className="tm tm-page">
+      <div className="inf">
+        <Crumb trail={[["/", t("home")], t("articles.title")]} />
+        {first ? (
+          <InfCover label={t("articles.label")} title={first.title} desc={first.excerpt} img={first.cover || ARTICLE_IMG}>
+            <Link className="b btn" href={`/articles/${first.slug}`}>
+              {t("articles.readGuide")}
+            </Link>
+          </InfCover>
+        ) : (
+          <>
+            <h1>{t("articles.title")}</h1>
+            <p className="panel center">{t("articles.empty")}</p>
+          </>
+        )}
+        {rest.length > 0 && (
+          <div className="inf-grid">
+            {rest.map((a) => (
+              <section key={a.id} className="panel inf-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img {...pic(a.cover || ARTICLE_IMG, "wide")} alt="" />
+                {a.category && CATS.includes(a.category) && <b>{t(`articles.cat.${a.category}`)}</b>}
+                <h2>{a.title}</h2>
+                {a.excerpt && <p>{a.excerpt}</p>}
+                <Link className="b btn dark" href={`/articles/${a.slug}`}>
+                  {t("articles.read")}
+                </Link>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

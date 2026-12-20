@@ -3,18 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/utils/format.dart';
 import '../../../l10n/l10n.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../services/presentation/tm_page_bits.dart';
 import '../data/reservation_repository.dart';
 import '../models/reservation.dart';
+import 'profile_reservation_detail_screen.dart';
 
-enum _BookingFilter { all, upcoming, completed, cancelled }
-
-/// GET /bookings list (paginated) with status chips. Mirrors
-/// `frontend/app/[locale]/profile/reservation/page.tsx`. Chips filter the
-/// loaded page client-side (the endpoint has no status filter).
+/// Web `/profile/reservation` (`account/Bookings.tsx`): heading + "book a new
+/// service", chips (filter the loaded page: the endpoint has no status
+/// filter), booking cards with reschedule / cancel / details.
 class ProfileReservationsScreen extends ConsumerStatefulWidget {
   const ProfileReservationsScreen({super.key});
 
@@ -26,198 +24,187 @@ class ProfileReservationsScreen extends ConsumerStatefulWidget {
 class _ProfileReservationsScreenState
     extends ConsumerState<ProfileReservationsScreen> {
   int _page = 1;
-  _BookingFilter _filter = _BookingFilter.all;
+  String _filter = 'all';
 
   bool _matches(Reservation r) => switch (_filter) {
-    _BookingFilter.all => true,
-    _BookingFilter.upcoming =>
-      r.status != 'completed' &&
-          r.status != 'complete' &&
-          r.status != 'cancelled',
-    _BookingFilter.completed =>
-      r.status == 'completed' || r.status == 'complete',
-    _BookingFilter.cancelled => r.status == 'cancelled',
+    'upcoming' => isBookingActive(r.status),
+    'cancelled' => r.status == 'cancelled',
+    'past' => !isBookingActive(r.status) && r.status != 'cancelled',
+    _ => true,
   };
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final bookingsAsync = ref.watch(bookingsListProvider(_page));
-    final labels = {
-      _BookingFilter.all: l.all,
-      _BookingFilter.upcoming: l.filterUpcoming,
-      _BookingFilter.completed: l.statusComplete,
-      _BookingFilter.cancelled: l.cancelled,
-    };
+    final async = ref.watch(bookingsListProvider(_page));
+    final page = async.value;
+    final shown = (page?.items ?? const <Reservation>[]).where(_matches);
 
-    return AppScaffold(
+    return TmPage(
       title: l.myBookings,
-      body: Column(
-        children: [
-          const SizedBox(height: AppSpacing.sm),
-          ChipRow(
-            children: [
-              for (final f in _BookingFilter.values)
-                AppChip(
-                  label: labels[f]!,
-                  selected: _filter == f,
-                  onTap: () => setState(() => _filter = f),
-                ),
-            ],
+      gap: 14,
+      onRefresh: () => ref.refresh(bookingsListProvider(_page).future),
+      children: [
+        AcHead(
+          title: l.myBookings,
+          text: l.manageBookingsDescription,
+          action: TmButton(
+            label: l.bookNewService,
+            onPressed: () => context.go('/services'),
           ),
-          Expanded(
-            child: RefreshIndicator(
-              color: AppColors.primary,
-              onRefresh: () async {
-                ref.invalidate(bookingsListProvider(_page));
-                await ref.read(bookingsListProvider(_page).future);
-              },
-              child: bookingsAsync.when(
-                loading: () => const SkeletonList(itemHeight: 112),
-                error: (error, _) => ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    SizedBox(
-                      height: 360,
-                      child: ErrorState(
-                        message: l.unexpectedError,
-                        onRetry: () =>
-                            ref.invalidate(bookingsListProvider(_page)),
-                      ),
-                    ),
-                  ],
+        ),
+        if (page == null)
+          async.hasError
+              ? ErrorState(
+                  message: l.unexpectedError,
+                  onRetry: () => ref.invalidate(bookingsListProvider(_page)),
+                )
+              : const SkeletonList(
+                  itemCount: 3,
+                  itemHeight: 150,
+                  shrinkWrap: true,
+                )
+        else if (page.items.isEmpty)
+          TmPanel(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l.noBookingYet, style: tmH2, textAlign: TextAlign.center),
+                const SizedBox(height: 6),
+                Text(
+                  l.tmAccountNoBookingsHint,
+                  style: tmBody,
+                  textAlign: TextAlign.center,
                 ),
-                data: (page) {
-                  final items = page.items.where(_matches).toList();
-                  if (items.isEmpty) {
-                    return ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      children: [
-                        SizedBox(
-                          height: 360,
-                          child: EmptyState(
-                            icon: Icons.event_busy_outlined,
-                            title: l.noBookingYet,
-                            actionLabel: l.bookNewService,
-                            onAction: () => context.push('/reservation'),
-                          ),
-                        ),
-                      ],
-                    );
-                  }
-                  return ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(AppSpacing.gutter),
-                    children: [
-                      for (final r in items) ...[
-                        _BookingCard(reservation: r),
-                        const SizedBox(height: AppSpacing.md),
-                      ],
-                      if (page.lastPage > 1)
-                        PagerBar(
-                          current: page.currentPage,
-                          last: page.lastPage,
-                          onPage: (p) => setState(() => _page = p),
-                        ),
-                    ],
-                  );
-                },
-              ),
+              ],
             ),
+          )
+        else ...[
+          AcChips(
+            items: [
+              ('all', l.all),
+              ('upcoming', l.tmAccountUpcoming),
+              ('past', l.tmAccountPast),
+              ('cancelled', l.cancelled),
+            ],
+            value: _filter,
+            onChanged: (f) => setState(() => _filter = f),
           ),
+          if (shown.isEmpty)
+            Text(
+              l.tmAccountNothingHere,
+              style: tmBody,
+              textAlign: TextAlign.center,
+            ),
+          for (final r in shown) _BookingCard(reservation: r),
+          if (page.lastPage > 1)
+            PagerBar(
+              current: page.currentPage,
+              last: page.lastPage,
+              onPage: (p) => setState(() => _page = p),
+            ),
         ],
-      ),
+      ],
     );
   }
 }
 
-class _BookingCard extends StatelessWidget {
+class _BookingCard extends ConsumerWidget {
   const _BookingCard({required this.reservation});
 
   final Reservation reservation;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final when = reservation.scheduled_at.toLocal();
-    final done =
-        reservation.status == 'completed' || reservation.status == 'cancelled';
-    return AppCard(
-      onTap: () => context.push('/profile/reservations/${reservation.id}'),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final r = reservation;
+    final when = r.scheduled_at.toLocal();
+    final active = isBookingActive(r.status);
+    final card = TmPanel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 56,
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-            decoration: BoxDecoration(
-              color: done ? AppColors.gray4 : AppColors.primary,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  '${when.day}',
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.chrome,
-                  ),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              Text(
+                r.service.name,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.ink,
                 ),
-                Text(
-                  formatDateLocalized('MMM', when),
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.chrome,
-                  ),
-                ),
-              ],
-            ),
+              ),
+              TmStatusTag(r.status),
+            ],
           ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        reservation.service.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.foregroundLight,
-                        ),
+          const SizedBox(height: 8),
+          Text(
+            '${l.bookingNumber}: ${ltrIso(r.reference)}',
+            style: const TextStyle(fontSize: 13, color: AppColors.muted),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '${tmDate('EEEE d MMMM yyyy', when)} · ${tmDate('h:mm a', when)}\n'
+            '${[r.branch.name, r.branch.address].where((x) => x.isNotEmpty).join(' · ')}',
+            style: tmMuted.copyWith(color: AppColors.ink),
+          ),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 9,
+            runSpacing: 9,
+            children: [
+              if (active) ...[
+                TmButton(
+                  label: l.reschedule,
+                  style: TmButtonStyle.outline,
+                  expand: false,
+                  height: 44,
+                  onPressed: () =>
+                      ProfileReservationDetailScreen.confirmReschedule(
+                        context,
+                        ref,
+                        r,
                       ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    StatusPill(
-                      label: statusLabel(reservation.status),
-                      color: statusColor(reservation.status),
-                    ),
-                  ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  '${l.bookingNumber}: ${reservation.reference}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12, color: AppColors.gray2),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  '${formatDateLocalized('hh:mm a', when)} • ${reservation.branch.name}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12, color: AppColors.gray2),
+                TmButton(
+                  label: l.cancelBooking,
+                  style: TmButtonStyle.outline,
+                  expand: false,
+                  height: 44,
+                  onPressed: () => ProfileReservationDetailScreen.confirmCancel(
+                    context,
+                    ref,
+                    r.id,
+                  ),
                 ),
               ],
-            ),
+              TmButton(
+                label: l.viewDetails,
+                expand: false,
+                height: 44,
+                onPressed: () => context.push('/profile/reservations/${r.id}'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    if (!active) return card;
+    // web `.ac-book.on`: a yellow bar on top of bookings that are still open
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(17),
+      child: Stack(
+        children: [
+          card,
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Container(height: 5, color: AppColors.primary),
           ),
         ],
       ),
