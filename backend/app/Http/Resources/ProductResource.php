@@ -13,8 +13,12 @@ class ProductResource extends JsonResource
         $activeFlashSale = $this->relationLoaded('activeFlashSale') ? $this->activeFlashSale->first() : null;
         $isFlashSale = $activeFlashSale !== null;
 
+        // no real price yet: the storefront shows "ask about the price", never a placeholder amount
+        $priced = $this->is_sellable;
+
         return [
             'id' => $this->id,
+            'ask_price' => !$priced,
             'sku' => $this->sku,
             'type' => $this->type,
             'name' => $this->displayName(),
@@ -25,10 +29,10 @@ class ProductResource extends JsonResource
             'usage_notes' => $this->usage_notes,
             'promo_red' => $this->promo_red,
             'promo_yellow' => $this->promo_yellow,
-            'price' => (float) $this->price,
-            'sale_price' => $this->sale_price ? (float) $this->sale_price : null,
-            'effective_price' => $this->effective_price,
-            'has_discount' => $this->effective_price < (float) $this->price, // sale price or a running flash sale
+            'price' => $priced ? (float) $this->price : 0.0,
+            'sale_price' => $priced && $this->sale_price ? (float) $this->sale_price : null,
+            'effective_price' => $priced ? $this->effective_price : 0.0,
+            'has_discount' => $priced && $this->effective_price < (float) $this->price, // sale price or a running flash sale
             'is_flash_sale' => $isFlashSale,
             'flash_sale' => $isFlashSale ? [
                 'id' => $activeFlashSale->id,

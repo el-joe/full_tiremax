@@ -14,17 +14,19 @@ export default function ProductCard({ product: p, first = false }: { product: IP
   const t = useTranslations("tm.catalog.card");
   const ts = useTranslations("tm.shell.cmp");
   const money = useMoney();
-  const { open, toggleCompare, inCompare } = useTm();
+  const { open, help, toggleCompare, inCompare } = useTm();
   const { addItem } = useCartContext();
   const { isFavorite, toggleFavorite } = useFav();
   const href = productHref(p);
   const buyable = canBuy(p);
+  const stocked = p.in_stock && p.stock > 0;
+  const ask = stocked && !buyable; // in stock without a price
   const liked = isFavorite(p.id);
   const b = p.battery_spec;
   return (
     <article className="panel card">
       <div className="row spread">
-        <span className={buyable ? "tag" : "tag off"}>{t(buyable ? "inStock" : "outOfStock")}</span>
+        <span className={stocked ? "tag" : "tag off"}>{t(stocked ? "inStock" : "outOfStock")}</span>
         <button className="heart" aria-label={t("favorite")} aria-pressed={liked} onClick={() => toggleFavorite(p)}>
           {liked ? "♥" : "♡"}
         </button>
@@ -49,7 +51,7 @@ export default function ProductCard({ product: p, first = false }: { product: IP
           <small>{t("perUnit")}</small>
         </div>
       ) : (
-        <p className="muted">{t("priceLater")}</p>
+        <p className="muted">{t(ask ? "askNote" : "priceLater")}</p>
       )}
       <div className="row buy">
         {buyable ? (
@@ -72,7 +74,13 @@ export default function ProductCard({ product: p, first = false }: { product: IP
             <Link className="b btn ghost" href={href}>
               {t("details")}
             </Link>
-            <AlertButton product={p} />
+            {ask ? (
+              <button className="btn" onClick={() => help(t("askLead", { name: p.name, size: sizeOf(p) }))}>
+                {t("askPrice")}
+              </button>
+            ) : (
+              <AlertButton product={p} />
+            )}
           </>
         )}
       </div>

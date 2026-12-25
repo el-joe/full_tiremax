@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/network/api_exception.dart';
 import '../../../core/providers/device_state.dart';
@@ -74,11 +75,22 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
   bool get _battery => p.battery_spec != null;
   String get _size => pageSize(p);
 
+  // in stock without a price: the expert gives it (web `ask`)
+  bool get _ask => p.in_stock && p.stock > 0 && !canBuy(p);
+
   String get _leadText {
     final l = context.l10n;
     return l.tmProductWaLead(p.name, _size).trim() +
-        (canBuy(p) ? l.tmProductWaQty(_q) : l.tmProductWaWhen);
+        (canBuy(p)
+            ? l.tmProductWaQty(_q)
+            : (_ask ? l.tmProductWaPrice : l.tmProductWaWhen));
   }
+
+  void _help() => showWhatsAppHelp(
+    context,
+    lead: _leadText,
+    body: _battery ? context.l10n.tmProductHelpBattery : null,
+  );
 
   // providers cannot change while the tree builds
   void _syncLead() {
@@ -196,11 +208,7 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
     radius: radius,
     height: radius != null ? 44 : AppSpacing.buttonHeight,
     fontSize: fontSize,
-    onPressed: () => showWhatsAppHelp(
-      context,
-      lead: _leadText,
-      body: _battery ? context.l10n.tmProductHelpBattery : null,
-    ),
+    onPressed: _help,
   );
 
   @override
@@ -231,18 +239,24 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
     final gaugeOn = addon != null && _gauge && !gaugeInCart ? addon : null;
     final total = selectionTotal(p, _q, addon: gaugeOn);
 
-    final other = tire && _size.isNotEmpty
+    final sameSize = tire && _size.isNotEmpty
         ? related
               .where(
                 (o) =>
                     o.id != p.id && o.type == 'tire' && productSize(o) == _size,
               )
-              .firstOrNull
-        : null;
+              .toList()
+        : const <Product>[];
+    final other = sameSize.firstOrNull;
+    // sold out: up to three tyres of the same size that can be bought now
+    // (the API sends them first, cheapest first)
+    final alts = available
+        ? const <Product>[]
+        : sameSize.where(canBuy).take(3).toList();
     final text = (p.description ?? '').isNotEmpty
         ? p.description!
         : p.short_description;
-    final desc = splitDescription(text);
+    final blocks = describe(text);
     final stats = <(String, String)>[
       if (ts != null) ...[
         ('${ts.width} mm', l.tmProductStatWidth),
@@ -281,6 +295,13 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
                 height: 44,
                 fontSize: 14,
                 onPressed: _busy ? null : () => _buy(true, gaugeOn),
+              )
+            : _ask
+            ? TmButton(
+                label: l.tmProductAskPrice,
+                height: 44,
+                fontSize: 13,
+                onPressed: _help,
               )
             // yellow on the web (`.pinbar .ghost`)
             : TmAlertButton(
@@ -333,7 +354,7 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
                           ),
                         ),
                       ),
-                      if (photos.length > 1) ...[
+                      if (photos.length > 1 || video != null) ...[
                         const SizedBox(width: 8),
                         SizedBox(
                           width: 125,
@@ -344,58 +365,47 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
                                 spacing: 6,
                                 runSpacing: 6,
                                 children: [
-                                  for (var j = 0; j < photos.length; j++)
-                                    Semantics(
-                                      button: true,
-                                      selected: j == frame,
+                                  for (var j = 0; j < photos.length; j++) ...[
+                                    _Thumb(
+                                      url: photos[j],
                                       label: l.tmProductPhoto(j + 1),
-                                      child: InkWell(
-                                        onTap: () => setState(() {
-                                          _slides?.cancel();
-                                          _slides = null;
-                                          _frame = j;
-                                        }),
-                                        child: Container(
-                                          width: 47,
-                                          height: 46,
-                                          padding: const EdgeInsets.all(3),
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              9,
-                                            ),
-                                            border: j == frame
-                                                ? Border.all(
-                                                    color: AppColors.primary,
-                                                    width: 2,
-                                                  )
-                                                : Border.all(
-                                                    color: const Color(
-                                                      0xFFDDDDDD,
-                                                    ),
-                                                  ),
-                                          ),
-                                          child: AppNetworkImage(
-                                            url: photos[j],
-                                            fit: BoxFit.contain,
-                                          ),
+                                      selected: j == frame,
+                                      onTap: () => setState(() {
+                                        _slides?.cancel();
+                                        _slides = null;
+                                        _frame = j;
+                                      }),
+                                    ),
+                                    // the film sits right after the first photo,
+                                    // so the customer sees there is one
+                                    // shortcut: no video player package, the film opens in the system player like [VideoTile]; play it inside the gallery once a player is added
+                                    if (j == 0 && video != null)
+                                      _Thumb(
+                                        url: video.poster ?? photos[0],
+                                        label: l.tmProductFilm,
+                                        film: true,
+                                        onTap: () => launchUrl(
+                                          Uri.parse(video.url),
+                                          mode: LaunchMode.externalApplication,
                                         ),
                                       ),
-                                    ),
+                                  ],
                                 ],
                               ),
-                              TextButton(
-                                onPressed: () => _toggleSlides(photos.length),
-                                child: Text(
-                                  _slides != null
-                                      ? l.tmProductStop
-                                      : l.tmProductPlay,
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.ink,
+                              if (photos.length > 1)
+                                TextButton(
+                                  onPressed: () => _toggleSlides(photos.length),
+                                  child: Text(
+                                    _slides != null
+                                        ? l.tmProductStop
+                                        : l.tmProductPlay,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.ink,
+                                    ),
                                   ),
                                 ),
-                              ),
                             ],
                           ),
                         ),
@@ -531,7 +541,7 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
                     )
                   else
                     Text(
-                      l.tmProductPriceLater,
+                      _ask ? l.tmProductAskNote : l.tmProductPriceLater,
                       style: const TextStyle(color: AppColors.muted),
                     ),
                   if (buyable) ...[
@@ -650,7 +660,15 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
                         ],
                       ),
                     ),
-                  ] else
+                  ] else if (_ask)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: TmButton(
+                        label: l.tmProductAskPrice,
+                        onPressed: _help,
+                      ),
+                    )
+                  else
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       child: Text(l.tmProductSoldOut, style: _body),
@@ -661,10 +679,18 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
                     spacing: 10,
                     runSpacing: 8,
                     children: [
-                      TmAlertButton(product: p, expand: false),
+                      if (!_ask) TmAlertButton(product: p, expand: false),
                       _wa(l.tmProductWaTalk),
                     ],
                   ),
+                  if (alts.isNotEmpty) ...[
+                    const Divider(height: 29, color: Color(0xFFE7E6E2)),
+                    Text(
+                      l.tmProductAltsTitle,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    for (final o in alts) _AltRow(product: o),
+                  ],
                 ],
               ),
             ),
@@ -755,16 +781,44 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
                       style: _h2,
                     ),
                     const SizedBox(height: 8),
-                    Text(desc.intro, style: _body),
-                    for (final b in desc.bullets)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text('•  ', style: _body),
-                          Expanded(child: Text(b, style: _body)),
-                        ],
-                      ),
-                    const SizedBox(height: 12),
+                    for (final b in blocks)
+                      if (b.kind == 'h')
+                        Padding(
+                          padding: const EdgeInsets.only(top: 10, bottom: 6),
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              b.lines.first,
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                height: 1.5,
+                              ),
+                            ),
+                          ),
+                        )
+                      else if (b.kind == 'p')
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Text(b.lines.first, style: _body),
+                        )
+                      else
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Column(
+                            children: [
+                              for (final li in b.lines)
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Text('•  ', style: _body),
+                                    Expanded(child: Text(li, style: _body)),
+                                  ],
+                                ),
+                            ],
+                          ),
+                        ),
+                    const SizedBox(height: 2),
                     Container(
                       padding: const EdgeInsets.all(13),
                       decoration: BoxDecoration(
@@ -990,6 +1044,127 @@ class _ProductBodyState extends ConsumerState<_ProductBody> {
             const TmFaq(gutter: 0),
             TmRecent(excludeId: p.id, gutter: 0),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Gallery thumbnail; [film] puts the round play mark of the web
+/// `.thumbs .film` over it.
+class _Thumb extends StatelessWidget {
+  const _Thumb({
+    required this.url,
+    required this.label,
+    required this.onTap,
+    this.selected = false,
+    this.film = false,
+  });
+  final String? url;
+  final String label;
+  final VoidCallback onTap;
+  final bool selected;
+  final bool film;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: label,
+    child: InkWell(
+      onTap: onTap,
+      child: Container(
+        width: 47,
+        height: 46,
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(9),
+          border: selected
+              ? Border.all(color: AppColors.primary, width: 2)
+              : Border.all(color: const Color(0xFFDDDDDD)),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            AppNetworkImage(url: url, fit: BoxFit.contain),
+            if (film)
+              const Center(
+                child: CircleAvatar(
+                  radius: 13,
+                  backgroundColor: Color(0xCC0E0E0E),
+                  child: Icon(Icons.play_arrow, color: Colors.white, size: 18),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// One same-size tyre that can be bought now (web `.alts > a`).
+class _AltRow extends StatelessWidget {
+  const _AltRow({required this.product});
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    final o = product;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => GoRouter.maybeOf(context)?.push('/product/${o.id}'),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 72),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFE7E6E2)),
+          ),
+          child: Row(
+            children: [
+              AppNetworkImage(
+                url: productImage(o),
+                width: 56,
+                height: 56,
+                fit: BoxFit.contain,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      o.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        height: 1.5,
+                      ),
+                    ),
+                    LtrText(
+                      '${productSize(o)}   ${productRating(o)}'.trim(),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Color(0xFF5D5D5D),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                formatIqd(o.effective_price),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -12,6 +12,7 @@ import '../../features/favorites/providers/favorites_provider.dart';
 import '../../features/product/models/product.dart';
 import '../../l10n/l10n.dart';
 import '../sheets/product_alert_sheet.dart';
+import '../sheets/whatsapp_help_sheet.dart';
 import 'app_feedback.dart';
 import 'shimmer_box.dart';
 import 'tm_icon.dart';
@@ -36,7 +37,8 @@ String productSpecLine(Product p) {
 /// full-width white panel with the stock tag, favourite heart and "+ قارن"
 /// (tyres) on top; image beside name and LTR size; price, old price and
 /// "للقطعة"; then "اختار الكمية" + "أضف للسلة". Products that cannot be bought
-/// show "السعر عند التوفر" / "التفاصيل" + "بلغني لما يتوفر" instead.
+/// show "السعر عند التوفر" / "التفاصيل" + "بلغني لما يتوفر" instead; in stock
+/// without a price: "السعر غير معروض حاليا" + "اسأل عن السعر" (WhatsApp).
 ///
 /// Sizes itself to its content: use it in a list ([ProductGrid] /
 /// [SliverProductGrid]), not in a fixed-height grid cell.
@@ -80,6 +82,8 @@ class ProductCard extends ConsumerWidget {
     final l = context.l10n;
     final p = product;
     final buyable = canBuy(p);
+    final stocked = p.in_stock && p.stock > 0;
+    final ask = stocked && !buyable; // in stock without a price
     final liked = ref.watch(favoritesProvider).contains(p.id);
     final inCompare = ref.watch(compareProvider).contains(p.id);
     final spec = productSpecLine(p);
@@ -97,7 +101,7 @@ class ProductCard extends ConsumerWidget {
               Flexible(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: TmStockTag(inStock: buyable),
+                  child: TmStockTag(inStock: stocked),
                 ),
               ),
               Semantics(
@@ -118,9 +122,7 @@ class ProductCard extends ConsumerWidget {
                       ..hideCurrentSnackBar()
                       ..showSnackBar(
                         SnackBar(
-                          content: Text(
-                            liked ? l.tmFavRemoved : l.tmFavAdded,
-                          ),
+                          content: Text(liked ? l.tmFavRemoved : l.tmFavAdded),
                         ),
                       );
                   },
@@ -228,7 +230,7 @@ class ProductCard extends ConsumerWidget {
             )
           else
             Text(
-              l.tmCardPriceLater,
+              ask ? l.tmCardAskNote : l.tmCardPriceLater,
               style: const TextStyle(fontSize: 14, color: AppColors.muted),
             ),
           const SizedBox(height: 13),
@@ -256,6 +258,15 @@ class ProductCard extends ConsumerWidget {
                         fontSize: 14,
                         style: TmButtonStyle.outline,
                         onPressed: () => _addToCart(context, ref),
+                      )
+                    : ask
+                    ? TmButton(
+                        label: l.tmCardAskPrice,
+                        fontSize: 14,
+                        onPressed: () => showWhatsAppHelp(
+                          context,
+                          lead: l.tmCardAskLead(p.name, productSize(p)),
+                        ),
                       )
                     : TmAlertButton(product: p),
               ),

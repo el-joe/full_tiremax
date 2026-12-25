@@ -2575,6 +2575,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tmCardDetails => 'Details';
 
   @override
+  String get tmCardAskNote => 'Price not listed yet';
+
+  @override
+  String get tmCardAskPrice => 'Ask about the price';
+
+  @override
+  String tmCardAskLead(String name, String size) {
+    return 'I want to ask about $name $size, what is the price?';
+  }
+
+  @override
   String get tmFinderMake => 'Make';
 
   @override
@@ -3478,6 +3489,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tmProductSvcAll => 'All services';
+
+  @override
+  String get tmProductFilm => 'Product video';
+
+  @override
+  String get tmProductAskNote => 'Price not listed yet';
+
+  @override
+  String get tmProductAskPrice => 'Ask about the price';
+
+  @override
+  String get tmProductWaPrice => ', what is the price?';
+
+  @override
+  String get tmProductAltsTitle => 'Available now in the same size';
 
   @override
   String get tmProductFaqTitle => 'Frequently asked questions';

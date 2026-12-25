@@ -19,7 +19,7 @@ class ProductService
     public function buildQuery(array $filters): Builder
     {
         $q = Product::query()
-            ->active()
+            ->listed()
             ->with(['brand', 'brand.translations', 'category', 'category.translations', 'images', 'badges', 'tireSpec', 'batterySpec', 'activeFlashSale', 'translations'])
             ->withCount(['reviews as reviews_count' => fn($q) => $q->where('is_approved', true)])
             ->withAvg(['reviews as reviews_avg_rating' => fn($q) => $q->where('is_approved', true)], 'rating');
@@ -125,13 +125,10 @@ class ProductService
             $sort = 'sort_order';
         }
         $dir = $dir === 'desc' ? 'desc' : 'asc';
-        if ($sort === 'price') {
-            // the price on the card (sale price when there is one); anything without a real price goes last either way
-            // shortcut: a running flash sale is not in the SQL order, add a join if flash prices must sort exactly
-            $q->orderByRaw('COALESCE(sale_price, price) >= ? desc', [Product::MIN_PRICE])->orderByRaw("COALESCE(sale_price, price) $dir");
-        } else {
-            $q->orderBy($sort, $dir);
-        }
+        // client 2026-12-25: what can be bought leads every list, before paging: in stock, then priced
+        // shortcut: a running flash sale is not in the SQL order, add a join if flash prices must sort exactly
+        $q->orderByRaw('stock > 0 desc')->orderByRaw('COALESCE(sale_price, price) >= ? desc', [Product::MIN_PRICE]);
+        $q->orderByRaw($sort === 'price' ? "COALESCE(sale_price, price) $dir" : "$sort $dir");
         $q->orderBy('products.id', 'desc');
 
         return $q;
@@ -150,14 +147,23 @@ class ProductService
 
     public function relatedProducts(Product $product, int $limit = 8): \Illuminate\Database\Eloquent\Collection
     {
+        // a tyre's first neighbours are the ones a customer can take instead: same size, in stock, any brand
+        $spec = $product->tireSpec;
+        $sameSize = fn ($q) => $q->where(['width' => $spec->width, 'aspect_ratio' => $spec->aspect_ratio, 'rim_diameter' => $spec->rim_diameter]);
+
         return Product::active()
             ->ofType($product->type)
             ->where('id', '!=', $product->id)
-            ->where(function ($q) use ($product) {
+            ->where(function ($q) use ($product, $spec, $sameSize) {
                 $q->where('brand_id', $product->brand_id)
-                    ->orWhere('category_id', $product->category_id);
+                    ->orWhere('category_id', $product->category_id)
+                    ->when($spec, fn ($w) => $w->orWhereHas('tireSpec', $sameSize));
             })
-            ->with(['brand', 'brand.translations', 'images', 'badges', 'translations'])
+            ->when($spec, fn ($q) => $q
+                ->withExists(['tireSpec as same_size' => $sameSize])
+                ->orderByRaw('same_size AND stock > 0 desc')
+                ->orderByRaw('COALESCE(sale_price, price)'))
+            ->with(['brand', 'brand.translations', 'images', 'badges', 'translations', 'tireSpec', 'batterySpec', 'activeFlashSale'])
             ->limit($limit)
             ->get();
     }

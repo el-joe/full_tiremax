@@ -2531,6 +2531,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tmCardDetails => 'التفاصيل';
 
   @override
+  String get tmCardAskNote => 'السعر غير معروض حاليا';
+
+  @override
+  String get tmCardAskPrice => 'اسأل عن السعر';
+
+  @override
+  String tmCardAskLead(String name, String size) {
+    return 'أريد أسأل عن $name $size، شكد سعره؟';
+  }
+
+  @override
   String get tmFinderMake => 'الماركة';
 
   @override
@@ -3424,6 +3435,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tmProductSvcAll => 'كل الخدمات';
+
+  @override
+  String get tmProductFilm => 'فيديو المنتج';
+
+  @override
+  String get tmProductAskNote => 'السعر غير معروض حاليا';
+
+  @override
+  String get tmProductAskPrice => 'اسأل عن السعر';
+
+  @override
+  String get tmProductWaPrice => '، شكد سعره؟';
+
+  @override
+  String get tmProductAltsTitle => 'متوفر الآن بنفس المقاس';
 
   @override
   String get tmProductFaqTitle => 'أسئلة متكررة';

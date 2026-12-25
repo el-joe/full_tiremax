@@ -149,6 +149,12 @@ class Product extends Model implements TranslatableContract
             ->where(fn ($w) => $w->whereNull('sale_price')->orWhere('sale_price', '>=', self::MIN_PRICE));
     }
 
+    /** Shown in the store. Without a real price it is listed as "ask about the price" and can never be bought. */
+    public function scopeListed(Builder $q): Builder
+    {
+        return $q->where('is_active', true);
+    }
+
     public function getIsSellableAttribute(): bool
     {
         return $this->is_active && (float) ($this->sale_price ?? $this->price) >= self::MIN_PRICE;

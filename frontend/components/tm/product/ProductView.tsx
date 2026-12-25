@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import type { AxiosError } from "axios";
 import toast from "react-hot-toast";
@@ -14,15 +14,27 @@ import { AlertButton } from "../ProductAlert";
 import Recent, { MarkSeen } from "../Recent";
 import { WaLead, useTm } from "../TmProvider";
 import { Ico, Modal, WaIcon, canBuy, imageOf, ratingOf, sizeOf, useMoney, warrantyOf } from "../ui";
+import { STORE_BACK_KEY, STORE_URL_KEY } from "../catalog/StoreBar";
 import { pic } from "@/helpers/pic";
 import { soloPlay } from "./Dlg";
 import Reviews from "./Reviews";
 
-/** Audit M-04: descriptions arrive as one block with inline "▪/•" bullets; first chunk is the intro, the rest were bullets. */
-function splitDescription(raw: string) {
-  const text = raw.replace(/<[^>]+>/g, " ").replace(/\r/g, "");
-  const parts = text.split(/\n+|\s*[▪•●■◾]\s*/).map((s) => s.trim()).filter(Boolean);
-  return { intro: parts[0] ?? "", bullets: parts.slice(1) };
+type Block = { h: string } | { p: string } | { ul: string[] };
+/**
+ * The admin description is plain text: "## " opens a heading (as in articles), "- " or an inline "▪/•" is a bullet,
+ * anything else is a paragraph (audit M-04: imported descriptions arrive as one block with inline bullets).
+ */
+export function describe(raw: string): Block[] {
+  const lines = raw.replace(/<[^>]+>/g, " ").replace(/\r/g, "").replace(/\s*[▪•●■◾]\s*/g, "\n- ").split(/\n+/);
+  const out: Block[] = [];
+  for (const line of lines.map((l) => l.trim()).filter(Boolean)) {
+    const last = out[out.length - 1];
+    if (line.startsWith("## ")) out.push({ h: line.slice(3) });
+    else if (!/^[-*] /.test(line)) out.push({ p: line });
+    else if (last && "ul" in last) last.ul.push(line.slice(2));
+    else out.push({ ul: [line.slice(2)] });
+  }
+  return out;
 }
 
 const jump = (id: string) => {
@@ -46,6 +58,16 @@ export default function ProductView({ product: p, reviews, related }: { product:
   const rating = bat ? `${bat.cca}A` : ratingOf(p);
   const warranty = warrantyOf(p);
   const photos = p.images?.length ? p.images.map((i) => i.url) : [imageOf(p)];
+  // the film sits among the photos (after the first), so the customer sees there is one (client 2026-12-25)
+  const media = p.video ? [photos[0], null, ...photos.slice(1)] : photos;
+  const stocked = p.in_stock && p.stock > 0;
+  const ask = stocked && !buyable; // in stock without a price: the expert gives it
+  // "store" in the trail goes back to the results the customer came from (size, filters, place in the list)
+  const storeUrl = useSyncExternalStore(
+    () => () => {},
+    () => sessionStorage.getItem(STORE_URL_KEY) || "/store",
+    () => "/store",
+  );
 
   const [q, setQ] = useState(1);
   const [frame, setFrame] = useState(0);
@@ -56,9 +78,11 @@ export default function ProductView({ product: p, reviews, related }: { product:
 
   useEffect(() => {
     if (!playing) return;
-    const id = setInterval(() => setFrame((f) => (f + 1) % photos.length), 2200);
+    const step = (f: number) => (f + 1) % media.length;
+    const id = setInterval(() => setFrame((f) => (media[step(f)] ? step(f) : step(step(f)))), 2200); // the slideshow skips the film
     return () => clearInterval(id);
-  }, [playing, photos.length]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, media.length]);
 
   const a = settings?.addon_product;
   const addon = tire && buyable && a && a.stock > 0 && a.id !== p.id ? a : null;
@@ -88,7 +112,7 @@ export default function ProductView({ product: p, reviews, related }: { product:
     open("cart");
   };
 
-  const lead = t("waLead", { name: p.name, size }).trim() + (buyable ? t("waQty", { q }) : t("waWhen"));
+  const lead = t("waLead", { name: p.name, size }).trim() + (buyable ? t("waQty", { q }) : t(ask ? "waPrice" : "waWhen"));
   const wa = (label: string) => (
     <button className="waLink" onClick={() => help(lead)}>
       <WaIcon />
@@ -96,9 +120,12 @@ export default function ProductView({ product: p, reviews, related }: { product:
     </button>
   );
 
-  const other = tire && size ? related.find((o) => o.id !== p.id && o.type === "tire" && sizeOf(o) === size) : undefined;
+  const sameSize = tire && size ? related.filter((o) => o.id !== p.id && o.type === "tire" && sizeOf(o) === size) : [];
+  const other = sameSize[0];
+  // sold out: up to three tyres of the same size that can be bought now (the API sends them first, cheapest first)
+  const alts = stocked ? [] : sameSize.filter(canBuy).slice(0, 3);
   const text = p.description || p.short_description || "";
-  const { intro, bullets } = splitDescription(text);
+  const blocks = describe(text);
   const ts = p.tire_spec;
   const stats: [string, string][] = ts
     ? [
@@ -131,7 +158,7 @@ export default function ProductView({ product: p, reviews, related }: { product:
           {t("home")}
         </Link>{" "}
         /{" "}
-        <Link className="b" href="/store">
+        <Link className="b" href={storeUrl} onClick={() => sessionStorage.setItem(STORE_BACK_KEY, "1")}>
           {t("store")}
         </Link>{" "}
         / {p.name}
@@ -139,42 +166,52 @@ export default function ProductView({ product: p, reviews, related }: { product:
 
       <section className="detail panel">
         <div className="gallery">
-          <button
-            className="zoom"
-            aria-label={t("zoom")}
-            onClick={() => {
-              setPlaying(false);
-              setZoomed(true);
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="pic big" id="mainpic" {...pic(photos[frame], "big", true)} alt={p.name} width={640} height={640} />
-          </button>
-          {photos.length > 1 && (
+          {media[frame] ? (
+            <button
+              className="zoom"
+              aria-label={t("zoom")}
+              onClick={() => {
+                setPlaying(false);
+                setZoomed(true);
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="pic big" id="mainpic" {...pic(media[frame], "big", true)} alt={p.name} width={640} height={640} />
+            </button>
+          ) : (
+            // plays inside the gallery: the page, the quantity and the add-on stay as they are
+            <div className="zoom film">
+              <video playsInline controls autoPlay aria-label={p.name} src={p.video!.url} poster={p.video!.poster || photos[0]} onPlay={soloPlay} />
+            </div>
+          )}
+          {media.length > 1 && (
             <div className="row center thumbs">
-              {photos.map((src, j) => (
+              {media.map((src, j) => (
                 <button
-                  key={src}
-                  className={j === frame ? "selected" : undefined}
+                  key={src ?? "film"}
+                  className={[j === frame && "selected", !src && "film"].filter(Boolean).join(" ") || undefined}
+                  aria-label={src ? undefined : t("film")}
                   onClick={() => {
                     setPlaying(false);
                     setFrame(j);
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img {...pic(src, "thumb")} alt={t("photo", { n: j + 1 })} />
+                  <img {...pic(src ?? (p.video!.poster || photos[0]), "thumb")} alt={src ? t("photo", { n: photos.indexOf(src) + 1 }) : ""} />
                 </button>
               ))}
-              <button id="play" onClick={() => setPlaying(!playing)}>
-                {t(playing ? "stop" : "play")}
-              </button>
+              {photos.length > 1 && (
+                <button id="play" onClick={() => setPlaying(!playing)}>
+                  {t(playing ? "stop" : "play")}
+                </button>
+              )}
             </div>
           )}
         </div>
 
         <div className="decision">
           <div className="row spread">
-            <span className={p.in_stock && p.stock > 0 ? "tag" : "tag off"}>{t(p.in_stock && p.stock > 0 ? "inStock" : "outOfStock")}</span>
+            <span className={stocked ? "tag" : "tag off"}>{t(stocked ? "inStock" : "outOfStock")}</span>
             <button className="heart" aria-label={t("favorite")} aria-pressed={isFavorite(p.id)} onClick={() => toggleFavorite(p)}>
               {isFavorite(p.id) ? "♥" : "♡"}
             </button>
@@ -197,7 +234,7 @@ export default function ProductView({ product: p, reviews, related }: { product:
               <small>{t("perPiece")}</small>
             </div>
           ) : (
-            <p className="muted">{t("priceLater")}</p>
+            <p className="muted">{t(ask ? "askNote" : "priceLater")}</p>
           )}
           {buyable ? (
             <>
@@ -256,13 +293,35 @@ export default function ProductView({ product: p, reviews, related }: { product:
                 </button>
               </div>
             </>
+          ) : ask ? (
+            <button className="btn full" onClick={() => help(lead)}>
+              {t("askPrice")}
+            </button>
           ) : (
             <p>{t("soldOut")}</p>
           )}
           <div className="row center alertline">
-            <AlertButton product={p} />
+            {!ask && <AlertButton product={p} />}
             {wa(t("waTalk"))}
           </div>
+          {alts.length > 0 && (
+            <div className="alts">
+              <b>{t("altsTitle")}</b>
+              {alts.map((o) => (
+                <Link className="b" key={o.id} href={`/store/${o.id}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img {...pic(imageOf(o), "thumb")} alt="" width={64} height={64} />
+                  <span>
+                    <b>{o.name}</b>
+                    <bdi dir="ltr">
+                      {sizeOf(o)} &nbsp; {ratingOf(o)}
+                    </bdi>
+                  </span>
+                  <b className="price">{money(o.effective_price)}</b>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -294,13 +353,18 @@ export default function ProductView({ product: p, reviews, related }: { product:
           <div>
             <small>{t("about", { name: p.name })}</small>
             <h2>{(p.description && p.short_description) || p.pattern_name || p.name}</h2>
-            <p>{intro}</p>
-            {bullets.length > 0 && (
-              <ul style={{ listStyle: "disc", paddingInlineStart: "1.2em" }}>
-                {bullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
+            {blocks.map((b, i) =>
+              "h" in b ? (
+                <h3 key={i}>{b.h}</h3>
+              ) : "p" in b ? (
+                <p key={i}>{b.p}</p>
+              ) : (
+                <ul key={i}>
+                  {b.ul.map((li, j) => (
+                    <li key={j}>{li}</li>
+                  ))}
+                </ul>
+              ),
             )}
           </div>
           <div className="leadPic">
@@ -421,6 +485,10 @@ export default function ProductView({ product: p, reviews, related }: { product:
               {t("buyNow")}
             </button>
           </>
+        ) : ask ? (
+          <button className="btn" onClick={() => help(lead)}>
+            {t("askPrice")}
+          </button>
         ) : (
           <AlertButton product={p} />
         )}
@@ -429,7 +497,7 @@ export default function ProductView({ product: p, reviews, related }: { product:
 
       <Modal open={zoomed} onClose={() => setZoomed(false)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img style={{ width: "100%", maxHeight: "72vh", objectFit: "contain" }} src={photos[frame]} alt={p.name} />
+        <img style={{ width: "100%", maxHeight: "72vh", objectFit: "contain" }} src={media[frame] ?? photos[0]} alt={p.name} />
       </Modal>
     </div>
   );

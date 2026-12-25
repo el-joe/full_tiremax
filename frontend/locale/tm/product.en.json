@@ -138,5 +138,10 @@
     "failed": "Could not send. Please try again."
   },
   "helpBattery": "Send a photo of the old battery so we can check the specs with you.",
-  "svcAll": "All services"
+  "svcAll": "All services",
+  "film": "Product video",
+  "askNote": "Price not listed yet",
+  "askPrice": "Ask about the price",
+  "waPrice": ", what is the price?",
+  "altsTitle": "Available now in the same size"
 }

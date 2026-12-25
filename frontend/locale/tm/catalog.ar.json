@@ -52,7 +52,10 @@
     "priceLater": "السعر عند التوفر",
     "chooseQty": "اختار الكمية",
     "addToCart": "أضف للسلة",
-    "details": "التفاصيل"
+    "details": "التفاصيل",
+    "askNote": "السعر غير معروض حاليا",
+    "askPrice": "اسأل عن السعر",
+    "askLead": "أريد أسأل عن {name} {size}، شكد سعره؟"
   },
   "store": {
     "title": "المتجر",

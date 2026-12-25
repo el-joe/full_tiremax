@@ -95,11 +95,11 @@
                     wire:model="form.translations.en.short_description" rows="2"
                     class="adm-input w-full"></textarea></div>
             <div><label class="adm-label" for="f-form.translations.ar.description">{{ __('messages.admin.description_ar') }}</label><textarea id="f-form.translations.ar.description"
-                    wire:model="form.translations.ar.description" rows="4"
-                    class="adm-input w-full"></textarea></div>
+                    wire:model="form.translations.ar.description" rows="8"
+                    class="adm-input w-full"></textarea><p class="mt-1 text-xs text-gray-500">{{ __('messages.admin.description_hint') }}</p></div>
             <div><label class="adm-label" for="f-form.translations.en.description">{{ __('messages.admin.description_en') }}</label><textarea id="f-form.translations.en.description"
-                    wire:model="form.translations.en.description" rows="4"
-                    class="adm-input w-full"></textarea></div>
+                    wire:model="form.translations.en.description" rows="8"
+                    class="adm-input w-full"></textarea><p class="mt-1 text-xs text-gray-500">{{ __('messages.admin.description_hint') }}</p></div>
             <div><label class="adm-label" for="f-form.translations.ar.pattern_name">{{ __('messages.admin.pattern_ar') }}</label><input id="f-form.translations.ar.pattern_name"
                     wire:model="form.translations.ar.pattern_name"
                     class="adm-input w-full"></div>

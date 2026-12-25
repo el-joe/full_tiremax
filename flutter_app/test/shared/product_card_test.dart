@@ -102,5 +102,17 @@ void main() {
     expect(find.text('Choose quantity'), findsNothing);
     expect(find.text('Details'), findsOneWidget);
     expect(find.text('Notify me when available'), findsOneWidget);
+
+    // in stock without a price: still "in stock", asks on WhatsApp
+    await _pump(tester, false, [
+      _product().copyWith(effective_price: 0, has_discount: false),
+    ]);
+    await tester.pump();
+    expect(find.text('In stock'), findsOneWidget);
+    expect(find.text('Price not listed yet'), findsOneWidget);
+    expect(find.text('Notify me when available'), findsNothing);
+    await tester.tap(find.text('Ask about the price'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(', what is the price?'), findsOneWidget);
   });
 }

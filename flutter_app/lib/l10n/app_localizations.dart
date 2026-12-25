@@ -4868,6 +4868,24 @@ abstract class AppLocalizations {
   /// **'Details'**
   String get tmCardDetails;
 
+  /// No description provided for @tmCardAskNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Price not listed yet'**
+  String get tmCardAskNote;
+
+  /// No description provided for @tmCardAskPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the price'**
+  String get tmCardAskPrice;
+
+  /// No description provided for @tmCardAskLead.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to ask about {name} {size}, what is the price?'**
+  String tmCardAskLead(String name, String size);
+
   /// No description provided for @tmFinderMake.
   ///
   /// In en, this message translates to:
@@ -6541,6 +6559,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All services'**
   String get tmProductSvcAll;
+
+  /// No description provided for @tmProductFilm.
+  ///
+  /// In en, this message translates to:
+  /// **'Product video'**
+  String get tmProductFilm;
+
+  /// No description provided for @tmProductAskNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Price not listed yet'**
+  String get tmProductAskNote;
+
+  /// No description provided for @tmProductAskPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about the price'**
+  String get tmProductAskPrice;
+
+  /// No description provided for @tmProductWaPrice.
+  ///
+  /// In en, this message translates to:
+  /// **', what is the price?'**
+  String get tmProductWaPrice;
+
+  /// No description provided for @tmProductAltsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available now in the same size'**
+  String get tmProductAltsTitle;
 
   /// No description provided for @tmProductFaqTitle.
   ///

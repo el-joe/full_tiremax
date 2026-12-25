@@ -52,7 +52,10 @@
     "priceLater": "Price when available",
     "chooseQty": "Choose quantity",
     "addToCart": "Add to cart",
-    "details": "Details"
+    "details": "Details",
+    "askNote": "Price not listed yet",
+    "askPrice": "Ask about the price",
+    "askLead": "I want to ask about {name} {size}, what is the price?"
   },
   "store": {
     "title": "Store",

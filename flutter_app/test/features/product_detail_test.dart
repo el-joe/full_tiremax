@@ -37,7 +37,12 @@ Product _product({int stock = 8, num price = 62500}) => Product.fromJson(
       as Map<String, dynamic>,
 ).copyWith(stock: stock, in_stock: stock > 0, effective_price: price);
 
-Future<void> _pump(WidgetTester tester, Product p) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Product p, {
+  List<Product> related = const [],
+  ProductVideo? video,
+}) async {
   SharedPreferences.setMockInitialValues({});
   tester.view.physicalSize = const Size(390, 844);
   tester.view.devicePixelRatio = 1;
@@ -48,8 +53,8 @@ Future<void> _pump(WidgetTester tester, Product p) async {
         favoritesProvider.overrideWith(_NoFavorites.new),
         cartProvider.overrideWith(_EmptyCart.new),
         productDetailProvider.overrideWith((ref, id) async => p),
-        productVideoProvider.overrideWith((ref, id) async => null),
-        relatedProductsProvider.overrideWith((ref, id) async => <Product>[]),
+        productVideoProvider.overrideWith((ref, id) async => video),
+        relatedProductsProvider.overrideWith((ref, id) async => related),
         productExperiencesProvider.overrideWith(
           (ref, key) async => <TmReview>[],
         ),
@@ -87,10 +92,19 @@ void main() {
     expect(addonFor(p.copyWith(id: 99), _gauge), isNull);
   });
 
-  test('description splits into an intro and bullets', () {
-    final d = splitDescription('Intro <b>text</b> ▪ one • two\nthree');
-    expect(d.intro, 'Intro  text');
-    expect(d.bullets, ['one', 'two', 'three']);
+  test('description becomes headings, paragraphs and bullet lists', () {
+    final d = describe(
+      '## Title\r\nIntro <b>text</b>\n\nSecond\n- one\n- two\n'
+      'After ▪ three • four',
+    );
+    expect(d.map((b) => b.kind), ['h', 'p', 'p', 'ul', 'p', 'ul']);
+    expect(d[0].lines, ['Title']);
+    expect(d[1].lines, ['Intro  text']);
+    expect(d[2].lines, ['Second']);
+    expect(d[3].lines, ['one', 'two']);
+    expect(d[4].lines, ['After']);
+    expect(d[5].lines, ['three', 'four']);
+    expect(describe(''), isEmpty);
   });
 
   test(
@@ -124,18 +138,59 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
   });
 
-  for (final (name, p) in [
-    ('out of stock', _product(stock: 0)),
-    ('price-less', _product(price: 0)),
-  ]) {
-    testWidgets('$name: no buy buttons, alert + WhatsApp', (tester) async {
-      await _pump(tester, p);
-      expect(tester.takeException(), isNull);
-      expect(find.text('Buy now'), findsNothing);
-      expect(find.text('Add to cart'), findsNothing);
-      expect(find.byType(Checkbox), findsNothing);
-      expect(find.text('Notify me when available'), findsNWidgets(2));
-      expect(find.text('Ask an expert'), findsOneWidget);
-    });
-  }
+  testWidgets('out of stock: no buy buttons, alert + WhatsApp', (tester) async {
+    await _pump(tester, _product(stock: 0));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Buy now'), findsNothing);
+    expect(find.text('Add to cart'), findsNothing);
+    expect(find.byType(Checkbox), findsNothing);
+    expect(find.text('Notify me when available'), findsNWidgets(2));
+    expect(find.text('Ask an expert'), findsOneWidget);
+    expect(find.text('Available now in the same size'), findsNothing);
+  });
+
+  testWidgets('in stock without a price: ask about the price, no alert', (
+    tester,
+  ) async {
+    await _pump(tester, _product(price: 0));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Buy now'), findsNothing);
+    expect(find.text('Notify me when available'), findsNothing);
+    expect(find.text('Price not listed yet'), findsOneWidget);
+    expect(find.text('Ask about the price'), findsNWidgets(2)); // + pinned bar
+    await tester.tap(find.text('Ask about the price').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining(', what is the price?'), findsOneWidget);
+  });
+
+  testWidgets('sold-out tyre lists buyable tyres of the same size', (
+    tester,
+  ) async {
+    final p = _product(stock: 0);
+    final same = p.copyWith(
+      id: 501,
+      name: 'Same Size',
+      stock: 4,
+      in_stock: true,
+    );
+    await _pump(
+      tester,
+      p,
+      related: [
+        same,
+        same.copyWith(id: 502, name: 'No Price', effective_price: 0),
+        same.copyWith(id: 503, name: 'Sold Out', stock: 0, in_stock: false),
+        same.copyWith(id: 504, name: 'A Battery', type: 'battery'),
+      ],
+      video: const ProductVideo('https://example.com/v.mp4', null),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('Available now in the same size'), findsOneWidget);
+    expect(find.text('Same Size'), findsOneWidget);
+    for (final name in ['No Price', 'Sold Out', 'A Battery']) {
+      expect(find.text(name), findsNothing);
+    }
+    // the film thumbnail sits in the gallery
+    expect(find.bySemanticsLabel('Product video'), findsWidgets);
+  });
 }

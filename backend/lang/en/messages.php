@@ -576,6 +576,7 @@ return [
         'short_desc_en' => 'Short desc (EN)',
         'description_ar' => 'Description (AR)',
         'description_en' => 'Description (EN)',
+        'description_hint' => 'A line starting with ## becomes a heading, a line starting with - becomes a bullet point, any other line is a paragraph.',
         'pattern_ar' => 'Pattern (AR)',
         'pattern_en' => 'Pattern (EN)',
         'pricing_stock' => 'Pricing & Stock',

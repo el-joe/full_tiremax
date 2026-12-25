@@ -11,23 +11,48 @@ class AuditFixesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_zero_priced_products_are_hidden_and_unsellable(): void // C-01
+    /** C-01, then client 2026-12-25: a product without a real price is listed as "ask about the price", never with an amount, never sold. */
+    public function test_unpriced_products_ask_for_the_price_and_are_unsellable(): void
     {
-        $ok = Product::factory()->create();
-        $zero = Product::factory()->create(['price' => 0]);
-        $zeroSale = Product::factory()->create(['sale_price' => 0]);
-        $placeholder = Product::factory()->create(['price' => 0.01]); // renders as "0 د.ع"
-        $testPrice = Product::factory()->create(['price' => 215, 'sale_price' => 70]);
+        $ok = Product::factory()->create(['stock' => 5]);
+        $soldOut = Product::factory()->create(['stock' => 0]);
+        $unpriced = [
+            Product::factory()->create(['price' => 0, 'stock' => 5]),
+            Product::factory()->create(['sale_price' => 0, 'stock' => 5]),
+            Product::factory()->create(['price' => 0.01, 'stock' => 5]), // would render as "0 د.ع"
+            Product::factory()->create(['price' => 215, 'sale_price' => 70, 'stock' => 5]),
+        ];
 
-        $ids = collect($this->getJson('/api/v1/products')->assertOk()->json('data'))->pluck('id');
-        $this->assertTrue($ids->contains($ok->id));
-        $this->assertFalse($ids->contains($zero->id));
-        $this->assertFalse($ids->contains($zeroSale->id));
-        $this->assertFalse($ids->contains($placeholder->id));
-        $this->assertFalse($ids->contains($testPrice->id));
+        $rows = collect($this->getJson('/api/v1/products?per_page=50')->assertOk()->json('data'))->keyBy('id');
+        $this->assertFalse($rows[$ok->id]['ask_price']);
+        foreach ($unpriced as $p) {
+            $this->assertTrue($rows[$p->id]['ask_price']);
+            $this->assertEquals(0, $rows[$p->id]['price']);
+            $this->assertEquals(0, $rows[$p->id]['effective_price']);
+            $this->assertNull($rows[$p->id]['sale_price']);
+        }
+        // what can be bought comes first, then in stock without a price, then sold out
+        $this->assertSame($ok->id, $rows->keys()->first());
+        $this->assertSame($soldOut->id, $rows->keys()->last());
 
-        $this->getJson("/api/v1/products/{$zero->id}")->assertNotFound();
-        $this->postJson('/api/v1/cart/items', ['product_id' => $zero->id, 'quantity' => 1], ['X-Guest-Token' => 'audit-guest-token-0123456789'])->assertStatus(404);
+        $this->getJson("/api/v1/products/{$unpriced[0]->id}")->assertOk()->assertJsonPath('data.ask_price', true);
+        $this->postJson('/api/v1/cart/items', ['product_id' => $unpriced[0]->id, 'quantity' => 1], ['X-Guest-Token' => 'audit-guest-token-0123456789'])->assertStatus(404);
+    }
+
+    public function test_same_size_tyres_in_stock_lead_the_related_list(): void
+    {
+        $size = ['width' => 205, 'aspect_ratio' => 55, 'rim_diameter' => 16];
+        $p = Product::factory()->create(['stock' => 0]);
+        $p->tireSpec()->create($size);
+        $other = Product::factory()->create(['brand_id' => $p->brand_id, 'stock' => 5, 'price' => 50000]); // same brand, other size
+        $other->tireSpec()->create(['width' => 195] + $size);
+        $gone = Product::factory()->create(['brand_id' => $p->brand_id, 'stock' => 0, 'price' => 40000]);
+        $gone->tireSpec()->create($size);
+        $same = Product::factory()->create(['stock' => 5, 'price' => 90000]); // another brand
+        $same->tireSpec()->create($size);
+
+        $this->getJson("/api/v1/products/{$p->id}/related")->assertOk()
+            ->assertJsonPath('data.0.id', $same->id)->assertJsonPath('data.0.tire_spec.width', 205);
     }
 
     public function test_pages_never_repeat_products(): void // C-05

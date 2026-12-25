@@ -12,6 +12,8 @@ export interface IProduct {
   price: number;
   sale_price: number | null;
   effective_price: number;
+  /** in the catalogue without a real price: "ask about the price", never buyable */
+  ask_price?: boolean;
   has_discount: boolean;
   is_flash_sale: boolean;
   flash_sale: {

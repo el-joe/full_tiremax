@@ -36,7 +36,7 @@ class ProductController extends Controller
 
     public function show(Request $request, Product $product)
     {
-        abort_unless($product->is_sellable, 404);
+        abort_unless($product->is_active, 404);
         $product->load(['brand', 'brand.translations', 'category', 'category.translations', 'images', 'badges', 'tireSpec', 'batterySpec', 'translations']);
         $this->service->trackView($product, optional($request->user())->id, $request->ip(), $request->userAgent());
         return ApiResponse::success(new ProductResource($product));

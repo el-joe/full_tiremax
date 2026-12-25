@@ -177,3 +177,24 @@ main { min-height: 100svh; }
   /* below-the-fold banners: their background photos are fetched only when the section comes near the screen */
   .tm .promos { content-visibility: auto; contain-intrinsic-size: auto 220px; }
 }
+
+/* client review 2026-12-25: film among the photos, long descriptions, same-size alternatives */
+@layer tm {
+  .tm .thumbs .film { position: relative; }
+  .tm .thumbs .film::after { content: ""; position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; border-radius: 50%; background: #0e0e0ecc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .tm .gallery .zoom.film { cursor: auto; align-self: center; }
+  .tm .gallery .zoom.film video { width: 100%; aspect-ratio: 1; object-fit: contain; background: #0e0e0e; border-radius: 12px; display: block; }
+  .tm .landDetail h3 { font-size: 18px; font-weight: 700; line-height: 1.5; margin: 18px 0 6px; }
+  .tm .landDetail p { margin: 0 0 10px; }
+  .tm .landDetail ul { list-style: disc; padding-inline-start: 1.25em; margin: 0 0 10px; display: grid; gap: 6px; }
+  .tm .alts { display: grid; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e7e6e2; }
+  .tm .alts > a.b { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #e7e6e2; border-radius: 12px; min-height: 72px; }
+  .tm .alts > a.b:hover { border-color: #fdb604; }
+  .tm .alts img { width: 56px; height: 56px; object-fit: contain; }
+  .tm .alts span { display: grid; font-size: 14px; line-height: 1.5; }
+  .tm .alts span bdi { color: #5d5d5d; text-align: start; }
+  .tm .alts .price { font-size: 16px; white-space: nowrap; }
+}
+/* the fixed buying bar never covers the end of the page: the footer keeps clear of it (client 2026-12-25) */
+body:has(#pin.pinbar.always) footer.tm { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+@media (max-width: 800px) { body:has(#pin.pinbar.always) footer.tm { padding-bottom: calc(124px + env(safe-area-inset-bottom)); } }
