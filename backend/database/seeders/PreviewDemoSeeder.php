@@ -65,8 +65,12 @@ class PreviewDemoSeeder extends Seeder
     /** An existing product matched by name (or by the SKU), else a demo row. Returns it untouched when it exists. */
     private function tyre(?string $like, string $sku, string $brandSlug, array $brandName, string $name, array $spec, array $core): Product
     {
+        // the live catalogue often keeps the model in the pattern name ("بريدجستون" + "ECOPIA EP150"), so both are searched, in this size
         $found = Product::where('sku', $sku)->first()
-            ?? ($like ? Product::where('type', Product::TYPE_TIRE)->whereTranslationLike('name', $like)->orderByDesc('stock')->first() : null);
+            ?? ($like ? Product::where('type', Product::TYPE_TIRE)
+                ->where(fn ($q) => $q->whereTranslationLike('name', $like)->orWhereTranslationLike('pattern_name', $like))
+                ->whereHas('tireSpec', fn ($q) => $q->where(['width' => $spec[0], 'aspect_ratio' => $spec[1], 'rim_diameter' => $spec[2]]))
+                ->orderByDesc('stock')->first() : null);
         if ($found) {
             return $found;
         }
