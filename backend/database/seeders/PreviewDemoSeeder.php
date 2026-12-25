@@ -163,11 +163,25 @@ class PreviewDemoSeeder extends Seeder
         }
     }
 
-    /** The add-on needs a photo to be shown clearly beside the quantity. */
-    private function gauge(): ?Product
+    /** The pressure-gauge add-on: created and linked when the store has none, and given a photo so it shows clearly beside the quantity. */
+    private function gauge(): Product
     {
+        $setting = Setting::where('key', 'addon_product_id')->firstOrFail(); // created by the 2026_12_19 migration
         $gauge = Product::find((int) Setting::getValue('checkout', 'addon_product_id'));
-        if ($gauge && !$gauge->images()->exists()) {
+        if (!$gauge) {
+            // products need a brand; this one is inactive so it never shows in the brand filters
+            $brand = Brand::firstOrCreate(['slug' => 'tiremax-accessories'], ['is_active' => false, 'ar' => ['name' => 'تاير ماكس'], 'en' => ['name' => 'TireMax']]);
+            $gauge = Product::withTrashed()->firstOrCreate(['sku' => 'ACC-GAUGE-01'], [
+                'type' => Product::TYPE_ACCESSORY, 'brand_id' => $brand->id, 'price' => 12000, 'stock' => 50, 'is_active' => true,
+                'ar' => ['name' => 'مقياس ضغط رقمي', 'short_description' => 'مقياس رقمي لضغط الإطارات'],
+                'en' => ['name' => 'Digital pressure gauge', 'short_description' => 'Digital tyre pressure gauge'],
+            ]);
+            foreach (['ar', 'en'] as $locale) {
+                $setting->translateOrNew($locale)->value = (string) $gauge->id;
+            }
+            $setting->save();
+        }
+        if (!$gauge->images()->exists()) {
             $gauge->images()->create(['path' => $this->image('gauge.jpg', 'products'), 'is_primary' => true, 'sort_order' => 0]);
         }
 
@@ -209,13 +223,13 @@ class PreviewDemoSeeder extends Seeder
     }
 
     /** A confirmed guest order with the coupon; opens by reference + phone like any guest order. */
-    private function order(Product $tyre, ?Product $gauge): Order
+    private function order(Product $tyre, Product $gauge): Order
     {
         if ($order = Order::where('reference', self::ORDER)->first()) {
             return $order;
         }
         $gov = Governorate::where('code', 'BGD')->first() ?? Governorate::first();
-        $lines = array_filter([[$tyre, 2], $gauge ? [$gauge, 1] : null]);
+        $lines = [[$tyre, 2], [$gauge, 1]];
         $subtotal = array_sum(array_map(fn ($l) => $l[1] * (float) $l[0]->price, $lines));
         $discount = round($subtotal * 0.10);
         $shipping = (float) ($gov?->shipping_fee ?? 0);
